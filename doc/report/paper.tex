@@ -8,7 +8,7 @@
 % ==================================================
 \usepackage[authoryear,semicolon,square]{natbib}
 \usepackage{graphicx}
-\graphicspath{{../}{}}
+\graphicspath{{./}{../}}
 \usepackage{subcaption}
 \usepackage{amsmath,amssymb}
 \usepackage{iftex}
@@ -266,12 +266,7 @@
 % Organization logos
 \begin{minipage}[c][4.2cm][c]{0.46\textwidth}
     \centering
-    % Use a pre-rendered PDF when available; SVG conversion requires shell escape.
-    \IfFileExists{Logo_Đại_học_Bách_Khoa_Hà_Nội.pdf}{%
-        \includegraphics[height=3.8cm,keepaspectratio]{Logo_Đại_học_Bách_Khoa_Hà_Nội.pdf}%
-    }{%
-        \textbf{HUST}%
-    }
+    \includegraphics[height=3.8cm,keepaspectratio]{HUST.png}
 \end{minipage}
 \hfill
 \begin{minipage}[c][4.2cm][c]{0.46\textwidth}
@@ -1052,31 +1047,286 @@ Operational visibility & FR-026, FR-027 & UC-075--UC-076 & Scoped measures, repo
 
 \section{System Design and Structural Modeling}
 
+This section presents a proposed design for MEDORA, bounded to the outpatient clinic workflows and requirements in the WorkStation brief. The Smart Hospital Management System project informs the organization of the UML views and the Boundary--Control--Entity (BCE) separation; its inpatient wards, bed allocation, and hospital-wide departments are outside MEDORA's scope. The hospital UML example is used only to review how use-case, class, and sequence views can support one another. These references do not establish MEDORA features or implementation status \citep{Saipraveen2026SmartHospital,SoftwareIdeas2024HospitalUML}. All architecture and data models below are design proposals; the hosting platform, physical schema, and running application have not been verified.
+
 \subsection{System Architecture}
+
+The logical baseline is a clinic-focused, modular application. Role-specific workspaces submit requests to application workflows; controllers validate identity, role, scope, and current business state; domain entities represent patient, appointment, encounter, clinical, and financial records; and repositories provide a controlled persistence boundary. This separation supports the report's requirements for server-side authorization, conflict-free scheduling, signed-record integrity, and accountable financial events. It does not assume a microservices deployment or an external payment, messaging, or clinical decision service.
+
 \subsubsection{Logical Architecture}
+
+Figure~\ref{fig:bce-layered-model} summarizes representative patient-registration, consultation, and billing flows. The Boundary layer collects user input, the Control layer coordinates the workflow, and the Entity layer holds the affected domain records. The package view later in this section groups the broader functional areas, and the component view shows their application dependencies.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.58\textheight,keepaspectratio]{asset/04-system-design/system-architecture/logical-architecture/figure/bce_layered_model.png}
+    \caption{Proposed BCE logical architecture for representative MEDORA clinic workflows}
+    \label{fig:bce-layered-model}
+\end{figure}
+
 \subsubsection{Deployment Architecture}
 
+The deployment view in Figure~\ref{fig:deployment-architecture} is a logical baseline: a clinic workstation or tablet accesses the web application, which uses a separate persistence connection to a relational data store. HTTPS/TLS follows the transport-security requirement. The diagram deliberately leaves the hosting provider, server count, network zones, database engine, backup topology, and recovery configuration open; none is established by the available implementation evidence.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.88\textwidth,height=0.54\textheight,keepaspectratio]{asset/04-system-design/system-architecture/deployment-architecture/figure/medora-deployment-view.png}
+    \caption{Proposed logical deployment baseline; physical infrastructure remains to be selected}
+    \label{fig:deployment-architecture}
+\end{figure}
+
 \subsection{Layered Design and Design Patterns}
+
+The design applies BCE at the logical boundary and separates the application into presentation, workflow, domain, and data-access responsibilities. The main design choices are summarized in Table~\ref{tab:system-design-choices}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}P{0.23\textwidth}Y@{}}
+\toprule
+Design choice & MEDORA responsibility and boundary \\
+\midrule
+Boundary--Control--Entity & Screens and adapters collect requests; controllers coordinate use cases; entities represent the records and states those use cases change. \\
+Modular application & Identity, scheduling, clinical care, orders, finance, and governance remain separable modules within one proposed application. No microservice boundary is assumed. \\
+Service/controller layer & Enforces access scope and lifecycle rules, coordinates related changes, and returns a clear outcome to the caller. \\
+Repository boundary & Keeps persistence queries and transactions out of screens and workflow-specific code. Repository interfaces are proposed design seams, not verified source modules. \\
+Record integrity & Signed clinical-note amendments, payments, and refunds are appended as traceable changes rather than silently overwriting prior evidence. \\
+\bottomrule
+\end{tabularx}
+\caption{Proposed architecture and design choices}
+\label{tab:system-design-choices}
+\end{table}
+
 \subsubsection{Presentation, Business Logic, and Data Access Layers}
+
+The presentation layer contains role-specific workspaces for reception, clinicians, finance, and administration. The authenticated application boundary checks identity and permissions on the server. Workflow controllers coordinate booking, check-in, encounter documentation, service orders, and financial operations. Domain rules validate appointment availability, encounter state, signed-note versioning, and payment/refund relationships. Repository interfaces then read or update persistent records through transactions. User interfaces do not access the data store directly.
+
+The existing functional decomposition in Figure~\ref{fig:functional-decomposition} supplies the module vocabulary. Figure~\ref{fig:application-components} refines it into proposed components and their dependencies. The component boundaries are logical; they do not claim that corresponding software modules have already been implemented.
+
 \subsubsection{API and Web Service Design}
 
+The WorkStation brief calls for authenticated, versionable APIs, server-side authorization, bounded queries, and transaction-safe updates. The current report contains representative request and data examples in Appendix~\ref{sec:api-data-schemas}; they are design examples rather than captured responses from a running endpoint. Table~\ref{tab:api-responsibilities} therefore describes interface responsibilities without inventing URL paths, HTTP methods, or an API contract.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}P{0.27\textwidth}Y@{}}
+\toprule
+Interface area & Proposed responsibility and required control \\
+\midrule
+Identity and patient records & Search and maintain identity under role and record scope; prevent unauthorized access and retain merge history. \\
+Scheduling and reception & Check availability, create or change appointments, and record check-in and queue state without accepting conflicting allocations. \\
+Encounter and documentation & Link an actual visit to its patient and optional appointment; validate note completion and preserve signed versions. \\
+Orders and results & Link prescriptions and service orders to the encounter; represent execution and results separately from the request. \\
+Invoice and payment & Issue an invoice from eligible charges, support separate payment events, and keep refunds linked to the original payment. \\
+Governance and reporting & Apply scoped access, record sensitive actions, and control report and data exports. \\
+\bottomrule
+\end{tabularx}
+\caption{Proposed API responsibility groups; endpoint contract not yet specified}
+\label{tab:api-responsibilities}
+\end{table}
+
+Every state-changing request should validate the caller's role and scope, re-check the current record state, and use a transaction for related updates. Duplicate-sensitive operations such as booking and payment should also use the idempotency and conflict controls specified by the requirements. Detailed payload fields, error codes, API versioning, and authentication/session protocols remain design decisions.
+
 \subsection{Database Design and Data Integrity}
-\subsubsection{Entity--Relationship Diagram}
+
+The WorkStation brief defines a conceptual data model and explicitly leaves the physical schema, key types, and storage choices for design. Figures~\ref{fig:patient-visit-erd}--\ref{fig:financial-transactions-erd} therefore show logical entities and candidate key relationships, not a deployed database schema. The model is split into patient and visit identity, encounter documentation and orders, and financial transactions to keep each relationship view readable.
+
+\subsubsection{Entity--Relationship Diagrams}
+
+The patient and visit ERD distinguishes a planned appointment from an actual encounter. A walk-in encounter may have no appointment, while every encounter remains linked to its patient. Each patient has one longitudinal MedicalRecord, represented in the persistent mapping table because it is outside this focused view.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.88\textwidth,height=0.52\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/patient-visit-erd.png}
+    \caption{Logical ERD for patient identity, appointments, and encounters}
+    \label{fig:patient-visit-erd}
+\end{figure}
+
+The clinical record ERD keeps notes and diagnoses linked to the encounter. The companion orders ERD shows prescriptions and service orders, with prescription items linked to medication catalog entries and procedure orders linked to clinic services.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/clinical-records-erd.png}
+    \caption{Logical ERD for encounter notes and diagnoses}
+    \label{fig:clinical-records-erd}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.94\textwidth,height=0.58\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/clinical-orders-erd.png}
+    \caption{Logical ERD for prescriptions, medication items, and service orders}
+    \label{fig:clinical-orders-erd}
+\end{figure}
+
+The financial ERD separates the invoice from its line items and payment events. An encounter may have at most one invoice; an invoice can receive multiple payments; each refund refers to its original payment. This supports partial settlement and preserves the transaction history.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.62\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/financial-transactions-erd.png}
+    \caption{Logical ERD for invoices, payment events, and linked refunds}
+    \label{fig:financial-transactions-erd}
+\end{figure}
+
 \subsubsection{Relational Schema and Normalization}
+
+A relational implementation should keep identity, scheduling, clinical documentation, orders, and financial transactions in separate relations joined by stable keys. Repeating groups such as diagnosis lists, prescription lines, invoice lines, and role assignments belong in child or join relations rather than duplicated columns. This supports a normalized design for updateable records. Historical snapshots that preserve the meaning of a signed note or an issued charge should be retained deliberately and linked to their source record.
+
+The logical schema should prevent duplicate patient identifiers, overlapping provider/resource bookings, multiple active encounters for the same appointment, and duplicate payment submissions. Database transactions and uniqueness or exclusion constraints should reinforce the corresponding application checks. The final normal form and exact constraint syntax depend on the selected database engine and remain to be verified against a physical schema.
+
 \subsubsection{Persistent Classes and Database Mapping}
+
+Table~\ref{tab:persistent-mapping} maps the main domain concepts to proposed persisted records. It distinguishes stable identity, planned work, completed care, and financial events so that a change in one lifecycle does not rewrite another.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}P{0.29\textwidth}P{0.28\textwidth}Y@{}}
+\toprule
+Domain concepts & Proposed persisted records & Mapping rule \\
+\midrule
+Patient and access & Patient, UserAccount, Role, Permission & Keep patient identity separate from login credentials; represent many-to-many role assignments with a join relation. \\
+Appointment and visit & Appointment, Encounter, ResourceBooking & Preserve a planned appointment separately from a completed or walk-in encounter. \\
+Clinical record & MedicalRecord, ClinicalNote, Diagnosis, VitalSign & Link encounter facts to patient and author; retain signed-note versions and their history. \\
+Orders and results & Prescription, PrescriptionItem, Medication, ProcedureOrder, ExecutionResult & Store each order line or execution result separately and link it to its encounter and catalog item. \\
+Finance & Invoice, InvoiceItem, Payment, Refund & Preserve issued line values and record payments/refunds as separate events. \\
+Governance & AuditLog, Attachment, Notification & Store access metadata and controlled references; apply separate retention and access rules. \\
+\bottomrule
+\end{tabularx}
+\caption{Proposed domain-to-persistence mapping}
+\label{tab:persistent-mapping}
+\end{table}
+
 \subsubsection{Keys, Constraints, Data Types, and Multiplicities}
 
+Candidate primary and foreign keys are labeled in the logical ERDs. The final physical types have not been selected. Stable opaque identifiers are appropriate for primary keys; patient MRN requires a uniqueness constraint; exact money values should use a decimal representation; and event times should preserve an agreed time zone. Lifecycle status values should be constrained to the state transitions in Section~5. Key multiplicities and integrity rules are summarized in Table~\ref{tab:data-integrity-constraints}; the core domain relationships and business rules remain in Tables~\ref{tab:business-rules} and~\ref{tab:domain-relationships}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}P{0.29\textwidth}P{0.20\textwidth}Y@{}}
+\toprule
+Relationship or key & Multiplicity / constraint & Integrity meaning \\
+\midrule
+Patient--MedicalRecord & 1 to 1 & One longitudinal record per patient; patient identifier is unique. \\
+Patient--Appointment & 1 to 0..* & A patient can have multiple appointments; provider and resource conflicts are rejected. \\
+Appointment--Encounter & 0..1 to 0..1 & An appointment may produce one encounter; walk-in encounters may have no appointment. \\
+Encounter--ClinicalNote / Diagnosis / Order & 1 to 0..* & Clinical facts and orders remain attached to their originating encounter. \\
+Encounter--Invoice & 1 to 0..1 & An encounter may have at most one invoice. \\
+Invoice--InvoiceItem / Payment & 1 to 1..*; 1 to 0..* & An invoice contains charge lines and may be paid in several events. \\
+Payment--Refund & 1 to 0..* & Each refund references the original payment; prior payment evidence is retained. \\
+UserAccount--Role & many to many & Access combines assigned role, action, and applicable record or facility scope. \\
+\bottomrule
+\end{tabularx}
+\caption{Proposed key multiplicities and integrity constraints}
+\label{tab:data-integrity-constraints}
+\end{table}
+
 \subsection{Structural UML Diagrams}
+
 \subsubsection{Overall Class Diagram}
+
+Figure~\ref{fig:conceptual-domain-model} remains the overall conceptual class view: it defines the central Patient, Appointment, Encounter, clinical-record, order, and financial concepts. It is a domain model, not a complete code-level class inventory. The focused diagrams below expand the two class groups that carry important lifecycle and integrity rules.
+
+\subsubsection{Design Class Views}
+
+The local SHMS \texttt{/design} catalog provides a useful Boundary--Control--Entity pattern: role-specific screens delegate to workflow controllers, which coordinate domain records. Figures~\ref{fig:registration-encounter-design} and~\ref{fig:billing-design} adapt selected outpatient class responsibilities to MEDORA's terminology. The billing controller refers to an optional \texttt{PaymentProcessor} port; no provider or working integration is implied. These are proposed design views, while the following domain diagrams focus on data concepts and their relationships.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/medora-registration-encounter-design.png}
+    \caption{Proposed boundary, controller, and entity responsibilities for patient registration and outpatient encounters}
+    \label{fig:registration-encounter-design}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/medora-billing-design.png}
+    \caption{Proposed billing responsibilities with an optional payment processor dependency}
+    \label{fig:billing-design}
+\end{figure}
+
 \subsubsection{Class Diagrams by Use Case Group}
+
+Figure~\ref{fig:appointment-encounter-classes} models patient identity, appointments, and encounters. The optional appointment-to-encounter association preserves the supported walk-in path and keeps planned and actual visits distinct.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.86\textwidth,height=0.58\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/appointment-encounter-classes.png}
+    \caption{Domain class view for appointment booking and encounter creation}
+    \label{fig:appointment-encounter-classes}
+\end{figure}
+
+Figure~\ref{fig:invoice-payment-classes} focuses on billing. Invoice lines belong to the invoice, but payment and refund records retain their own identities so partial settlement or a refund does not erase the original transaction.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.56\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/invoice-payment-classes.png}
+    \caption{Domain class view for invoice settlement and refund history}
+    \label{fig:invoice-payment-classes}
+\end{figure}
+
 \subsubsection{Package Diagram}
+
+Figure~\ref{fig:logical-packages} groups the system into identity and access, scheduling and reception, clinical care, orders and execution, finance, and governance. These are proposed logical boundaries; governance applies authorization and audit controls across the workflow. The package model adapts the SHMS repository's subsystem organization while excluding its inpatient-only packages. Runtime dependencies are shown separately in Figure~\ref{fig:application-components}.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.60\textheight,keepaspectratio]{asset/04-system-design/structural-uml/package-component/figure/medora-logical-packages.png}
+    \caption{Proposed MEDORA logical package decomposition}
+    \label{fig:logical-packages}
+\end{figure}
+
 \subsubsection{Component Diagram}
+
+Figure~\ref{fig:application-components} shows the proposed runtime-independent component boundary: the user interface calls an authenticated application boundary, workflow controllers coordinate domain rules, and repository interfaces access persistent records. It makes no claim about a particular framework, database, payment processor, or messaging provider.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.56\textheight,keepaspectratio]{asset/04-system-design/structural-uml/package-component/figure/medora-application-components.png}
+    \caption{Proposed application component dependencies}
+    \label{fig:application-components}
+\end{figure}
+
 \subsubsection{Deployment Diagram}
-\subsubsection{Object Diagram (if required)}
+
+The deployment diagram is Figure~\ref{fig:deployment-architecture}. It is repeated by reference here rather than redrawn: logical nodes show the proposed client, application, and persistence boundary, while physical products and topology remain unselected.
+
+\subsubsection{Object Diagram}
+
+A separate object diagram is omitted because no concrete runtime snapshot is needed to explain the design, and no implemented dataset is available to ground one. The class and ERD views show the relevant structural relationships without inventing example patient records.
 
 \subsection{Use Case-oriented Design}
+
 \subsubsection{Participating Classes and Their Responsibilities}
+
+Table~\ref{tab:use-case-design-participants} maps representative use cases to proposed boundary, control, and entity responsibilities. The names describe design roles; they are not claims about existing source-code classes.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}P{0.23\textwidth}P{0.23\textwidth}P{0.26\textwidth}Y@{}}
+\toprule
+Use case group & Boundary & Control responsibility & Principal entities \\
+\midrule
+Patient registration and matching & Registration workspace & Validate required identity data, detect possible duplicates, and coordinate a controlled merge request. & Patient, UserAccount, MedicalRecord, AuditLog \\
+Appointment and check-in & Reception and scheduling workspace & Check availability, save appointment changes, and create an encounter at check-in. & Appointment, Patient, Encounter, ResourceBooking \\
+Encounter and documentation & Clinician workspace & Validate encounter state, save clinical facts, and append signed-note amendments. & Encounter, ClinicalNote, Diagnosis, Prescription, ProcedureOrder \\
+Invoice and settlement & Billing workspace & Prepare eligible charges, issue an invoice, and record separate payment or refund events. & Invoice, InvoiceItem, Payment, Refund, AuditLog \\
+\bottomrule
+\end{tabularx}
+\caption{Proposed class responsibilities by use-case group}
+\label{tab:use-case-design-participants}
+\end{table}
+
 \subsubsection{Collaboration Between System Components}
+
+The behavioral diagrams in Section~5 provide the interaction detail for these structural roles. Figures~\ref{fig:sequence-book-appointment} and~\ref{fig:sequence-check-in} show booking and reception interactions; Figure~\ref{fig:sequence-clinical-note} shows signed-note handling; Figure~\ref{fig:sequence-service-order} shows service scheduling and execution; and Figure~\ref{fig:sequence-payment-refund} shows payment and separately authorized refund events. Together, the views trace a request from a role-specific boundary through validation and workflow coordination to the affected records. Protected reads and writes must enforce role and scope on the server and retain the audit evidence required by the business rules.
 
 \section{Behavioral Modeling and System Implementation}
 
@@ -1477,7 +1727,244 @@ Future work should proceed in evidence-producing stages:
 This sequence keeps the report aligned with the project's clinic scope and makes each future claim auditable against source code, test results, or operational evidence.
 
 \appendix
-\input{appendices}
+% Appendices for the MEDORA system-analysis and design report.
+% All API contracts and test cases below are specifications; none is execution evidence.
+
+\section{Detailed Use Case Specifications}
+The following specifications expand the highest-risk use cases from Section 3. They are the behavior baseline for implementation and verification. \weak{Facility policies, clinical rules, approval thresholds and retention requirements must be approved before the matching behavior is final.}
+
+\subsection{UC-021 Book Appointment}
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[Goal] Reserve a valid clinic service slot for an identified patient.
+\item[Primary actor] Receptionist. Patient self-service is Phase 2.
+\item[Trigger] A patient requests an appointment or a receptionist schedules follow-up.
+\item[Preconditions] Actor is authenticated and facility-scoped; patient identity and requested service are resolved; scheduling data is available.
+\item[Main success flow]
+\begin{enumerate}[leftmargin=1.4em]
+  \item Receptionist selects patient, service, provider, and requested time.
+  \item System validates request fields, actor permissions, facility, and patient scope.
+  \item System checks provider schedule, duration, room, and any configured constrained resource.
+  \item System repeats the availability check at transaction commit and atomically creates the Appointment and required ResourceBooking records.
+  \item System records actor/time and returns appointment ID and status.
+\end{enumerate}
+\item[Alternative flows] If a slot is unavailable, the system offers permitted alternatives; the receptionist selects one and the system repeats validation. A draft request may be retained without reserving resources if the clinic enables drafts.
+\item[Exception flows] Invalid identity, unauthorized scope, unavailable resource, or a concurrent conflict rejects the request without partial appointment/resource records. Repeating a successful request with the same idempotency key returns the original result.
+\item[Postconditions and data] Success creates one Appointment and optional resource allocation; it does not create an Encounter. Failure leaves the prior schedule unchanged.
+\item[Authorization] Receptionist in facility scope; any patient portal actor is separately authenticated and limited to their own identity.
+\item[Trace] BR-002; FR-005, FR-015, FR-017; UC-020--UC-026; TC-003; Figures~\ref{fig:sequence-book-appointment} and~\ref{fig:state-appointment}.
+\end{description}
+
+\subsection{UC-027 Check In Patient}
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[Goal] Start one valid outpatient Encounter and place it in the configured queue.
+\item[Primary actor] Receptionist.
+\item[Trigger] An identified booked patient arrives or a walk-in is accepted by facility policy.
+\item[Preconditions] Receptionist is authenticated and scoped; patient identity is resolved; walk-in policy is known where applicable.
+\item[Main success flow]
+\begin{enumerate}[leftmargin=1.4em]
+  \item Receptionist selects an Appointment or accepted walk-in intake.
+  \item System validates patient identity, facility scope, and current Appointment state.
+  \item System checks whether the patient already has an active Encounter under the approved rule.
+  \item System creates/activates the Encounter and assigns the configured queue state atomically.
+  \item System returns Encounter and queue references.
+\end{enumerate}
+\item[Alternative flows] Accepted walk-ins use the same identity and duplicate-Encounter checks. A rejected walk-in remains unregistered as an active Encounter and receives the permitted next step.
+\item[Exception flows] Unresolved identity, unauthorized facility, invalid Appointment state, or a duplicate active Encounter rejects the transition without creating a second Encounter.
+\item[Postconditions and data] Success links Encounter to one Patient and optionally one Appointment. A booking without check-in remains an Appointment only.
+\item[Authorization] Receptionist may create/check in; Nurse may read only the queue assigned by role/facility policy.
+\item[Trace] BR-003; FR-006; UC-027--UC-030; TC-004; Figures~\ref{fig:sequence-check-in} and~\ref{fig:state-encounter}.
+\end{description}
+
+\subsection{UC-037/UC-038 Sign and Amend Clinical Note}
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[Goal] Finalize a clinically attributable note while preserving any later correction history.
+\item[Primary actor] Doctor assigned to the active Encounter.
+\item[Trigger] Doctor completes documentation or identifies an error in signed content.
+\item[Preconditions] Doctor is authenticated, authorized for the Encounter, and the encounter is in a state that permits documentation.
+\item[Main success flow]
+\begin{enumerate}[leftmargin=1.4em]
+  \item Doctor saves a draft with the required clinical sections.
+  \item System validates required data, assignment, and expected current version.
+  \item Doctor requests signing.
+  \item System records an immutable signed version with actor and timestamp and emits audit evidence.
+  \item System returns the signed-version reference.
+\end{enumerate}
+\item[Alternative flows] An incomplete note remains a Draft. A correction creates a successor amendment linked to the signed predecessor; the Doctor supplies a reason and signs the amendment separately.
+\item[Exception flows] Missing fields, stale version, invalid assignment, or unauthorized amendment rejects the operation. The signed source and all previous versions remain unchanged.
+\item[Postconditions and data] NoteVersion history is append-only; no direct update of signed content is allowed.
+\item[Authorization] Assigned Doctor may sign/amend; all reads/writes remain role-, facility-, and encounter-scoped.
+\item[Trace] BR-005; FR-009, FR-020, FR-032; UC-037/UC-038; TC-005; Figures~\ref{fig:sequence-clinical-note} and~\ref{fig:state-clinical-note}.
+\end{description}
+
+\subsection{UC-048 Validate and Issue Prescription}
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[Goal] Issue an authorized, complete prescription after configured safety checks.
+\item[Primary actor] Doctor assigned to the active Encounter.
+\item[Trigger] Doctor submits a prescription draft for issue.
+\item[Preconditions] Patient and Encounter are verified; Doctor is assigned and authorized; at least one medicine item is present.
+\item[Main success flow]
+\begin{enumerate}[leftmargin=1.4em]
+  \item Doctor submits medicine items and directions.
+  \item System validates required fields and configured rule inputs that are available.
+  \item System presents any supported warning and its reason.
+  \item Doctor resolves the warning or performs a permitted override with reason.
+  \item System issues the Prescription, records actor/time/audit evidence, and returns the issue reference.
+\end{enumerate}
+\item[Alternative flows] Doctor may keep the Prescription in Draft. If no blocking warning is raised, the Doctor may issue after required-field validation.
+\item[Exception flows] Missing data, a blocking warning, unavailable required policy data, unauthorized override, or stale Encounter state prevents issue and creates no administration event.
+\item[Postconditions and data] Issued Prescription and PrescriptionItems are distinct from MedicationAdministration; issuing alone never asserts medicine was dispensed/administered.
+\item[Authorization] Assigned Doctor issues; medicine staff record only the separately authorized administration/dispensing event.
+\item[Trace] BR-006/BR-008; FR-011--FR-013; UC-043--UC-052; TC-006; Figure~\ref{fig:sequence-prescription}.
+\end{description}
+
+\subsection{UC-039/UC-040 Schedule and Execute Service Order}
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[Goal] Coordinate a requested service with valid resources and record its actual outcome.
+\item[Primary actors] Doctor creates the order; assigned Service Staff records execution.
+\item[Trigger] Doctor adds a service/procedure to an active Encounter.
+\item[Preconditions] The Encounter is active; service catalog and resource requirements are configured; actors have relevant scope.
+\item[Main success flow]
+\begin{enumerate}[leftmargin=1.4em]
+  \item Doctor records service, reason, priority, and required preparation.
+  \item System validates Encounter, order fields, and actor permissions.
+  \item Scheduler requests a time/resource allocation.
+  \item System validates room, staff, and constrained-resource availability at commit.
+  \item Assigned staff starts the order and records actor/time.
+  \item Staff records required outcome; system validates and marks execution complete.
+\end{enumerate}
+\item[Alternative flows] If no resource slot is available, the order remains pending without a booking and may be rescheduled after a fresh availability check. A delayed order remains non-complete.
+\item[Exception flows] Conflict, missing assignment, invalid state, or incomplete outcome rejects the transition and preserves the order's last valid state. Cancellation records a reason and releases resources according to policy.
+\item[Postconditions and data] ProcedureOrder, ResourceBooking, and execution outcome are linked but distinct records.
+\item[Authorization] Doctor creates order; assigned Service Staff updates execution; scheduling authority follows clinic policy.
+\item[Trace] BR-002/BR-007; FR-014--FR-018; UC-039/UC-040; TC-007; Figures~\ref{fig:sequence-service-order} and~\ref{fig:activity-service-order}.
+\end{description}
+
+\subsection{UC-063/UC-065 Record Payment and Refund}
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[Goal] Record settlement or refund while preserving a complete financial history.
+\item[Primary actors] Cashier posts payment; authorized Finance Staff posts refund/adjustment.
+\item[Trigger] Eligible Invoice is issued or a prior PaymentTransaction requires refund/adjustment.
+\item[Preconditions] Actor is authenticated and facility/finance-scoped; invoice and original transaction state are known.
+\item[Main success flow]
+\begin{enumerate}[leftmargin=1.4em]
+  \item Cashier selects invoice and enters amount, currency, and method.
+  \item System validates balance, state, scope, and idempotency key.
+  \item System appends PaymentTransaction and returns the resulting invoice balance.
+  \item For a refund, Finance Staff references the original transaction, supplies a reason, and obtains configured approval.
+  \item System appends a refund/adjustment transaction and audit event; the original payment remains intact.
+\end{enumerate}
+\item[Alternative flows] Partial payment leaves an outstanding balance. Same-key retries return the original result.
+\item[Exception flows] Invalid amount/state, conflicting idempotency key, insufficient authority, or missing reason/approval has no financial effect.
+\item[Postconditions and data] Invoice and PaymentTransaction history is preserved; clinical records are unchanged.
+\item[Authorization] Cashier posts payments; a separately authorized finance role handles refunds and approvals.
+\item[Trace] BR-009; FR-022/FR-023; UC-063/UC-065; TC-008/TC-009; Figure~\ref{fig:sequence-payment-refund}.
+\end{description}
+
+\section{Supplementary UML Diagrams}
+Table~\ref{tab:uml-artifact-inventory} catalogs the editable sources, rendered figures and traceability inventory. \weak{The diagrams are models, not implementation evidence.} Section 4 is reserved for the architecture, component, class and ERD diagrams; workflow and lifecycle diagrams are in Section 5.
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.16\textwidth}p{0.42\textwidth}p{0.09\textwidth}@{}}
+\caption{UML source and rendered-figure inventory}\label{tab:uml-artifact-inventory}\\
+\toprule Source group & Types / count & Purpose & Status \\
+\midrule
+\endfirsthead
+\toprule Source group & Types / count & Purpose & Status \\
+\midrule
+\endhead
+Section 2 business analysis & Activity 2; domain 1 & Outpatient journey, appointment/check-in exceptions, and clinical domain concepts. & Rendered \\
+Section 3 requirements & Functional 1; overall use case 1; focused use case 9 & Capability groups, system boundary, actors, and detailed actor goals. & Rendered \\
+Section 4 architecture & Reserved for Chapter 4 owner & This contribution restores the original Chapter 4 outline and claims no Chapter 4 UML. & \weak{Pending} \\
+Section 4 persistence & Reserved for Chapter 4 owner & ERD and schema artifacts remain with the Chapter 4 contributor. & \weak{Pending} \\
+Section 4 classes & Reserved for Chapter 4 owner & Structural class artifacts remain with the Chapter 4 contributor. & \weak{Pending} \\
+Section 5 interaction & System sequence 6 & Actor-visible success, alternative, and rejection outcomes for high-risk use cases. & Rendered \\
+Section 5 process/lifecycle & Activity 2; state machine 5 & Service execution, closure/finance separation, and entity transitions. & Rendered \\
+Section 5 UI wireframes & Wireframe 3 & Front desk and queue, clinician encounter, and cashier invoice and payment screens. Captures of a running application come after implementation. & Rendered \\
+\bottomrule
+\end{longtable}
+
+The PlantUML source is stored in the matching \code{uml_code/} folder and the rendered PNG in \code{figure/}. Rendering checks syntax and supports visual review; \weak{it does not establish implementation, clinical approval or user acceptance.}
+
+\section{API Specifications and Data Schemas}
+\label{sec:api-data-schemas}
+This appendix and Chapter 5 propose API request and response examples and a common error schema. The examples below show representative persisted data shapes for implementation planning; all IDs and values are synthetic.
+
+\subsection{Representative Appointment Data}
+\begin{lstlisting}[language=json,caption={Proposed Appointment resource shape},label={lst:appointment-resource}]
+{
+  "appointmentId": "appt-demo-1001",
+  "patientId": "pat-demo-001",
+  "serviceId": "svc-demo-012",
+  "providerId": "emp-demo-004",
+  "facilityId": "facility-demo-main",
+  "startAt": "2026-10-20T09:30:00+07:00",
+  "endAt": "2026-10-20T10:00:00+07:00",
+  "status": "BOOKED",
+  "createdAt": "2026-10-16T09:00:00+07:00"
+}
+\end{lstlisting}
+
+\subsection{Representative Encounter Data}
+\begin{lstlisting}[language=json,caption={Proposed Encounter resource shape},label={lst:encounter-resource}]
+{
+  "encounterId": "enc-demo-2001",
+  "patientId": "pat-demo-001",
+  "appointmentId": "appt-demo-1001",
+  "status": "WAITING",
+  "facilityId": "facility-demo-main",
+  "assignedClinicianId": "emp-demo-004",
+  "startedAt": "2026-10-20T09:25:00+07:00"
+}
+\end{lstlisting}
+
+\subsection{Representative Audit Event Data}
+\begin{lstlisting}[language=json,caption={Proposed audit event shape with no clinical payload duplication},label={lst:audit-event-resource}]
+{
+  "auditEventId": "audit-demo-9001",
+  "actorId": "user-demo-001",
+  "action": "CLINICAL_NOTE_SIGNED",
+  "targetType": "ClinicalNoteVersion",
+  "targetId": "note-version-demo-002",
+  "facilityId": "facility-demo-main",
+  "occurredAt": "2026-10-20T10:02:00+07:00",
+  "reason": null,
+  "correlationId": "req-demo-001"
+}
+\end{lstlisting}
+
+These shapes are illustrative contract baselines. \weak{The approved OpenAPI schema, database types, retention rules, field-level access policy and migration definitions still have to be written and reviewed before implementation.}
+
+\section{Detailed Test Cases and Execution Results}
+Detailed test procedures and expected outcomes are listed in Table~\ref{tab:detailed-test-procedures}. The actual-result, tester, timestamp, build and evidence fields are left empty. \weak{All 13 cases remain \textbf{Not Run} because no application or test environment exists, and no pass or fail result is claimed.}
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.06\textwidth}p{0.22\textwidth}p{0.27\textwidth}p{0.31\textwidth}p{0.08\textwidth}@{}}
+\caption{Detailed test procedures and expected outcomes}\label{tab:detailed-test-procedures}\\
+\toprule ID & Setup & Procedure & Expected result / evidence to capture & Status \\
+\midrule
+\endfirsthead
+\toprule ID & Setup & Procedure & Expected result / evidence to capture & Status \\
+\midrule
+\endhead
+TC-001 & Synthetic patient; authenticated user without clinical permission. & Call protected patient/clinical read and write endpoints directly, bypassing the UI. & Reject both requests; disclose no protected fields; create no mutation; retain sanitized response and audit-policy evidence. & \weak{Not Run} \\
+TC-002 & One synthetic patient; registrar and ordinary receptionist accounts. & Register a matching identity, then request merge as receptionist. & Flag possible duplicate; deny unauthorized merge; preserve source records and history. & \weak{Not Run} \\
+TC-003 & One provider/room/resource slot; two concurrent clients. & Submit conflicting bookings with separate idempotency keys at the same time. & At most one booking commits; losing request receives conflict/alternatives; no orphan resource reservation remains. & \weak{Not Run} \\
+TC-004 & Patient with no active encounter and an accepted appointment or walk-in. & Check in once; repeat check-in while the first encounter remains active. & First call creates one encounter/queue assignment; second is rejected without duplicate state. & \weak{Not Run} \\
+TC-005 & Assigned doctor; incomplete draft and then corrected note. & Attempt signing while required content is missing; correct, sign, then append an amendment with reason. & Incomplete signing is blocked; signed source remains immutable; amendment links predecessor and records actor/time/reason. & \weak{Not Run} \\
+TC-006 & Synthetic, clinician-approved safety-rule fixture; doctor and medicine staff roles. & Issue with a warning; test dismissal and permitted override; inspect medication events. & Apply configured warning behavior; require authorized override reason; prescription issue alone creates no administration event. & \weak{Not Run} \\
+TC-007 & Valid order and two requests competing for the same resource. & Attempt conflicting allocations; submit incomplete execution result and then a valid result. & Conflict does not commit; incomplete result cannot complete order; valid result records performer/time and releases resources by policy. & \weak{Not Run} \\
+TC-008 & Issued invoice with known total; cashier in authorized facility. & Post partial payment; retry same key; attempt another payment with a new key. & Same key returns original event; permitted new payment updates balance exactly once; reconciliation matches transaction history. & \weak{Not Run} \\
+TC-009 & Paid synthetic invoice; cashier and authorized finance role. & Request refund with unauthorized role, invalid amount, missing reason, then valid approval. & Invalid requests have no financial effect; valid refund appends event and preserves original payment. & \weak{Not Run} \\
+TC-010 & Two facility scopes with synthetic report data. & Query and export through auditor/manager roles across authorized and unauthorized scopes. & Enforce scope; audit actor, time, filter, and target; do not duplicate protected clinical content in logs. & \weak{Not Run} \\
+TC-011 & Staging-like environment, agreed synthetic dataset, representative concurrent load. & Measure ordinary screens and search; record sample size, p95, build, and configuration. & Compare results with owner-approved targets; retain sanitized measurements; do not infer production capacity. & \weak{Not Run} \\
+TC-012 & Encrypted synthetic backup and clean recovery environment. & Restore database and private files; verify checksums and measure data loss and recovery time. & Compare measured RPO/RTO with approved objectives; retain restore log and timestamps. & \weak{Not Run} \\
+TC-013 & Supported browsers and synthetic Vietnamese names, dates, currencies; keyboard-only user. & Complete core workflows using keyboard; review labels, errors, contrast, date/time, and currency formats. & Record browser/version and findings; no blocking accessibility or localization defect remains at acceptance. & \weak{Not Run} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+For an executed run, add the actual result, tester, timestamp, build ID, environment, evidence link and, where relevant, defect ID. The test may then be marked Pass, Fail or Blocked. \weak{Until real execution evidence supports those fields, the status stays Not Run.}
 
 \clearpage
 \phantomsection
