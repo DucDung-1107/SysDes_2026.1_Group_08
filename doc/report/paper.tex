@@ -31,7 +31,7 @@
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{colortbl}
-\usepackage{placeins}
+\usepackage[section]{placeins}
 \usepackage{booktabs}
 \usepackage{longtable}[=2020-01-02]
 % Tương thích API footnote của longtable rollback với Hyperref hiện hành.
@@ -76,6 +76,10 @@
 
 \onehalfspacing
 \setlength{\parindent}{0pt}
+% Float-only pages should start at the top of the text block, not be vertically centred.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
 
 % ==================================================
 % COLORS
@@ -524,11 +528,11 @@ Each workflow step has an explicit state and accountable actor. Backend authoriz
 \section{Business Analysis and Domain Modeling}
 
 \subsection{Business Context and Operational Overview}
-MEDORA is an internal web system for an outpatient clinic or small healthcare facility. It coordinates one outpatient episode from patient identification and appointment handling to consultation, service execution, payment status and operational reporting. Its central design principle is continuity: every authorized role works from the same patient and encounter context rather than from disconnected records.
+MEDORA is an implemented internal web application for an outpatient clinic. This chapter describes the behaviour evidenced by the current source tree: a Next.js/TypeScript client calls one Spring Boot/Java~21 application, which persists to PostgreSQL through Flyway-managed migrations. It is a modular monolith, not a collection of microservices. The confirmed operational path is patient identification, appointment or walk-in check-in, assigned clinical work, orders or prescriptions where needed, encounter completion, invoice/payment, and governance/reporting.
 
-Four distinctions protect that continuity. An Appointment reserves time, while an Encounter represents the visit that actually occurs. A prescription is a clinical decision; dispensing or administration is a later, accountable event. A service order is not an execution result. An Invoice records charges, whereas a Payment or refund records a financial transaction. These distinctions prevent the system from reporting planned work as completed work.
+Four distinctions protect continuity. An Appointment reserves time; an Encounter represents the visit that occurs. A prescription is a clinical decision, while dispensing and administration are separate medicine events. A procedure order is neither an allocation nor its result. An Invoice is a charge snapshot, while Payment and Refund are separate financial events. These facts are enforced by lifecycle checks, database constraints and audit events rather than only by screens.
 
-The MVP stops at internal operations, basic billing, reporting and governance. Patient self-service, laboratory and imaging interfaces and insurer settlement come later.
+The confirmed boundary is internal operations, billing, reports, audit, attachments and in-app notifications. Patient self-service, SMS/e-mail, LIS/PACS, insurance, payment-gateway and e-invoice integrations are not implemented contracts. The QA spreadsheet contains valuable acceptance scenarios, but its requested language switch, display-code/lookup redesign, screenshots and browser UAT evidence are requirements still to be completed; they are not represented below as delivered behaviour.
 
 \begin{table}[H]
 \centering
@@ -538,11 +542,11 @@ The MVP stops at internal operations, basic billing, reporting and governance. P
 \toprule
 Business area & Target operating model \\
 \midrule
-Patient identity & Search before registration; flag possible duplicates; preserve merge history. \\
-Visit coordination & Treat appointment, check-in, encounter and queue placement as explicit states. \\
-Clinical care & Keep screening, documentation, diagnosis, prescription and orders in one encounter context. \\
-Execution and finance & Record allocation, service execution, invoice and payment as separate events. \\
-Governance & Apply scoped access, controlled export and auditable sensitive actions. \\
+Patient identity & Search, duplicate-check and optimistic version control; merge is an approved, auditable workflow that preserves the source record. \\
+Visit coordination & Availability is advisory; appointment creation/re-scheduling locks and validates again. Check-in allows only one active encounter for a patient. \\
+Clinical care & Assigned clinicians record history, vitals, diagnosis and SOAP in one encounter; signing and amendments preserve clinical evidence. \\
+Orders and medicines & Prescriptions, medicine events and procedure orders have separate state transitions and assignment guards. \\
+Finance and governance & Invoice snapshots, append-only payment/refund evidence, scoped reports, audit and controlled attachment access are separate concerns. \\
 \bottomrule
 \end{tabularx}
 \caption{Target operating model by business area}
@@ -550,7 +554,7 @@ Governance & Apply scoped access, controlled export and auditable sensitive acti
 \end{table}
 
 \subsection{Stakeholders and Responsibilities}
-Table~\ref{tab:stakeholder-summary} defines the roles that participate in the target workflow. Access is always restricted by role, facility, assignment and workflow state; managerial responsibility does not create unrestricted clinical-edit access.
+Table~\ref{tab:stakeholder-summary} defines the implemented roles. Every protected business request is checked at the server for facility and permission, with assignment, optimistic version and lifecycle checks where the route and record require them; a visible menu item is not an authorization decision.
 
 \begin{table}[H]
 \centering
@@ -565,11 +569,10 @@ Nurse & Record screening, vital signs and assigned care activity. & Cannot alter
 Doctor & Consult, document, diagnose, prescribe, order services and close encounters. & Owns clinical decisions for assigned encounters. \\
 Technician / Pharmacist & Execute assigned service work or record the medicine event. & Records execution; does not create the clinical decision. \\
 Cashier & Create eligible invoices and record payments. & Cannot edit clinical content or approve refunds. \\
-Authorized Finance Staff & Review refund requests and execute permitted refunds. & Requires the finance authority and approval rule defined for the request. \\
+Finance & Apply discounts; request/execute refunds; approve another user's refund request when separately authorized. & A requester cannot approve their own refund; pending/approved refunds reserve amount but do not change the invoice balance. \\
 Authorized Registrar & Review flagged duplicates and perform approved record merges. & Merge authority only; cannot edit clinical content. \\
-Manager & Monitor capacity, services, revenue and reports. & Uses scoped operational information. \\
-Administrator / Auditor & Configure access/catalogs or review audit evidence. & Administration and audit are separate from clinical authority. \\
-Patient (Phase~2) & Request appointments and view released documents. & Accesses only verified, explicitly released information. \\
+Clinic Manager & Manage prices, policy, selected catalogs, reports and approval decisions. & Cannot gain clinical editing authority merely through management role. \\
+System Administrator / Auditor & Administer accounts/roles or read audit evidence and reports. & Administrator and Auditor do not have default clinical-record editing authority. \\
 \bottomrule
 \end{tabularx}
 \caption{Stakeholder responsibilities and authority boundaries}
@@ -588,10 +591,9 @@ Receptionist & Patient search, registration, appointment, check-in and queue. & 
 Nurse / Doctor & Assigned encounter, clinical history, screening, documentation and orders. & Access is assignment- and role-scoped. \\
 Technician / Pharmacist & Assigned service execution or medicine event. & Cannot create the originating clinical decision. \\
 Cashier & Invoice, payment and payment status. & Cannot modify clinical records or approve refunds. \\
-Authorized Finance Staff & Refund request, approval status and completed refund. & Cannot modify clinical records; authority is limited to approved finance actions. \\
+Finance / Clinic Manager & Refund request, approval status and execution. & Requester and approver must be different; only a completed refund changes net paid. \\
 Authorized Registrar & Merge request review and record merge, with merge history preserved. & Cannot edit clinical content; a Receptionist may request a merge but cannot perform it. \\
-Manager / Administrator / Auditor & Reports, configuration or audit review. & Each role has a separate scope. \\
-Patient (Phase~2) & Appointment request and released-document viewing. & Verified self-service only. \\
+Clinic Manager / Administrator / Auditor & Reports, policy/catalog, account administration or audit review. & Each role has a separate permission scope; no patient actor is implemented. \\
 \bottomrule
 \end{tabularx}
 \caption{Role-to-activity mapping and interaction boundaries}
@@ -615,14 +617,15 @@ Figure~\ref{fig:outpatient-patient-journey} shows the normal outpatient journey.
     \label{fig:appointment-check-in-workflow}
 \end{figure}
 
-The workflow is governed by five control points:
+The implemented workflow is governed by six control points:
 
 \begin{enumerate}[leftmargin=1.6em]
-    \item Search and duplicate checks occur before a new patient record is created.
-    \item Booking and rescheduling validate provider, room and required-resource availability before commitment.
-    \item Check-in creates one valid active Encounter and its queue state.
-    \item Orders, execution and medicine events are recorded as separate lifecycle events.
-    \item Encounter closure, payment and refund preserve their own accountable history.
+    \item Search and duplicate checks occur before registration; a possible duplicate needs explicit review/reason before a new profile is saved.
+    \item Availability is revalidated under transaction/constraint when booking or allocation commits; a stale availability response never guarantees a slot.
+    \item Check-in requires verified identity and creates at most one active Encounter for the patient.
+    \item Clinical and operational writes use a version supplied by the client; a stale version is rejected rather than overwritten.
+    \item Orders, execution, prescriptions and medicine events are separate lifecycle events with assignment checks.
+    \item Invoice, payment and refund use immutable/append-only evidence and idempotency keys for critical create actions.
 \end{enumerate}
 
 \begin{table}[H]
@@ -633,18 +636,18 @@ The workflow is governed by five control points:
 \toprule
 Process & Completion state & Alternative or exception \\
 \midrule
-Identity and booking & Confirmed patient and valid appointment. & Duplicate review or an alternative slot; no conflict is committed. \\
-Arrival and queue & One active encounter with queue status. & Accepted walk-in or rejected duplicate active encounter. \\
-Consultation and documentation & Structured clinical note and plan. & Draft is retained; signed content is amended, not overwritten. \\
-Order and execution & Order, allocation and recorded result. & Unavailable resource, delay or cancellation preserves status history. \\
-Closure and finance & Encounter summary plus invoice/payment status. & Incomplete work blocks closure; refund retains reason and history. \\
+Identity and booking & Reviewed patient profile and a booked appointment. & Duplicate candidate needs review; invalid/stale/unavailable slot creates no appointment. \\
+Arrival and queue & One active encounter in a role-scoped queue. & Identity not verified, duplicate active encounter or unauthorized assignment produces no encounter change. \\
+Consultation and documentation & Signed SOAP with diagnosis and verified vitals. & A draft remains editable; signed evidence is amended, never overwritten. \\
+Order and execution & Ordered, allocated and terminal service result. & Invalid allocation, wrong assignee or invalid state is rejected; delay/cancel/not-performed retains history. \\
+Closure and finance & Completed encounter plus independent invoice/payment/refund states. & Incomplete checklist blocks completion; pending/rejected refund does not change balance. \\
 \bottomrule
 \end{tabularx}
 \caption{Major business processes, outcomes and controlled alternatives}
 \label{tab:process-analysis}
 \end{table}
 
-\subsection{Business Rules}
+\subsection{Business Rules and Failure Semantics}
 \begin{table}[H]
 \centering
 \scriptsize
@@ -653,16 +656,18 @@ Closure and finance & Encounter summary plus invoice/payment status. & Incomplet
 \toprule
 ID & Rule & Required behavior \\
 \midrule
-BR-001 & Patient identity & Use a stable identifier, flag possible duplicates and preserve merge history. \\
-BR-002 & Availability & Validate provider, room, staff and required resources before booking or allocation. \\
-BR-003 & Encounter integrity & Prevent duplicate active encounters and maintain role-scoped queues. \\
-BR-004 & Least-privilege action control & Enforce role, scope and state checks at the server boundary. \\
-BR-005 & Signed-note integrity & Preserve signed notes; record corrections as linked amendments with a reason. \\
-BR-006 & Bounded clinical warnings & Warnings inform clinicians without deciding treatment; an override needs a permitted role and a reason. \\
-BR-007 & Order versus execution & An order is not a result; resources are committed only for a valid allocation and execution is recorded separately. \\
-BR-008 & Prescription versus medicine event & Issuing a prescription creates no dispensing or administration event. \\
-BR-009 & Financial separation and history & Keep invoices, payments and refunds separate from clinical records; a refund is its own event that refers to the original payment and never edits it. \\
-BR-010 & Evidence of sensitive activity & Retain audit evidence of sensitive reads and writes, including merges, amendments, overrides and refunds. \\
+BR-001 & Patient identity and merge & Duplicate check does not merge. Creating despite a candidate duplicate requires review/reason; source and target differ, open work blocks merge, and only the Authorized Registrar may resolve a verified request. \\
+BR-002 & Availability commitment & Provider, room, service duration/buffer, schedules and required equipment are checked again at booking/allocation. A conflict returns no booking/allocation; concurrent attempts cannot both commit. \\
+BR-003 & Encounter integrity & Check-in requires identity verification and rejects a patient with an active encounter. Queue and encounter reads are role/assignment scoped. \\
+BR-004 & Authorization and concurrency & The server checks facility, permission, assignment and state where applicable. A mutation of a versioned existing record with an old version returns a conflict and preserves the newer data; create operations use their own validation/idempotency contract. \\
+BR-005 & Clinical evidence & A SOAP draft may be incomplete; signing requires all SOAP sections and diagnosis. Signed notes are immutable; an amendment requires reason and creates the next draft. \\
+BR-006 & Closure checklist & Completion requires signed note, diagnosis, verified vitals, no draft prescription and no unresolved/review-pending order; a pending discharge request also blocks completion when clinic policy requires approval. \\
+BR-007 & Medication safety & Issuing recalculates safety rules. Missing/unknown allergy profile or a blocking contraindication prevents issue; an overridable warning needs acknowledgement and permitted override reason. \\
+BR-008 & Order, result and medicine event & A prescription issue does not dispense/administer. Procedure start/complete/review and medicine events require correct status, assignee, quantity/time and evidence. Idempotent replay is an explicit keyed contract only for the implemented routes that declare it; it must not be inferred for every procedure action. \\
+BR-009 & Financial ledger & Invoice lines/prices are snapshots; payments are append-only. Payment must be verified, positive, valid-method and no greater than remaining balance. \\
+BR-010 & Refund separation & A refund references a payment and needs amount/reason. Pending/approved refunds reserve available amount; only COMPLETED reduces net paid. The requester cannot approve their own request. \\
+BR-011 & Attachment safety & Private download requires scope; upload rejects empty, oversized or disallowed content and archive requires a reason. \\
+BR-012 & Evidence and recovery & Sensitive actions create audit evidence. Critical requests require idempotency keys: retry with the same key/body returns the original result; same key with another body conflicts. \\
 \bottomrule
 \end{tabularx}
 \caption{Core business rules}
@@ -670,7 +675,7 @@ BR-010 & Evidence of sensitive activity & Retain audit evidence of sensitive rea
 \end{table}
 
 \subsection{Domain Model and Core Entities}
-Figure~\ref{fig:conceptual-domain-model} presents the clinical core and the financial chain of Invoice, Payment and Refund. The remaining operational and governance concepts extend this core without changing its central relationship: the Encounter contextualizes the clinical work performed for one Patient. A Refund refers to one original Payment and never edits it, and an Encounter has at most one Invoice.
+Figure~\ref{fig:conceptual-domain-model} presents only the clinical core: Patient, appointment, encounter and clinical records. It does \emph{not} depict Invoice, Payment or Refund, so the financial chain is defined textually in Tables~\ref{tab:entity-glossary} and~\ref{tab:domain-relationships} and by UC-063/UC-065. A replacement integrated domain model is required before the figure can be cited as a complete system class view. The confirmed rule remains that a Refund refers to one original Payment and never edits it, and an Encounter has at most one Invoice.
 
 \begin{figure}[p]
     \centering
@@ -730,8 +735,8 @@ Business need & System implication & Trace \\
 Reliable identity & Search, duplicate control, merge history and longitudinal record. & BR-001; FR-003--FR-004 \\
 Conflict-free coordination & Transactional availability, queue state and resource allocation. & BR-002--BR-003; FR-005--FR-006, FR-015 \\
 Accountable care & Signed-note amendments, warnings and separate execution events. & BR-005--BR-008; FR-009--FR-018 \\
-Financial accountability & Invoice, payment and refund history separate from clinical data. & BR-009; FR-022--FR-023 \\
-Governance & Least privilege, audit trail, reports and controlled export. & BR-004, BR-010; FR-026--FR-030 \\
+Financial accountability & Invoice, payment and refund history separate from clinical data. & BR-009--BR-010; FR-022--FR-023 \\
+Governance & Least privilege, audit trail, reports and controlled export. & BR-004, BR-012; FR-026--FR-030 \\
 \bottomrule
 \end{tabularx}
 \caption{Business-to-system traceability}
@@ -834,17 +839,17 @@ The focused diagrams below decompose the overview without changing the actor bou
 \end{figure}
 
 \subsection{Detailed Use Case Specifications}
-The six use cases below carry the principal state, safety or financial risk. Each specification states the minimum successful path and the control that prevents an invalid state transition.
+The following use cases are reconciled with controllers, services, Flyway constraints and integration tests in \texttt{src/}. ``Rejected'' means the server makes no intended business-state change. A client must retain safe entered values and present a recovery action; the precise Vietnamese failure copy and screenshots requested in the QA workbook remain UAT work, not executed browser evidence.
 
 \subsubsection{UC-021 Book Appointment}
 \begin{longtable}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
 \toprule Item & Specification \\
 \midrule
-Actor, trigger and preconditions & Receptionist; a patient and service/provider context are selected; the actor is authorized. \\
-Success flow & Select slot; validate provider, room, duration and required resources; atomically create the Appointment and audit-relevant metadata. \\
-Alternative and exception flow & Rescheduling repeats validation and preserves history. An unavailable slot, unresolved identity or invalid scope creates no appointment. \\
-Postconditions and data & One valid Appointment exists; no Encounter is created by booking alone. \\
-Rules and trace & BR-002, BR-004; FR-005, FR-017; UC-026; NFR-06, NFR-15. \\
+Primary actor, trigger & Receptionist submits an appointment with patient, provider, service, room, start time and an idempotency key. \\
+Preconditions & Patient/provider/service/room are in the same facility; actor has reception scope; service capability and schedules exist. The availability view is advisory only. \\
+Main success flow & (1) System validates input, provider-service capability, room requirements, duration/buffer and work/absence schedules. (2) System locks/rechecks overlapping resources. (3) It creates one \texttt{SCHEDULED} appointment, records event/audit data and returns its identifier. (4) Repeating the identical request key/body returns the original result, not a second appointment. \\
+Failure and edge cases & Past/invalid duration, missing or cross-facility resources, unavailable slot, overlapping provider/room/resource, no schedule, stale version on reschedule, or transition not allowed from the current status are rejected. Cancel needs a reason; no-show is valid only after the appointment end. Same key with another payload returns \texttt{IDEMPOTENCY\_KEY\_REUSED}. A conflict leaves the existing appointment and slot unchanged; user reloads/selects another slot. \\
+Postconditions, rules and tests & Booking alone creates no Encounter. Reschedule revalidates and preserves events. BR-002, BR-004, BR-012; FR-005; \texttt{Stage4IT} covers retry/key conflict, buffers, leave/reschedule/cancel/no-show and concurrent booking. \\
 \bottomrule
 \end{longtable}
 
@@ -852,11 +857,11 @@ Rules and trace & BR-002, BR-004; FR-005, FR-017; UC-026; NFR-06, NFR-15. \\
 \begin{longtable}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
 \toprule Item & Specification \\
 \midrule
-Actor, trigger and preconditions & Receptionist receives an identified booked patient or an accepted walk-in. \\
-Success flow & Confirm arrival; check the active-encounter rule; create/activate the Encounter; assign the role-scoped queue state. \\
-Alternative and exception flow & An accepted walk-in follows the same queue rule. A conflicting active encounter, rejected walk-in or invalid scope creates no duplicate encounter. \\
-Postconditions and data & The relevant Appointment is updated and one active Encounter with queue status is available to authorized roles. \\
-Rules and trace & BR-003, BR-004; FR-006; UC-029; NFR-06, NFR-15. \\
+Primary actor, trigger & Receptionist submits a booked arrival or walk-in with patient, doctor, optional nurse/appointment and \texttt{identityVerified=true}. \\
+Preconditions & Patient and selected clinician are in scope; for a booked arrival the appointment can be checked in; for a walk-in the doctor/service context is valid. \\
+Main success flow & (1) System verifies identity and permissions. (2) It locks/checks that the patient has no active encounter. (3) It creates the Encounter, updates the linked appointment where applicable, assigns the nurse if supplied, and returns the queue-visible encounter. \\
+Failure and edge cases & Missing identity verification, inactive/wrong-facility or wrong-role doctor/nurse, appointment on an invalid date/state, or an existing active encounter is rejected with no duplicate queue entry. A stale nurse-assignment version is rejected; the receptionist reloads before retrying. Clinicians outside assignment can neither read nor work the encounter. \\
+Postconditions, rules and tests & Exactly one active encounter exists for that patient; it is visible only to allowed roles/assignees. BR-003, BR-004; FR-006; integration tests cover duplicate check-in, queue scope and assignment. \\
 \bottomrule
 \end{longtable}
 
@@ -864,11 +869,11 @@ Rules and trace & BR-003, BR-004; FR-006; UC-029; NFR-06, NFR-15. \\
 \begin{longtable}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
 \toprule Item & Specification \\
 \midrule
-Actor, trigger and preconditions & Authorized Doctor; a draft note belongs to an assigned Encounter. \\
-Success flow & Validate required content and state; sign the note with actor/time. A correction creates a linked amendment with a reason. \\
-Alternative and exception flow & A draft may be saved for later. Missing fields, invalid state, invalid scope or a concurrent update prevents signing or requires reconciliation. \\
-Postconditions and data & Signed content remains intact; each amendment retains author, time, reason and linkage. \\
-Rules and trace & BR-004, BR-005; FR-009, FR-020, FR-032; UC-042; NFR-06, NFR-07, NFR-15. \\
+Primary actor, trigger & Assigned Doctor saves/signs a SOAP note, or begins an amendment of the latest signed note. \\
+Preconditions & Encounter is active and assigned to the Doctor; draft and expected version are current. At least one diagnosis exists before sign. \\
+Main success flow & (1) Doctor may save an incomplete draft. (2) To sign, system validates Subjective, Objective, Assessment and Plan plus diagnosis. (3) It records signer/time and protects the signed content. (4) To correct it, Doctor supplies a reason; system creates a linked amendment draft, which is independently signed. \\
+Failure and edge cases & Missing SOAP section/diagnosis, wrong assignee/facility, signing a non-draft, attempting to edit signed content, abandoning a non-amendment draft, missing amendment reason, or stale version is rejected. The signed original is retained; after a conflict the user reloads the latest note rather than overwriting it. \\
+Postconditions, rules and tests & A signed note remains evidence; amendments retain linkage, author, time and reason. BR-004--BR-006; FR-007--FR-010; tests cover draft/sign/amend/abandon, return-for-correction and concurrent edit rejection. \\
 \bottomrule
 \end{longtable}
 
@@ -876,11 +881,11 @@ Rules and trace & BR-004, BR-005; FR-009, FR-020, FR-032; UC-042; NFR-06, NFR-07
 \begin{longtable}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
 \toprule Item & Specification \\
 \midrule
-Actor, trigger and preconditions & Authorized Doctor requests issue for a valid encounter with complete medicine items. \\
-Success flow & Validate dose and directions; evaluate configured safety rules; address a warning or record a permitted override; issue the prescription. \\
-Alternative and exception flow & The Doctor may retain a draft. Missing fields, an unresolved required warning or invalid scope blocks issue; unavailable source data does not create an invented warning. \\
-Postconditions and data & An issued prescription and item history exist; no dispensing or administration event is inferred. \\
-Rules and trace & BR-006, BR-008; FR-011--FR-013; UC-046--UC-047; NFR-06, NFR-07. \\
+Primary actor, trigger & Assigned Doctor issues a draft prescription with item dose, route, frequency, duration, quantity and directions. \\
+Preconditions & Encounter is eligible; medication policy is enabled; medication profile has explicit allergy status; every selected medication exists and the draft version is current. \\
+Main success flow & (1) System validates non-empty, well-formed items. (2) It recalculates configured interaction/contraindication warnings from the current profile/rules. (3) Doctor acknowledges warnings and supplies an authorized override reason where required. (4) System issues the prescription with an idempotency key and optional pharmacist assignment. \\
+Failure and edge cases & Empty/invalid item, nonexistent medication, missing/unknown allergy policy/profile, hard contraindication, unacknowledged warning, unpermitted/missing override reason, non-draft issue, stale catalog/profile/draft, wrong assignee or reused key with changed request is rejected. Issuing creates no DISPENSED or ADMINISTERED event. A later medicine event is separately validated for assignee, item, positive remaining quantity/time and idempotent retry. \\
+Postconditions, rules and tests & Issued items are immutable except cancellation/supersession path; amendment creates a new controlled draft. BR-007--BR-008, BR-012; FR-011--FR-013; integration tests cover profile/warning/override and duplicate medicine-event protection. \\
 \bottomrule
 \end{longtable}
 
@@ -888,11 +893,11 @@ Rules and trace & BR-006, BR-008; FR-011--FR-013; UC-046--UC-047; NFR-06, NFR-07
 \begin{longtable}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
 \toprule Item & Specification \\
 \midrule
-Actor, trigger and preconditions & Doctor creates an order for an active encounter; assigned Technician/Service Staff records execution. \\
-Success flow & Record service, reason and priority; validate/allocate required room, staff and resource; record performer, time, status and result. \\
-Alternative and exception flow & An order may be scheduled later or remain pending. Unavailable resources, unassigned staff, delay or cancellation preserve a valid non-completed state. \\
-Postconditions and data & ProcedureOrder, optional ResourceBooking and execution/result history are linked to the Encounter. \\
-Rules and trace & BR-002, BR-004, BR-007; FR-014--FR-018; NFR-06, NFR-15. \\
+Primary actors, trigger & Assigned Doctor creates an order; assigned Technician allocates/starts/finishes it; assigned Doctor reviews the terminal result. \\
+Preconditions & Encounter is active; service is enabled/in scope. Allocation has a valid staff member, room, time and expected version; requirements match the service. \\
+Main success flow & (1) Doctor creates order with service, reason, priority, preparation, required flag and kind. (2) System may keep it unallocated. (3) Allocation locks/rechecks staff, room, equipment and time. (4) Technician starts then completes with result. (5) Doctor reviews the completed result. \\
+Failure and edge cases & Missing/invalid service, cross-facility or unavailable staff/room/equipment, conflicting schedule, start outside allocation or by unassigned actor, complete without result, missing reason for delay/cancel/not-performed, wrong transition, stale version and unauthorized read/action are rejected. Terminal evidence is not freely edited/deleted; cancellation/delay/not-performed retains its reason/history and releases reserved resources where appropriate. \\
+Postconditions, rules and tests & Order, allocation and result remain distinct. BR-002, BR-004, BR-008; FR-014--FR-018; integration tests cover assignment, resource conflicts, terminal states and review. \\
 \bottomrule
 \end{longtable}
 
@@ -900,16 +905,95 @@ Rules and trace & BR-002, BR-004, BR-007; FR-014--FR-018; NFR-06, NFR-15. \\
 \begin{longtable}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
 \toprule Item & Specification \\
 \midrule
-Actor, trigger and preconditions & Cashier records payment for an eligible Invoice. Authorized Finance Staff submits a refund request for an identifiable original transaction, amount and reason. \\
-Success flow & For payment, validate invoice state, amount, method and request key; record one payment event and return the transaction reference and invoice status. For a refund, validate the original transaction, amount, authority and policy; record a separate refund event only when the request is authorized and permitted. \\
-Alternative and exception flow & Partial payment leaves an outstanding balance. An invalid payment/refund request, invalid scope or duplicate submission is rejected with no financial effect. A valid refund that requires approval returns a pending-approval status; it is neither rejected nor completed and no resulting balance is reported. \\
-Postconditions and data & A successful payment or completed refund updates its own history and the resulting invoice status. The original transaction is retained and clinical content is unchanged. \\
-Rules and trace & BR-004, BR-009, BR-010; FR-022--FR-023; UC-064, UC-066; NFR-06, NFR-07, NFR-15. \\
+Primary actors, trigger & Cashier creates/issues an invoice and records payment. Finance requests/executes a refund; a different authorized Finance user or Clinic Manager approves it when approval is required. \\
+Preconditions & Encounter is \texttt{COMPLETED}; billable consultation/procedure items and an effective price exist; invoice/payment/refund versions and idempotency keys are supplied as required. \\
+Main success flow & (1) Invoice creation snapshots eligible items/prices; duplicate request returns the original invoice. (2) Cashier may apply only valid draft-state action, issue it, then record a verified positive payment using CASH or BANK\_TRANSFER. (3) System refreshes invoice status to ISSUED/PARTIALLY\_PAID/PAID. (4) Finance requests refund for a specific payment/amount/reason. Under policy limit it may complete; otherwise it is \texttt{PENDING\_APPROVAL}, then \texttt{APPROVED} by another actor, then executed. \\
+Failure and edge cases & Invoice creation rejects non-completed encounter, duplicate invoice, no billable item/effective price. Discount rejects negative/excessive amount, non-draft state or stale version. Payment rejects unverified receipt, invalid method/amount, paid invoice, overpayment, bad scope or changed idempotency key; no ledger event is created. Refund rejects nonexistent/cross-facility payment, missing reason, amount above unreserved payment amount, self-approval, invalid state/version, or duplicate changed request. Pending/approved/rejected refunds do not report a resulting balance or reduce net paid; only COMPLETED does. \\
+Postconditions, rules and tests & Payment/refund and their events remain separate immutable evidence; clinical content is unchanged. BR-009--BR-012; FR-022--FR-023; HTTP/integration evidence covers partial payment, overpay, independent approval, reservation, retry and completed balance. \\
 \bottomrule
 \end{longtable}
 
+\subsubsection{Cross-cutting Rejection and Recovery Contract}
+The backend exposes a stable machine-readable error code, while the web client must translate it into a concise user-facing message and recovery action. Table~\ref{tab:failure-contract} is the use-case test oracle for failure and edge cases. It separates implemented server behaviour from the richer visual/UAT evidence requested in the QA workbook.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{@{}P{0.17\textwidth}P{0.26\textwidth}P{0.28\textwidth}Y@{}}
+\toprule
+Class & Example trigger / implemented response & Required state effect & Client recovery / UAT evidence still required \\
+\midrule
+Invalid input & Invalid request/field/range; \texttt{INVALID\_INPUT} or domain validation code (normally 400). & No intended domain write. & Keep safe entered values; show field/context error and correct it. \\
+Unauthenticated / forbidden & Expired/missing session (401) or missing role, facility/assignment scope (403 \texttt{FORBIDDEN}). & No read/write beyond permitted scope. & Sign in again or explain access restriction; prove 401/403 screens in browser. \\
+Not found & Unknown/out-of-scope identifier (404). & No state change. & Explain that the record is unavailable and offer return/search. \\
+Conflict & Old version, competing booking, duplicate active encounter, overpay or invalid state; \texttt{DATA\_CONFLICT}, \texttt{SLOT\_UNAVAILABLE} or domain conflict (409). & Existing committed state wins; no blind overwrite. & Reload current data/select another slot/retry deliberately; capture stale-data and slot cases. \\
+Idempotent retry & Same actor/kind/key/body is re-sent; changed body with same key yields \texttt{IDEMPOTENCY\_KEY\_REUSED}. & Same request returns original result once; changed-key reuse has no second event. & Do not show early success; verify one booking/payment/refund/medicine event. \\
+Attachment limit & Empty/disallowed content or more than 10 MiB; size exception maps to 413. & No attachment becomes available. & Retain metadata where safe; request a permitted/smaller file and show retry. \\
+Unexpected service failure & Network/5xx or storage failure. & Transaction must not be reported successful before server confirmation. & Keep form values when safe; show retry and distinguish from completed action. \\
+\bottomrule
+\end{tabularx}
+\caption{Implemented failure semantics and required client recovery evidence}
+\label{tab:failure-contract}
+\end{table}
+
+\subsubsection{Section 2--3 Completeness and Maturity Review Register}
+The six detailed specifications cover the highest-risk clinical and financial paths, but they do not yet make Sections~2--3 a complete, reviewable SRD. The following red comments separate source-proven behaviour from the missing requirement, exception path or acceptance evidence. A row is not closed merely because a screen or endpoint exists: its failure effect, recovery and verification must be explicit.
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \textcolor{red}{\textbf{Identity merge.} Add a numbered UC for request, reject and approve merge. The code proves that source and target cannot match; open encounters or source appointments block approval; identity verification is required; signed and financial evidence is not rewritten; and the target allergy profile is reset to UNKNOWN. The UC must state canonical-record redirect, stale-version and cross-facility rejection, replay behaviour, and the mandatory post-merge clinical safety re-assessment. Evidence: \texttt{GovernanceService}, V6 permissions, merge tests and a browser redirect trace.}
+\item \textcolor{red}{\textbf{Appointment and availability.} Publish the exact transition matrix BOOKED/CONFIRMED/CHECKED\_IN/CANCELED/NO\_SHOW and a separate UC for schedule/absence administration. Availability search is advisory only; commit rechecks under lock. Specify recovery for \texttt{SLOT\_UNAVAILABLE}, \texttt{STALE\_VERSION}, \texttt{RESOURCE\_DISABLED}, past starts, active-appointment absence and late no-show. Prove what happens if cancellation and check-in race for the same appointment. Evidence: \texttt{SchedulingService}, transition tests and screenshots showing reload/alternative-slot recovery.}
+\item \textcolor{red}{\textbf{Walk-in, check-in and queue.} Expand UC-027 into appointment and walk-in paths. The source requires verified identity, rejects a merged patient, enforces one active encounter per patient across both paths, and requires appointment patient/doctor/date/state to match. Add facility-zone date-boundary, \texttt{WALK\_IN\_DISABLED} and nurse-reassignment cases; state exactly what Receptionist may view. Evidence: \texttt{ClinicalService.checkIn} plus duplicate, merged-patient and date-boundary tests.}
+\item \textcolor{red}{\textbf{Closure and discharge.} Add a closure/discharge UC with the AWAITING\_CLOSURE $\leftrightarrow$ IN\_CONSULTATION correction loop. Completion repeats the checklist: signed note, diagnosis, verified vitals, no draft prescription, no unresolved/unreviewed order and an approved discharge request when policy requires it. Define request/approval/rejection roles and self-approval prohibition; enumerate \texttt{CLOSURE\_CHECKLIST\_INCOMPLETE}, \texttt{CLINICAL\_WORK\_REMAINS\_UNRESOLVED} and \texttt{DISCHARGE\_APPROVAL\_REQUIRED}.}
+\item \textcolor{red}{\textbf{Clinical amendment chain.} Show latest signed note $\rightarrow$ amendment draft $\rightarrow$ signed amendment or abandon. Add failure cases for second draft, stale note, old signed note, missing reason and invalid assignee; require author, sign time, predecessor and reason in the model. Evidence: \texttt{ClinicalService.draft/sign/amend/abandon} and lifecycle/audit tests.}
+\item \textcolor{red}{\textbf{Prescription versus medicine event.} UC-048 stops at clinical issue. Add a separate medicine-event UC: actor assignment, positive remaining quantity, timestamp, same-key/same-body replay, changed-payload conflict, insufficient quantity and cancellation/supersession. State whether absent safety profile/policy is a hard stop; prove issue creates no dispense/administration event.}
+\item \textcolor{red}{\textbf{Procedure and attachment evidence.} Complete the order transition table: allocation, start, delay, cancellation/not-performed reason, completion result, review and resource release. Add unassigned-technician attachment, MIME signature mismatch, empty/oversize file, archive reason, checksum mismatch and private-storage 503. A 503 is not a successful upload; the client must retain safe metadata and offer retry. Evidence: \texttt{ProcedureService}, \texttt{AttachmentService}, 413/503/authorization tests.}
+\item \textcolor{red}{\textbf{Finance invariants.} Split UC-063/065 into invoice/discount, payment and refund request--approval--execute flows. Add currency/rounding policy, auto-refund threshold, partial payment, rejected versus completed refund, same-key replay and changed-body conflict. Make invariants testable: issued invoice not silently rewritten; payment cannot overpay; refund cannot self-approve/double-execute; pending/approved/rejected refund does not change net paid.}
+\item \textcolor{red}{\textbf{Notification boundary.} Replace generic notification-sent wording with an in-app delivery UC: enabled template, recipient scope, idempotent queue, PENDING/DELIVERED/FAILED/read states, five-attempt ceiling and backoff. SMS/e-mail remains out of scope. Evidence: \texttt{NotificationService}/\texttt{NotificationDispatcher} and a disabled-recipient retry test.}
+\item \textcolor{red}{\textbf{Reports and controlled export.} Add a reporting/export UC covering 366+ day range rejection, missing \texttt{report.export}/\texttt{invoice.read}, empty result, pagination, CSV formula prefix escaping, facility/assignment scope and audit event. Define report timezone/cut-off and freshness; do not imply general BI or legal-ledger guarantees.}
+\item \textcolor{red}{\textbf{Authentication, error and retry contract.} Append an error catalogue to Section~3: code, HTTP status, invariant, committed-state effect, retained client fields, retry permission and audit effect. It must cover 400, 401, 403, 404, 409, 413 and 503. Enumerate keyed endpoints; do not claim every critical write is idempotent when some controls are version-based. Include session expiry, account/role revocation and CSRF browser recovery separately from backend evidence.}
+\item \textcolor{red}{\textbf{Verification discipline.} Every FR and detailed UC must be labelled automated verified, browser-UAT verified, specified-only or out-of-scope, with test ID, seed, actual response/state and screenshot/API trace. A test marked Not Run is a planned acceptance case, never demonstrated behaviour. This distinction is required to show mature engineering judgement rather than a happy-path design.}
+\end{enumerate}
+
+\subsubsection{Senior Solution-Architecture Assurance Rubric and Gate Decision}
+This is a deliberately strict release gate for Sections~2--3. It is not a grade for writing quantity. A score of 10 means a skeptical architect can trace a claim to an authoritative source, reproduce the behaviour or test it, and identify the resulting state when a request fails. Any score below 9 in a critical row fails the gate; no average can compensate for a missing invariant, an unauthorized path, or an unsupported implementation claim.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}p{0.05\textwidth}p{0.19\textwidth}p{0.25\textwidth}p{0.12\textwidth}p{0.29\textwidth}@{}}
+\caption{Adversarial solution-architecture rubric for Sections~2--3}\label{tab:section23-assurance-rubric}\\
+\toprule
+No. & Dimension and non-negotiable pass criterion & What an expert reviewer tries to disprove & Current verdict & \textcolor{red}{Required correction before gate pass} \\
+\midrule
+\endfirsthead
+\toprule
+No. & Dimension and non-negotiable pass criterion & What an expert reviewer tries to disprove & Current verdict & \textcolor{red}{Required correction before gate pass} \\
+\midrule
+\endhead
+1 & \textbf{Evidence provenance (critical).} Every implemented claim names source file/class/migration/test and every target is labelled target. & Can a reader distinguish observed source behaviour from a proposal, assumption, wireframe or QA request? & 7/10 -- conditional & \textcolor{red}{Add an evidence key to each BR/FR/UC: source path, method/schema constraint, test ID and evidence status. Remove universal wording unless route coverage proves it.} \\
+2 & \textbf{Scope and boundary (critical).} Actors, integrations, channels and data domains have an explicit in/out decision. & Is a portal, external gateway, e-mail/SMS, insurer, legal compliance or hospital workflow implied without a contract? & 8/10 -- conditional & \textcolor{red}{Keep the out-of-scope list, then add a change-control rule: no diagram may introduce an external actor or integration without owner, contract, failure ownership and security decision.} \\
+3 & \textbf{Canonical vocabulary.} One name, identifier and meaning exists for each business concept. & Do Appointment/Encounter, Invoice/Payment/Refund, order/allocation/result, role names and status spellings change across prose, diagrams and tests? & 6/10 -- fail & \textcolor{red}{Publish a canonical glossary and state dictionary. Replace legacy Bill/Consultation terminology and invented user-interface states; reconcile every figure/table/appendix against it.} \\
+4 & \textbf{Lifecycle and invariants (critical).} Every persistent state has valid predecessor, actor, guard, effect and terminal/recovery rule. & Can any transition bypass state, modify signed/issued evidence, create two active visits, overpay, double-refund or complete without required evidence? & 6/10 -- fail & \textcolor{red}{Create one source-of-truth transition/invariant matrix for Appointment, Encounter, Note, Prescription, ProcedureOrder, Invoice, Refund and MergeRequest. For each row state service/DB owner, version/key rule, rejection code, audit event and rollback effect.} \\
+5 & \textbf{Authorization and separation of duties (critical).} Every sensitive action has role, facility, assignment and self-approval rule where relevant. & Could a role inferred from a screen read another facility's data, act outside assignment, approve its own refund/discharge, or acquire clinical write through administration? & 7/10 -- conditional & \textcolor{red}{Attach an authorization decision table to every detailed UC, including denied response and audit expectation. Add negative tests for each privileged path, not only a generic RBAC matrix.} \\
+6 & \textbf{Concurrency, idempotency and time.} Mutations declare lock/transaction, version/key semantics, timezone and retry outcome. & What happens on a double click, timeout after commit, stale screen, concurrent booking/payment/refund, midnight boundary or clock skew? & 6/10 -- fail & \textcolor{red}{Publish a keyed-route inventory and a separate versioned-route inventory. For each critical UC show same-key replay, changed-body conflict, stale-version recovery, transaction boundary and facility-zone time rule.} \\
+7 & \textbf{Failure and recovery contract (critical).} Rejection has no unintended state change and tells a client what is safe to retain/retry. & Does 400/401/403/404/409/413/503 have a code, state effect, retry policy, safe message and UI recovery? Is an unknown network outcome falsely shown as failed? & 7/10 -- conditional & \textcolor{red}{Turn Table~\ref{tab:failure-contract} into a route-level error catalogue with response body examples and an explicit unknown-outcome rule: query/reload before retry. Capture browser UAT separately.} \\
+8 & \textbf{Detailed use-case completeness.} Every material actor goal has trigger, authorization, preconditions, numbered main/alternative/exception flows, postconditions, data effects and test. & Are merge, discharge, medicine event, attachment, notification, report/export, account/session and schedule administration weaker than the six selected flows? & 5/10 -- fail & \textcolor{red}{Add detailed UCs for all named material capabilities or formally mark them P1/out-of-scope. The completeness register above is the minimum backlog; do not leave a capability only in a diagram or FR range.} \\
+9 & \textbf{Requirement atomicity and acceptance.} Each FR is independently observable, bounded and testable. & Can a developer implement FR-007--FR-010 or a tester decide pass/fail without inventing sub-requirements? & 5/10 -- fail & \textcolor{red}{Split grouped FR ranges into atomic requirements with actor/event, guard, response, state/audit effect, priority, dependency, acceptance examples and one or more test IDs.} \\
+10 & \textbf{Data, privacy and evidence integrity.} Ownership, correction/archival, retention, access and immutable evidence are defined. & What is retained after correction/merge/archive? Who reads it? Which data is private? What is the retention/consent decision? & 6/10 -- fail & \textcolor{red}{Add data-classification, retention/consent and correction-vs-delete decisions. Map sensitive read/write audit events, attachment storage failure and post-merge clinical safety handling. Do not claim regulatory compliance.} \\
+11 & \textbf{NFR operational fitness.} Targets have a measurable workload/context, owner, monitoring and verification method. & Are p95, availability, RPO/RTO, recovery, accessibility, locale and scale targets measurable rather than aspirational? & 4/10 -- fail & \textcolor{red}{For every NFR define metric, threshold, measurement window, test environment, data set, owner, alert/action and actual evidence. Keep 99.5\%, RPO and RTO marked provisional until an executed restore/load exercise exists.} \\
+12 & \textbf{Traceability and evidence status (critical).} Objective/rule $\rightarrow$ FR $\rightarrow$ UC $\rightarrow$ design $\rightarrow$ test $\rightarrow$ result is complete and truthful. & Does any row cite the wrong BR, an unrun test as proof, or a different chapter that says implementation does not exist? & 5/10 -- fail & \textcolor{red}{Reconcile all BR references (including TC/appendix copies), test statuses and Chapter~6 claims with the current evidence set. Add a trace completeness check that rejects orphan FR/UC/BR and contradictory status labels.} \\
+13 & \textbf{Diagram semantic fitness.} A use-case/SSD/state diagram is the correct abstraction, legible and source-consistent. & Does an SSD expose internals, a state chart contain actions/invented states, or a diagram contradict the code while surrounding prose treats it as evidence? & 5/10 -- fail & \textcolor{red}{Redraw legacy Figures 3, 15--42 from the canonical glossary and state matrix. Each figure needs purpose, scope, failure branch, trace IDs and a rendered review record; visual neatness alone is not a pass.} \\
+14 & \textbf{Test strategy and negative coverage.} Critical business invariants have executed or honestly planned adversarial tests. & Are race, retry, authorization, malformed input, storage outage, recovery and audit assertions covered? Is API coverage confused with branch/UAT coverage? & 6/10 -- conditional & \textcolor{red}{For each invariant add positive, negative, concurrent and recovery test rows with seed, request, expected state, actual state and evidence link. Separate backend/API, HTTP-through-web, browser UAT, performance and recovery evidence.} \\
+15 & \textbf{Decision governance.} Open policy decisions have owner, deadline, default effect and release consequence. & Can the team silently choose refund thresholds, warning source, discharge policy, consent, retention or branch scope during implementation? & 5/10 -- fail & \textcolor{red}{Convert Open decisions into an ADR/decision log: owner, options, selected/default decision, due date, affected BR/FR/UC and release blocker. Unresolved clinical or privacy policy must block the dependent feature from being called ready.} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textcolor{red}{\textbf{Gate decision: FAIL -- remediation required.} The weighted arithmetic mean is intentionally not used to hide a critical defect. Sections~2--3 are a strong source-aligned baseline for six critical flows, but cannot yet be accepted as a complete solution-requirements specification because rows 3, 4, 6, 8--13 and 15 fail. The minimum re-review condition is 9/10 in every critical row and no unresolved contradiction between the implementation/evidence claim in these sections and the testing/appendix narrative elsewhere in the report.}
+
 \subsection{Functional Requirements}
-Table~\ref{tab:functional-requirements} groups related requirements without changing their identifiers. P0 is required for the MVP; P1 is a controlled extension; P2 depends on a later organizational decision or integration contract.
+Table~\ref{tab:functional-requirements} is the implemented requirement baseline derived from the current code and API contract. ``Verified'' refers to automated source/API evidence listed in Section~6, not to browser UAT. The QA workbook adds UX acceptance cases; these are deliberately not marked verified until browser execution and screenshots exist.
 
 \begingroup
 \scriptsize
@@ -922,20 +1006,19 @@ Table~\ref{tab:functional-requirements} groups related requirements without chan
 \toprule ID & Capability & Observable system behavior & Priority \\
 \midrule
 \endhead
-FR-001--FR-002 & Authentication and access & Authenticate individual accounts; manage roles, facility scope and sensitive-session controls; enforce authorization at the server boundary. & P0 \\
-FR-003--FR-004 & Patient identity & Create/search patient profiles, flag duplicates and preserve authorized merge evidence. & P0/P1 \\
-FR-005--FR-006 & Appointment and reception & Manage appointment status, availability, walk-ins, check-in and role-scoped queues. & P0 \\
-FR-007--FR-010 & Encounter documentation & Record screening, history, clinical notes, symptoms, diagnoses and follow-up in encounter context. & P0 \\
-FR-011--FR-013 & Prescription and medicine event & Validate configured safety rules; issue prescriptions; record dispensing/administration separately. & P0/P1 \\
-FR-014--FR-018 & Service order and execution & Create orders; allocate rooms, staff and resources; record execution status and result. & P0 \\
-FR-019 & Diagnostic request & Support an approved manual request/result attachment or later adapter. & P1 \\
-FR-020--FR-021 & Encounter conclusion & Record conclusion and follow-up; support configured leave/discharge review where applicable. & P0/P1 \\
-FR-022--FR-023 & Catalog, invoice and payment & Maintain effective service/price data; create invoices and retain payment/refund history. & P0 \\
-FR-024--FR-025 & Notification and patient portal & Send configured operational notifications; support verified portal self-service only when enabled. & P1 / Phase 2 \\
-FR-026--FR-027 & Dashboard, reports and export & Present scoped operational indicators and log controlled report exports. & P0 \\
-FR-028--FR-031 & Administration, attachment and search & Maintain reference catalogs, controlled attachments, audit evidence and scoped search. & P0 \\
-FR-032 & Draft and recovery & Preserve drafts and unsaved-change state; report success only after server confirmation. & P1 \\
-FR-033--FR-034 & Facility and external integration & Apply approved facility scope and provide logged connectors only for approved contracts. & P2 \\
+FR-001--FR-002 & Identity and access & Session/CSRF authentication; account/role/facility scope; server-side permission, assignment and sensitive-session enforcement. & Implemented; automated \\
+FR-003--FR-004 & Patient identity and merge & Create/search/version patient profiles, duplicate check/review, and separate verified merge request/decision preserving source history. & Implemented; automated \\
+FR-005--FR-006 & Scheduling and reception & Rooms/services/capabilities/schedules, advisory availability, atomic booking/reschedule/transitions/events, walk-in check-in and scoped queue. & Implemented; automated \\
+FR-007--FR-010 & Encounter documentation & Assigned clinical access; history/vitals correction, diagnosis, SOAP draft/sign/amendment, closure checklist and optional discharge decision. & Implemented; automated \\
+FR-011--FR-013 & Medicines & Catalog/rules/policy/profile, prescription safety/issue/amend/cancel, and separate assigned medicine events. & Implemented; automated \\
+FR-014--FR-018 & Procedure execution & Order creation, allocation, action lifecycle, result/review, private attachments and assignment controls. & Implemented; automated \\
+FR-020--FR-021 & Encounter conclusion & Submit, return for correction and complete the encounter; optionally require a separate discharge approval according to policy. & Implemented; automated \\
+FR-022--FR-023 & Pricing and finance & Effective price periods, immutable invoice snapshots, discounts, payments/receipts, independently approved refunds and ledger-derived balance. & Implemented; automated \\
+FR-024 & Notifications & Configure in-app templates, queue notification delivery and recipient inbox/read state. & Implemented; automated \\
+FR-026--FR-027 & Dashboard, reports and export & Scoped operational/revenue reports, paginated queries, CSV export and audit evidence. & Implemented; automated \\
+FR-028--FR-031 & Administration, attachment and audit & Accounts/roles, catalogs, controlled attachments, audit-event/patient-audit queries and optimistic concurrency. & Implemented; automated \\
+FR-032 & UI recovery behaviour & Client validation, server-confirmed mutation outcomes and error mapping exist; full failure-state UX/screenshot UAT is outstanding. & Partially verified \\
+FR-033--FR-034 & External integration / portal & Patient portal, SMS/e-mail, LIS/PACS, payment gateway, insurer and e-invoice adapters have no implemented approved contract. & Out of scope \\
 \bottomrule
 \end{longtable}
 \endgroup
@@ -951,7 +1034,7 @@ The table defines the quality targets used for design and later verification.
 \toprule ID & Attribute & Requirement / acceptance basis & Status \\
 \midrule
 \endhead
-NFR-01--NFR-03 & Performance, availability and recovery & Target p95 ordinary screen $\leq$ 2 seconds, search $\leq$ 3 seconds; \weak{availability, RPO and RTO are still to be defined before deployment.} & Target \\
+NFR-01--NFR-03 & Performance, availability and recovery & Target p95 ordinary screen $\leq$ 2 seconds, search $\leq$ 3 seconds; provisional operational targets are 99.5\% monthly availability, RPO $\leq$ 15 minutes and RTO $\leq$ 4 hours. \weak{They are not yet production-verified or supported by a restore exercise.} & Target \\
 NFR-04--NFR-07 & Security and auditability & Use protected transport/storage, server-side RBAC, least privilege, time-synchronized sensitive-event evidence and retention policy. & Specified \\
 NFR-08--NFR-09 & Resilience and scale & Preserve confirmed data through dependency failure; use bounded queries, pagination and modular APIs. & Specified \\
 NFR-10--NFR-11 & Compatibility and accessibility & Support current Chrome/Edge desktop/tablet use with keyboard operation, labels, contrast and clear errors. & Target \\
@@ -962,7 +1045,7 @@ NFR-16 & Testability & Maintain unit, integration and end-to-end tests with non-
 \end{longtable}
 
 \subsection{Role-based Access Control Matrix}
-Table~\ref{tab:rbac-matrix} records the intended minimum business permissions. \weak{It is a requirements baseline, not an implementation claim.} \textbf{R}, \textbf{C}, \textbf{U}, \textbf{S}, \textbf{A} and \textbf{F} respectively mean read, create, update, sign/finalize, approve/override and finance transaction. A dash means no routine access. All non-dash permissions remain subject to facility, assignment and lifecycle state, and the server must enforce them at its boundary.
+Table~\ref{tab:rbac-matrix} summarizes the server-side permission model; exact decisions are also constrained by facility, assignment, state and record version. \textbf{R}, \textbf{C}, \textbf{U}, \textbf{S}, \textbf{A} and \textbf{F} respectively mean read, create, update, sign/finalize, approve/override and finance transaction. A dash means no routine access. The Patient column from the earlier target model is removed: no patient portal is implemented.
 
 \begin{table}[p]
 \centering
@@ -988,56 +1071,56 @@ Audit log and controlled export & -- & -- & R$^{\dagger}$ & -- & -- \\
 \bottomrule
 \end{tabular}
 \par\vspace{0.35cm}
-\textbf{Finance, governance and patient roles}\par\vspace{0.15cm}
-\begin{tabular}{@{}p{0.27\textwidth}*{6}{>{\centering\arraybackslash}p{0.105\textwidth}}@{}}
+\textbf{Finance and governance roles}\par\vspace{0.15cm}
+\begin{tabular}{@{}p{0.27\textwidth}*{5}{>{\centering\arraybackslash}p{0.126\textwidth}}@{}}
 \toprule
-Capability / data domain & Cash. & Finance & Manager & Admin & Auditor & Patient$^{*}$ \\
+Capability / data domain & Cash. & Finance & Manager & Admin & Auditor \\
 \midrule
-Patient administrative profile & R$^{\dagger}$ & R$^{\dagger}$ & R$^{\dagger}$ & -- & R$^{\dagger}$ & R/U \\
-Patient record merge$^{c}$ & -- & -- & -- & -- & R$^{\dagger}$ & -- \\
-Appointment, check-in and queue & R$^{\dagger}$ & -- & R & -- & R$^{\dagger}$ & R/C/U \\
-Screening and vital signs & -- & -- & R$^{\dagger}$ & -- & R$^{\dagger}$ & -- \\
-Clinical note and diagnosis & -- & -- & R$^{\dagger}$ & -- & R$^{\dagger}$ & R$^{\ddagger}$ \\
-Prescription and medicine event & -- & -- & R$^{\dagger}$ & -- & R$^{\dagger}$ & R$^{\ddagger}$ \\
-Service order and execution result & -- & -- & R$^{\dagger}$ & -- & R$^{\dagger}$ & R$^{\ddagger}$ \\
-Invoice, payment and refund & R/C/U/F$^{a}$ & R/C/A/F$^{b}$ & R/A$^{\dagger}$ & -- & R$^{\dagger}$ & -- \\
-Dashboard and scoped reports & R$^{\dagger}$ & R$^{\dagger}$ & R & -- & R$^{\dagger}$ & -- \\
-User, role and catalog configuration & R$^{\dagger}$ & -- & R/U$^{\dagger}$ & R/C/U/A & R$^{\dagger}$ & -- \\
-Audit log and controlled export & R$^{\dagger}$ & R$^{\dagger}$ & R$^{\dagger}$ & R$^{\dagger}$ & R & -- \\
+Patient administrative profile & R$^{\dagger}$ & R$^{\dagger}$ & R$^{\dagger}$ & -- & R$^{\dagger}$ \\
+Patient record merge$^{c}$ & -- & -- & -- & -- & R$^{\dagger}$ \\
+Appointment, check-in and queue & R$^{\dagger}$ & -- & R & -- & R$^{\dagger}$ \\
+Screening and vital signs & -- & -- & R$^{\dagger}$ & -- & R$^{\dagger}$ \\
+Clinical note and diagnosis & -- & -- & R$^{\dagger}$ & -- & R$^{\dagger}$ \\
+Prescription and medicine event & -- & -- & R$^{\dagger}$ & -- & R$^{\dagger}$ \\
+Service order and execution result & -- & -- & R$^{\dagger}$ & -- & R$^{\dagger}$ \\
+Invoice, payment and refund & R/C/U/F$^{a}$ & R/C/A/F$^{b}$ & R/A$^{\dagger}$ & -- & R$^{\dagger}$ \\
+Dashboard and scoped reports & R$^{\dagger}$ & R$^{\dagger}$ & R & -- & R$^{\dagger}$ \\
+User, role and catalog configuration & R$^{\dagger}$ & -- & R/U$^{\dagger}$ & R/C/U/A & R$^{\dagger}$ \\
+Audit log and controlled export & R$^{\dagger}$ & R$^{\dagger}$ & R$^{\dagger}$ & R$^{\dagger}$ & R \\
 \bottomrule
 \end{tabular}
 \caption{Target role-based access-control matrix}
 \label{tab:rbac-matrix}
 \vspace{0.2cm}
 \begin{minipage}{0.90\textwidth}\tiny
-$^{*}$Phase~2 only. $^{\dagger}$Only within assigned, facility or approved scope. $^{\ddagger}$Only information expressly released through the portal. $^{a}$Payment transactions only; Cashier cannot request, approve or execute a refund. $^{b}$Refunds only after validation and any required approval; pending approval is not a completed refund, and the approver is a Manager or Authorized Finance Staff member other than the requester. $^{c}$Merge is performed only by the Authorized Registrar (a role without its own column); other roles may not execute a merge. Administrative configuration does not confer clinical-edit authority; Auditor access is read-only and itself may be logged.
+$^{\dagger}$Only within assigned, facility or approved scope. $^{a}$Payment transactions only; Cashier cannot request, approve or execute a refund. $^{b}$Refunds only after validation and any required approval; pending approval is not a completed refund, and the approver is a Manager or Finance user other than the requester. $^{c}$Merge is performed only by the Authorized Registrar (a role without its own column); other roles may not execute a merge. Administrative configuration does not confer clinical-edit authority; Auditor access is read-only and itself may be logged.
 \end{minipage}
 \end{table}
 
 \subsection{Requirements Traceability and Use Case Validation}
-Table~\ref{tab:requirements-traceability} links the business rationale to requirements, use cases, entities and planned verification.
+Table~\ref{tab:requirements-traceability} links the business rationale to requirements, use cases, entities and implemented automated verification. Browser UAT remains separately outstanding where indicated in the QA workbook.
 
 \begingroup
 \scriptsize
 \renewcommand{\arraystretch}{1.14}
 \begin{longtable}{@{}p{0.14\textwidth}p{0.18\textwidth}p{0.20\textwidth}p{0.22\textwidth}p{0.17\textwidth}@{}}
-\caption{Requirements traceability and planned verification}\label{tab:requirements-traceability}\\
-\toprule Business rule/need & Requirement & Use cases & Domain/design focus & Planned verification \\
+\caption{Requirements traceability and verification evidence}\label{tab:requirements-traceability}\\
+\toprule Business rule/need & Requirement & Use cases & Domain/design focus & Verification evidence \\
 \midrule
 \endfirsthead
-\toprule Business rule/need & Requirement & Use cases & Domain/design focus & Planned verification \\
+\toprule Business rule/need & Requirement & Use cases & Domain/design focus & Verification evidence \\
 \midrule
 \endhead
-BR-001 identity continuity & FR-003, FR-004, FR-031 & UC-010--UC-018 & Patient, MedicalRecord, AuditLog; unique identifier and merge history. & Duplicate-search, unauthorized-merge and merge-history test cases. \\
-BR-002 conflict-free allocation & FR-005, FR-015--FR-017; NFR-15 & UC-021--UC-026, UC-039 & Appointment, ResourceBooking, schedule/room/staff constraints. & Concurrent booking/reschedule tests; zero accepted conflict target. \\
-BR-003 controlled arrival & FR-006 & UC-027--UC-030 & Appointment--Encounter relationship and queue state. & Duplicate-active-encounter and role-scoped queue tests. \\
-BR-005 signed-record integrity & FR-009, FR-032; NFR-07, NFR-15 & UC-036--UC-038, UC-041--UC-042 & ClinicalNote draft/signed/amendment lifecycle. & Missing-field, amendment and concurrent-edit tests. \\
-BR-006 bounded warning & FR-011, FR-012 & UC-043--UC-048 & Prescription, PrescriptionItem, Medication and override evidence. & Rule-trigger, override-reason and no-autonomous-decision tests. \\
-BR-007 accountable execution & FR-014--FR-018 & UC-039--UC-040 & ProcedureOrder, ResourceBooking and execution result. & Assignment, unavailable-resource, delay/cancel and result tests. \\
-BR-008 separate medicine event & FR-012, FR-013 & UC-048--UC-051 & PrescriptionItem versus MedicationAdministration. & Verify issue alone creates no administration event. \\
-BR-009 financial history & FR-022, FR-023; NFR-15 & UC-060--UC-069 & Invoice, Payment and refund/adjustment history. & Partial-payment, duplicate-submission and refund-reason tests. \\
-BR-004 / BR-010 governance & FR-001, FR-002, FR-027, FR-030; NFR-06, NFR-07 & UC-001, UC-070--UC-079 & UserAccount, Role, AuditLog and controlled export. & Negative API authorization and audit-completeness tests. \\
-Operational visibility & FR-026, FR-027 & UC-075--UC-076 & Scoped measures, report filters and export audit. & Role-scope/report-reconciliation tests. \\
+BR-001 identity continuity & FR-003, FR-004, FR-031 & UC-010--UC-018 & Patient, MedicalRecord, AuditLog; unique identifier and merge history. & Integration tests: duplicate review, unauthorized merge and source/history retention. \\
+BR-002 conflict-free allocation & FR-005, FR-015--FR-017; NFR-15 & UC-021--UC-026, UC-039 & Appointment, ResourceBooking, schedule/room/staff constraints. & Integration tests: retry/key conflict, buffer/leave/reschedule and concurrent booking. \\
+BR-003 controlled arrival & FR-006 & UC-027--UC-030 & Appointment--Encounter relationship and queue state. & Integration tests: duplicate active encounter, role-scoped queue and nurse assignment. \\
+BR-005 signed-record integrity & FR-009, FR-032; NFR-07, NFR-15 & UC-036--UC-038, UC-041--UC-042 & ClinicalNote draft/signed/amendment lifecycle. & Integration tests: missing field, sign/amend/abandon and concurrent edit rejection. \\
+BR-007 medication safety & FR-011, FR-012 & UC-043--UC-048 & Prescription, PrescriptionItem, Medication and override evidence. & Integration tests: policy/profile, warning acknowledgement and permitted override. \\
+BR-008 accountable execution & FR-014--FR-018 & UC-039--UC-040 & ProcedureOrder, ResourceBooking and execution result. & Integration tests: assignment, unavailable resource, terminal state and result/review. \\
+BR-008 separate medicine event & FR-012, FR-013 & UC-048--UC-051 & PrescriptionItem versus MedicationAdministration. & Integration tests: issue creates no medicine event; duplicate retry creates no second event. \\
+BR-009 financial history & FR-022, FR-023; NFR-15 & UC-060--UC-069 & Invoice, Payment and refund/adjustment history. & HTTP/integration tests: partial payment, overpay, approval separation, refund reservation and retry. \\
+BR-004 / BR-012 governance and recovery & FR-001, FR-002, FR-027, FR-030; NFR-06, NFR-07 & UC-001, UC-070--UC-079 & UserAccount, Role, AuditLog and controlled export. & Security-flow and API tests: authorization denial, scope and audit evidence. \\
+Operational visibility & FR-026, FR-027 & UC-075--UC-076 & Scoped measures, report filters and export audit. & Integration/HTTP tests: report scope, CSV safety and audit events. \\
 \bottomrule
 \end{longtable}
 \endgroup
@@ -1047,7 +1130,222 @@ Operational visibility & FR-026, FR-027 & UC-075--UC-076 & Scoped measures, repo
 
 \section{System Design and Structural Modeling}
 
-This section presents a proposed design for MEDORA, bounded to the outpatient clinic workflows and requirements in the WorkStation brief. The Smart Hospital Management System project informs the organization of the UML views and the Boundary--Control--Entity (BCE) separation; its inpatient wards, bed allocation, and hospital-wide departments are outside MEDORA's scope. The hospital UML example is used only to review how use-case, class, and sequence views can support one another. These references do not establish MEDORA features or implementation status \citep{Saipraveen2026SmartHospital,SoftwareIdeas2024HospitalUML}. All architecture and data models below are design proposals; the hosting platform, physical schema, and running application have not been verified.
+This section contains legacy proposed design models for MEDORA, bounded to outpatient clinic workflows. The Smart Hospital Management System project informs only the organization of UML views and the Boundary--Control--Entity (BCE) separation; its inpatient wards, bed allocation and hospital-wide departments are outside MEDORA's scope. These references do not establish MEDORA features or implementation status \citep{Saipraveen2026SmartHospital,SoftwareIdeas2024HospitalUML}. The source application and Flyway schema are available under \texttt{src/}, but the Chapter~4 diagrams have not yet been reconciled with them.
+
+\weak{\textbf{TEAMMATE HANDOFF -- Chapter 4 must be rewritten against \texttt{src/}.} The current figures remain legacy proposals and are not reliable implementation views. Replace BCE terms \texttt{Bill}/\texttt{Consultation Entity} with the canonical \texttt{Invoice}/\texttt{Encounter} vocabulary; add the actual repository/service boundary. Replace the ERDs with source-derived tables/fields including facility scope, appointment end/buffer, resource booking, user/role, queue, vitals, execution result, medicine event, audit and attachment. Include signed-note author/time/reason/predecessor, payment request-idempotency evidence, refund status/approval and the checked one-active-encounter-per-\emph{patient} rule. Add an ADR for the implemented modular monolith, security/session/record-scope/audit design, NFR-to-design mapping, API endpoints/error contract, module/interface dependencies, and the actual reverse-proxy/private-object-storage deployment.}
+
+\subsection{Architecture Review Gate and Evidence Baseline}
+This review gate distinguishes what is implemented from what is merely drawn. A system design report is not acceptable when an architecture diagram, a state model and the running code use different names or state transitions. The implementation evidence is a Spring Boot/Java~21 modular monolith under \texttt{src/backend}, a Next.js/TypeScript client under \texttt{src/frontend}, Flyway migrations V1--V7, and the three-service Compose deployment. The code is evidence of implementation, but not by itself proof of production readiness, browser usability, availability or clinical correctness.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{@{}P{0.22\textwidth}P{0.32\textwidth}Y@{}}
+\toprule
+Architecture claim & Evidence / current decision & Mentor acceptance condition \\
+\midrule
+Style and module boundary & One deployable Spring Boot application separates identity, patient, scheduling, clinical, care, attachment, finance, governance and common packages; no microservice contract exists. & ADR-IMP-001 must state why a modular monolith is selected, its permitted dependency direction, and the criterion for extracting a service later. \\
+Request boundary & Next.js calls same-origin \texttt{/api/*}; Compose routes the frontend to API service \texttt{api:8080}. Controllers are facility-scoped and service methods enforce business state. & Component diagram must show frontend, reverse/proxy boundary, API modules, PostgreSQL and private attachment store; it must not show an invented payment gateway. \\
+Persistence boundary & PostgreSQL 17, Flyway V1--V7, Hibernate validation and transactional JDBC store are configured. & ERD and component interfaces must use exact tables/terms/statuses from migrations; state only constraints actually implemented. \\
+Security boundary & HTTP-only, SameSite=Lax session cookie; CSRF/session handling; server-side facility/role/assignment guards; error messages do not expose stack traces. & Security view must separate authentication, authorization, assignment scope, audit emission and attachment authorization. Encryption at rest/in transit, retention and backup claims need separate deployment evidence. \\
+Operational boundary & Compose has frontend, API and database; database is not host-published; PostgreSQL and attachment volumes persist. Filesystem storage is tested; S3 is an adapter/configuration, not a verified deployment. & Deployment view must show the two volumes and private storage path/adapter. It must label public TLS termination, backup/restore and multi-node operation as undecided/unverified. \\
+\bottomrule
+\end{tabularx}
+\caption{Architecture evidence baseline and design-gate acceptance conditions}
+\label{tab:architecture-evidence-baseline}
+\end{table}
+
+\subsubsection{ADR-IMP-001: Modular Monolith and Transaction Ownership}
+\textbf{Context.} MEDORA has tightly coupled outpatient workflows: check-in creates the clinical context; encounter completion gates billing; finance refers to an existing payment; and authorization/audit are cross-cutting. Splitting these workflows into independent services now would create distributed transaction and identity-consistency risks without a confirmed scaling or organizational need.
+
+\textbf{Decision.} Retain one Spring Boot deployable with cohesive modules and one PostgreSQL transaction boundary. A controller accepts HTTP/DTO concerns, the service owns the use-case transaction and authorization/state decisions, repository/store code owns persistence queries, and audit is emitted in the same successful transaction. The frontend is a boundary client only; hiding an action in the UI is never authorization.
+
+\textbf{Consequences and constraints.} Modules may depend on \texttt{common} but must not create reverse or circular dependencies. A cross-module write must have one named transaction owner. Retry-sensitive creates use \texttt{Idempotency-Key}, stored request hash/result and a unique actor/facility/kind/key scope. \weak{MENTOR NOTE: before a teammate redraws the component/package figures, list every allowed module dependency and every cross-module transaction; arrows without named provided/required interfaces fail the review.}
+
+\subsubsection{NFR-to-Mechanism and Failure-Containment Matrix}
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{@{}P{0.19\textwidth}P{0.35\textwidth}Y@{}}
+\toprule
+Quality concern & Implemented mechanism & Evidence limitation / required diagram note \\
+\midrule
+Authorization and confidentiality & Facility, permission and assignment checks occur at server boundary; private attachment download rechecks scope; session cookie is HTTP-only. & Show the enforcement point on every sensitive sequence. Do not claim encryption at rest, consent/retention compliance or a public TLS topology without deployment evidence. \\
+Integrity and concurrency & Version fields, database constraints/locks, state guards, Flyway constraints and transactions reject stale/invalid transitions. & For each mutation diagram, show expected version, rejection/rollback and unchanged state. Availability lookup is advisory; booking/allocation rechecks at commit. \\
+Financial correctness & Invoice line/price snapshot, append-only payment/refund evidence, refund reservation, separate approval and ledger-derived balance. & A pending/approved/rejected refund has no resulting balance; only COMPLETED changes net paid. Show original payment and refund as separate records. \\
+Replay safety & \texttt{request\_result} stores request hash/response for critical actions. Same key/body returns stored result; changed body/key conflicts. & Never model every duplicate as rejection. State the key scope and action-specific idempotency requirement. \\
+Availability and recovery & Health/readiness, Compose health check and persisted volumes exist; 99.5\%/RPO/RTO are provisional targets. & No measured SLA, backup/restore proof, multi-node or disaster-recovery design exists. Mark these as unverified, not compliant. \\
+Error containment & Exception handler maps safe errors; mutation success is reported only after server response; upload limit is 10 MiB. & The UI still requires executed browser evidence for 401, 403, 404, 409, 413, 5xx, empty and retry states. \\
+\bottomrule
+\end{tabularx}
+\caption{NFR-to-mechanism traceability required for the revised architecture}
+\label{tab:nfr-mechanism-matrix}
+\end{table}
+
+\subsubsection{Concrete Technology Stack and Runtime Boundary}
+Table~\ref{tab:implemented-tech-stack} replaces generic technology prose with the versions and responsibilities present in the repository. A component is listed as ``implemented'' only where source/configuration exists; an adapter or operational property is not promoted to a production guarantee.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{@{}P{0.19\textwidth}P{0.24\textwidth}P{0.28\textwidth}Y@{}}
+\toprule
+Layer & Implemented technology & Responsibility and boundary & Explicit non-claim \\
+\midrule
+Browser client & Next.js 16.4.5, React 19.3.1, TypeScript 5.9 & Role-aware workspace UI, form/client validation and same-origin request transport. It does not own authorization or financial/clinical state decisions. & No completed browser-UAT/accessibility proof. \\
+Web/API application & Java 21, Spring Boot 4.1.2, Spring MVC, Spring Security, Jakarta Validation & REST controllers receive DTOs; application services own authorization, lifecycle, transaction and audit work. & Not microservices; no external payment, LIS/PACS or insurer integration contract. \\
+Persistence & PostgreSQL 17; Flyway; Hibernate validation; transactional JDBC store plus selected JPA repositories & V1--V7 migrations create integrity constraints/triggers; Hibernate validates rather than alters schema. & No claim of HA, replication, managed backup or production restore. \\
+Attachment storage & Private filesystem adapter in tested Compose profile; AWS SDK S3 adapter/configuration exists & File metadata/checksum and scope-controlled download/archive are application-controlled. & S3 connectivity, antivirus/CDR and object-store lifecycle are not verified. \\
+Session/security & Servlet session, Spring Security, CSRF, password encoder, session-validity filter & JSESSIONID is HTTP-only/SameSite=Lax; session fixation changes ID; auth-version/status change invalidates a target session. & Secure cookie/TLS require production environment configuration; no JWT is used. \\
+Packaging/runtime & Docker Compose; frontend, API and PostgreSQL services; named PostgreSQL and attachment volumes & API connects to DB on private bridge network; only API/frontend bind to loopback host ports in Compose. & Compose is a development/test topology, not an availability architecture. \\
+Verification toolchain & Maven/Failsafe, embedded PostgreSQL integration tests, Node tests/lint/typecheck/build, HTTP workflow scripts & Source evidence includes security, integration, route and HTTP workflow checks with synthetic data. & Test evidence is not a clinical validation, performance SLA or browser acceptance run. \\
+\bottomrule
+\end{tabularx}
+\caption{Implemented technology stack and boundaries}
+\label{tab:implemented-tech-stack}
+\end{table}
+
+\subsubsection{Network, Session, and Data-Flow Contract}
+The normal request path is: browser $\rightarrow$ Next.js same-origin \texttt{/api/*} $\rightarrow$ Spring Boot API $\rightarrow$ PostgreSQL/private attachment store. The browser receives no database credential, bearer token or direct object-store URL. Compose resolves the API as \texttt{api:8080}; PostgreSQL is private to the Compose network. A production reverse proxy/TLS terminator may be introduced later, but it is not part of the verified Compose topology and must be modelled as a proposed node until deployed.
+
+The authentication sequence is deliberately stateful: (1) obtain CSRF token from \texttt{GET /api/auth/csrf}; (2) submit form login with that token; (3) obtain fresh CSRF after the 204 login; (4) send session cookie plus CSRF for mutation; and (5) logout invalidates the session/cookie. An expired, disabled, deleted or auth-version-changed account receives \texttt{401 UNAUTHENTICATED}; a valid account lacking permission, facility scope or assignment receives \texttt{403 FORBIDDEN}. This distinction must appear in the security sequence diagram and UI recovery design.
+
+\subsubsection{REST API Contract: Cross-cutting Rules}
+All facility-scoped routes use \texttt{F = /api/facilities/\{facility\}}; account-administration routes use \texttt{A = /api/admin/facilities/\{facility\}}. UUIDs are API identifiers, while a future friendly display code is a UI concern and must not silently replace an identifier in a request. Mutations use JSON except multipart attachment upload. List routes use explicit \texttt{page} and \texttt{size}; a paged result has \texttt{items}, \texttt{page}, \texttt{size} and \texttt{totalElements}. Monetary VND fields are integer amounts; date-only values use \texttt{YYYY-MM-DD}; instants use ISO-8601 with offset/UTC.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\textwidth}{@{}P{0.20\textwidth}P{0.31\textwidth}Y@{}}
+\toprule
+Contract concern & Required rule & Consequence for caller/diagram \\
+\midrule
+CSRF and session & Every authenticated mutation sends valid session cookie and CSRF header; login is form-encoded and succeeds with 204/no JSON. & A sequence starts with session/CSRF context, not an invented JWT. 401 means authenticate again; do not retry a mutation blindly. \\
+Authorization & Controller authentication is necessary but not sufficient; services recheck permission, facility, assignment and lifecycle state. & A menu item or known UUID never authorizes access. Show the service guard before a sensitive read/write. \\
+Optimistic version & Update/transition requests carry the version just read when the route requires it. & A stale/current-state conflict is 409; reload/reconcile before retry, never overwrite. \\
+Idempotency & Critical POST routes require \texttt{Idempotency-Key}: 8--100 characters matching \texttt{[A-Za-z0-9.\_\-]}. Key scope includes facility, actor and operation kind. & Same key + same body returns saved result; same key + changed body is 409 \texttt{IDEMPOTENCY\_KEY\_REUSED}. \\
+Error envelope & Safe handled error body is \texttt{\{ "error": "CODE" \}}. & 400 invalid input; 401 unauthenticated; 403 forbidden; 404 unavailable resource; 409 state/version/data conflict; 413 file size. Preserve input when safe and give recovery guidance. \\
+Success semantics & A mutation is successful only after the server response: 200/201 data or 204 where specified. & UI must not render a completed booking/payment/refund before response. A network failure is unknown outcome, not automatic rejection. \\
+\bottomrule
+\end{tabularx}
+\caption{Cross-cutting API contract and caller obligations}
+\label{tab:api-cross-cutting-contract}
+\end{table}
+
+\subsubsection{Representative Endpoint Contracts}
+The complete route inventory is maintained in \texttt{src/docs/API.md}; Table~\ref{tab:representative-api-contracts} selects the high-risk endpoints that each detailed use case and its replacement sequence must realize. ``Guard'' is enforced server-side, and ``Failure'' names the expected class rather than promising every possible domain code.
+
+\begin{longtable}{@{}P{0.27\textwidth}P{0.63\textwidth}@{}}
+\caption{Representative implemented REST endpoint contracts}\label{tab:representative-api-contracts}\\
+\toprule Route(s) & Contract: request, guard, success and recovery \\
+\midrule
+\endfirsthead
+\toprule Route(s) & Contract: request, guard, success and recovery \\
+\midrule
+\endhead
+Authentication: \texttt{GET /api/auth/csrf}; \texttt{POST /api/auth/login} & Obtain CSRF, then submit form \texttt{username,password} plus CSRF; success is 204. Public endpoints establish session login and credentials length is filtered. Invalid credentials/expired session is 401: fetch fresh CSRF and authenticate; never expose password/token. \\
+Patient: \texttt{POST F/patients}; \texttt{POST F/patients/duplicate-check} & Send identity fields; creation supplies duplicate review/reason where candidate accepted. Reception scope applies. Duplicate check alone does not create/merge. Invalid identity is 400; version/domain conflict is 409; retain safe fields and review candidate. \\
+Booking: \texttt{POST F/appointments} & Send \texttt{Idempotency-Key}, patient/provider/service/room/start. Reception/same-facility/provider capability/schedule/buffer/resource conflict are rechecked transactionally; appointment event/audit is recorded. Return appointment. Invalid input is 400; scope 403; unavailable/conflict/key reuse 409. Reload/select another slot; do not create a duplicate booking. \\
+Check-in: \texttt{POST F/check-ins} & Send patientId, doctorId, identityVerified and optional appointmentId/nurseId. Reception validates identity, personnel/facility and no active encounter for patient; creates encounter/queue and updates linked appointment. Invalid identity/input 400; role/scope 403; duplicate active encounter 409. Do not enqueue twice. \\
+Clinical note: \texttt{POST F/encounters/\{id\}/notes/\{note\}/sign} & Send version. Assigned Doctor, active encounter, current draft, four SOAP sections and diagnosis are required; sign audit is recorded. Incomplete 400, unassigned 403, stale/non-draft 409. Reload rather than edit signed content. \\
+Prescription: \texttt{POST F/prescriptions/\{id\}/issue} & Send key, version, pharmacistId, acknowledgedWarnings and overrideReason. Assigned Doctor; server recalculates policy/profile/rule safety; issue creates no medicine event. Safety/input 400, scope 403, draft/version/key conflict 409. Correct/acknowledge/override only when allowed. \\
+Procedure order: \texttt{POST F/orders/\{id\}/actions} & Send action START/DELAY/COMPLETE/CANCEL/NOT\_PERFORMED, version, result/reason. Assigned staff and current state required; terminal result protected/audited. Missing result/reason 400; assignment 403; invalid state/stale version 409. Reload rather than force transition. \\
+Invoice/payment: \texttt{POST F/encounters/\{id\}/invoice}; \texttt{POST F/invoices/\{id\}/payments} & Send key; payment adds amount/currency/method/receivedVerified. Invoice requires completed encounter and effective price; payment requires ISSUED/PARTIALLY\_PAID invoice and positive verified amount not exceeding balance. Incomplete/no price/overpay/duplicate/key conflict is 409; no financial event on rejection. \\
+Refund: \texttt{POST F/refunds}; approval; execute & Send key; request paymentId/amount/reason; approval/execute send current version. Finance permission; reserve available amount; approver differs from requester; only APPROVED refund executes. Self/no authority is 403; amount/state/version/key is 409. Pending/approved/rejected response has no resulting balance. \\
+Attachment: upload/download & Upload multipart \texttt{file} and optional orderId; download is facility/encounter scoped. Private storage, allowed content, 10 MiB, checksum and archive reason/version guard apply. Invalid/empty 400; too large 413; scope 403; storage failure offers retry. \\
+Audit/report: \texttt{GET F/audit-events}; \texttt{GET F/reports/...csv} & Send bounded filter/page or from/to. Requires \texttt{audit.read}, \texttt{report.read} or \texttt{report.export}; export is auditable. Invalid range/page 400; scope 403; never report an empty/failed export as successful. \\
+\bottomrule
+\end{longtable}
+
+\begin{lstlisting}[language=json,caption={Financial mutation/error examples for API and sequence diagrams},label={lst:api-finance-example}]
+POST F/invoices/{invoiceId}/payments
+Idempotency-Key: payment-20261204-001
+X-CSRF-TOKEN: <fresh-token>
+{"amount":140000,"currency":"VND","method":"CASH","receivedVerified":true}
+
+200     -> {"id":"<payment-uuid>","invoice":{"status":"PAID","balance":0}}
+409     -> {"error":"PAYMENT_EXCEEDS_BALANCE"}
+409     -> {"error":"IDEMPOTENCY_KEY_REUSED"}  // same key, different body
+
+POST F/refunds
+{"paymentId":"<payment-uuid>","amount":30000,"reason":"Duplicate payment"}
+200     -> {"id":"<refund-uuid>","status":"PENDING_APPROVAL"}
+// No resulting invoice balance is returned until status is COMPLETED.
+\end{lstlisting}
+
+\subsubsection{Section 4 Solution-Architecture Review Register}
+The following comments are intentionally retained in red until a teammate replaces the affected artefact and performs the stated recheck. They are not optional ``future work'': each gap can make a reviewer infer an unsupported integration, an unenforceable rule, or a false implementation claim.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}P{0.14\textwidth}P{0.23\textwidth}P{0.30\textwidth}P{0.22\textwidth}@{}}
+\caption{Section 4 detailed reviewer comments and release criteria}\label{tab:section4-review-register}\\
+\toprule
+Area & Observed deficiency / risk & \textcolor{red}{Required addition or correction} & Evidence and pass criterion \\
+\midrule
+\endfirsthead
+\toprule
+Area & Observed deficiency / risk & \textcolor{red}{Required addition or correction} & Evidence and pass criterion \\
+\midrule
+\endhead
+Architecture context & Legacy figures label a generic logical store and do not establish the real implementation boundary. & \textcolor{red}{State the actual modular-monolith decision, deployable unit, module ownership, permitted dependency direction, data owner and transaction owner for every cross-module workflow. Add alternatives considered: modular monolith vs microservices, direct DB access vs API boundary, and explain rejection/trade-off.} & \texttt{src/backend}, \texttt{src/frontend}, \texttt{compose.yaml}; ADR names decision, drivers, alternatives, consequences and review trigger. \\
+Logical/BCE model & Fig.~15 uses legacy names (Bill/Consultation Entity) and does not show the real service/repository distinction. & \textcolor{red}{Redraw with canonical terms Patient, Appointment, Encounter, Invoice, Payment, Refund. Show boundary $\rightarrow$ controller $\rightarrow$ service $\rightarrow$ store/repository, with no direct UI-to-database link. Name each interface/message.} & Reconcile against controller/service/store classes. Every node in figure maps to a source package or is labelled proposed. \\
+Package/component view & Boxes are capability groups, not a component design: interfaces, provided/required dependencies, cycles and forbidden access are absent. & \textcolor{red}{Add module diagram with identity, patient, scheduling, clinical, care, attachment, finance, governance and common. Show allowed arrows; explicitly prohibit frontend-to-DB and reverse dependency from common to domain modules.} & Dependency table lists source package, target package, reason and owner; no unexplained cycle. \\
+Deployment & The old deployment figure is generic and can be misread as a production topology. & \textcolor{red}{Draw verified Compose topology: browser, frontend, API, PostgreSQL, PostgreSQL volume and attachment volume; identify loopback-published ports and private Compose network. Put reverse proxy/TLS, S3, backup/restore, HA and multi-node in a separate proposed/unverified boundary.} & Reconcile with \texttt{compose.yaml}; every deployed artefact/node/link has configuration evidence or ``proposed'' label. \\
+Security architecture & Session/RBAC statements are scattered and do not show trust boundaries or enforcement point. & \textcolor{red}{Add security sequence/diagram: CSRF fetch, form login, session rotation, fresh CSRF, service guard, audit emission and invalidation after account/auth-version change. Separate authentication, permission, facility and assignment checks.} & Reconcile with \texttt{SecurityConfiguration}, \texttt{SessionValidityFilter}, \texttt{ClinicAccess}; show 401 versus 403 outcome. \\
+API surface & A route inventory alone is not a contract; consumer cannot determine headers, version/key use, status/body or recovery. & \textcolor{red}{For each high-risk mutation publish method/path, auth/permission, request schema, required header, success status/body, error codes/body, idempotency scope, version rule, state/audit effect and pagination/filter limits where relevant.} & DTO/controller plus API documentation; at least booking, check-in, note sign, prescription issue, order action, payment/refund, attachment and export have examples. \\
+Error contract & Domain errors appear as names, but no single mapping says what a caller should do. & \textcolor{red}{Maintain an error catalogue: code, HTTP status, source condition, mutation state effect, safe user message, retained input and recovery action. Distinguish invalid input, unauthenticated, forbidden, not-found, stale/version conflict, idempotency conflict, file-too-large and transient/server failure.} & Reconcile with \texttt{ApiExceptionHandler}, service exceptions and frontend transport tests. No UI claims an early success. \\
+Idempotency/concurrency & Existing prose may imply every duplicate is rejected; stored-result retry differs. & \textcolor{red}{Document request key grammar, facility/actor/kind scope, hash comparison, stored response, same-body replay and changed-body conflict. For booking/allocation, document advisory availability vs transaction-time recheck/lock.} & \texttt{RequestDeduplication}, scheduling/finance services and integration tests; sequence has explicit no-second-event branch. \\
+ERD completeness & Existing ERDs omit fields/relations required to enforce the stated rules. & \textcolor{red}{Produce a physical-logical ERD from Flyway: facilityId scope; appointment start/end/buffer/resource context; encounter patient/assignment/status/version; note SOAP, signer/time, predecessor/amendment reason; request-result key/hash/response; attachment metadata/checksum/archive; audit actor/action/target/time; prices/invoice line snapshots; payment and refund approval/execution.} & Migration V1--V7 gives source-of-truth table/constraint names. Every BR-002/003/005/009/010 field is visible or referenced by a precise note. \\
+Integrity constraints & Text says ``prevent'' but does not name whether DB, service or both enforce it. & \textcolor{red}{Add constraint matrix: rule, transaction owner, database constraint/trigger/index/lock, service check, rejection code and rollback/state effect. Explicitly include overlapping price period, booking conflict, one active encounter per patient, signed evidence immutability, issued invoice/prescription protection and refund reservation.} & Each row cites exact migration/service/test. A constraint not evidenced is labelled proposed, never implemented. \\
+Finance design & A payment diagram without ledger calculation, refund reservation or separation of duties is unsafe. & \textcolor{red}{Show invoice snapshot $\rightarrow$ append-only payment $\rightarrow$ separate refund/event chain. Define gross, net paid, balance, partial payment, auto-refund threshold, requester/approver separation and only-COMPLETED balance effect.} & Billing service/migration V6--V7 and payment/refund tests; pending/approved/rejected branch never returns resulting balance. \\
+Attachment/data protection & ``Private file'' has no architecture showing where the bytes and authorization live. & \textcolor{red}{Specify metadata vs blob location, permitted MIME/size, checksum, archive semantics, download scope check and failure behavior. Keep direct object-store/public URL out of the model unless a signed-URL implementation exists.} & Attachment service/controller/configuration; test proves unauthorized download and size/content rejection. \\
+NFR and operations & Targets are mixed with implementation claims; observability/backup capacity is underspecified. & \textcolor{red}{Map each NFR to mechanism, measurable acceptance, owner and evidence. Mark p95/SLA/RPO/RTO as targets until measured. Add health/readiness, log/audit boundary, migration strategy, secret handling and release/rollback decision.} & Test/ops evidence must distinguish automated test, Docker runtime, HTTP workflow and manual browser UAT. \\
+Diagram quality & Figures are not consistently tied to source, use case, error branch or acceptance test. & \textcolor{red}{Every Figure 15--26 needs a caption paragraph: purpose, abstraction level, evidence/source, normal flow/relationship, failure/edge path, design rationale, linked BR/FR/UC/TC, and explicit scope exclusion.} & Render at page size; score business/UML/flow/consistency/visual/naturalness $\geq9$. A figure below gate remains red. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsubsection{Section 4 Extreme Architecture Assurance Rubric and Gate}
+This gate asks whether Chapter~4 could govern a real implementation, incident and future change---not whether it contains familiar diagram names. Each critical row must score at least 9/10, have an evidence link and survive the adversarial question in the third column. A clean compilation, a generic layer diagram or a controller endpoint is not evidence of architecture fitness.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.25\textwidth}p{0.12\textwidth}p{0.34\textwidth}@{}}
+\caption{Extreme solution-architecture rubric for Chapter~4}\label{tab:section4-extreme-rubric}\\
+\toprule
+Dimension and pass criterion & Adversarial reviewer question & Verdict & \textcolor{red}{Required correction and pass evidence} \\
+\midrule
+\endfirsthead
+\toprule
+Dimension and pass criterion & Adversarial reviewer question & Verdict & \textcolor{red}{Required correction and pass evidence} \\
+\midrule
+\endhead
+\textbf{Architecture decision and scope (critical).} Context, forces, alternatives, consequences and review trigger are explicit. & Why modular monolith now; why not microservices; what change would invalidate this choice; which integration is actually absent? & 7/10 -- conditional & \textcolor{red}{Promote ADR-IMP-001 into a signed decision record: workload/team/deployment drivers, rejected alternatives, module ownership, failure domain, migration path and measurable review trigger. Link each claimed integration boundary to config/source.} \\
+\textbf{Module boundaries and dependency rules (critical).} Each module owns use cases/data and permitted direction is enforceable. & Can finance query clinical tables directly? Can common depend on a domain module? Can UI bypass API? Is there a cycle? & 4/10 -- fail & \textcolor{red}{Add a source-derived package/component diagram plus dependency rule table. State owner, public interface, forbidden imports, transaction owner and data owner for identity, patient, scheduling, clinical, care, attachment, finance, governance and common. Add an automated architecture/dependency test or label rule manual.} \\
+\textbf{Runtime/deployment truthfulness (critical).} Verified topology and proposed production topology are never conflated. & Which exact container, port, volume, network, storage driver and health signal exists today? What is only intended? & 5/10 -- fail & \textcolor{red}{Replace Fig.~16 with Compose evidence: browser, Next.js, Spring API, PostgreSQL 17, named DB/attachment volumes, loopback ports and private network. Draw reverse proxy, TLS termination, S3, backup, HA and multi-node only in a clearly proposed boundary.} \\
+\textbf{Trust boundaries and security design (critical).} Authentication, authorization, session, CSRF, facility and assignment checks are separately located. & Where is a forged/stale session rejected? Which layer prevents cross-facility read, assignment escape, CSRF mutation and attachment leak? & 6/10 -- fail & \textcolor{red}{Add a threat/trust-boundary view and login/session design sequence. Trace CSRF fetch, login rotation, fresh token, SessionValidityFilter, PermissionGuard/ClinicAccess, attachment scope and audit. Prove 401 versus 403 with source/test evidence; do not claim encryption, TLS or compliance without configuration.} \\
+\textbf{API contract completeness.} Every high-risk route has schemas, headers, status, error, pagination, version/key and effect. & Could an independent client implement retry, stale-data recovery or a safe financial call using only this paper? & 6/10 -- fail & \textcolor{red}{Expand representative routes into a versioned API appendix/OpenAPI-derived contract. Include DTO fields, optionality, validation bounds, response examples, required CSRF/key/version headers, 200/201/204 semantics and exact recovery for booking, check-in, note, prescription, order, payment/refund, attachment and export.} \\
+\textbf{Data model and ownership (critical).} ERD exposes all invariants, cardinalities, scope and historical evidence. & Where are facility scope, end/buffer time, predecessor/reason, signer/time, request hash, price snapshot, approval/execution and archival fields enforced? & 4/10 -- fail & \textcolor{red}{Replace logical fragments with a physical-logical ERD generated from V1--V7. Show PK/FK/unique/check/trigger/exclusion constraints, optionality, tenant/facility partitioning and ownership. Every BR that says prevent/immutable/reserve must cite a field and mechanism.} \\
+\textbf{Transaction and rollback ownership (critical).} Cross-record mutation has one owner, atomic boundary and failure effect. & If audit/blob/booking/payment/refund update fails halfway, which writes roll back and which external side effect is compensated? & 4/10 -- fail & \textcolor{red}{Add transaction matrix for all critical mutations: service method, records locked, database constraints, audit write, blob synchronization, commit point, rollback/compensation and client outcome. Include storage failure after upload and network timeout after server commit.} \\
+\textbf{Concurrency and replay semantics (critical).} Lock/version/idempotency contracts are action-specific. & Can two callers reserve same resource, overpay, refund the same payment, or replay a key with altered body? Which response is deterministic? & 6/10 -- fail & \textcolor{red}{Publish a concurrency design section with a keyed-route inventory and versioned-route inventory. For each operation specify lock scope, key grammar/scope/hash, replay response, changed-body conflict, stale version response and reconciliation action. Do not describe procedure actions as keyed unless source proves it.} \\
+\textbf{Financial architecture (critical).} Ledger semantics, separation of duties and reconciliation are explicit. & How are gross, discount, net paid, balance, reservation and refund completion calculated; what prevents self-approval/double execution? & 6/10 -- fail & \textcolor{red}{Add finance calculation/invariant table and a source-derived ledger sequence: price snapshot, invoice item, payment, refund request/approval/execute/event, refresh status. Cover VND integer rule, partial payment, auto-refund limit, pending versus completed and report reconciliation.} \\
+\textbf{Attachment and privacy architecture.} Metadata/blob separation, content verification, access, archive and outage handling are designed. & Can a user obtain direct object URL, upload spoofed MIME, read archived content or lose evidence after a storage failure? & 6/10 -- conditional & \textcolor{red}{Add attachment component/data-flow and failure table: permitted signatures, 10 MiB limit, SHA-256, storage key secrecy, scope check, archive semantics, failed-upload cleanup, checksum mismatch and 503 recovery. Distinguish tested filesystem driver from unverified S3 adapter.} \\
+\textbf{Operations, resilience and observability (critical).} Each NFR has SLI/SLO, measurement, alert, runbook and recovery evidence. & Who detects DB full, migration failure, stuck notification, corrupt blob or failed readiness; how is restore performed and proven? & 3/10 -- fail & \textcolor{red}{Add operational architecture section: health/readiness ownership, log/audit/event correlation, metric/alert list, migration/rollback procedure, backup retention/restore runbook, incident roles and capacity assumptions. Keep 99.5\%, RPO/RTO as unverified targets until measured.} \\
+\textbf{Configuration and secret management.} Environment-specific controls, secret source, rotation and safe defaults are explicit. & Which properties are safe in Compose; where are production secrets, secure-cookie flag, storage credentials and facility zone controlled? & 5/10 -- fail & \textcolor{red}{Add configuration matrix sourced from application properties/Compose: key, environment, secret/non-secret, owner, rotation, default hazard and verification. Never place credentials in diagrams or report artifacts.} \\
+\textbf{Architecture testability.} The architecture can be verified beyond endpoint success. & Which tests prove dependency rules, access boundaries, transaction failure, migration compatibility and topology claims? & 5/10 -- fail & \textcolor{red}{Map ADR/module/deployment/security claims to Maven, frontend, HTTP and manual checks. Add negative architecture tests and state what cannot be tested without staging/production. A 128-route success inventory is not architecture coverage.} \\
+\textbf{Figure/model evidence quality.} Each structural model answers one design question at the correct abstraction. & Does the figure expose legacy names, missing interfaces, invented infrastructure or merely a stack of boxes? & 4/10 -- fail & \textcolor{red}{For Figures~15--26, retain a review record: intent, abstraction, source basis, scope exclusion, seven quality scores, defect/correction round and final decision. A diagram below 9/10 in any critical dimension remains red and cannot support an implemented claim.} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textcolor{red}{\textbf{Chapter 4 gate decision: FAIL -- do not call the architecture complete.} The current prose gives a credible source-aligned baseline, but module boundaries, physical ERD/constraints, transaction ownership, deployment truth, operational design and evidence-backed structural diagrams are still below the non-negotiable threshold. The next correction order is: (1) canonical module and data ownership; (2) source-derived ERD and transaction/concurrency matrix; (3) verified deployment/security topology; (4) operational/runbook design; (5) redraw and score every structural figure.}
 
 \subsection{System Architecture}
 
@@ -1106,7 +1404,7 @@ The existing functional decomposition in Figure~\ref{fig:functional-decompositio
 
 \subsubsection{API and Web Service Design}
 
-The WorkStation brief calls for authenticated, versionable APIs, server-side authorization, bounded queries, and transaction-safe updates. The current report contains representative request and data examples in Appendix~\ref{sec:api-data-schemas}; they are design examples rather than captured responses from a running endpoint. Table~\ref{tab:api-responsibilities} therefore describes interface responsibilities without inventing URL paths, HTTP methods, or an API contract.
+The WorkStation brief calls for authenticated, versionable APIs, server-side authorization, bounded queries, and transaction-safe updates. Appendix~\ref{sec:api-data-schemas} currently contains only three representative JSON data shapes; it does \emph{not} contain request/response examples or a common error schema. \weak{TEAMMATE REQUIRED: replace this paragraph/table with the verified API contract in \texttt{src/docs/API.md}, including method/path, request, success response, authorization, idempotency/version requirement and documented 400/401/403/404/409/413/5xx recovery semantics.}
 
 \begin{table}[H]
 \centering
@@ -1174,7 +1472,7 @@ The financial ERD separates the invoice from its line items and payment events. 
 
 A relational implementation should keep identity, scheduling, clinical documentation, orders, and financial transactions in separate relations joined by stable keys. Repeating groups such as diagnosis lists, prescription lines, invoice lines, and role assignments belong in child or join relations rather than duplicated columns. This supports a normalized design for updateable records. Historical snapshots that preserve the meaning of a signed note or an issued charge should be retained deliberately and linked to their source record.
 
-The logical schema should prevent duplicate patient identifiers, overlapping provider/resource bookings, multiple active encounters for the same appointment, and duplicate payment submissions. Database transactions and uniqueness or exclusion constraints should reinforce the corresponding application checks. The final normal form and exact constraint syntax depend on the selected database engine and remain to be verified against a physical schema.
+The logical schema should prevent duplicate patient identifiers, overlapping provider/resource bookings, multiple active encounters for the same \emph{patient}, and duplicate payment submissions. Database transactions and uniqueness or exclusion constraints should reinforce the corresponding application checks. \weak{TEAMMATE REQUIRED: redraw the ERDs from the Flyway schema; the current logical figures omit several required fields and cannot by themselves prove these constraints.}
 
 \subsubsection{Persistent Classes and Database Mapping}
 
@@ -1331,10 +1629,112 @@ The behavioral diagrams in Section~5 provide the interaction detail for these st
 \section{Behavioral Modeling and System Implementation}
 
 \subsection{Behavioral UML Diagrams}
-The behavioral models in this section refine the business rules and use cases in Sections 2 and 3. They describe the observable behavior the system is designed to show; \weak{no implemented application has been observed.} The six system-sequence diagrams treat MEDORA as one black box, so they imply no controller, repository, API or persistence technology, and every message carries a sequence number that the test cases can cite. The activity and state models focus on exception handling, lifecycle integrity, and separation of clinical and financial records.
+The behavioral models in this section refine the business rules and use cases in Sections 2 and 3. The six existing sequence diagrams are \emph{system sequence diagrams}: they treat MEDORA as one black box and therefore imply no controller, repository, API or persistence technology. They have no message numbering; tests trace to UC/BR/FR identifiers instead. Source implementation exists in \texttt{src/}, but these figures are not yet source-derived design sequence diagrams.
+
+\weak{\textbf{TEAMMATE HANDOFF -- Chapter 5 correction required.} Add design-level sequences for booking, check-in, clinical-note signing and payment/refund (UI $\rightarrow$ controller $\rightarrow$ service $\rightarrow$ repository/store $\rightarrow$ PostgreSQL), showing transaction/lock, authorization, audit and idempotency. Reconcile every state table/diagram with code: appointment, encounter, prescription, procedure order, invoice and refund statuses; use one spelling of \texttt{CANCELED}; show a pending approval with a separate approver rather than ``reject or retain''; and distinguish duplicate retry with identical key/body (return original result) from changed key reuse (conflict). The current state/activity figures must be redrawn where they show unsupported states (for example \texttt{Screening}), incorrect amendment return, overlapping warning branches, or an absent refund transition.}
+
+\subsection{Behavioral Design Review Gate: Required Replacement Artefacts}
+The existing behavioral figures may illustrate a business story, but they do not yet constitute a software realization. The replacement set must be traceable to the controllers, services, migrations and tests named in Table~\ref{tab:behavioral-replacement-contract}. A diagram passes only when its names, guards, state effect, error result and audit effect agree with the source and the detailed use case.
+
+\begin{longtable}{@{}P{0.16\textwidth}P{0.26\textwidth}P{0.32\textwidth}P{0.18\textwidth}@{}}
+\caption{Detailed replacement contract for Chapter 5 artefacts}\label{tab:behavioral-replacement-contract}\\
+\toprule
+Artefact & Mandatory participants / states & Required normal and failure behavior & Mentor review test \\
+\midrule
+\endfirsthead
+\toprule
+Artefact & Mandatory participants / states & Required normal and failure behavior & Mentor review test \\
+\midrule
+\endhead
+Booking design sequence & Reception workspace; scheduling controller; scheduling service and repository; PostgreSQL; audit/idempotency store. & Validate facility/role, capability, room/service/buffer/schedule; lock/recheck conflict; create one appointment/event. Same key/body returns original response; slot conflict or changed-key reuse returns conflict with no second appointment. & Remove any external \texttt{PaymentProcessor}. Show transaction boundary and audit/result persistence; availability query alone cannot be the commit decision. \\
+Check-in design sequence & Reception workspace; clinical controller/service; encounter store; assignment guard; audit. & Require identity verified; check patient has no active encounter; create encounter/queue and update linked appointment if present. Invalid appointment, wrong facility/role, or duplicate active encounter leaves no queue duplicate. & Guard must be ``no active encounter for patient'', not ``one active encounter per appointment''; walk-in has no appointment. \\
+Sign/amend note sequence & Clinician workspace, clinical service/repository, audit. States: Draft, Signed; amendment is a new linked draft. & Sign requires all SOAP sections and diagnosis. Signed note cannot be overwritten. Amendment requires reason and current version; stale version returns conflict. & Do not send a second amendment cancellation back to an unrelated signed note. Show predecessor/link/reason/signer/time in model. \\
+Prescription issue sequence & Doctor workspace, prescription service, medication profile/rule store, audit/idempotency store. States: DRAFT, ISSUED, CANCELED, SUPERSEDED. & Server recomputes warnings; unknown/missing profile/policy or hard contraindication blocks; warning acknowledgement/override reason is conditional. Issue creates no medicine event. & \texttt{alt} guards must be mutually exclusive: hard block, overridable warning acknowledged, and no warning. Do not overlap ``warning'' and ``no blocking warning''. \\
+Procedure order sequence/state & Doctor/Technician workspace, procedure service, schedule/room store, audit. States: PENDING\_ALLOCATION, SCHEDULED, IN\_PROGRESS, DELAYED, COMPLETED, CANCELED, NOT\_PERFORMED. & Allocation validates resource/time; only assigned staff starts/completes; complete requires result; delay/cancel/not-performed requires reason. Terminal evidence is protected. & Include release of reserved resource on non-completion and return encounter from AWAITING\_SERVICE only when applicable. \\
+Payment/refund sequence & Cashier/Finance workspace, billing service, invoice/payment/refund/request-result stores, audit. Invoice: DRAFT, ISSUED, PARTIALLY\_PAID, PAID. Refund: PENDING\_APPROVAL, APPROVED, REJECTED, COMPLETED. & Payment validates verified receipt, method, positive amount and remaining balance. Refund validates payment/amount/reason, reserves amount, requires different approver when not auto-approved, then executes. & Pending/approved/rejected is neither reject nor completed and must not show resulting balance. Same key/body returns original response; changed body/key conflicts. \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{State-source-of-truth and Transition Ownership}
+The source of truth for a state is the backend update/constraint, not a label in a wireframe. Appointment, encounter, prescription, procedure order, invoice and refund diagrams must use exact persisted status names. If a user-facing label is friendlier, the diagram should show the persisted state in a note or mapping, rather than inventing another state such as ``Screening'' or ``Unpaid''. Every transition must state: actor/event, authorization/assignment guard, expected version when mutable, state effect, audit/evidence effect, and behavior on failure. \weak{MENTOR NOTE: a state diagram without these guards is an activity sketch, not an enforceable lifecycle model.}
+
+\subsubsection{What Counts as Implementation Evidence}
+For each figure/table marked implemented, cite a source location plus a repeatable test artifact. The minimum evidence pair is: (1) controller/service/migration proving the behavior and (2) a test proving both a success and a rejection/edge path. The present repository provides automated route/integration/security/HTTP evidence, but it does not provide executed browser screenshots for QA failure states. \weak{MENTOR NOTE: do not upgrade a legacy wireframe, a passing list screen or an unexecuted UAT script into evidence of accessible recovery behavior.}
+
+\subsubsection{Section 5 Behavioral and Implementation Review Register}
+The following register is the minimum behavioral-model and implementation-evidence standard. It is deliberately stricter than a narrative ``happy path'' because the high-risk failures in MEDORA are invalid state changes, scope leakage, duplicate financial events and loss of clinical evidence.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}P{0.16\textwidth}P{0.23\textwidth}P{0.31\textwidth}P{0.20\textwidth}@{}}
+\caption{Section 5 detailed reviewer comments and release criteria}\label{tab:section5-review-register}\\
+\toprule
+Area & Observed deficiency / risk & \textcolor{red}{Required addition or correction} & Evidence and pass criterion \\
+\midrule
+\endfirsthead
+\toprule
+Area & Observed deficiency / risk & \textcolor{red}{Required addition or correction} & Evidence and pass criterion \\
+\midrule
+\endhead
+Sequence abstraction & Existing six diagrams are SSDs, yet surrounding prose has implied design-component collaboration. & \textcolor{red}{Keep SSDs as actor-to-one-system views, but add separate design sequences. Do not mix them: every design sequence must show workspace/API controller/service/store/PostgreSQL and only confirmed internal collaborators.} & Title/caption identifies SSD or design sequence. No repository/database lifeline appears in an SSD. Design sequence participants map to source modules. \\
+Booking behavior & A slot lookup can be mistaken for a reservation; failure paths are often compressed into ``unavailable''. & \textcolor{red}{Show availability query as non-binding. On commit show facility/role/capability/schedule/buffer/resource validation, lock/recheck, idempotency lookup/save, appointment event/audit, and mutually exclusive branches for same-key replay, changed-key conflict and unavailable slot.} & Scheduling controller/service/repository and concurrency tests prove one accepted booking; rejected branch creates no appointment/event. \\
+Check-in/queue & The key invariant has historically been attached to appointment, which misses walk-ins. & \textcolor{red}{Use patient-level ``no active encounter'' guard. Model booked and walk-in alternatives, identity verification, doctor/nurse validity, assignment, queue creation and linked appointment update. Include stale nurse-assignment version conflict.} & Clinical service/test shows patient-level guard and role-scoped queue; no diagram state called ``Screening'' unless source mapping is supplied. \\
+Clinical documentation & A signed note can be shown as editable or amendment lifecycle can return to wrong signed version. & \textcolor{red}{Model draft save, sign preconditions (four SOAP fields + diagnosis), immutable signed evidence, amendment reason/predecessor, new amendment draft, sign/abandon and stale-version conflict. Show audit actor/time/reason.} & Clinical service/migration/test; every amendment points to the latest signed predecessor and never overwrites it. \\
+Encounter closure & A diagram that merely says ``complete'' hides the main safety controls. & \textcolor{red}{Add closure decision sequence/activity: signed note, diagnosis, verified vitals, no draft prescription, no unresolved/review-pending order, and conditional discharge approval policy. Name each blocking outcome and preserve encounter state on rejection.} & Clinical service closure checklist tests; completion versus finance settlement remain independent. \\
+Medication safety & The legacy warning branches overlap and can permit a hard block. & \textcolor{red}{Use exhaustive \texttt{alt}: missing/unknown profile or disabled policy; non-overridable contraindication; overridable warning without acknowledgement/reason; permitted override; no warning. Recompute safety server-side at issue.} & Prescription service/tests; issue has no DISPENSED/ADMINISTERED event. A later medicine event has its own assignee/item/quantity/time/idempotency guard. \\
+Procedure lifecycle & Allocation, start, completion, delay and review are often drawn as one generic process. & \textcolor{red}{State exact actions/guards: PENDING\_ALLOCATION, SCHEDULED, IN\_PROGRESS, DELAYED, COMPLETED, CANCELED, NOT\_PERFORMED; assignment/room/time requirements; reason for non-completion; result required for COMPLETE; review by assigned doctor.} & Procedure service/migration/test; terminal evidence immutable and resource reservation release/re-entry is explicit. \\
+Finance/refund & ``reject or retain'' conflates a valid pending approval with rejection; duplicate behavior is frequently wrong. & \textcolor{red}{Model invoice DRAFT/ISSUED/PARTIALLY\_PAID/PAID; payment amount/method/receipt verification; refund PENDING\_APPROVAL/APPROVED/REJECTED/COMPLETED, reservation and distinct approver. Separate same-key replay from changed-key conflict.} & Billing service/tests; pending/approved/rejected leaves net paid/balance unchanged and returns no resulting balance. \\
+State machines & Table/figures use inconsistent spelling and states that are not stored. & \textcolor{red}{Rebuild all state machines from migration checks/service updates. Include Prescription and queue/encounter lifecycle; standardize \texttt{CANCELED}; remove ``Unpaid'', ``InService'' or ``Screening'' unless explicitly mapped to a persisted state.} & State table, API DTO, SQL check constraints, UI label mapping and sequence guards agree exactly. \\
+Error/recovery UX & Backend rejection is not proof that the user can recover safely. & \textcolor{red}{For 400/401/403/404/409/413/5xx/network/empty/load failure, specify trigger, safe message, retained input, UI state, retry/reload/login/search action and prohibited early-success state. Attach success and failure screenshot/UAT case per functional area.} & QA workbook and executed browser record; API-only test cannot close this item. \\
+Implementation mapping & Section 5 still contains legacy planned-stack/source-layout prose that conflicts with the repository. & \textcolor{red}{Replace each obsolete plan with actual frontend modules, backend packages, migrations, Docker files, test suites and evidence files. For every claim label it implemented, automated-verified, browser-UAT-verified, proposed or unverified.} & Source path plus test command/result. Do not call a diagram or source compile a user-acceptance test. \\
+Observability/audit & ``Audit exists'' is too vague for clinical/financial traceability. & \textcolor{red}{For sensitive read/write and state transitions, name audit action, actor, facility, target, timestamp and reason where required. State which failed requests create audit evidence and which are rejected before mutation.} & Audit service/schema/test and audit-events API. Claims about centralized logging/SIEM are excluded unless evidence exists. \\
+Test adequacy & Route coverage can hide untested state/branch combinations. & \textcolor{red}{Add a behavior-to-test matrix: UC/BR/transition/role/success/failure/expected state/audit/idempotency evidence. Include concurrency, stale version, cross-facility, self-approval, overpay, repeat request and attachment limit cases.} & Automated report plus manual UAT result. ``Endpoint returned 2xx'' alone cannot satisfy lifecycle coverage. \\
+Figure placement/readability & Figure float drift and a generic paragraph make diagrams look decorative. & \textcolor{red}{Keep each figure beside its analysis with \texttt{FloatBarrier} or appropriate placement; write purpose $\rightarrow$ elements $\rightarrow$ normal path $\rightarrow$ failure branch $\rightarrow$ rationale $\rightarrow$ trace paragraph.} & Rendered PDF at normal reading size: no appendix drift, clipping, tiny labels, unlabeled guards or unexplained component. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsubsection{Section 5 Extreme Behavioral and Implementation Assurance Rubric}
+Chapter~5 is the proof that the design can execute safely. This rubric therefore fails a diagram that is visually plausible but cannot answer: who acts, what state is read/locked, what validation occurs, what commits, what is audited, what fails, what the user does next, and how the claim is tested. A state name in a wireframe, a 2xx response or a generic SSD never substitutes for those answers.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.20\textwidth}p{0.24\textwidth}p{0.12\textwidth}p{0.33\textwidth}@{}}
+\caption{Extreme behavioral/implementation rubric for Chapter~5}\label{tab:section5-extreme-rubric}\\
+\toprule
+Dimension and pass criterion & Adversarial reviewer question & Verdict & \textcolor{red}{Required correction and pass evidence} \\
+\midrule
+\endfirsthead
+\toprule
+Dimension and pass criterion & Adversarial reviewer question & Verdict & \textcolor{red}{Required correction and pass evidence} \\
+\midrule
+\endhead
+\textbf{Canonical behavioural source (critical).} Persisted status/transition code is the authority. & Does any figure/table use Draft, Screening, InService, Unpaid, Cancelled or amended state without a precise persistence mapping? & 3/10 -- fail & \textcolor{red}{Create a generated-or-reviewed state catalogue from V1--V7 and service transition code. It must include Appointment, Encounter, ClinicalNote, Prescription, MedicineEvent, ProcedureOrder, Invoice, Refund, MergeRequest, DischargeRequest and Notification. Delete/migrate every legacy label.} \\
+\textbf{Design-level sequence realization (critical).} Each high-risk UC has UI/API/controller/service/store/DB collaboration. & Which method locks, validates, writes audit, stores idempotency result and commits; where is rollback/catch/retry? & 2/10 -- fail & \textcolor{red}{Add design sequences for booking, check-in, note sign/amend, prescription issue/medicine event, procedure allocation/action/review, invoice/payment/refund and attachment upload. Keep existing SSDs separate; do not put database lifelines in an SSD.} \\
+\textbf{SSD correctness.} SSD is actor-to-one-system, exhaustive and reports safe result types. & Does an SSD mix internal components, omit a return, use non-exhaustive alt guards, or show completed balance before refund completion? & 5/10 -- fail & \textcolor{red}{Audit every SSD message against controller contract/DTO. Number messages only if test trace uses the number; otherwise trace through UC/BR/FR. Add exhaustive success, rejection, pending and replay operands with unchanged-state notes.} \\
+\textbf{State-machine validity (critical).} States are stable, transitions have event/actor/guard/effect and terminal behavior. & Can a user jump from any state; do diagrams confuse activities with states; do they show impossible return or cancel paths? & 3/10 -- fail & \textcolor{red}{Redraw state machines from service guards and SQL checks. For each arrow show role/permission/assignment, expected version/key where relevant, audit/evidence effect, resource release/reservation and error outcome. Add missing Prescription, queue/Encounter, Refund, MergeRequest and DischargeRequest machines.} \\
+\textbf{Transactional behavior and compensation (critical).} Every behavioural model identifies atomic boundary and external side effect. & What exactly happens when audit insert, blob storage, event insert or response delivery fails after some work happened? & 3/10 -- fail & \textcolor{red}{Add transaction/compensation swimlanes: database transaction, after-commit blob cleanup, request-result persistence, notification retry and client unknown-outcome reconciliation. State what must be queried before retry after timeout.} \\
+\textbf{Authorization in flow (critical).} Role, facility, assignment and self-approval are not assumed from actor icon. & Does each mutation/read show the server guard and denied branch; can a clerk/cashier/admin observe or alter clinical/financial evidence incorrectly? & 5/10 -- fail & \textcolor{red}{Add authorization guards to all key paths, including cross-facility, unassigned clinician/technician, stale/disabled session, refund/discharge self-approval and archived attachment. Show 401 versus 403 and no-data/no-state effect.} \\
+\textbf{Failure/recovery UX.} Each failure has a safe retained-input and user recovery state, not just backend code. & Does the user reload, reauthenticate, correct, choose another slot, inspect original result or retry later? Can the UI falsely claim success on network loss? & 3/10 -- fail & \textcolor{red}{Add a failure-state UX specification and browser-UAT matrix for 400/401/403/404/409/413/503/network/empty/loading. For each: copy, focus target, retained fields, disabled controls, retry/reload/login/search action and evidence screenshot.} \\
+\textbf{Clinical evidence lifecycle (critical).} Draft/sign/amend/correction/closure never loses signed evidence. & Can an amendment target an old signed note, can a closure bypass vitals/diagnosis/orders, or can patient history/vitals correction erase predecessor? & 5/10 -- fail & \textcolor{red}{Add linked-version behavioural views for note, history and vital corrections plus closure/discharge approval. Include required SOAP/diagnosis/verified vital checks, latest-note guard, correction reason, audit and no-mutation rejection.} \\
+\textbf{Medication and execution safety (critical).} Safety evaluation and medicine event remain separate accountable flows. & Are missing policy/profile, unknown allergy, hard block, overridable warning, acknowledgement/reason, assignment, quantity and event time all exclusive branches? & 5/10 -- fail & \textcolor{red}{Replace overlapping prescription diagram branches with one exhaustive decision table and a design sequence. Add medicine-event state/evidence behaviour: issued-only, assigned pharmacist, item ownership, quantity cap, time after issue, same-key replay and changed-body conflict.} \\
+\textbf{Procedure/resource behavior.} Allocation, action, release and review are distinct and time constrained. & Can a technician start outside allocated slot, complete without result, retain resource after delay/cancel or bypass doctor review? & 4/10 -- fail & \textcolor{red}{Add allocation/action/review design sequence plus activity model with provider/room/equipment checks, slot/buffer, lock/recheck, release, terminal reason/result, review and encounter re-entry. Include attachment authorization for assigned procedure staff.} \\
+\textbf{Finance and ledger behavior (critical).} Invoice/payment/refund outcomes are mutually exclusive and reconcilable. & Is pending approval ever drawn as reject/completed; does refund alter original payment; can a duplicate apply twice; can result balance be returned too early? & 4/10 -- fail & \textcolor{red}{Add finance state/sequence and calculation table covering invoice DRAFT/ISSUED/PARTIALLY\_PAID/PAID, effective price snapshot, discount, verified payment, refund reservation, auto limit, requester/approver/executor separation, completed refresh and report reconciliation.} \\
+\textbf{Asynchronous notification and failed delivery.} Queue, retry, terminal failure and read semantics have ownership. & What retries after recipient/channel disabled; how many attempts; does notification failure roll back appointment; who remediates permanent failure? & 3/10 -- fail & \textcolor{red}{Add notification state/activity design: template validation, keyed enqueue, PENDING/DELIVERED/FAILED, five-attempt backoff, no business rollback, recipient-scoped inbox/read and operational remediation. Do not present it as SMS/e-mail integration.} \\
+\textbf{Implementation mapping (critical).} Chapter text reflects actual source organization, stack and test evidence. & Why does this chapter still state no code and propose NestJS/Prisma while source contains Next.js/Spring Boot/PostgreSQL/Flyway/Compose? & 1/10 -- fail & \textcolor{red}{Delete or fully replace every obsolete no-code, NestJS/Prisma and proposed-only paragraph/table/listing. Insert actual frontend route/modules, backend packages/services/controllers, migration sequence, Compose services, test suites and evidence commands. This contradiction is a stop-ship documentation defect.} \\
+\textbf{Operational implementation proof.} Build/runtime/test claims are reproducible and bounded. & Which command/version/environment produced evidence; what remains browser-UAT, load, restore or production-unverified? & 4/10 -- fail & \textcolor{red}{Add an implementation evidence ledger: commit/build identifier, command, environment, synthetic seed, artifact/link, success and negative result, limitation. Separate unit/integration/HTTP-through-frontend/browser/performance/restore.} \\
+\textbf{Observability and audit behavior.} Critical reads/writes yield inspectable evidence without leaking sensitive data. & Which actor/facility/target/action/time/reason exists for successful and rejected attempts; can operator correlate API failure to audit? & 4/10 -- fail & \textcolor{red}{Document audit-event matrix and operational correlation ID/logging decision. Identify which denials are audited, how sensitive values are redacted and how audit/report queries are scope-protected. Do not invent SIEM/central logging.} \\
+\textbf{Behavioral figure quality and traceability.} Every diagram has one purpose, readable flow and linked tests. & Can a reviewer locate the specific BR/FR/UC/TC, normal path, failure branch and rationale without reading a generic paragraph? & 5/10 -- fail & \textcolor{red}{For every Figure~27--42 add a local analysis paragraph and review record: intended question, abstraction, source/test, normal/alternate/error branch, design reason, score and unresolved limitation. Replace figures below 9/10; page placement alone is not semantic validation.} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textcolor{red}{\textbf{Chapter 5 gate decision: FAIL -- highest-priority remediation.} This chapter currently has the largest report risk because legacy behavioural diagrams and an obsolete no-code/NestJS plan directly contradict the implemented source. Fix order: (1) remove contradictory implementation narrative; (2) publish canonical state/transition catalogue; (3) add design-level transactional sequences; (4) rebuild state/activity/SSD artefacts from code; (5) add UX recovery, notification, audit and implementation-evidence sections; (6) rerun the rubric with evidence. No Chapter~5 artefact should be called implemented or verified until this gate passes.}
 
 \subsubsection{Sequence Diagrams for Key Use Cases}
-The sequence views cover appointment booking (UC-021), patient check-in (UC-027), signing and amending a clinical note (UC-037/UC-038), prescription issue (UC-048), service scheduling and execution (UC-039/UC-040), and payment/refund (UC-063/UC-065). Rejected operations leave no partial business effect; successful transitions record the relevant accountable event. The request key in the payment view is an idempotency control derived from NFR-15; \weak{it is not an existing API contract.}
+The sequence views cover appointment booking (UC-021), patient check-in (UC-027), signing and amending a clinical note (UC-037/UC-038), prescription issue (UC-048), service scheduling and execution (UC-039/UC-040), and payment/refund (UC-063/UC-065). Rejected operations leave no partial business effect; successful transitions record the relevant accountable event. The request key in the payment view is an implemented idempotency control: an identical retry returns the original result, while reuse with a different payload conflicts.
 
 \begin{figure}[p]
     \centering
@@ -1398,7 +1798,7 @@ Figure~\ref{fig:activity-service-order} shows the service lifecycle from clinici
 \subsubsection{State Machine Diagrams for Lifecycle-driven Entities}
 The state machines turn the lifecycle distinctions of Section 2 into explicit constraints for implementation and policy review. In particular, rescheduling preserves the prior appointment history, a clinical-note correction creates a linked version, and refunds remain separate financial transactions.
 
-WorkStation names a status field for the Appointment only, so we fixed the state sets below as design decisions. Table~\ref{tab:lifecycle-states} lists the values that the five figures use. A completed refund returns the invoice to Partially Paid or Issued according to the net paid amount; a refund still pending approval changes no invoice state.
+\weak{TEAMMATE REQUIRED: Table~\ref{tab:lifecycle-states} and Figures~\ref{fig:state-appointment}--\ref{fig:state-invoice} are legacy design material, not a source-of-truth state model. Replace them from code before relying on them. A completed refund may refresh an invoice to \texttt{PARTIALLY\_PAID} or \texttt{ISSUED} according to net paid; a pending/approved/rejected refund changes no invoice balance.}
 
 \begin{table}[H]
 \centering
@@ -1497,7 +1897,7 @@ Deployment & No container, server, environment, or deployment configuration is p
 \label{tab:implementation-evidence}
 \end{table}
 
-The layout maps the logical layers and functional groups to a buildable project structure. \weak{No listed directory, package or module exists in the repository yet.}
+\weak{TEAMMATE REQUIRED: replace this obsolete implementation plan, proposed source tree, and its ``no code'' evidence table with the actual \texttt{src/backend} and \texttt{src/frontend} module mapping. The implemented stack is Next.js/TypeScript, Spring Boot/Java~21, PostgreSQL/Flyway and Compose; it is not the NestJS/Prisma proposal shown above.}
 
 \subsection{Implementation of Core Functionalities}
 The slices below turn the requirements into an ordered build plan. The invariant column states the minimum behavior each slice must keep before it is accepted. \weak{All six slices are currently Not Implemented.}
@@ -1546,7 +1946,7 @@ Production target & Hosting provider and topology \weak{to be decided} after cap
 The matrix fixes the intended trust boundaries without choosing a vendor topology. The LaTeX, PlantUML and Kroki tools that produce this report are documentation tooling and are not part of the MEDORA runtime.
 
 \subsection{Proposed User Interfaces and API Evidence}
-Figures~\ref{fig:wireframe-front-desk}--\ref{fig:wireframe-cashier} sketch the three screens with the highest workflow and financial risk. They follow the screen inventory in WorkStation Section 7 and use the canonical states and role boundaries of Sections 2 and 3: the Cashier screen offers no refund control, and Record payment stays unavailable until the invoice is issued. \weak{No running application exists, so no screen or API capture is available;} Appendix C gives API and data examples that are \weak{not captured responses from an existing endpoint.} A later evidence package must pair each redacted screen or API capture with the build ID, actor role, workflow state and test-case ID.
+Figures~\ref{fig:wireframe-front-desk}--\ref{fig:wireframe-cashier} are legacy wireframes, not UAT evidence. \weak{TEAMMATE REQUIRED: Fig.~\ref{fig:wireframe-cashier} visibly contains ``Refund review'' and ``Request adjustment'', so remove the contradictory claim that the Cashier screen has no refund control, or redraw it to match the verified role matrix. Replace all wireframes/API prose with captured non-production evidence only after UAT; Appendix C currently has three JSON data shapes, not request/response captures.}
 
 \begin{figure}[H]
     \centering
@@ -1618,7 +2018,7 @@ TC-002 & Register a patient matching an existing identity; flag a possible dupli
 TC-003 & Submit concurrent bookings for the same constrained provider, room, or resource; accept no conflicting allocation and preserve rejected requests without a booking. & FR-005, FR-015, FR-017; NFR-15; UC-021--UC-026 & \weak{Not Run} \\
 TC-004 & Check in an accepted walk-in and attempt a second active encounter for the same patient; create one valid encounter/queue and reject the duplicate. & FR-006; BR-003; UC-027--UC-030 & \weak{Not Run} \\
 TC-005 & Sign a note with missing required content, then amend a signed note; block incomplete signing and retain the original signed version with a linked, reasoned amendment. & FR-009, FR-020, FR-032; NFR-07; UC-037--UC-042 & \weak{Not Run} \\
-TC-006 & Issue a prescription with a configured safety warning; require the permitted response/override evidence and verify issue alone creates no dispensing or administration event. & FR-011--FR-013; BR-006, BR-008; UC-043--UC-052 & \weak{Not Run} \\
+TC-006 & Issue a prescription with a configured safety warning; require the permitted response/override evidence and verify issue alone creates no dispensing or administration event. & FR-011--FR-013; BR-007, BR-008; UC-043--UC-052 & \weak{Not Run} \\
 TC-007 & Allocate a service order with unavailable or conflicting resources, then complete a valid execution; do not commit a conflict and do not mark complete without required results. & FR-014--FR-018; NFR-15; UC-039--UC-040 & \weak{Not Run} \\
 TC-008 & Record partial and repeated payment submissions; maintain the correct balance and prevent a duplicate request from applying a second financial effect. & FR-022--FR-023; NFR-15; UC-060--UC-069 & \weak{Not Run} \\
 TC-009 & Submit an invalid refund request (authority, original transaction, amount or reason) and verify rejection with no financial effect; submit a valid request requiring approval and verify a pending status with no completed refund/balance; then verify that only an authorized, permitted request creates one separate refund event. & FR-023, FR-030; BR-009; UC-065--UC-066 & \weak{Not Run} \\
@@ -1814,7 +2214,7 @@ The following specifications expand the highest-risk use cases from Section 3. T
 \item[Exception flows] Missing data, a blocking warning, unavailable required policy data, unauthorized override, or stale Encounter state prevents issue and creates no administration event.
 \item[Postconditions and data] Issued Prescription and PrescriptionItems are distinct from MedicationAdministration; issuing alone never asserts medicine was dispensed/administered.
 \item[Authorization] Assigned Doctor issues; medicine staff record only the separately authorized administration/dispensing event.
-\item[Trace] BR-006/BR-008; FR-011--FR-013; UC-043--UC-052; TC-006; Figure~\ref{fig:sequence-prescription}.
+\item[Trace] BR-007/BR-008; FR-011--FR-013; UC-043--UC-052; TC-006; Figure~\ref{fig:sequence-prescription}.
 \end{description}
 
 \subsection{UC-039/UC-040 Schedule and Execute Service Order}
@@ -1836,7 +2236,7 @@ The following specifications expand the highest-risk use cases from Section 3. T
 \item[Exception flows] Conflict, missing assignment, invalid state, or incomplete outcome rejects the transition and preserves the order's last valid state. Cancellation records a reason and releases resources according to policy.
 \item[Postconditions and data] ProcedureOrder, ResourceBooking, and execution outcome are linked but distinct records.
 \item[Authorization] Doctor creates order; assigned Service Staff updates execution; scheduling authority follows clinic policy.
-\item[Trace] BR-002/BR-007; FR-014--FR-018; UC-039/UC-040; TC-007; Figures~\ref{fig:sequence-service-order} and~\ref{fig:activity-service-order}.
+\item[Trace] BR-002/BR-008; FR-014--FR-018; UC-039/UC-040; TC-007; Figures~\ref{fig:sequence-service-order} and~\ref{fig:activity-service-order}.
 \end{description}
 
 \subsection{UC-063/UC-065 Record Payment and Refund}
@@ -1861,7 +2261,7 @@ The following specifications expand the highest-risk use cases from Section 3. T
 \end{description}
 
 \section{Supplementary UML Diagrams}
-Table~\ref{tab:uml-artifact-inventory} catalogs the editable sources, rendered figures and traceability inventory. \weak{The diagrams are models, not implementation evidence.} Section 4 is reserved for the architecture, component, class and ERD diagrams; workflow and lifecycle diagrams are in Section 5.
+Table~\ref{tab:uml-artifact-inventory} catalogs the editable sources, rendered figures and traceability inventory. \weak{The diagrams are models, not implementation evidence. Chapter 4 source artefacts need the red-team corrections identified in its handoff note.}
 
 \begin{longtable}{@{}p{0.26\textwidth}p{0.16\textwidth}p{0.42\textwidth}p{0.09\textwidth}@{}}
 \caption{UML source and rendered-figure inventory}\label{tab:uml-artifact-inventory}\\
@@ -1873,9 +2273,9 @@ Table~\ref{tab:uml-artifact-inventory} catalogs the editable sources, rendered f
 \endhead
 Section 2 business analysis & Activity 2; domain 1 & Outpatient journey, appointment/check-in exceptions, and clinical domain concepts. & Rendered \\
 Section 3 requirements & Functional 1; overall use case 1; focused use case 9 & Capability groups, system boundary, actors, and detailed actor goals. & Rendered \\
-Section 4 architecture & Reserved for Chapter 4 owner & This contribution restores the original Chapter 4 outline and claims no Chapter 4 UML. & \weak{Pending} \\
-Section 4 persistence & Reserved for Chapter 4 owner & ERD and schema artifacts remain with the Chapter 4 contributor. & \weak{Pending} \\
-Section 4 classes & Reserved for Chapter 4 owner & Structural class artifacts remain with the Chapter 4 contributor. & \weak{Pending} \\
+Section 4 architecture & Logical architecture, package/component and deployment figures & Existing proposed views; source-derived ADR, dependencies, security and deployment corrections remain required. & \weak{Revise against \texttt{src/}} \\
+Section 4 persistence & Patient/clinical/order/finance ERD figures & Existing logical ERDs; fields, constraints and facility scope must be reconciled with Flyway migrations. & \weak{Revise against \texttt{src/}} \\
+Section 4 classes & Registration/encounter, billing and focused class figures & Existing proposed classes; canonical names, repository roles and finance/refund/idempotency responsibilities need correction. & \weak{Revise against \texttt{src/}} \\
 Section 5 interaction & System sequence 6 & Actor-visible success, alternative, and rejection outcomes for high-risk use cases. & Rendered \\
 Section 5 process/lifecycle & Activity 2; state machine 5 & Service execution, closure/finance separation, and entity transitions. & Rendered \\
 Section 5 UI wireframes & Wireframe 3 & Front desk and queue, clinician encounter, and cashier invoice and payment screens. Captures of a running application come after implementation. & Rendered \\
@@ -1886,7 +2286,7 @@ The PlantUML source is stored in the matching \code{uml_code/} folder and the re
 
 \section{API Specifications and Data Schemas}
 \label{sec:api-data-schemas}
-This appendix and Chapter 5 propose API request and response examples and a common error schema. The examples below show representative persisted data shapes for implementation planning; all IDs and values are synthetic.
+This appendix currently shows three representative persisted-data shapes only; all IDs and values are synthetic. \weak{TEAMMATE REQUIRED: do not describe Appendix C as API request/response or error-schema evidence until those examples are actually added from the verified API contract.}
 
 \subsection{Representative Appointment Data}
 \begin{lstlisting}[language=json,caption={Proposed Appointment resource shape},label={lst:appointment-resource}]
