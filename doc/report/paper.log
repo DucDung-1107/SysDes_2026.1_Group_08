@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.25)  4 DEC 2026 21:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.25)  5 DEC 2026 02:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1348,7 +1348,7 @@ Package hyperref Info: Link coloring ON on input line 163.
 \openout4 = `paper.out'.
 
 Package hyperref Info: Option `pageanchor' set `false' on input line 175.
-<HUST.png, id=478, 533.995pt x 307.1475pt>
+<HUST.png, id=506, 533.995pt x 307.1475pt>
 File: HUST.png Graphic file (type png)
 <use HUST.png>
 Package pdftex.def Info: HUST.png  used on input line 273.
@@ -1370,7 +1370,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (C:\Users\Admin\AppData\Roaming\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<soict.png, id=480, 448.67625pt x 448.67625pt>
+<soict.png, id=508, 448.67625pt x 448.67625pt>
 File: soict.png Graphic file (type png)
 <use soict.png>
 Package pdftex.def Info: soict.png  used on input line 282.
@@ -1384,334 +1384,333 @@ Package hyperref Info: Option `pageanchor' set `true' on input line 350.
 
 ] (paper.toc [2
 
-] [3])
+] [3] [4])
 \tf@toc=\write5
 \openout5 = `paper.toc'.
 
- [4] (paper.lof [5
+ [5] (paper.lof [6
 
 ])
 \tf@lof=\write6
 \openout6 = `paper.lof'.
 
- [6] (paper.lot)
+ [7] (paper.lot
+[8
+
+])
 \tf@lot=\write7
 \openout7 = `paper.lot'.
 
- [7
+ [9] [10
 
-]
-[8] [9
+] [11
 
-] [10
-
-] [11] [12] [13] [14] [15] [16]
+] [12] [13] [14] [15] [16] [17]
 <../asset/02-business-analysis/business-processes/figure/outpatient-patient-jou
-rney.png, id=884, 2600.71625pt x 3873.47125pt>
+rney.png, id=937, 2600.71625pt x 3873.47125pt>
 File: ../asset/02-business-analysis/business-processes/figure/outpatient-patien
 t-journey.png Graphic file (type png)
 <use ../asset/02-business-analysis/business-processes/figure/outpatient-patient
 -journey.png>
 Package pdftex.def Info: ../asset/02-business-analysis/business-processes/figur
-e/outpatient-patient-journey.png  used on input line 608.
+e/outpatient-patient-journey.png  used on input line 612.
 (pdftex.def)             Requested size: 467.23569pt x 695.92065pt.
 <../asset/02-business-analysis/business-processes/figure/appointment-and-check-
-in-exceptions.png, id=885, 1982.40625pt x 2824.5525pt>
+in-exceptions.png, id=938, 1982.40625pt x 2824.5525pt>
 File: ../asset/02-business-analysis/business-processes/figure/appointment-and-c
 heck-in-exceptions.png Graphic file (type png)
 <use ../asset/02-business-analysis/business-processes/figure/appointment-and-ch
 eck-in-exceptions.png>
 Package pdftex.def Info: ../asset/02-business-analysis/business-processes/figur
-e/appointment-and-check-in-exceptions.png  used on input line 615.
+e/appointment-and-check-in-exceptions.png  used on input line 619.
 (pdftex.def)             Requested size: 467.40823pt x 665.968pt.
- [17] [18 <../asset/02-business-analysis/business-processes/figure/outpatient-p
-atient-journey.png (PNG copy)>]
-[19 <../asset/02-business-analysis/business-processes/figure/appointment-and-ch
-eck-in-exceptions.png (PNG copy)>] [20]
+ [18] [19 <../asset/02-business-analysis/business-processes/figure/outpatient-p
+atient-journey.png (PNG copy)>] [20 <../asset/02-business-analysis/business-pro
+cesses/figure/appointment-and-check-in-exceptions.png (PNG copy)>] [21]
 <../asset/02-business-analysis/domain-model/figure/conceptual-domain-model.png,
- id=912, 1535.7375pt x 2606.73875pt>
+ id=965, 1535.7375pt x 2606.73875pt>
 File: ../asset/02-business-analysis/domain-model/figure/conceptual-domain-model
 .png Graphic file (type png)
 <use ../asset/02-business-analysis/domain-model/figure/conceptual-domain-model.
 png>
 Package pdftex.def Info: ../asset/02-business-analysis/domain-model/figure/conc
-eptual-domain-model.png  used on input line 682.
+eptual-domain-model.png  used on input line 686.
 (pdftex.def)             Requested size: 326.24031pt x 553.75562pt.
- [21] [22 <../asset/02-business-analysis/domain-model/figure/conceptual-domain-
+ [22] [23 <../asset/02-business-analysis/domain-model/figure/conceptual-domain-
 model.png>]
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 7
+47.
+
+(C:\Program Files\MiKTeX\tex/latex/vntex\t5cmtt.fd
+File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+) [24]
 <../asset/03-system-requirements/functional-decomposition/figure/functional-dec
-omposition.png, id=925, 455.301pt x 332.26132pt>
+omposition.png, id=984, 455.301pt x 332.26132pt>
 File: ../asset/03-system-requirements/functional-decomposition/figure/functiona
 l-decomposition.png Graphic file (type png)
 <use ../asset/03-system-requirements/functional-decomposition/figure/functional
 -decomposition.png>
 Package pdftex.def Info: ../asset/03-system-requirements/functional-decompositi
-on/figure/functional-decomposition.png  used on input line 752.
+on/figure/functional-decomposition.png  used on input line 786.
 (pdftex.def)             Requested size: 483.71443pt x 352.99635pt.
- [23]
+ [25]
 <../asset/03-system-requirements/use-case-model/figure/overall-use-case-model.p
-ng, id=931, 2236.355pt x 2375.87625pt>
+ng, id=991, 2236.355pt x 2375.87625pt>
 File: ../asset/03-system-requirements/use-case-model/figure/overall-use-case-mo
 del.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-model/figure/overall-use-case-mod
 el.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-model/figure/
-overall-use-case-model.png  used on input line 767.
+overall-use-case-model.png  used on input line 801.
 (pdftex.def)             Requested size: 483.67337pt x 513.8487pt.
-LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 7
-72.
-
-(C:\Program Files\MiKTeX\tex/latex/vntex\t5cmtt.fd
-File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
-)
 <../asset/03-system-requirements/use-case-by-function/patient-management/figure
-/patient-management.png, id=932, 1368.11125pt x 2540.49126pt>
+/patient-management.png, id=992, 1368.11125pt x 2540.49126pt>
 File: ../asset/03-system-requirements/use-case-by-function/patient-management/f
 igure/patient-management.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/patient-management/fi
 gure/patient-management.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/p
-atient-management/figure/patient-management.png  used on input line 777.
+atient-management/figure/patient-management.png  used on input line 811.
 (pdftex.def)             Requested size: 314.32497pt x 583.67906pt.
- [24] [25 <../asset/03-system-requirements/functional-decomposition/figure/func
-tional-decomposition.png>]
-[26 <../asset/03-system-requirements/use-case-model/figure/overall-use-case-mod
-el.png>]
+ [26] [27 <../asset/03-system-requirements/functional-decomposition/figure/func
+tional-decomposition.png>] [28 <../asset/03-system-requirements/use-case-model/
+figure/overall-use-case-model.png>]
 <../asset/03-system-requirements/use-case-by-function/appointment/figure/appoin
-tment-and-queue.png, id=949, 896.34875pt x 1708.3825pt>
+tment-and-queue.png, id=1008, 896.34875pt x 1708.3825pt>
 File: ../asset/03-system-requirements/use-case-by-function/appointment/figure/a
 ppointment-and-queue.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/appointment/figure/ap
 pointment-and-queue.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/a
-ppointment/figure/appointment-and-queue.png  used on input line 785.
+ppointment/figure/appointment-and-queue.png  used on input line 819.
 (pdftex.def)             Requested size: 282.6796pt x 538.78244pt.
- [27 <../asset/03-system-requirements/use-case-by-function/patient-management/f
+ [29 <../asset/03-system-requirements/use-case-by-function/patient-management/f
 igure/patient-management.png>]
 <../asset/03-system-requirements/use-case-by-function/appointment/figure/check-
-in-and-queue.png, id=955, 881.2925pt x 957.5775pt>
+in-and-queue.png, id=1014, 881.2925pt x 957.5775pt>
 File: ../asset/03-system-requirements/use-case-by-function/appointment/figure/c
 heck-in-and-queue.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/appointment/figure/ch
 eck-in-and-queue.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/a
-ppointment/figure/check-in-and-queue.png  used on input line 792.
+ppointment/figure/check-in-and-queue.png  used on input line 826.
 (pdftex.def)             Requested size: 426.98259pt x 463.9471pt.
- [28 <../asset/03-system-requirements/use-case-by-function/appointment/figure/a
+ [30 <../asset/03-system-requirements/use-case-by-function/appointment/figure/a
 ppointment-and-queue.png>]
 <../asset/03-system-requirements/use-case-by-function/medical-examination/figur
-e/medical-examination.png, id=961, 792.9625pt x 1176.395pt>
+e/medical-examination.png, id=1021, 792.9625pt x 1176.395pt>
 File: ../asset/03-system-requirements/use-case-by-function/medical-examination/
 figure/medical-examination.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/medical-examination/f
 igure/medical-examination.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/m
-edical-examination/figure/medical-examination.png  used on input line 800.
+edical-examination/figure/medical-examination.png  used on input line 834.
 (pdftex.def)             Requested size: 363.17003pt x 538.78244pt.
- [29 <../asset/03-system-requirements/use-case-by-function/appointment/figure/c
-heck-in-and-queue.png>]
+
+[31 <../asset/03-system-requirements/use-case-by-function/appointment/figure/ch
+eck-in-and-queue.png>]
 <../asset/03-system-requirements/use-case-by-function/medical-examination/figur
-e/clinical-note-lifecycle.png, id=967, 973.6375pt x 1184.425pt>
+e/clinical-note-lifecycle.png, id=1027, 973.6375pt x 1184.425pt>
 File: ../asset/03-system-requirements/use-case-by-function/medical-examination/
 figure/clinical-note-lifecycle.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/medical-examination/f
 igure/clinical-note-lifecycle.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/m
-edical-examination/figure/clinical-note-lifecycle.png  used on input line 807.
+edical-examination/figure/clinical-note-lifecycle.png  used on input line 841.
 (pdftex.def)             Requested size: 381.38103pt x 463.9471pt.
- [30 <../asset/03-system-requirements/use-case-by-function/medical-examination/
+ [32 <../asset/03-system-requirements/use-case-by-function/medical-examination/
 figure/medical-examination.png>]
 <../asset/03-system-requirements/use-case-by-function/medical-examination/figur
-e/service-order-execution.png, id=974, 997.7275pt x 1022.82124pt>
+e/service-order-execution.png, id=1033, 997.7275pt x 1022.82124pt>
 File: ../asset/03-system-requirements/use-case-by-function/medical-examination/
 figure/service-order-execution.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/medical-examination/f
 igure/service-order-execution.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/m
-edical-examination/figure/service-order-execution.png  used on input line 814.
+edical-examination/figure/service-order-execution.png  used on input line 848.
 (pdftex.def)             Requested size: 364.96677pt x 374.15384pt.
- [31 <../asset/03-system-requirements/use-case-by-function/medical-examination/
+ [33 <../asset/03-system-requirements/use-case-by-function/medical-examination/
 figure/clinical-note-lifecycle.png>]
 <../asset/03-system-requirements/use-case-by-function/prescription/figure/presc
-ription-and-medication-safety.png, id=980, 1108.14pt x 2240.37pt>
+ription-and-medication-safety.png, id=1039, 1108.14pt x 2240.37pt>
 File: ../asset/03-system-requirements/use-case-by-function/prescription/figure/
 prescription-and-medication-safety.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/prescription/figure/p
 rescription-and-medication-safety.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/p
 rescription/figure/prescription-and-medication-safety.png  used on input line 8
-22.
+56.
 (pdftex.def)             Requested size: 266.5001pt x 538.78244pt.
-
-[32 <../asset/03-system-requirements/use-case-by-function/medical-examination/f
-igure/service-order-execution.png>]
+ [34 <../asset/03-system-requirements/use-case-by-function/medical-examination/
+figure/service-order-execution.png>]
 <../asset/03-system-requirements/use-case-by-function/billing/figure/billing-an
-d-payment.png, id=986, 1210.5225pt x 2144.01pt>
+d-payment.png, id=1045, 1210.5225pt x 2144.01pt>
 File: ../asset/03-system-requirements/use-case-by-function/billing/figure/billi
 ng-and-payment.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/billing/figure/billin
 g-and-payment.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/b
-illing/figure/billing-and-payment.png  used on input line 829.
+illing/figure/billing-and-payment.png  used on input line 863.
 (pdftex.def)             Requested size: 304.19992pt x 538.78244pt.
- [33 <../asset/03-system-requirements/use-case-by-function/prescription/figure/
+ [35 <../asset/03-system-requirements/use-case-by-function/prescription/figure/
 prescription-and-medication-safety.png>]
 <../asset/03-system-requirements/use-case-by-function/administration/figure/adm
-inistration-and-governance.png, id=992, 1260.71pt x 2097.8375pt>
+inistration-and-governance.png, id=1051, 1260.71pt x 2097.8375pt>
 File: ../asset/03-system-requirements/use-case-by-function/administration/figur
 e/administration-and-governance.png Graphic file (type png)
 <use ../asset/03-system-requirements/use-case-by-function/administration/figure
 /administration-and-governance.png>
 Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/a
-dministration/figure/administration-and-governance.png  used on input line 836.
+dministration/figure/administration-and-governance.png  used on input line 870.
 
 (pdftex.def)             Requested size: 323.7756pt x 538.78244pt.
-
-[34 <../asset/03-system-requirements/use-case-by-function/billing/figure/billin
-g-and-payment.png>] [35 <../asset/03-system-requirements/use-case-by-function/a
-dministration/figure/administration-and-governance.png>] [36] [37] [38]
-[39] [40] [41] [42] [43] [44] [45] [46] [47] [48]
+ [36 <../asset/03-system-requirements/use-case-by-function/billing/figure/billi
+ng-and-payment.png>] [37 <../asset/03-system-requirements/use-case-by-function/
+administration/figure/administration-and-governance.png>] [38] [39]
+[40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54]
+[55] [56] [57] [58] [59]
 LaTeX Font Info:    Font shape `T5/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 1135.
- [49] [50] [51] [52] [53]
-[54]
+(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 1368.
+ [60] [61] [62] [63] [64] [65]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 1264.
- [55] [56] [57] [58] [59] [60]
+nput line 1497.
+ [66] [67] [68] [69]
+[70] [71]
 <../asset/04-system-design/system-architecture/logical-architecture/figure/bce_
-layered_model.png, id=1165, 1341.01pt x 844.15375pt>
+layered_model.png, id=1274, 1341.01pt x 844.15375pt>
 File: ../asset/04-system-design/system-architecture/logical-architecture/figure
 /bce_layered_model.png Graphic file (type png)
 <use ../asset/04-system-design/system-architecture/logical-architecture/figure/
 bce_layered_model.png>
 Package pdftex.def Info: ../asset/04-system-design/system-architecture/logical-
-architecture/figure/bce_layered_model.png  used on input line 1360.
+architecture/figure/bce_layered_model.png  used on input line 1593.
 (pdftex.def)             Requested size: 444.99013pt x 280.11728pt.
 <../asset/04-system-design/system-architecture/deployment-architecture/figure/m
-edora-deployment-view.png, id=1167, 737.75626pt x 1039.885pt>
+edora-deployment-view.png, id=1276, 737.75626pt x 1039.885pt>
 File: ../asset/04-system-design/system-architecture/deployment-architecture/fig
 ure/medora-deployment-view.png Graphic file (type png)
 <use ../asset/04-system-design/system-architecture/deployment-architecture/figu
 re/medora-deployment-view.png>
 Package pdftex.def Info: ../asset/04-system-design/system-architecture/deployme
-nt-architecture/figure/medora-deployment-view.png  used on input line 1371.
+nt-architecture/figure/medora-deployment-view.png  used on input line 1604.
 (pdftex.def)             Requested size: 286.67685pt x 404.07785pt.
- [61] [62 <../asset/04-system-design/system-architecture/logical-architecture/f
+ [72] [73 <../asset/04-system-design/system-architecture/logical-architecture/f
 igure/bce_layered_model.png> <../asset/04-system-design/system-architecture/dep
-loyment-architecture/figure/medora-deployment-view.png>] [63]
+loyment-architecture/figure/medora-deployment-view.png>] [74]
 <../asset/04-system-design/database-design/entity-relationship/figure/patient-v
-isit-erd.png, id=1188, 1120.185pt x 682.55pt>
+isit-erd.png, id=1298, 1120.185pt x 682.55pt>
 File: ../asset/04-system-design/database-design/entity-relationship/figure/pati
 ent-visit-erd.png Graphic file (type png)
 <use ../asset/04-system-design/database-design/entity-relationship/figure/patie
 nt-visit-erd.png>
 Package pdftex.def Info: ../asset/04-system-design/database-design/entity-relat
-ionship/figure/patient-visit-erd.png  used on input line 1441.
+ionship/figure/patient-visit-erd.png  used on input line 1674.
 (pdftex.def)             Requested size: 425.65762pt x 259.36128pt.
 <../asset/04-system-design/database-design/entity-relationship/figure/clinical-
-records-erd.png, id=1189, 922.44624pt x 630.355pt>
+records-erd.png, id=1299, 922.44624pt x 630.355pt>
 File: ../asset/04-system-design/database-design/entity-relationship/figure/clin
 ical-records-erd.png Graphic file (type png)
 <use ../asset/04-system-design/database-design/entity-relationship/figure/clini
 cal-records-erd.png>
 Package pdftex.def Info: ../asset/04-system-design/database-design/entity-relat
-ionship/figure/clinical-records-erd.png  used on input line 1450.
+ionship/figure/clinical-records-erd.png  used on input line 1683.
 (pdftex.def)             Requested size: 425.6535pt x 290.87094pt.
 <../asset/04-system-design/database-design/entity-relationship/figure/clinical-
-orders-erd.png, id=1190, 1446.40375pt x 921.4425pt>
+orders-erd.png, id=1300, 1446.40375pt x 921.4425pt>
 File: ../asset/04-system-design/database-design/entity-relationship/figure/clin
 ical-orders-erd.png Graphic file (type png)
 <use ../asset/04-system-design/database-design/entity-relationship/figure/clini
 cal-orders-erd.png>
 Package pdftex.def Info: ../asset/04-system-design/database-design/entity-relat
-ionship/figure/clinical-orders-erd.png  used on input line 1457.
+ionship/figure/clinical-orders-erd.png  used on input line 1690.
 (pdftex.def)             Requested size: 454.67058pt x 289.65134pt.
 <../asset/04-system-design/database-design/entity-relationship/figure/financial
--transactions-erd.png, id=1191, 1016.79875pt x 1159.33125pt>
+-transactions-erd.png, id=1301, 1016.79875pt x 1159.33125pt>
 File: ../asset/04-system-design/database-design/entity-relationship/figure/fina
 ncial-transactions-erd.png Graphic file (type png)
 <use ../asset/04-system-design/database-design/entity-relationship/figure/finan
 cial-transactions-erd.png>
 Package pdftex.def Info: ../asset/04-system-design/database-design/entity-relat
-ionship/figure/financial-transactions-erd.png  used on input line 1466.
+ionship/figure/financial-transactions-erd.png  used on input line 1699.
 (pdftex.def)             Requested size: 406.89848pt x 463.93657pt.
- [64] [65 <../asset/04-system-design/database-design/entity-relationship/figure
-/patient-visit-erd.png> <../asset/04-system-design/database-design/entity-relat
-ionship/figure/clinical-records-erd.png>] [66]
+ [75]
+[76 <../asset/04-system-design/database-design/entity-relationship/figure/patie
+nt-visit-erd.png> <../asset/04-system-design/database-design/entity-relationshi
+p/figure/clinical-records-erd.png>] [77]
 <../asset/04-system-design/structural-uml/class-diagram/by-function/figure/medo
-ra-registration-encounter-design.png, id=1214, 1312.905pt x 1263.72125pt>
+ra-registration-encounter-design.png, id=1323, 1312.905pt x 1263.72125pt>
 File: ../asset/04-system-design/structural-uml/class-diagram/by-function/figure
 /medora-registration-encounter-design.png Graphic file (type png)
 <use ../asset/04-system-design/structural-uml/class-diagram/by-function/figure/
 medora-registration-encounter-design.png>
 Package pdftex.def Info: ../asset/04-system-design/structural-uml/class-diagram
 /by-function/figure/medora-registration-encounter-design.png  used on input lin
-e 1539.
+e 1772.
 (pdftex.def)             Requested size: 444.9995pt x 428.32904pt.
 <../asset/04-system-design/structural-uml/class-diagram/by-function/figure/medo
-ra-billing-design.png, id=1215, 883.3pt x 1293.83376pt>
+ra-billing-design.png, id=1324, 883.3pt x 1293.83376pt>
 File: ../asset/04-system-design/structural-uml/class-diagram/by-function/figure
 /medora-billing-design.png Graphic file (type png)
 <use ../asset/04-system-design/structural-uml/class-diagram/by-function/figure/
 medora-billing-design.png>
 Package pdftex.def Info: ../asset/04-system-design/structural-uml/class-diagram
-/by-function/figure/medora-billing-design.png  used on input line 1546.
+/by-function/figure/medora-billing-design.png  used on input line 1779.
 (pdftex.def)             Requested size: 316.7343pt x 463.94377pt.
 <../asset/04-system-design/structural-uml/class-diagram/by-function/figure/appo
-intment-encounter-classes.png, id=1217, 941.5175pt x 682.55pt>
+intment-encounter-classes.png, id=1326, 941.5175pt x 682.55pt>
 File: ../asset/04-system-design/structural-uml/class-diagram/by-function/figure
 /appointment-encounter-classes.png Graphic file (type png)
 <use ../asset/04-system-design/structural-uml/class-diagram/by-function/figure/
 appointment-encounter-classes.png>
 Package pdftex.def Info: ../asset/04-system-design/structural-uml/class-diagram
-/by-function/figure/appointment-encounter-classes.png  used on input line 1557.
+/by-function/figure/appointment-encounter-classes.png  used on input line 1790.
 
 (pdftex.def)             Requested size: 415.97858pt x 301.5623pt.
- [67]
+ [78]
 <../asset/04-system-design/structural-uml/class-diagram/by-function/figure/invo
-ice-payment-classes.png, id=1223, 1188.44pt x 712.6625pt>
+ice-payment-classes.png, id=1333, 1188.44pt x 712.6625pt>
 File: ../asset/04-system-design/structural-uml/class-diagram/by-function/figure
 /invoice-payment-classes.png Graphic file (type png)
 <use ../asset/04-system-design/structural-uml/class-diagram/by-function/figure/
 invoice-payment-classes.png>
 Package pdftex.def Info: ../asset/04-system-design/structural-uml/class-diagram
-/by-function/figure/invoice-payment-classes.png  used on input line 1566.
+/by-function/figure/invoice-payment-classes.png  used on input line 1799.
 (pdftex.def)             Requested size: 445.01108pt x 266.85631pt.
 <../asset/04-system-design/structural-uml/package-component/figure/medora-logic
-al-packages.png, id=1226, 2027.575pt x 1075.01625pt>
+al-packages.png, id=1336, 2027.575pt x 1075.01625pt>
 File: ../asset/04-system-design/structural-uml/package-component/figure/medora-
 logical-packages.png Graphic file (type png)
 <use ../asset/04-system-design/structural-uml/package-component/figure/medora-l
 ogical-packages.png>
 Package pdftex.def Info: ../asset/04-system-design/structural-uml/package-compo
-nent/figure/medora-logical-packages.png  used on input line 1577.
+nent/figure/medora-logical-packages.png  used on input line 1810.
 (pdftex.def)             Requested size: 474.00514pt x 251.31657pt.
 <../asset/04-system-design/structural-uml/package-component/figure/medora-appli
-cation-components.png, id=1228, 860.21375pt x 1209.51875pt>
+cation-components.png, id=1338, 860.21375pt x 1209.51875pt>
 File: ../asset/04-system-design/structural-uml/package-component/figure/medora-
 application-components.png Graphic file (type png)
 <use ../asset/04-system-design/structural-uml/package-component/figure/medora-a
 pplication-components.png>
 Package pdftex.def Info: ../asset/04-system-design/structural-uml/package-compo
-nent/figure/medora-application-components.png  used on input line 1588.
+nent/figure/medora-application-components.png  used on input line 1821.
 (pdftex.def)             Requested size: 298.02101pt x 419.03772pt.
- [68]
-[69] [70 <../asset/04-system-design/database-design/entity-relationship/figure/
-clinical-orders-erd.png>] [71 <../asset/04-system-design/database-design/entity
--relationship/figure/financial-transactions-erd.png>] [72 <../asset/04-system-d
-esign/structural-uml/class-diagram/by-function/figure/medora-registration-encou
-nter-design.png>] [73 <../asset/04-system-design/structural-uml/class-diagram/b
-y-function/figure/medora-billing-design.png>] [74 <../asset/04-system-design/st
-ructural-uml/class-diagram/by-function/figure/appointment-encounter-classes.png
-> <../asset/04-system-design/structural-uml/class-diagram/by-function/figure/in
-voice-payment-classes.png>] [75 <../asset/04-system-design/structural-uml/packa
-ge-component/figure/medora-logical-packages.png> <../asset/04-system-design/str
-uctural-uml/package-component/figure/medora-application-components.png>]
-[76
+ [79] [80] [81 <../asset/04-system-design/database-design/entity-relationship/f
+igure/clinical-orders-erd.png>]
+[82 <../asset/04-system-design/database-design/entity-relationship/figure/finan
+cial-transactions-erd.png>] [83 <../asset/04-system-design/structural-uml/class
+-diagram/by-function/figure/medora-registration-encounter-design.png>] [84 <../
+asset/04-system-design/structural-uml/class-diagram/by-function/figure/medora-b
+illing-design.png>] [85 <../asset/04-system-design/structural-uml/class-diagram
+/by-function/figure/appointment-encounter-classes.png> <../asset/04-system-desi
+gn/structural-uml/class-diagram/by-function/figure/invoice-payment-classes.png>
+] [86 <../asset/04-system-design/structural-uml/package-component/figure/medora
+-logical-packages.png> <../asset/04-system-design/structural-uml/package-compon
+ent/figure/medora-application-components.png>] [87
 
-] [77] [78] [79] [80] [81] [82] [83]
+] [88] [89] [90] [91]
+[92] [93] [94]
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by-func
-tion/appointment/figure/appointment-booking.png, id=1311, 1050.92625pt x 1159.3
+tion/appointment/figure/appointment-booking.png, id=1421, 1050.92625pt x 1159.3
 3125pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 -function/appointment/figure/appointment-booking.png Graphic file (type png)
@@ -1719,10 +1718,10 @@ File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 function/appointment/figure/appointment-booking.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/sequence-by-function/appointment/figure/appointment-booking.png  used o
-n input line 1741.
+n input line 1974.
 (pdftex.def)             Requested size: 464.34932pt x 512.24782pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by-func
-tion/appointment/figure/patient-check-in.png, id=1312, 1031.855pt x 1159.33125p
+tion/appointment/figure/patient-check-in.png, id=1422, 1031.855pt x 1159.33125p
 t>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 -function/appointment/figure/patient-check-in.png Graphic file (type png)
@@ -1730,10 +1729,10 @@ File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 function/appointment/figure/patient-check-in.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/sequence-by-function/appointment/figure/patient-check-in.png  used on i
-nput line 1748.
+nput line 1981.
 (pdftex.def)             Requested size: 464.3462pt x 521.71194pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by-func
-tion/medical-examination/figure/sign-and-amend-clinical-note.png, id=1313, 1210
+tion/medical-examination/figure/sign-and-amend-clinical-note.png, id=1423, 1210
 .5225pt x 1538.74875pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 -function/medical-examination/figure/sign-and-amend-clinical-note.png Graphic f
@@ -1742,10 +1741,10 @@ ile (type png)
 function/medical-examination/figure/sign-and-amend-clinical-note.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/sequence-by-function/medical-examination/figure/sign-and-amend-clinical
--note.png  used on input line 1755.
+-note.png  used on input line 1988.
 (pdftex.def)             Requested size: 423.85547pt x 538.78145pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by-func
-tion/prescription/figure/issue-prescription-safely.png, id=1314, 1266.7325pt x 
+tion/prescription/figure/issue-prescription-safely.png, id=1424, 1266.7325pt x 
 1468.48625pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 -function/prescription/figure/issue-prescription-safely.png Graphic file (type 
@@ -1754,10 +1753,10 @@ png)
 function/prescription/figure/issue-prescription-safely.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/sequence-by-function/prescription/figure/issue-prescription-safely.png 
- used on input line 1762.
+ used on input line 1995.
 (pdftex.def)             Requested size: 464.35405pt x 538.31218pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by-func
-tion/medical-examination/figure/schedule-and-execute-service-order.png, id=1315
+tion/medical-examination/figure/schedule-and-execute-service-order.png, id=1425
 , 1371.1225pt x 1435.3625pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 -function/medical-examination/figure/schedule-and-execute-service-order.png Gra
@@ -1766,10 +1765,10 @@ phic file (type png)
 function/medical-examination/figure/schedule-and-execute-service-order.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/sequence-by-function/medical-examination/figure/schedule-and-execute-se
-rvice-order.png  used on input line 1769.
+rvice-order.png  used on input line 2002.
 (pdftex.def)             Requested size: 464.3553pt x 486.11134pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by-func
-tion/billing/figure/record-payment-and-refund.png, id=1316, 1316.92pt x 1288.81
+tion/billing/figure/record-payment-and-refund.png, id=1426, 1316.92pt x 1288.81
 5pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 -function/billing/figure/record-payment-and-refund.png Graphic file (type png)
@@ -1777,20 +1776,20 @@ File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by
 function/billing/figure/record-payment-and-refund.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/sequence-by-function/billing/figure/record-payment-and-refund.png  used
- on input line 1776.
+ on input line 2009.
 (pdftex.def)             Requested size: 464.34499pt x 454.43518pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/activity-by-work
-flow/figure/service-order-execution.png, id=1321, 1815.78375pt x 2909.87125pt>
+flow/figure/service-order-execution.png, id=1431, 1815.78375pt x 2909.87125pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/activity-by
 -workflow/figure/service-order-execution.png Graphic file (type png)
 <use ../asset/05-behavioral-modeling-implementation/behavioral-uml/activity-by-
 workflow/figure/service-order-execution.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/activity-by-workflow/figure/service-order-execution.png  used on input 
-line 1786.
+line 2019.
 (pdftex.def)             Requested size: 354.86604pt x 568.68805pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/activity-by-work
-flow/figure/encounter-closure-and-finance.png, id=1322, 2052.66875pt x 1944.263
+flow/figure/encounter-closure-and-finance.png, id=1432, 2052.66875pt x 1944.263
 75pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/activity-by
 -workflow/figure/encounter-closure-and-finance.png Graphic file (type png)
@@ -1798,45 +1797,45 @@ File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/activity-by
 workflow/figure/encounter-closure-and-finance.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/activity-by-workflow/figure/encounter-closure-and-finance.png  used on 
-input line 1793.
+input line 2026.
 (pdftex.def)             Requested size: 464.33624pt x 439.81383pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machine-by
--entity/figure/appointment-lifecycle.png, id=1326, 2502.34875pt x 1985.4175pt>
+-entity/figure/appointment-lifecycle.png, id=1436, 2502.34875pt x 1985.4175pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machi
 ne-by-entity/figure/appointment-lifecycle.png Graphic file (type png)
 <use ../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machin
 e-by-entity/figure/appointment-lifecycle.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/state-machine-by-entity/figure/appointment-lifecycle.png  used on input
- line 1824.
+ line 2057.
 (pdftex.def)             Requested size: 464.34004pt x 368.4174pt.
- [84] [85 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequen
-ce-by-function/appointment/figure/appointment-booking.png>] [86 <../asset/05-be
-havioral-modeling-implementation/behavioral-uml/sequence-by-function/appointmen
-t/figure/patient-check-in.png>] [87 <../asset/05-behavioral-modeling-implementa
-tion/behavioral-uml/sequence-by-function/medical-examination/figure/sign-and-am
-end-clinical-note.png>] [88 <../asset/05-behavioral-modeling-implementation/beh
-avioral-uml/sequence-by-function/prescription/figure/issue-prescription-safely.
-png>] [89 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequen
-ce-by-function/medical-examination/figure/schedule-and-execute-service-order.pn
-g>] [90 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence
--by-function/billing/figure/record-payment-and-refund.png>] [91 <../asset/05-be
-havioral-modeling-implementation/behavioral-uml/activity-by-workflow/figure/ser
-vice-order-execution.png (PNG copy)>]
-[92 <../asset/05-behavioral-modeling-implementation/behavioral-uml/activity-by-
-workflow/figure/encounter-closure-and-finance.png>]
+ [95] [96 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequen
+ce-by-function/appointment/figure/appointment-booking.png>]
+[97 <../asset/05-behavioral-modeling-implementation/behavioral-uml/sequence-by-
+function/appointment/figure/patient-check-in.png>] [98 <../asset/05-behavioral-
+modeling-implementation/behavioral-uml/sequence-by-function/medical-examination
+/figure/sign-and-amend-clinical-note.png>] [99 <../asset/05-behavioral-modeling
+-implementation/behavioral-uml/sequence-by-function/prescription/figure/issue-p
+rescription-safely.png>] [100 <../asset/05-behavioral-modeling-implementation/b
+ehavioral-uml/sequence-by-function/medical-examination/figure/schedule-and-exec
+ute-service-order.png>] [101 <../asset/05-behavioral-modeling-implementation/be
+havioral-uml/sequence-by-function/billing/figure/record-payment-and-refund.png>
+] [102 <../asset/05-behavioral-modeling-implementation/behavioral-uml/activity-
+by-workflow/figure/service-order-execution.png (PNG copy)>] [103 <../asset/05-b
+ehavioral-modeling-implementation/behavioral-uml/activity-by-workflow/figure/en
+counter-closure-and-finance.png>]
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machine-by
--entity/figure/encounter-lifecycle.png, id=1372, 2566.58875pt x 1232.605pt>
+-entity/figure/encounter-lifecycle.png, id=1482, 2566.58875pt x 1232.605pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machi
 ne-by-entity/figure/encounter-lifecycle.png Graphic file (type png)
 <use ../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machin
 e-by-entity/figure/encounter-lifecycle.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/state-machine-by-entity/figure/encounter-lifecycle.png  used on input l
-ine 1831.
+ine 2064.
 (pdftex.def)             Requested size: 464.35498pt x 223.0066pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machine-by
--entity/figure/clinical-note-version-lifecycle.png, id=1373, 2261.44875pt x 123
+-entity/figure/clinical-note-version-lifecycle.png, id=1483, 2261.44875pt x 123
 2.605pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machi
 ne-by-entity/figure/clinical-note-version-lifecycle.png Graphic file (type png)
@@ -1845,14 +1844,14 @@ ne-by-entity/figure/clinical-note-version-lifecycle.png Graphic file (type png)
 e-by-entity/figure/clinical-note-version-lifecycle.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/state-machine-by-entity/figure/clinical-note-version-lifecycle.png  use
-d on input line 1838.
+d on input line 2071.
 (pdftex.def)             Requested size: 464.32465pt x 253.08063pt.
- [93 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machi
-ne-by-entity/figure/appointment-lifecycle.png> <../asset/05-behavioral-modeling
--implementation/behavioral-uml/state-machine-by-entity/figure/encounter-lifecyc
-le.png>]
+ [104 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-mach
+ine-by-entity/figure/appointment-lifecycle.png> <../asset/05-behavioral-modelin
+g-implementation/behavioral-uml/state-machine-by-entity/figure/encounter-lifecy
+cle.png>]
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machine-by
--entity/figure/procedure-order-lifecycle.png, id=1380, 2687.03876pt x 1662.21pt
+-entity/figure/procedure-order-lifecycle.png, id=1490, 2687.03876pt x 1662.21pt
 >
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machi
 ne-by-entity/figure/procedure-order-lifecycle.png Graphic file (type png)
@@ -1860,57 +1859,59 @@ ne-by-entity/figure/procedure-order-lifecycle.png Graphic file (type png)
 e-by-entity/figure/procedure-order-lifecycle.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/state-machine-by-entity/figure/procedure-order-lifecycle.png  used on i
-nput line 1845.
+nput line 2078.
 (pdftex.def)             Requested size: 464.3347pt x 287.2388pt.
 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machine-by
--entity/figure/invoice-lifecycle.png, id=1381, 2186.1675pt x 1664.2175pt>
+-entity/figure/invoice-lifecycle.png, id=1491, 2186.1675pt x 1664.2175pt>
 File: ../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machi
 ne-by-entity/figure/invoice-lifecycle.png Graphic file (type png)
 <use ../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machin
 e-by-entity/figure/invoice-lifecycle.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/behavio
 ral-uml/state-machine-by-entity/figure/invoice-lifecycle.png  used on input lin
-e 1852.
+e 2085.
 (pdftex.def)             Requested size: 464.34596pt x 353.48283pt.
- [94 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-machi
-ne-by-entity/figure/clinical-note-version-lifecycle.png> <../asset/05-behaviora
-l-modeling-implementation/behavioral-uml/state-machine-by-entity/figure/procedu
-re-order-lifecycle.png>] [95 <../asset/05-behavioral-modeling-implementation/be
-havioral-uml/state-machine-by-entity/figure/invoice-lifecycle.png>] [96] [97]
+ [105 <../asset/05-behavioral-modeling-implementation/behavioral-uml/state-mach
+ine-by-entity/figure/clinical-note-version-lifecycle.png> <../asset/05-behavior
+al-modeling-implementation/behavioral-uml/state-machine-by-entity/figure/proced
+ure-order-lifecycle.png>] [106 <../asset/05-behavioral-modeling-implementation/
+behavioral-uml/state-machine-by-entity/figure/invoice-lifecycle.png>] [107] [10
+8]
 <../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/front
--desk-queue-wireframe.png, id=1423, 671.50874pt x 255.95625pt>
+-desk-queue-wireframe.png, id=1533, 671.50874pt x 255.95625pt>
 File: ../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/
 front-desk-queue-wireframe.png Graphic file (type png)
 <use ../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/f
 ront-desk-queue-wireframe.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/ui-api-
-evidence/ui/figure/front-desk-queue-wireframe.png  used on input line 1953.
+evidence/ui/figure/front-desk-queue-wireframe.png  used on input line 2186.
 (pdftex.def)             Requested size: 396.63496pt x 151.18471pt.
 <../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/clini
-cian-encounter-wireframe.png, id=1424, 586.19pt x 279.0425pt>
+cian-encounter-wireframe.png, id=1534, 586.19pt x 279.0425pt>
 File: ../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/
 clinician-encounter-wireframe.png Graphic file (type png)
 <use ../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/c
 linician-encounter-wireframe.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/ui-api-
-evidence/ui/figure/clinician-encounter-wireframe.png  used on input line 1960.
+evidence/ui/figure/clinician-encounter-wireframe.png  used on input line 2193.
 (pdftex.def)             Requested size: 396.63496pt x 188.80539pt.
- [98 <../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/
-front-desk-queue-wireframe.png>]
+ [109 <../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure
+/front-desk-queue-wireframe.png>]
 <../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/cashi
-er-invoice-wireframe.png, id=1430, 795.97375pt x 236.885pt>
+er-invoice-wireframe.png, id=1540, 795.97375pt x 236.885pt>
 File: ../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/
 cashier-invoice-wireframe.png Graphic file (type png)
 <use ../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/c
 ashier-invoice-wireframe.png>
 Package pdftex.def Info: ../asset/05-behavioral-modeling-implementation/ui-api-
-evidence/ui/figure/cashier-invoice-wireframe.png  used on input line 1967.
+evidence/ui/figure/cashier-invoice-wireframe.png  used on input line 2200.
 (pdftex.def)             Requested size: 396.63496pt x 118.03737pt.
- [99 <../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/
+
+[110 <../asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/
 clinician-encounter-wireframe.png> <../asset/05-behavioral-modeling-implementat
-ion/ui-api-evidence/ui/figure/cashier-invoice-wireframe.png>]
-[100] [101] [102] [103] [104] [105] [106] [107] [108] [109] [110] [111]
-[112] [113] (paper.bbl) [114
+ion/ui-api-evidence/ui/figure/cashier-invoice-wireframe.png>] [111] [112]
+[113] [114] [115] [116] [117] [118] [119] [120] [121] [122] [123] [124]
+(paper.bbl) [125
 
 ] (paper.aux)
  ***********
@@ -1918,13 +1919,13 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `paper.out' has not changed.
-(rerunfilecheck)             Checksum: 6DE2C9805C84997712E93AB0DFD7F70A;26990.
+(rerunfilecheck)             Checksum: D01B7B321DC48E0DFB15681AFC11AED0;29025.
  ) 
 Here is how much of TeX's memory you used:
- 36933 strings out of 467871
- 758831 string characters out of 5428442
- 1307485 words of memory out of 5000000
- 64742 multiletter control sequences out of 15000+600000
+ 36979 strings out of 467871
+ 759495 string characters out of 5428442
+ 1308529 words of memory out of 5000000
+ 64763 multiletter control sequences out of 15000+600000
  654077 words of font info for 90 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  86i,13n,104p,1101b,2041s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1933,8 +1934,8 @@ Here is how much of TeX's memory you used:
 10.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\vn
 r6.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\vn
 bx8.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\v
-ntt8.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\
-vntt12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi60
+ntt12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600
+\vntt8.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi60
 0\vnti12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi
 600\vnr8.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
 pi600\tcrm1200.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/v
@@ -1953,9 +1954,9 @@ rogram Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files
 /MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Program Files/MiKTeX/fonts
 /type1/public/amsfonts/cm/cmsy6.pfb><C:/Program Files/MiKTeX/fonts/type1/public
 /amsfonts/cm/cmsy8.pfb>
-Output written on paper.pdf (115 pages, 4425935 bytes).
+Output written on paper.pdf (126 pages, 4479418 bytes).
 PDF statistics:
- 2636 PDF objects out of 2984 (max. 8388607)
- 450 named destinations out of 1000 (max. 500000)
- 1255 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2761 PDF objects out of 2984 (max. 8388607)
+ 475 named destinations out of 1000 (max. 500000)
+ 1311 words of extra memory for PDF output out of 10000 (max. 10000000)
 

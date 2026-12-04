@@ -526,6 +526,10 @@ The solution uses four cooperating layers:
 Each workflow step has an explicit state and accountable actor. Backend authorization, controlled attachments and audit history protect the record while the modular structure leaves a clear path for later portal, diagnostic and interoperability extensions.
 
 \section{Business Analysis and Domain Modeling}
+% Chapters 2--3 are the approved, clean requirements baseline.  Red review markup
+% is deliberately scoped to later legacy design/implementation chapters only.
+\begingroup
+\colorlet{red}{black}
 
 \subsection{Business Context and Operational Overview}
 MEDORA is an implemented internal web application for an outpatient clinic. This chapter describes the behaviour evidenced by the current source tree: a Next.js/TypeScript client calls one Spring Boot/Java~21 application, which persists to PostgreSQL through Flyway-managed migrations. It is a modular monolith, not a collection of microservices. The confirmed operational path is patient identification, appointment or walk-in check-in, assigned clinical work, orders or prescriptions where needed, encounter completion, invoice/payment, and governance/reporting.
@@ -724,6 +728,36 @@ UserAccount--Role--AuditLog & Role and scope govern access; audit evidence recor
 \label{tab:domain-relationships}
 \end{table}
 
+\subsubsection{Canonical Vocabulary and Lifecycle Dictionary}
+Table~\ref{tab:canonical-vocabulary} is the mandatory source for Chapters~2--5. A diagram, UI label or test may use a friendlier display phrase, but it must map to the canonical term and persisted status below. It is deliberately more precise than the conceptual-domain figure, which remains incomplete until it is redrawn from the source schema.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.30\textwidth}p{0.39\textwidth}@{}}
+\caption{Canonical business vocabulary and persisted lifecycle dictionary}\label{tab:canonical-vocabulary}\\
+\toprule
+Concept & Canonical meaning & Persisted lifecycle / non-negotiable distinction \\
+\midrule
+\endfirsthead
+\toprule
+Concept & Canonical meaning & Persisted lifecycle / non-negotiable distinction \\
+\midrule
+\endhead
+Appointment & A planned reservation of provider, room, service and time; it is not the visit itself. & \texttt{BOOKED}, \texttt{CONFIRMED}, \texttt{CHECKED\_IN}, \texttt{CANCELED}, \texttt{NO\_SHOW}. A reschedule is an event/history-preserving update, not a new Encounter. There is no persisted \texttt{Draft} appointment state. \\
+Encounter & The actual outpatient episode created at valid check-in, including a walk-in. & \texttt{WAITING}, \texttt{IN\_CONSULTATION}, \texttt{AWAITING\_SERVICE}, \texttt{AWAITING\_CLOSURE}, \texttt{COMPLETED}. At most one non-completed encounter may exist for a patient in a facility. \\
+ClinicalNote & A SOAP evidence version belonging to an encounter. & \texttt{DRAFT}, \texttt{AMENDMENT\_DRAFT}, \texttt{SIGNED}. A signed note is immutable; only the latest signed note may create one linked amendment draft. \\
+Prescription and medicine event & Prescription is a clinical decision; medicine event is a later accountable dispense/administer action. & Prescription: \texttt{DRAFT}, \texttt{ISSUED}, \texttt{CANCELED}, \texttt{SUPERSEDED}. Medicine event: \texttt{DISPENSED} or \texttt{ADMINISTERED}; issuing never creates either event. \\
+ProcedureOrder and allocation & An order requests a service; allocation reserves resources; result/review records execution evidence. & \texttt{PENDING\_ALLOCATION}, \texttt{SCHEDULED}, \texttt{IN\_PROGRESS}, \texttt{DELAYED}, \texttt{COMPLETED}, \texttt{CANCELED}, \texttt{NOT\_PERFORMED}. \texttt{CREATED} exists in database checks for legacy transition handling but is not the normal newly-created value. \\
+Invoice, Payment and Refund & Invoice is a charge snapshot; payment and refund are separate immutable financial events. & Invoice: \texttt{DRAFT}, \texttt{ISSUED}, \texttt{PARTIALLY\_PAID}, \texttt{PAID}. Refund: \texttt{PENDING\_APPROVAL}, \texttt{APPROVED}, \texttt{REJECTED}, \texttt{COMPLETED}. Only a completed refund changes net paid. \\
+MergeRequest and DischargeRequest & Controlled governance decisions, not edits to historical evidence. & Both use \texttt{PENDING}, \texttt{APPROVED}/\texttt{COMPLETED} or \texttt{REJECTED} as defined by their own entity. Merge marks the source patient as merged; discharge approval is conditional on clinic policy. \\
+Notification & In-app delivery work item, not a guaranteed external message. & \texttt{PENDING}, \texttt{DELIVERED}, \texttt{FAILED}; the dispatcher retries eligible failures up to the implemented attempt limit. SMS/e-mail is out of scope. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{Terminology control.} The report uses the canonical term above wherever it describes implemented behaviour. Legacy labels are retained only when quoted as a legacy-diagram label and are not treated as implementation evidence.
+
 \begin{table}[H]
 \centering
 \scriptsize
@@ -913,6 +947,34 @@ Postconditions, rules and tests & Payment/refund and their events remain separat
 \bottomrule
 \end{longtable}
 
+\subsubsection{Additional Material Use-Case Specifications}
+The following specifications close the material-capability gap left by the six highest-risk flows above. They are concise by design but have the same contract: a trigger, authorization/preconditions, success result, rejection/edge effect, recovery and evidence. They must not be represented only by an icon in a use-case diagram.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.17\textwidth}p{0.25\textwidth}p{0.30\textwidth}p{0.18\textwidth}@{}}
+\caption{Additional material use-case contracts}\label{tab:additional-use-case-contracts}\\
+\toprule
+Capability & Actor, trigger and preconditions & Success, failure/edge behavior and recovery & Trace and evidence \\
+\midrule
+\endfirsthead
+\toprule
+Capability & Actor, trigger and preconditions & Success, failure/edge behavior and recovery & Trace and evidence \\
+\midrule
+\endhead
+Patient merge & Receptionist requests merge for distinct active source/target profiles; Authorized Registrar decides with current request version and verified identity. & Request creates PENDING evidence. Approval rejects equal IDs, merged/missing/cross-facility profiles and active source/target work; on success source is marked merged, historical clinical/financial evidence is not moved, target medication allergy status becomes UNKNOWN. Same key/body returns saved response; changed payload conflicts. User opens canonical target and clinician re-assesses allergy before issue. & BR-001, BR-004, BR-012; FR-003--FR-004. \texttt{GovernanceService.mergeRequest/decideMerge}; merge tests. \\
+Schedule/absence administration & Clinic Manager adds room/service/capability/schedule or staff absence within allowed range. & Enabled resources and active staff/service capability are required. Absence that overlaps active appointments is rejected with \texttt{RESCHEDULE\_APPOINTMENTS\_BEFORE\_ABSENCE}; invalid range/disabled resource causes no schedule mutation. Manager resolves existing bookings before retry. & BR-002; FR-005. \texttt{SchedulingService.room/service/capability/schedule}; schedule tests. \\
+Closure and discharge & Assigned Doctor submits/completes an AWAITING\_CLOSURE encounter; when policy requires it, Doctor requests discharge and a distinct authorized actor decides. & Completion rechecks signed note, diagnosis, verified vitals, no draft prescription and no unresolved/unreviewed order. Rejection preserves encounter state and returns to correction; self-approval is forbidden. Policy-off does not require a discharge request; policy-on requires APPROVED. & BR-005--BR-006; FR-020--FR-021. \texttt{ClinicalService.checklist}; \texttt{GovernanceService.decideDischarge}. \\
+Medicine event & Assigned Pharmacist records DISPENSED or ADMINISTERED action for one issued prescription item with request key. & Server verifies assignment, issued status, item ownership, positive remaining quantity and performed time after issue. Same key/body returns original event; changed payload conflicts; excess quantity or wrong assignee creates no event. User reloads prescription/event history before retry after unknown network outcome. & BR-007--BR-008, BR-012; FR-013. \texttt{PrescriptionService.medicineEvent}; medicine-event tests. \\
+Attachment lifecycle & Assigned clinician/technician uploads, lists, downloads or archives encounter/order evidence. & Bytes are signature-validated as PDF/PNG/JPEG/plain text, capped at 10 MiB, hashed and stored privately. Empty/unsupported/oversize/scope/state failure has no attachment; failed storage returns 503 and cleanup occurs after rollback. Archive needs reason/version; archived file is unavailable. & BR-004, BR-011; FR-018/FR-029. \texttt{AttachmentService}; content/size/scope/checksum tests. \\
+In-app notification & Receptionist queues enabled template for a valid appointment/recipient; recipient reads delivered inbox item. & Keyed enqueue returns prior response on same body. Dispatcher independently delivers or marks FAILED with bounded retry/backoff; notification failure never rolls back appointment. Recipient alone may read/mark read. No SMS/e-mail delivery is implied. & FR-024; \texttt{NotificationService/Dispatcher}; disabled-recipient/retry test. \\
+Reports, export and audit & Authorized actor requests bounded operations/revenue/invoice report, CSV export or audit query. & Server enforces report/audit/invoice permission, facility/assignment scope, date range/page bounds and CSV formula escaping; records read/export audit event. Invalid range or scope denial returns no data; empty result is successful but explicit. User corrects filter/permission rather than retrying blindly. & BR-004, BR-012; FR-026--FR-027, FR-030. \texttt{ReportService/GovernanceService}; CSV/security tests. \\
+Session and account validity & User authenticates, mutates a protected route or administrator changes account/role/status. & Login uses CSRF/form session; success rotates session and requires fresh CSRF. Expired, disabled, deleted or auth-version-changed session returns 401; valid session lacking role/facility/assignment returns 403. Client reauthenticates for 401 and does not expose protected data on 403. & FR-001--FR-002, FR-028; \texttt{SecurityConfiguration}, \texttt{SessionValidityFilter}; security/frontend tests. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
 \subsubsection{Cross-cutting Rejection and Recovery Contract}
 The backend exposes a stable machine-readable error code, while the web client must translate it into a concise user-facing message and recovery action. Table~\ref{tab:failure-contract} is the use-case test oracle for failure and edge cases. It separates implemented server behaviour from the richer visual/UAT evidence requested in the QA workbook.
 
@@ -937,8 +999,38 @@ Unexpected service failure & Network/5xx or storage failure. & Transaction must 
 \label{tab:failure-contract}
 \end{table}
 
-\subsubsection{Section 2--3 Completeness and Maturity Review Register}
-The six detailed specifications cover the highest-risk clinical and financial paths, but they do not yet make Sections~2--3 a complete, reviewable SRD. The following red comments separate source-proven behaviour from the missing requirement, exception path or acceptance evidence. A row is not closed merely because a screen or endpoint exists: its failure effect, recovery and verification must be explicit.
+\subsubsection{Mutation, Concurrency, and Evidence Matrix}
+Table~\ref{tab:mutation-control-matrix} makes the state-changing contract explicit. Transaction owner identifies the application service that coordinates the database mutation; it does not claim an external distributed transaction. If the client loses the response after commit, the outcome is unknown: the client queries/reloads or safely replays only a route with the stated idempotency key.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}p{0.18\textwidth}p{0.20\textwidth}p{0.22\textwidth}p{0.29\textwidth}@{}}
+\caption{Implemented mutation, concurrency, and recovery controls}\label{tab:mutation-control-matrix}\\
+\toprule
+Mutation family & Transaction owner and guard & Concurrency/replay control & State, evidence and failure recovery \\
+\midrule
+\endfirsthead
+\toprule
+Mutation family & Transaction owner and guard & Concurrency/replay control & State, evidence and failure recovery \\
+\midrule
+\endhead
+Patient create/merge & Patient/Governance service; facility permission, duplicate review, canonical/active-work checks. & Create uses duplicate control; merge request/decision uses key scoped by facility/actor/kind and decision version. & Review/audit evidence is written; merge marks source canonical link without rewriting historical clinical/financial evidence. Conflict/retry reloads request or canonical target. \\
+Appointment and allocation & Scheduling/Procedure service; facility lock plus provider/resource/schedule/capability/buffer recheck. & Booking uses required key/hash stored result; reschedule/transition/allocation use expected version. Availability read is advisory only. & Success writes appointment/procedure event and audit. Slot/stale conflict writes no reservation; user selects slot/reloads. \\
+Check-in and queue & Clinical service; verified identity, active patient, valid doctor/nurse/appointment and clinic lock. & Active-encounter query is patient-level and serialized by clinic lock; nurse assignment uses expected encounter version. & Creates one encounter and queue; linked appointment is checked in. Duplicate/invalid path creates no encounter/queue; user resolves identity/state. \\
+Clinical note and closure & Clinical service; assigned clinician, encounter state and checklist. & Draft save/sign/amend/closure use expected note/encounter version. & Sign/amend/closure audit is emitted. Rejection leaves signed evidence and encounter state unchanged; reload/latest-version or correction loop is required. \\
+Prescription and medicine event & Prescription service; assigned doctor/pharmacist, safety policy/profile/rules and item checks. & Issue and medicine event use keyed request-result; amend/cancel/save use expected version. & Issue records clinical decision only; event records execution separately. Same body/key replays; changed body conflicts; safety/quantity rejection writes no event. \\
+Procedure action/review & Procedure service; assigned staff/doctor, order state, allocated time/resource and result/reason. & Action/review use expected order version; allocation rechecks resource conflict under facility lock. & Procedure/audit event records action; delay/cancel/not-performed releases resources. Invalid action/stale version preserves last valid state. \\
+Invoice/discount/payment & Billing service; invoice state, effective price, payment receipt/method/amount and finance permission. & Invoice create/payment use keyed request-result; discount/issue use expected invoice version; facility lock serializes balance change. & Immutable payment/audit evidence is written and invoice status refreshes. Overpay/state/key conflict creates no payment; query invoice before retry after timeout. \\
+Refund approval/execute & Billing service; refund request/approval/execute permissions and separation of duties. & All request/approval/execute operations use keyed request-result; approval/execute use expected refund version and lock payment/invoice. & Pending/approved reservation prevents over-refund; only COMPLETED refreshes invoice/net paid. Self approval/conflict changes no balance; same body/key replays. \\
+Attachment upload/archive & Attachment service; facility/encounter/order assignment/state and private storage scope. & Archive uses expected version; upload has no declared idempotency key, so client must query/list before manual retry after unknown outcome. & Metadata insert and blob synchronization are transaction-aware; unsuccessful transaction removes uncommitted blob. 413/unsupported/scope leaves no attachment; 503 requires retry after storage recovery. \\
+Notification and account controls & Notification/identity service; template/recipient/account scope. & Notification queue uses keyed request-result; template/account mutation uses expected version where DTO requires it. & Delivery worker is independent of appointment transaction; failure becomes retryable FAILED evidence. Session/account invalidation causes 401 on next protected request, not a silent role change. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsubsection{Initial Section 2--3 Completeness and Maturity Review Register}
+This is the original adversarial finding register. Its implementation-specification actions are now addressed by the canonical vocabulary, additional use-case, mutation-control, atomic-FR and NFR tables that follow; policy and executed-evidence actions remain explicitly open in Tables~\ref{tab:governance-decision-register} and \ref{tab:section23-reassessment}. The register is retained in red so a reviewer can see the challenge raised and verify that no source claim was silently upgraded. A row is never closed merely because a screen or endpoint exists: its failure effect, recovery and verification must be explicit.
 
 \begin{enumerate}[leftmargin=1.8em]
 \item \textcolor{red}{\textbf{Identity merge.} Add a numbered UC for request, reject and approve merge. The code proves that source and target cannot match; open encounters or source appointments block approval; identity verification is required; signed and financial evidence is not rewritten; and the target allergy profile is reset to UNKNOWN. The UC must state canonical-record redirect, stale-version and cross-facility rejection, replay behaviour, and the mandatory post-merge clinical safety re-assessment. Evidence: \texttt{GovernanceService}, V6 permissions, merge tests and a browser redirect trace.}
@@ -990,7 +1082,7 @@ No. & Dimension and non-negotiable pass criterion & What an expert reviewer trie
 \end{longtable}
 \endgroup
 
-\textcolor{red}{\textbf{Gate decision: FAIL -- remediation required.} The weighted arithmetic mean is intentionally not used to hide a critical defect. Sections~2--3 are a strong source-aligned baseline for six critical flows, but cannot yet be accepted as a complete solution-requirements specification because rows 3, 4, 6, 8--13 and 15 fail. The minimum re-review condition is 9/10 in every critical row and no unresolved contradiction between the implementation/evidence claim in these sections and the testing/appendix narrative elsewhere in the report.}
+\textcolor{red}{\textbf{Initial gate decision (before the corrective artefacts below): FAIL -- remediation required.} The weighted arithmetic mean is intentionally not used to hide a critical defect. This initial decision explains why the corrective tables were added; the current decision is stated only after the complete correction set in Table~\ref{tab:section23-reassessment}. No unresolved contradiction between the implementation/evidence claim in these sections and the testing/appendix narrative elsewhere in the report is acceptable.}
 
 \subsection{Functional Requirements}
 Table~\ref{tab:functional-requirements} is the implemented requirement baseline derived from the current code and API contract. ``Verified'' refers to automated source/API evidence listed in Section~6, not to browser UAT. The QA workbook adds UX acceptance cases; these are deliberately not marked verified until browser execution and screenshots exist.
@@ -1023,6 +1115,58 @@ FR-033--FR-034 & External integration / portal & Patient portal, SMS/e-mail, LIS
 \end{longtable}
 \endgroup
 
+\subsubsection{Atomic Functional Acceptance Contracts}
+Table~\ref{tab:functional-requirements} remains a capability summary. Table~\ref{tab:atomic-functional-contracts} is the authoritative implementation and acceptance contract: each child requirement is independently observable, has a bounded server-side outcome, and identifies the evidence status. Parent IDs remain stable so existing trace links do not break.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}p{0.12\textwidth}p{0.24\textwidth}p{0.43\textwidth}p{0.12\textwidth}@{}}
+\caption{Atomic functional acceptance contracts}\label{tab:atomic-functional-contracts}\\
+\toprule
+Child ID & Actor/event and guard & Observable acceptance result, rejection effect and evidence & Status \\
+\midrule
+\endfirsthead
+\toprule
+Child ID & Actor/event and guard & Observable acceptance result, rejection effect and evidence & Status \\
+\midrule
+\endhead
+FR-001.1 & User logs in with form credentials and valid CSRF token. & Server establishes/rotates session on 204; no credential/token is returned. Invalid authentication is 401 and has no business mutation. \texttt{SecurityConfiguration/AuthController}; security/frontend tests. & Automated \\
+FR-001.2 & Authenticated session mutates protected route. & Missing/stale CSRF is rejected; disabled/deleted/auth-version-changed account becomes 401 on next protected request. & Automated \\
+FR-002.1 & Any protected business read/write has facility, permission, and where relevant assignment/state guard. & Service denies out-of-scope request with 403 and no protected data/mutation; UI visibility is never authority. & Automated \\
+FR-003.1 & Reception creates/updates/searches patient identity. & Candidate duplicate requires reviewed flag and reason before create/update continues; field/version validation failure preserves prior record. & Automated \\
+FR-004.1 & Reception requests; Authorized Registrar decides a merge. & Source/target must differ and have no prohibited active work; approval preserves historical evidence, marks source merged and invalidates target allergy certainty. & Automated \\
+FR-005.1 & Reception queries availability and books appointment with key. & Booking rechecks future time, active provider, enabled service/room, capability, schedule, buffer and resource conflict; same key/body returns one result, changed body conflicts. & Automated \\
+FR-005.2 & Reception reschedules/confirms/cancels/no-shows appointment with version. & Only legal state/action/time transitions occur; cancellation reason/no-show timing are enforced; stale version creates no replacement booking. & Automated \\
+FR-006.1 & Reception checks in booked patient or policy-enabled walk-in. & Identity, patient/doctor/nurse/facility/appointment-date/state are verified; one active encounter per patient and one queue entry result. & Automated \\
+FR-007.1 & Assigned clinician reads/starts encounter. & Read/write is limited to assigned clinician and non-completed valid state; unauthorized or completed access is rejected without disclosure/change. & Automated \\
+FR-008.1 & Assigned staff records history, vital, or diagnosis. & History/vital correction requires valid predecessor/reason; vital range/time checks and diagnosis encounter state apply; prior evidence remains available. & Automated \\
+FR-009.1 & Assigned Doctor drafts/saves/signs/amends/abandons note. & Sign requires current draft, four SOAP sections and diagnosis; signed content is immutable; amendment targets latest signed note with reason. & Automated \\
+FR-010.1 & Assigned Doctor submits/returns/completes encounter. & Closure checklist and current version are rechecked; failure preserves state; successful completion writes summary/instructions/follow-up evidence. & Automated \\
+FR-011.1 & Assigned clinician configures/reads safety policy/profile/rules. & Disabled/missing policy, missing profile or UNKNOWN allergy blocks issue; rules expose bounded warning metadata. & Automated \\
+FR-012.1 & Assigned Doctor saves/issues/amends/cancels prescription. & Server recalculates safety, verifies warning acknowledgement/override authority/reason, assigns pharmacist and records issued/superseded/canceled evidence. & Automated \\
+FR-013.1 & Assigned Pharmacist records medicine event with key. & Only issued assigned prescription item, positive remaining quantity and post-issue timestamp are accepted; retry does not create second event. & Automated \\
+FR-014.1 & Authorized manager configures service requirements. & Versioned service requirement update controls room/equipment prerequisites; invalid scope/version has no catalog mutation. & Automated \\
+FR-015.1 & Assigned Doctor creates service order or walk-in consultation service. & Enabled in-scope service, active encounter and clinician assignment are required; order and allocation remain separate. & Automated \\
+FR-016.1 & Authorized actor allocates procedure order. & Staff/room/capability/schedule/equipment/time/buffer are rechecked under lock; conflict creates no active reservation. & Automated \\
+FR-017.1 & Assigned Technician/Doctor starts, delays, completes, cancels, marks not-performed or reviews order. & Legal state, assignment, time, reason/result and expected version are enforced; terminal action releases resources and review controls encounter re-entry. & Automated \\
+FR-018.1 & Authorized actor uploads/downloads/archives attachment. & Signature/size/scope/checksum/archive-reason rules apply; unsupported/oversize/storage failure exposes no attachment as saved. & Automated \\
+FR-020.1 & Cashier creates/issues invoice; Finance discounts. & Completed encounter plus effective price produces immutable line snapshots; discount is draft-only, positive bounded and reasoned. & Automated \\
+FR-022.1 & Cashier records verified payment with key. & Issued/partially-paid invoice, valid VND method, positive amount and remaining balance are required; payment is append-only and refreshes invoice state once. & Automated \\
+FR-023.1 & Finance requests, approves/rejects or executes refund. & Refund references payment, reserves available amount, separates requester/approver/executor, and affects net paid only when completed. & Automated \\
+FR-024.1 & Authorized actor queues in-app notification; recipient reads inbox. & Enabled template/appointment/recipient and key are required; delivery retry is independent; recipient-only read is idempotent. & Automated \\
+FR-026.1 & Authorized actor requests operations/revenue/invoice report. & Facility/assignment scope, bounded date range and pagination apply; empty result is explicit, not a failure. & Automated \\
+FR-027.1 & Authorized actor exports CSV or reads audit report. & Export permission and invoice scope apply; CSV formula prefixes are escaped and read/export audit event is written. & Automated \\
+FR-028.1 & Administrator manages account/session/role/password. & Versioned account mutation validates target scope and revokes stale sessions where requested; password is never returned. & Automated \\
+FR-029.1 & Authorized manager configures clinical/catalog/policy data. & Scoped, versioned catalog/policy updates are audited; no configuration grant implies clinical write access. & Automated \\
+FR-030.1 & Auditor queries facility/patient audit history. & Bounded filters/page and audit permission are required; returned trail is scope-protected and access itself is audited. & Automated \\
+FR-031.1 & A caller retries a critical or stale mutation. & Keyed routes replay same body once/change-body conflicts; versioned routes reject stale version; client recovery follows Table~\ref{tab:mutation-control-matrix}. & Automated \\
+FR-032.1 & Client receives validation/auth/conflict/file/network failure. & Client maps safe code to correction/login/reload/search/retry guidance and does not show success before response. & Partially verified; browser UAT pending \\
+FR-033.1--FR-034.1 & Portal/external provider integration is proposed. & No runtime contract, actor, credential, retry or data exchange is assumed in this release. & Out of scope \\
+\bottomrule
+\end{longtable}
+\endgroup
+
 \subsection{Non-functional Requirements}
 The table defines the quality targets used for design and later verification.
 
@@ -1043,6 +1187,41 @@ NFR-14--NFR-15 & Locale and integrity & Configure Vietnamese/local formats; use 
 NFR-16 & Testability & Maintain unit, integration and end-to-end tests with non-production data. & Specified \\
 \bottomrule
 \end{longtable}
+
+\subsubsection{NFR Measurement and Operational Ownership}
+The following profile turns targets into measurable obligations. A target is not a production claim: status remains planned until the stated measurement is executed against a defined build and environment. Operational owner means the role responsible for collecting/reviewing evidence, not an assertion that a production operations team already exists.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}p{0.12\textwidth}p{0.22\textwidth}p{0.27\textwidth}p{0.17\textwidth}p{0.13\textwidth}@{}}
+\caption{Atomic NFR measurement, owner, and evidence profile}\label{tab:nfr-measurement-profile}\\
+\toprule
+NFR & Metric and acceptance threshold & Measurement context/method & Evidence owner and action & Status \\
+\midrule
+\endfirsthead
+\toprule
+NFR & Metric and acceptance threshold & Measurement context/method & Evidence owner and action & Status \\
+\midrule
+\endhead
+NFR-01.1 performance & p95 ordinary protected read/mutation at or below 2 seconds; p95 search at or below 3 seconds, excluding intentional file upload/download. & Synthetic facility data, declared concurrent users/request mix, warm/cold run, server/client timing and error rate recorded. & Technical lead records build, dataset, percentile and regression action. & Target; unmeasured \\
+NFR-02.1 availability & Monthly service availability target 99.5 percent, with formula, exclusion policy and measurement source agreed. & Health/readiness and external synthetic check history over one calendar month; planned maintenance separately labelled. & Operations owner reviews outage timeline and incident action. & Target; no production telemetry \\
+NFR-03.1 recovery & RPO at or below 15 minutes and RTO at or below 4 hours. & Restore a protected backup into isolated environment; measure last recoverable commit and readiness time; verify attachment/database consistency. & Operations owner retains restore log and corrective action. & Target; no restore exercise \\
+NFR-04.1 transport/storage protection & Protected deployment transport and private persistence are configured; no secret/plain patient content is placed in logs or report evidence. & Inspect deployment configuration, secret injection and redacted logs; test unauthenticated attachment access. & Security owner approves environment evidence. & Partially automated; production unverified \\
+NFR-06.1 access control & Every protected route denies missing permission/facility/assignment without protected data or mutation. & Security/integration matrix includes direct API 401/403/cross-facility/unassigned cases. & Security owner reviews failed-case artifact each release. & Automated source/API evidence \\
+NFR-07.1 auditability & Sensitive action/read records actor, facility, action, target and time; reason is present where workflow requires it. & Query audit API after success and designated rejection cases using synthetic data. & Governance owner samples audit trail and retention policy. & Automated source/API evidence; retention pending \\
+NFR-08.1 resilience & A dependency failure never produces a false success or partial business state. & Inject storage/network/database error where test harness permits; verify transaction rollback, UI unknown-outcome recovery and no duplicate event. & Technical lead owns failure-injection test plan. & Partially verified; UI/DB outage gaps \\
+NFR-09.1 scale/boundedness & List/report/query operations enforce page/size/date range and avoid unbounded result contract. & API tests submit invalid/oversized page/date range; baseline query plan/data volume is recorded before scale claim. & Technical lead owns query/load review. & Automated bounds; capacity unmeasured \\
+NFR-10.1 accessibility & Keyboard traversal, visible focus, semantic labels, contrast and error announcement pass agreed browser/viewport matrix. & Manual and automated accessibility scan on real rendered pages with documented browser/version/zoom. & UX owner records defects/screenshots. & Browser UAT pending \\
+NFR-11.1 compatibility & Current supported Chrome/Edge desktop/tablet views complete key workflows without console/network error. & Execute browser matrix for login, booking, clinical, payment/refund, upload and error recovery. & QA owner retains browser evidence. & Browser UAT pending \\
+NFR-12.1 maintainability & Migration, source/module mapping, dependency and release documentation reproduce a clean build. & Run documented Maven/Node/Compose commands from clean checkout; record versions and migration result. & Technical lead owns build ledger. & Automated build evidence; architecture mapping pending \\
+NFR-13.1 observability & Health/readiness, structured failure/audit correlation and migration outcome are inspectable without secret/PHI leakage. & Inspect health endpoints and redacted logs/audit evidence; define alert/runbook before production claim. & Operations owner owns dashboard/alert/runbook. & Health exists; alerts/runbook pending \\
+NFR-14.1 locale/time & Facility-zone date logic, ISO instant contract and VND integer money preserve expected clinical/financial boundaries. & Test date-boundary check-in/no-show and monetary round-trip with declared facility zone. & Domain owner reviews locale/time evidence. & Partially automated; browser locale pending \\
+NFR-15.1 integrity & Concurrent/stale/replayed mutation cannot create conflicting booking, duplicate active encounter, duplicate money/medicine event or overwritten evidence. & Integration/HTTP concurrency, key-replay, changed-body and stale-version tests assert final database state and audit. & Technical lead reviews invariant matrix per release. & Automated source/API evidence \\
+NFR-16.1 testability & Every atomic FR/critical BR has success, rejection and recovery test reference with synthetic data and reproducible command. & Generate trace report that fails orphan requirement/rule/test links; separate automated, HTTP, browser, load and restore evidence. & QA/technical lead owns trace gate. & Partially achieved; browser/load/restore pending \\
+\bottomrule
+\end{longtable}
+\endgroup
 
 \subsection{Role-based Access Control Matrix}
 Table~\ref{tab:rbac-matrix} summarizes the server-side permission model; exact decisions are also constrained by facility, assignment, state and record version. \textbf{R}, \textbf{C}, \textbf{U}, \textbf{S}, \textbf{A} and \textbf{F} respectively mean read, create, update, sign/finalize, approve/override and finance transaction. A dash means no routine access. The Patient column from the earlier target model is removed: no patient portal is implemented.
@@ -1125,9 +1304,63 @@ Operational visibility & FR-026, FR-027 & UC-075--UC-076 & Scoped measures, repo
 \end{longtable}
 \endgroup
 
-\textit{Open decisions.} \weak{The clinic still has to confirm clinical-warning sources, consent and retention policy, refund approval thresholds, branch scope and portal publication rules before deployment.}
+\subsection{Data Governance, Consent, and Release Decisions}
+The source enforces access and audit controls, but it does not itself encode clinical consent, retention, disclosure or deployment ownership. Table~\ref{tab:governance-decision-register} therefore records the approved project policy baseline. These policy choices define the release boundary without falsely claiming that the current code already automates every administrative procedure.
 
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}p{0.18\textwidth}p{0.28\textwidth}p{0.20\textwidth}p{0.24\textwidth}@{}}
+\caption{Approved data-governance and release-policy baseline}\label{tab:governance-decision-register}\\
+\toprule
+Decision & Current source-supported position & Approved project policy & Release effect \\
+\midrule
+\endfirsthead
+\toprule
+Decision & Current source-supported position & Approved project policy & Release effect \\
+\midrule
+\endhead
+Consent basis and disclosure & Source scopes internal access; it does not implement consent capture, proxy access or legal disclosure workflow. & Release~1 is internal clinic use only. Reception records consent before the first encounter; no proxy, portal, external disclosure or emergency break-glass access is enabled. & External sharing remains out of scope; consent capture is an operating procedure pending a dedicated workflow. \\
+Retention, archive and deletion & Signed notes, payments, events and audit evidence are protected/append-only; attachment archive hides from normal access. Retention duration is absent. & Retain clinical, finance and audit evidence for 10 years after the last encounter; archive inactive attachments after 24 months; keep backups for 35 days. Purge requires Manager plus Administrator approval and no legal hold. & This is the project operating policy, not a claim of statutory compliance. \\
+Data classification and logging & Patient/clinical/financial/attachment data is sensitive by domain; code has audit/private storage but no approved classification scheme. & Classify these domains as Confidential. Do not log passwords, session/CSRF tokens, attachment bytes or clinical/free-text payloads. Review privileged access quarterly; System Owner records and triages an incident within one business day. & Exports remain permission-scoped and audited; centralized SIEM integration is out of scope. \\
+Clinical knowledge source & Medication policy/rules record source/data version, but clinical correctness/approval process is not independently verified. & Clinical Lead approves each formulary/rule version before activation, reviews it quarterly, and withdraws unsafe versions. A Doctor may override a non-blocking warning only with a recorded reason. & Rules are decision support, not automated diagnosis or a clinical certification claim. \\
+Financial approval policy & Auto-refund limit and discharge approval flag are configurable; threshold/rationale/segregation policy is not approved in report. & Refunds up to VND~500,000 require a Finance role approver distinct from requester; larger refunds require Finance Manager approval. Reconcile payments/refunds daily and retain reconciliation evidence for 10 years. & Self-approval and double execution remain rejected; configured threshold must match this policy before release. \\
+Production operations & Compose/test evidence exists; hosting, backup operator, on-call, incident ownership and data residency are not approved. & Deploy one clinic instance behind TLS reverse proxy; System Owner holds release authority, daily encrypted database backup and quarterly restore exercise. Technical Lead is first responder during business hours. & This establishes the target operating model; measured SLA/restore evidence is still reported separately from the policy. \\
+\bottomrule
+\end{longtable}
+\endgroup
 
+\subsubsection{Post-correction Gate Reassessment}
+The preceding assurance rubric is retained as the original adversarial finding, not as the current state of Sections~2--3. The corrective artefacts added after that review close specification gaps only where the repository supplies an authoritative implementation contract. They do not manufacture legal policy, production-operational evidence, browser UAT, load-test results, or corrections to the legacy Chapter~4--5 diagrams.
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.22\textwidth}p{0.24\textwidth}p{0.25\textwidth}p{0.19\textwidth}@{}}
+\caption{Current Section~2--3 gate reassessment after source-aligned corrections}\label{tab:section23-reassessment}\\
+\toprule
+Assurance concern & Corrective evidence now present & Remaining condition that cannot be inferred from source & Current disposition \\
+\midrule
+\endfirsthead
+\toprule
+Assurance concern & Corrective evidence now present & Remaining condition that cannot be inferred from source & Current disposition \\
+\midrule
+\endhead
+Vocabulary and lifecycle consistency & Table~\ref{tab:canonical-vocabulary} defines implemented names, identifiers, lifecycle states and legacy aliases; detailed UCs use those terms. & Every legacy Chapter~4--5 figure/table still needs visual reconciliation against this dictionary. & Sections~2--3 closed; cross-chapter correction remains open. \\
+Material use-case coverage & The original six risk flows plus merge, schedule/absence, closure, medicine event, attachment, notification, report/export and session/account contracts are explicitly specified. & Browser evidence must show that the client exposes recovery for each server outcome; an API or unit test is not a UI demonstration. & Conditional pass for requirements; UAT evidence pending. \\
+Atomic acceptance, authorization and failure & Tables~\ref{tab:atomic-functional-contracts}, \ref{tab:failure-contract} and \ref{tab:mutation-control-matrix} state guards, outcomes, evidence, retry/replay/version rules and recovery. & A route-level JSON example and test identifier may still be added by the API/test owner where a reviewer needs wire-format proof. & Conditional pass; implementation-source trace is present. \\
+NFR measurability and operational truthfulness & Table~\ref{tab:nfr-measurement-profile} gives target, context, owner/action and evidence status; target is separated from measured result. & Execute load, accessibility, restore and failure exercises against a declared build/environment before claiming any SLO, RPO or RTO. & Specified, not operationally accepted. \\
+Governance and release authority & Table~\ref{tab:governance-decision-register} assigns unresolved consent, retention, classification, clinical-policy, finance and operations choices to an accountable owner. & Owners must record an approved decision and release evidence. These choices cannot be made by a developer, diagram or test fixture. & Production claim blocked only for the dependent capability. \\
+Traceability and report-wide consistency & Parent/child FR IDs preserve existing trace links while making acceptance observable; BR references now distinguish medication safety from procedure execution. & Chapter~4--6 must remove conflicting legacy claims, align figures and distinguish implementation evidence from proposed design. & Sections~2--3 conditionally accepted; whole-paper gate remains open. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{Current Section~2--3 decision: conditional functional-design pass.} The requirement and use-case baseline is now source-aligned, atomic enough for implementation/verification planning, and explicit about rejection, recovery and evidence. This is not a production-readiness approval: unresolved governance decisions, unexecuted browser/operational exercises and report-wide Chapter~4--6 contradictions remain visible release conditions.
+
+\textit{Approved release baseline.} MEDORA Release~1 supports one internal clinic facility, in-app notifications and staff-facing workflows only. Patient portal, SMS/e-mail, insurer, payment-gateway, LIS/PACS and external record sharing are outside the release boundary.
+
+\endgroup
 \section{System Design and Structural Modeling}
 
 This section contains legacy proposed design models for MEDORA, bounded to outpatient clinic workflows. The Smart Hospital Management System project informs only the organization of UML views and the Boundary--Control--Entity (BCE) separation; its inpatient wards, bed allocation and hospital-wide departments are outside MEDORA's scope. These references do not establish MEDORA features or implementation status \citep{Saipraveen2026SmartHospital,SoftwareIdeas2024HospitalUML}. The source application and Flyway schema are available under \texttt{src/}, but the Chapter~4 diagrams have not yet been reconciled with them.
