@@ -1,0 +1,51 @@
+@startuml
+skinparam dpi 192
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #183247
+skinparam defaultFontSize 15
+skinparam titleFontSize 18
+skinparam backgroundColor white
+skinparam ArrowColor #2563A6
+skinparam linetype polyline
+skinparam nodesep 32
+skinparam ranksep 59
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classBackgroundColor #EAF3FB
+skinparam classBorderColor #2563A6
+skinparam componentBackgroundColor #EAF3FB
+skinparam componentBorderColor #2563A6
+skinparam rectangleBackgroundColor #EAF3FB
+skinparam rectangleBorderColor #2563A6
+skinparam packageBackgroundColor #F5F9FE
+skinparam packageBorderColor #163A5F
+skinparam nodeBackgroundColor #F5F9FE
+skinparam nodeBorderColor #163A5F
+skinparam databaseBackgroundColor #EAF3FB
+skinparam databaseBorderColor #2563A6
+title Appointment and encounter domain view
+hide empty methods
+class Patient {
+  id : UUID
+  facilityId : UUID
+  code : String
+}
+class Appointment {
+  id : UUID
+  startsAt : Instant
+  endsAt : Instant
+  reservedUntil : Instant
+  status
+}
+class Encounter {
+  id : UUID
+  doctorId : UUID
+  queueNumber : long
+  status
+}
+Patient "1" -- "0..*" Appointment
+Patient "1" -- "0..*" Encounter
+Appointment "0..1" -- "0..1" Encounter
+@enduml

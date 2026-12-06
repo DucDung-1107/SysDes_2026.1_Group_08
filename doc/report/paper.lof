@@ -1,42 +1,43 @@
-\contentsline {figure}{\numberline {1}{\ignorespaces Target business workflow for a standard outpatient journey}}{19}{figure.caption.23}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Appointment and check-in workflow with alternative and exception paths}}{20}{figure.caption.24}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Core clinical and financial conceptual domain model}}{23}{figure.caption.35}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Functional decomposition of MEDORA}}{27}{figure.caption.43}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Overall use-case model of MEDORA}}{28}{figure.caption.45}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Patient-management use cases}}{29}{figure.caption.48}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Appointment-management use cases}}{30}{figure.caption.50}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Check-in and queue-management use cases}}{31}{figure.caption.51}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Screening and consultation use cases}}{32}{figure.caption.53}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Clinical-note lifecycle and encounter-closure use cases}}{33}{figure.caption.54}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Service-order and execution use cases}}{34}{figure.caption.55}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Prescription and medication-safety use cases}}{35}{figure.caption.57}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Billing and payment use cases}}{36}{figure.caption.58}%
-\contentsline {figure}{\numberline {14}{\ignorespaces Administration, reporting and governance use cases}}{37}{figure.caption.59}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Proposed BCE logical architecture for representative MEDORA clinic workflows}}{73}{figure.caption.143}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Proposed logical deployment baseline; physical infrastructure remains to be selected}}{73}{figure.caption.145}%
-\contentsline {figure}{\numberline {17}{\ignorespaces Logical ERD for patient identity, appointments, and encounters}}{76}{figure.caption.153}%
-\contentsline {figure}{\numberline {18}{\ignorespaces Logical ERD for encounter notes and diagnoses}}{76}{figure.caption.154}%
-\contentsline {figure}{\numberline {19}{\ignorespaces Logical ERD for prescriptions, medication items, and service orders}}{81}{figure.caption.155}%
-\contentsline {figure}{\numberline {20}{\ignorespaces Logical ERD for invoices, payment events, and linked refunds}}{82}{figure.caption.156}%
-\contentsline {figure}{\numberline {21}{\ignorespaces Proposed boundary, controller, and entity responsibilities for patient registration and outpatient encounters}}{83}{figure.caption.165}%
-\contentsline {figure}{\numberline {22}{\ignorespaces Proposed billing responsibilities with an optional payment processor dependency}}{84}{figure.caption.166}%
-\contentsline {figure}{\numberline {23}{\ignorespaces Domain class view for appointment booking and encounter creation}}{85}{figure.caption.168}%
-\contentsline {figure}{\numberline {24}{\ignorespaces Domain class view for invoice settlement and refund history}}{85}{figure.caption.169}%
-\contentsline {figure}{\numberline {25}{\ignorespaces Proposed MEDORA logical package decomposition}}{86}{figure.caption.171}%
-\contentsline {figure}{\numberline {26}{\ignorespaces Proposed application component dependencies}}{86}{figure.caption.173}%
-\contentsline {figure}{\numberline {27}{\ignorespaces System sequence for appointment booking and availability validation}}{96}{figure.caption.191}%
-\contentsline {figure}{\numberline {28}{\ignorespaces System sequence for check-in, encounter creation, and queue assignment}}{97}{figure.caption.192}%
-\contentsline {figure}{\numberline {29}{\ignorespaces System sequence for signing a clinical note and appending a correction}}{98}{figure.caption.193}%
-\contentsline {figure}{\numberline {30}{\ignorespaces System sequence for configured prescription safety checks and issue}}{99}{figure.caption.194}%
-\contentsline {figure}{\numberline {31}{\ignorespaces System sequence for resource allocation and service-order execution}}{100}{figure.caption.195}%
-\contentsline {figure}{\numberline {32}{\ignorespaces System sequence for payment and separately authorized refund events}}{101}{figure.caption.196}%
-\contentsline {figure}{\numberline {33}{\ignorespaces Activity model for service-order allocation and execution}}{102}{figure.caption.198}%
-\contentsline {figure}{\numberline {34}{\ignorespaces Activity model for encounter closure and independent financial settlement}}{103}{figure.caption.199}%
-\contentsline {figure}{\numberline {35}{\ignorespaces Appointment lifecycle and terminal outcomes}}{104}{figure.caption.202}%
-\contentsline {figure}{\numberline {36}{\ignorespaces Encounter lifecycle from check-in to clinical completion}}{104}{figure.caption.203}%
-\contentsline {figure}{\numberline {37}{\ignorespaces Clinical-note version lifecycle with immutable signed versions}}{105}{figure.caption.204}%
-\contentsline {figure}{\numberline {38}{\ignorespaces Procedure-order lifecycle with allocation and execution outcomes}}{105}{figure.caption.205}%
-\contentsline {figure}{\numberline {39}{\ignorespaces Invoice lifecycle with payment and completed-refund transitions}}{106}{figure.caption.206}%
-\contentsline {figure}{\numberline {40}{\ignorespaces Front desk and queue wireframe}}{109}{figure.caption.231}%
-\contentsline {figure}{\numberline {41}{\ignorespaces Clinician encounter workspace wireframe}}{110}{figure.caption.232}%
-\contentsline {figure}{\numberline {42}{\ignorespaces Cashier invoice and payment wireframe}}{110}{figure.caption.233}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Target business workflow for a standard outpatient journey}}{18}{figure.caption.23}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Appointment and check-in workflow with alternative and exception paths}}{19}{figure.caption.24}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Core clinical and financial conceptual domain model}}{22}{figure.caption.35}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Functional decomposition of MEDORA}}{26}{figure.caption.43}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Overall use-case model of MEDORA}}{27}{figure.caption.45}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Patient-management use cases}}{28}{figure.caption.48}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Appointment-management use cases}}{29}{figure.caption.50}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Check-in and queue-management use cases}}{30}{figure.caption.51}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Screening and consultation use cases}}{31}{figure.caption.53}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Clinical-note lifecycle and encounter-closure use cases}}{32}{figure.caption.54}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Service-order and execution use cases}}{33}{figure.caption.55}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Prescription and medication-safety use cases}}{34}{figure.caption.57}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Billing and payment use cases}}{35}{figure.caption.58}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Administration, reporting and governance use cases}}{36}{figure.caption.59}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Request layers and responsibility boundaries in the implementation}}{63}{figure.caption.120}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Configured development and test topology from Docker Compose}}{68}{figure.caption.122}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Patient, appointment, encounter, and resource booking tables from V4--V5}}{69}{figure.caption.127}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Encounter documentation and signed-note lineage from V4}}{69}{figure.caption.128}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Clinical orders, stored procedure results, and events from V5}}{70}{figure.caption.129}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Invoice snapshots and payment and refund evidence from V6}}{71}{figure.caption.130}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Controller, service, and repository dependencies for registration and check-in}}{72}{figure.caption.135}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Billing service dependencies for persistence, replay, and audit}}{72}{figure.caption.136}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Domain relationships for a patient, appointment, and encounter}}{73}{figure.caption.138}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Domain relationships for invoice settlement and refund history}}{74}{figure.caption.139}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Selected Java package dependencies inside the Spring Boot application}}{77}{figure.caption.141}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Runtime interfaces between the staff UI, API, database, and attachment adapter}}{78}{figure.caption.142}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Session establishment and authorization for a protected request}}{79}{figure.caption.143}%
+\contentsline {figure}{\numberline {28}{\ignorespaces System sequence for appointment booking and availability validation}}{89}{figure.caption.158}%
+\contentsline {figure}{\numberline {29}{\ignorespaces System sequence for check-in, encounter creation, and queue assignment}}{90}{figure.caption.159}%
+\contentsline {figure}{\numberline {30}{\ignorespaces System sequence for signing a clinical note and appending a correction}}{91}{figure.caption.160}%
+\contentsline {figure}{\numberline {31}{\ignorespaces System sequence for configured prescription safety checks and issue}}{92}{figure.caption.161}%
+\contentsline {figure}{\numberline {32}{\ignorespaces System sequence for resource allocation and service-order execution}}{93}{figure.caption.162}%
+\contentsline {figure}{\numberline {33}{\ignorespaces System sequence for payment and separately authorized refund events}}{94}{figure.caption.163}%
+\contentsline {figure}{\numberline {34}{\ignorespaces Activity model for service-order allocation and execution}}{95}{figure.caption.165}%
+\contentsline {figure}{\numberline {35}{\ignorespaces Activity model for encounter closure and independent financial settlement}}{96}{figure.caption.166}%
+\contentsline {figure}{\numberline {36}{\ignorespaces Appointment lifecycle and terminal outcomes}}{97}{figure.caption.169}%
+\contentsline {figure}{\numberline {37}{\ignorespaces Encounter lifecycle from check-in to clinical completion}}{97}{figure.caption.170}%
+\contentsline {figure}{\numberline {38}{\ignorespaces Clinical-note version lifecycle with immutable signed versions}}{98}{figure.caption.171}%
+\contentsline {figure}{\numberline {39}{\ignorespaces Procedure-order lifecycle with allocation and execution outcomes}}{98}{figure.caption.172}%
+\contentsline {figure}{\numberline {40}{\ignorespaces Invoice lifecycle with payment and completed-refund transitions}}{99}{figure.caption.173}%
+\contentsline {figure}{\numberline {41}{\ignorespaces Front desk and queue wireframe}}{102}{figure.caption.198}%
+\contentsline {figure}{\numberline {42}{\ignorespaces Clinician encounter workspace wireframe}}{103}{figure.caption.199}%
+\contentsline {figure}{\numberline {43}{\ignorespaces Cashier invoice and payment wireframe}}{103}{figure.caption.200}%

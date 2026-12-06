@@ -1,75 +1,74 @@
 @startuml
-title MEDORA -- Logical Clinical Orders ERD
 skinparam dpi 192
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam defaultFontColor #183247
-skinparam defaultFontSize 14
+skinparam defaultFontSize 15
 skinparam titleFontSize 18
-skinparam backgroundColor #F5F9FE
+skinparam backgroundColor white
 skinparam ArrowColor #2563A6
-skinparam linetype ortho
-skinparam nodesep 45
-skinparam ranksep 55
-hide circle
-skinparam class {
-  BackgroundColor #EAF3FB
-  BorderColor #2563A6
-  FontColor #183247
-}
+skinparam linetype polyline
+skinparam nodesep 32
+skinparam ranksep 42
 skinparam classAttributeIconSize 0
-
-top to bottom direction
-
-entity "Encounter" as encounter {
-  * encounter_id : identifier <<PK>>
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classBackgroundColor #EAF3FB
+skinparam classBorderColor #2563A6
+skinparam componentBackgroundColor #EAF3FB
+skinparam componentBorderColor #2563A6
+skinparam rectangleBackgroundColor #EAF3FB
+skinparam rectangleBorderColor #2563A6
+skinparam packageBackgroundColor #F5F9FE
+skinparam packageBorderColor #163A5F
+skinparam nodeBackgroundColor #F5F9FE
+skinparam nodeBorderColor #163A5F
+skinparam databaseBackgroundColor #EAF3FB
+skinparam databaseBorderColor #2563A6
+title Orders, results and medication events
+hide circle
+entity "encounter" as visit {
+* id : uuid [PK]
 }
-
-entity "Prescription" as prescription {
-  * prescription_id : identifier <<PK>>
-  --
-  encounter_id : identifier <<FK>>
-  status : status
+entity "prescription" as rx {
+* id : uuid [PK]
+--
+facility_id, encounter_id : uuid [FK]
+status : varchar
+predecessor_id : uuid [FK, optional]
 }
-
-entity "ProcedureOrder" as procedureOrder {
-  * order_id : identifier <<PK>>
-  --
-  encounter_id : identifier <<FK>>
-  service_id : identifier <<FK>>
-  status : status
+entity "prescription_item" as line {
+* id : uuid [PK]
+--
+prescription_id, medication_id : uuid [FK]
+quantity : numeric(12,3)
+instructions : varchar
 }
-
-entity "PrescriptionItem" as item {
-  * item_id : identifier <<PK>>
-  --
-  prescription_id : identifier <<FK>>
-  medication_id : identifier <<FK>>
-  dosage : text
-  frequency : text
+entity "procedure_order" as ord {
+* id : uuid [PK]
+--
+facility_id, encounter_id, service_id : uuid [FK]
+staff_id, room_id : uuid [FK, optional]
+status : varchar
+result : text [optional]
+completed_by, reviewed_by : uuid [FK, optional]
 }
-
-entity "Medication" as medication {
-  * medication_id : identifier <<PK>>
-  --
-  name : text
-  formulation : text
+entity "medication_event" as med {
+* id : uuid [PK]
+--
+item_id, prescription_id : uuid [FK]
+kind : varchar
+performed_by : uuid [FK]
 }
-
-entity "ClinicService" as service {
-  * service_id : identifier <<PK>>
-  --
-  name : text
+entity "procedure_event" as event {
+* id : uuid [PK]
+--
+order_id, actor_id : uuid [FK]
+action : varchar
 }
-
-encounter ||--o{ prescription
-encounter ||--o{ procedureOrder
-prescription ||--|{ item
-medication ||--o{ item
-service ||--o{ procedureOrder
-
-prescription -[hidden]right- procedureOrder
-prescription -[hidden]down- item
-item -[hidden]right- medication
-procedureOrder -[hidden]down- service
+visit ||--o{ rx
+visit ||--o{ ord
+rx ||--o{ line
+line ||--o{ med
+ord ||--o{ event
 @enduml

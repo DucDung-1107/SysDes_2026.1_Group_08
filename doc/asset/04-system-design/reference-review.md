@@ -1,41 +1,31 @@
-# Section 4 design reference review
+# Chapter 4 design review
 
-## Primary project definition
+The WorkStation brief supplies the release scope. The implementation views use the checked-in Compose file, Next.js configuration, Java packages, and Flyway migrations. The earlier Smart Hospital Management System and Software Ideas Modeler references informed the organization of the conceptual UML. The figures in this revision use MEDORA's own package and schema names.
 
-The MEDORA WorkStation brief is the source for the clinic scope, requirements, entities, and business rules. It describes a conceptual data model and explicitly leaves physical schema choices to design. This section therefore labels architecture and database artifacts as proposed, not implemented.
+## Figure checks
 
-## Smart Hospital Management System reference
+Scores use the order in the project playbook. The seven columns cover business scope, notation, completeness for the view, cross-artefact consistency, architecture fit, visual communication, and reader experience. These are author review scores for this chapter.
 
-[Repository](https://github.com/saipraveen-k/Smart-Hospital-Management-System---UML)
+| Figure | Source and recheck | Corrections made | Scope | Notation | Completeness | Consistency | Fit | Visual | Reading | Mean |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 15 | Next.js rewrite and Spring controller, service, and persistence paths | Replaced legacy BCE role names and added the service and persistence boundaries | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 16 | Compose services, ports, network, mounts, and JDBC connection | Replaced the proposed topology and moved port labels into the relevant nodes | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 17 | V4 and V5 keys, optional appointment, and booking ownership | Added facility scope, actual identifier, queue, request key, and resource booking | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 18 | V4 documentation columns and successor rules | Corrected the signing actor and diagnosis key and added the note lineage | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 19 | V5 order, event, and prescription migrations | Added procedure result and event rows and reconciled the medication event item key | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 20 | V6 ledger keys and optional approval and completion fields | Removed the proposed payment status field and added the refund event relationship | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 21 | Patient and clinical controllers, services, and repositories | Replaced proposed registration and consultation controllers with Java types | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 22 | Billing service and shared persistence, replay, and audit types | Removed the proposed payment processor and showed the implemented dependencies | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 23 | V4 patient and visit relationships and the check-in path | Clarified walk-in optionality and separated multiplicity labels | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 24 | V6 financial references and the service-created invoice | Clarified invoice and event cardinalities and spaced multiplicity labels | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 25 | Java package names and representative imports | Showed the dependency from common to identity and separated adjacent dependency labels | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 26 | Next.js rewrite, API, database, and storage adapter | Replaced generic proposed components with implemented runtime interfaces | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
+| 27 | Security configuration, session validity filter, access guards, and security tests | Added the session and CSRF sequence with authentication, authorization, and use-case failures | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 |
 
-- Useful: the experiment sequence, functional package grouping, and explicit Boundary -> Control -> Entity responsibility flow provide a traceable way to organize diagrams and controllers.
-- Adapted: keep the separation of role-specific screens, workflow controllers, and persistent entities; focus on patient identity, appointments, outpatient encounters, clinical documentation, orders, and billing.
-- Excluded: inpatient admission, beds, wards, hospital departments, and other hospital-only structures are not added to MEDORA's clinic model.
-- Limitation: the repository is a modeling reference. Its README and diagrams do not prove that MEDORA features or infrastructure have been implemented.
+## Evidence limits
 
-## Local design-class page
+The final MiKTeX build resolves the bibliography and cross-references. The chapter occupies printed pages 59–79. All 21 chapter pages were rendered with Poppler and inspected after correcting the route formatting, transaction-table overlaps, and diagram labels.
 
-The local `http://localhost:3000/design` page is backed by `src/app/design/page.tsx`, the class catalog in `src/data/designClasses.ts`, and the `EXP7-DCD-01` master class view in `src/data/diagrams.ts` in the adjacent Smart Hospital Management System project.
+The database figures select fields needed to explain the chapter's rules. The migrations provide the complete definitions. The package figure shows representative import dependencies. Database-level cross-package reads are captured in the package and transaction tables in the paper.
 
-- Useful: the page shows boundary and control classes with operations, domain classes, and a `PaymentProcessor` interface used as an abstraction point.
-- Adapted: two focused design-class views use the patient-registration, outpatient encounter, and billing paths, map the hospital `Consultation` role to MEDORA's `Encounter`, and use MEDORA's MRN terminology. The billing controller's `PaymentProcessor` dependency is optional.
-- Excluded: admission/bed classes and concrete card, UPI, and SMS adapter classes. The payment port is optional and no provider has been selected.
-- Limitation: the page is a design reference for class organization, not evidence that these classes or integrations are implemented in MEDORA.
-
-## Hospital UML example
-
-[Software Ideas Modeler example](https://www.softwareideas.net/uml-diagram-hospital-management-system)
-
-- Useful: presenting related use-case, class, and sequence views for a patient-clinician visit helps readers move from goals to structure and interaction.
-- Adapted: the report cross-references its focused class views with the appointment, clinical-note, service-order, and payment sequence diagrams.
-- Excluded: discharge and room-management concepts are not imported into MEDORA's outpatient scope.
-- Limitation: the example does not specify MEDORA requirements, database schema, API contract, or deployment environment.
-
-## Section 4 design decisions
-
-1. Retain a modular, clinic-focused architecture; do not imply microservices or a hospital-wide platform.
-2. Preserve the distinction between Appointment and Encounter, signed note versions, invoice, payment, and refund events.
-3. Show only a logical ERD. Candidate key names are included; physical data types, database engine, and DDL remain unselected.
-4. Show a client -> application -> relational store deployment as a proposed logical baseline; host topology and operational controls remain undecided.
-5. Treat API groupings as interface responsibilities, not endpoint contracts.
-
+Existing test documentation supports the referenced security, workflow, and Compose scenarios. This documentation revision does not add application test results. Browser acceptance, externally hosted S3, production TLS, service-level measurements, and recovery exercises remain open.

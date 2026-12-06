@@ -1,50 +1,64 @@
 @startuml
-title MEDORA -- Logical Encounter Record ERD
 skinparam dpi 192
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam defaultFontColor #183247
-skinparam defaultFontSize 14
+skinparam defaultFontSize 15
 skinparam titleFontSize 18
-skinparam backgroundColor #F5F9FE
+skinparam backgroundColor white
 skinparam ArrowColor #2563A6
-skinparam linetype ortho
-skinparam nodesep 45
-skinparam ranksep 55
-hide circle
-skinparam class {
-  BackgroundColor #EAF3FB
-  BorderColor #2563A6
-  FontColor #183247
-}
+skinparam linetype polyline
+skinparam nodesep 32
+skinparam ranksep 42
 skinparam classAttributeIconSize 0
-
-top to bottom direction
-
-entity "Encounter" as encounter {
-  * encounter_id : identifier <<PK>>
-  --
-  patient_id : identifier <<FK>>
-  status : status
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classBackgroundColor #EAF3FB
+skinparam classBorderColor #2563A6
+skinparam componentBackgroundColor #EAF3FB
+skinparam componentBorderColor #2563A6
+skinparam rectangleBackgroundColor #EAF3FB
+skinparam rectangleBorderColor #2563A6
+skinparam packageBackgroundColor #F5F9FE
+skinparam packageBorderColor #163A5F
+skinparam nodeBackgroundColor #F5F9FE
+skinparam nodeBorderColor #163A5F
+skinparam databaseBackgroundColor #EAF3FB
+skinparam databaseBorderColor #2563A6
+title Encounter documentation
+hide circle
+entity "encounter" as visit {
+* id : uuid [PK]
+--
+facility_id, patient_id : uuid [FK]
 }
-
-entity "ClinicalNote" as note {
-  * note_id : identifier <<PK>>
-  --
-  encounter_id : identifier <<FK>>
-  version : integer
-  status : status
+entity "clinical_note" as note {
+* id : uuid [PK]
+--
+encounter_id : uuid [FK]
+subjective, objective, assessment, plan
+signed_by : uuid [FK, optional]
+signed_at : timestamptz
+predecessor_id : uuid [FK, optional]
+amendment_reason : varchar
+status : varchar
+version : bigint
 }
-
-entity "Diagnosis" as diagnosis {
-  * diagnosis_id : identifier <<PK>>
-  --
-  encounter_id : identifier <<FK>>
-  code : catalog code
+entity "vital_sign" as vital {
+* id : uuid [PK]
+--
+encounter_id : uuid [FK]
+recorded_by : uuid [FK]
+supersedes_id : uuid [FK, optional]
 }
-
-encounter ||--o{ note
-encounter ||--o{ diagnosis
-
-note -[hidden]right- diagnosis
+entity "encounter_diagnosis" as diag {
+* id : uuid [PK]
+--
+encounter_id : uuid [FK]
+code : varchar [FK]
+}
+visit ||--o{ note
+visit ||--o{ vital
+visit ||--o{ diag
+note |o--o| note : predecessor
 @enduml

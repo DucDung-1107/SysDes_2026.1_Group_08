@@ -1,54 +1,45 @@
 @startuml
-title MEDORA -- Proposed Deployment View
 skinparam dpi 192
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam defaultFontColor #183247
-skinparam defaultFontSize 14
+skinparam defaultFontSize 15
 skinparam titleFontSize 18
-skinparam backgroundColor #F5F9FE
+skinparam backgroundColor white
 skinparam ArrowColor #2563A6
-skinparam linetype ortho
-skinparam nodesep 40
-skinparam ranksep 30
-skinparam node {
-  BackgroundColor #EAF3FB
-  BorderColor #163A5F
-  FontColor #183247
+skinparam linetype polyline
+skinparam nodesep 32
+skinparam ranksep 42
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classBackgroundColor #EAF3FB
+skinparam classBorderColor #2563A6
+skinparam componentBackgroundColor #EAF3FB
+skinparam componentBorderColor #2563A6
+skinparam rectangleBackgroundColor #EAF3FB
+skinparam rectangleBorderColor #2563A6
+skinparam packageBackgroundColor #F5F9FE
+skinparam packageBorderColor #163A5F
+skinparam nodeBackgroundColor #F5F9FE
+skinparam nodeBorderColor #163A5F
+skinparam databaseBackgroundColor #EAF3FB
+skinparam databaseBorderColor #2563A6
+title Local Docker Compose deployment
+actor "Clinic staff" as staff
+node "Workstation host" {
+  node "Compose bridge network" {
+    node "frontend\nNext.js" as front
+    node "api\nSpring Boot\nHost loopback :8080" as api
+    database "db\nPostgreSQL 17" as db
+    front --> api : HTTP to api:8080
+    api -down-> db : JDBC to db:5432
+  }
+  storage "attachment_data" as files
+  storage "postgres_data" as data
+  api -right-> files : /app/data/attachments
+  db --> data : /var/lib/postgresql/data
 }
-skinparam artifact {
-  BackgroundColor #EAF3FB
-  BorderColor #2563A6
-  FontColor #183247
-}
-skinparam database {
-  BackgroundColor #EAF3FB
-  BorderColor #2563A6
-  FontColor #183247
-}
-skinparam note {
-  BackgroundColor #EAF3FB
-  BorderColor #2563A6
-  FontColor #183247
-}
+staff --> front : loopback :3000 by default
 
-top to bottom direction
-
-node "Clinic workstation or tablet\n(physical environment TBD)" as client {
-  artifact "Role-specific browser UI" as browser
-}
-
-node "MEDORA application host\n(proposed; platform TBD)" as appHost {
-  artifact "Web application and API" as application
-}
-
-database "Relational data store\n(proposed; engine TBD)" as dataStore
-
-client -down-> appHost
-appHost -down-> dataStore
-
-legend bottom
-  Client to application: HTTPS / TLS
-  Application to data store: database access
-endlegend
 @enduml

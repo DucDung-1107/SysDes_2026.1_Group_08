@@ -1,0 +1,68 @@
+@startuml
+skinparam dpi 192
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #183247
+skinparam defaultFontSize 15
+skinparam titleFontSize 18
+skinparam backgroundColor white
+skinparam ArrowColor #2563A6
+skinparam linetype polyline
+skinparam nodesep 32
+skinparam ranksep 42
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classBackgroundColor #EAF3FB
+skinparam classBorderColor #2563A6
+skinparam componentBackgroundColor #EAF3FB
+skinparam componentBorderColor #2563A6
+skinparam rectangleBackgroundColor #EAF3FB
+skinparam rectangleBorderColor #2563A6
+skinparam packageBackgroundColor #F5F9FE
+skinparam packageBorderColor #163A5F
+skinparam nodeBackgroundColor #F5F9FE
+skinparam nodeBorderColor #163A5F
+skinparam databaseBackgroundColor #EAF3FB
+skinparam databaseBorderColor #2563A6
+title Session and facility access
+skinparam maxMessageSize 222
+hide footbox
+actor "Staff browser" as user
+participant "Next.js\nAPI rewrite" as web
+participant "Spring Security" as sec
+participant "Application service\nand permission guard" as service
+user -> web : GET /api/auth/csrf
+web -> sec : forward
+sec --> web : CSRF token
+web --> user : CSRF token
+user -> web : POST /api/auth/login\nForm fields and CSRF header
+web -> sec : forward
+sec -> sec : Authenticate and rotate session ID
+sec --> web : 204 and session cookie
+web --> user : 204 and session cookie
+user -> web : Fetch fresh CSRF token
+web -> sec : GET /api/auth/csrf
+sec --> web : Fresh token
+web --> user : Fresh token
+user -> web : Protected mutation\nSession cookie and CSRF header
+web -> sec : forward
+alt Account status or session version rejected
+  sec --> web : 401
+else CSRF validation fails
+  sec --> web : 403
+else Authentication required
+  sec --> web : 401
+else Valid session and CSRF
+  sec -> service : Invoke route and check facility,\npermission and assignment
+  alt Permission or scope denied
+    service --> web : 403
+  else Authorized and mutation succeeds
+    service -> service : Apply state change and audit
+    service --> web : Success
+  else Use case rejects the request
+    service --> web : Safe error response
+  end
+end
+web --> user : Return API response
+@enduml

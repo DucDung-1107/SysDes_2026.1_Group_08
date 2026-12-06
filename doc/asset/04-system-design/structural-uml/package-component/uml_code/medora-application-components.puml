@@ -1,41 +1,38 @@
 @startuml
-title MEDORA -- Proposed Application Components
 skinparam dpi 192
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam defaultFontColor #183247
-skinparam defaultFontSize 14
+skinparam defaultFontSize 15
 skinparam titleFontSize 18
-skinparam backgroundColor #F5F9FE
+skinparam backgroundColor white
 skinparam ArrowColor #2563A6
-skinparam linetype ortho
-skinparam nodesep 35
-skinparam ranksep 45
-skinparam component {
-  BackgroundColor #EAF3FB
-  BorderColor #2563A6
-  FontColor #183247
-}
-skinparam database {
-  BackgroundColor #EAF3FB
-  BorderColor #2563A6
-  FontColor #183247
-}
-
-top to bottom direction
-skinparam ranksep 35
-
-component "Role-specific workspaces" as UI
-component "Authenticated API boundary\n(identity, role and scope checks)" as API
-component "Use-case controllers\n(booking, encounter, orders, finance)" as Controllers
-component "Domain rules and services\n(state, validation, resource checks)" as Domain
-component "Repository interfaces\n(controlled persistence access)" as Repositories
-database "Logical relational store\n(engine TBD)" as Store
-
-UI --> API
-API --> Controllers
-Controllers --> Domain
-Domain --> Repositories
-Repositories --> Store
+skinparam linetype polyline
+skinparam nodesep 32
+skinparam ranksep 42
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classBackgroundColor #EAF3FB
+skinparam classBorderColor #2563A6
+skinparam componentBackgroundColor #EAF3FB
+skinparam componentBorderColor #2563A6
+skinparam rectangleBackgroundColor #EAF3FB
+skinparam rectangleBorderColor #2563A6
+skinparam packageBackgroundColor #F5F9FE
+skinparam packageBorderColor #163A5F
+skinparam nodeBackgroundColor #F5F9FE
+skinparam nodeBorderColor #163A5F
+skinparam databaseBackgroundColor #EAF3FB
+skinparam databaseBorderColor #2563A6
+title Web, API and storage interfaces
+component "Next.js staff workspaces" as ui
+component "Spring Boot application" as api
+component "Attachment storage adapter\nFilesystem or S3 driver" as storage
+database "PostgreSQL" as pg
+folder "Private attachment bytes" as bytes
+ui --> api : REST and session cookie\nvia Next.js rewrite
+api --> pg : JDBC / JPA\nFlyway schema
+api --> storage : put, open, remove on rollback
+storage --> bytes : adapter I/O
 @enduml
-

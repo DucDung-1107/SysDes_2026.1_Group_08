@@ -1,55 +1,70 @@
 @startuml
-title MEDORA -- Logical Patient and Visit ERD
 skinparam dpi 192
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam defaultFontColor #183247
-skinparam defaultFontSize 14
+skinparam defaultFontSize 15
 skinparam titleFontSize 18
-skinparam backgroundColor #F5F9FE
+skinparam backgroundColor white
 skinparam ArrowColor #2563A6
-skinparam linetype ortho
-skinparam nodesep 55
-skinparam ranksep 65
-hide circle
-skinparam class {
-  BackgroundColor #EAF3FB
-  BorderColor #2563A6
-  FontColor #183247
-}
+skinparam linetype polyline
+skinparam nodesep 32
+skinparam ranksep 42
 skinparam classAttributeIconSize 0
-
-top to bottom direction
-
-entity "Patient" as patient {
-  * patient_id : identifier <<PK>>
-  --
-  mrn : text <<UQ>>
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classBackgroundColor #EAF3FB
+skinparam classBorderColor #2563A6
+skinparam componentBackgroundColor #EAF3FB
+skinparam componentBorderColor #2563A6
+skinparam rectangleBackgroundColor #EAF3FB
+skinparam rectangleBorderColor #2563A6
+skinparam packageBackgroundColor #F5F9FE
+skinparam packageBorderColor #163A5F
+skinparam nodeBackgroundColor #F5F9FE
+skinparam nodeBorderColor #163A5F
+skinparam databaseBackgroundColor #EAF3FB
+skinparam databaseBorderColor #2563A6
+title Patient, appointments and encounters
+hide circle
+entity "patient" as patient {
+* id : uuid [PK]
+--
+facility_id : uuid [FK]
+code : varchar [UQ]
+date_of_birth : date
 }
-
-entity "Appointment" as appointment {
-  * appointment_id : identifier <<PK>>
-  --
-  patient_id : identifier <<FK>>
-  provider_id : identifier <<FK>>
-  service_id : identifier <<FK>>
-  starts_at : timestamp
-  status : status
+entity "appointment" as appt {
+* id : uuid [PK]
+--
+facility_id, patient_id : uuid [FK]
+provider_id, service_id, room_id : uuid [FK]
+starts_at, ends_at, reserved_until : timestamptz
+request_key, request_hash : varchar
+status : varchar
 }
-
-entity "Encounter" as encounter {
-  * encounter_id : identifier <<PK>>
-  --
-  patient_id : identifier <<FK>>
-  appointment_id : identifier <<FK, optional>>
-  provider_id : identifier <<FK>>
-  status : status
+entity "encounter" as visit {
+* id : uuid [PK]
+--
+facility_id, patient_id : uuid [FK]
+appointment_id : uuid [FK, optional, UQ]
+doctor_id : uuid [FK]
+nurse_id : uuid [FK, optional]
+queue_number : bigint [UQ]
+status : varchar
 }
-
-patient ||--o{ appointment
-patient ||--o{ encounter
-appointment |o--o| encounter
-
-patient -[hidden]down- appointment
-appointment -[hidden]right- encounter
+entity "resource_booking" as booking {
+* id : uuid [PK]
+--
+appointment_id : uuid [FK, optional]
+procedure_order_id : uuid [FK, optional]
+kind : varchar
+resource_id : uuid
+starts_at, ends_at : timestamptz
+active : boolean
+}
+patient ||--o{ appt
+patient ||--o{ visit
+appt |o--o| visit
+appt |o--o{ booking
 @enduml

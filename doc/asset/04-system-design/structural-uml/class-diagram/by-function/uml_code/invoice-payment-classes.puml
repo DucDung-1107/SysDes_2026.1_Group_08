@@ -1,0 +1,52 @@
+@startuml
+skinparam dpi 192
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #183247
+skinparam defaultFontSize 15
+skinparam titleFontSize 18
+skinparam backgroundColor white
+skinparam ArrowColor #2563A6
+skinparam linetype polyline
+skinparam nodesep 32
+skinparam ranksep 64
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classBackgroundColor #EAF3FB
+skinparam classBorderColor #2563A6
+skinparam componentBackgroundColor #EAF3FB
+skinparam componentBorderColor #2563A6
+skinparam rectangleBackgroundColor #EAF3FB
+skinparam rectangleBorderColor #2563A6
+skinparam packageBackgroundColor #F5F9FE
+skinparam packageBorderColor #163A5F
+skinparam nodeBackgroundColor #F5F9FE
+skinparam nodeBorderColor #163A5F
+skinparam databaseBackgroundColor #EAF3FB
+skinparam databaseBorderColor #2563A6
+title Settlement domain view
+hide empty methods
+class Encounter
+class Invoice {
+  status
+  subtotal
+  discount
+}
+class InvoiceItem {
+  unitPrice
+  sourceId
+}
+class Payment {
+  amount
+  receiptNumber
+}
+class Refund {
+  amount
+  status
+}
+Encounter "1" -- "0..1" Invoice
+Invoice "1" -- "1..*" InvoiceItem
+Invoice "1" -- "0..*" Payment
+Payment "1" -- "0..*" Refund
+@enduml

@@ -1,116 +1,103 @@
-\contentsline {section}{List of Figures}{6}{section*.2}%
-\contentsline {section}{List of Tables}{8}{section*.4}%
-\contentsline {section}{List of Abbreviations}{10}{section*.6}%
-\contentsline {section}{\numberline {1}Introduction and Problem Definition}{11}{section.9}%
-\contentsline {subsection}{\numberline {1.1}Background and Existing System}{11}{subsection.10}%
-\contentsline {subsection}{\numberline {1.2}Problem Statement and Motivation}{12}{subsection.11}%
-\contentsline {subsection}{\numberline {1.3}Project Objectives and Success Criteria}{12}{subsection.12}%
-\contentsline {subsection}{\numberline {1.4}System Scope, Assumptions, and Constraints}{13}{subsection.13}%
-\contentsline {subsection}{\numberline {1.5}Proposed Solution and System Overview}{14}{subsection.14}%
-\contentsline {section}{\numberline {2}Business Analysis and Domain Modeling}{16}{section.16}%
-\contentsline {subsection}{\numberline {2.1}Business Context and Operational Overview}{16}{subsection.17}%
-\contentsline {subsection}{\numberline {2.2}Stakeholders and Responsibilities}{16}{subsection.19}%
-\contentsline {subsection}{\numberline {2.3}Business Workflow and Controls}{18}{subsection.22}%
-\contentsline {subsection}{\numberline {2.4}Business Rules and Failure Semantics}{22}{subsection.32}%
-\contentsline {subsection}{\numberline {2.5}Domain Model and Core Entities}{22}{subsection.34}%
-\contentsline {subsubsection}{\numberline {2.5.1}Canonical Vocabulary and Lifecycle Dictionary}{24}{subsubsection.38}%
-\contentsline {section}{\numberline {3}System Requirements Analysis}{26}{section.41}%
-\contentsline {subsection}{\numberline {3.1}Functional Decomposition}{26}{subsection.42}%
-\contentsline {subsection}{\numberline {3.2}Actors and Overall Use Case Model}{26}{subsection.44}%
-\contentsline {subsection}{\numberline {3.3}Use Case Diagrams by Functional Group}{26}{subsection.46}%
-\contentsline {subsubsection}{\numberline {3.3.1}Patient Management}{29}{subsubsection.47}%
-\contentsline {subsubsection}{\numberline {3.3.2}Appointment, Check-in and Queue Management}{30}{subsubsection.49}%
-\contentsline {subsubsection}{\numberline {3.3.3}Medical Examination and Encounter Management}{32}{subsubsection.52}%
-\contentsline {subsubsection}{\numberline {3.3.4}Prescription, Billing and Governance}{35}{subsubsection.56}%
-\contentsline {subsection}{\numberline {3.4}Detailed Use Case Specifications}{37}{subsection.60}%
-\contentsline {subsubsection}{\numberline {3.4.1}UC-021 Book Appointment}{37}{subsubsection.61}%
-\contentsline {subsubsection}{\numberline {3.4.2}UC-027 Check In Patient}{38}{subsubsection.63}%
-\contentsline {subsubsection}{\numberline {3.4.3}UC-037/UC-038 Sign and Amend a Clinical Note}{39}{subsubsection.65}%
-\contentsline {subsubsection}{\numberline {3.4.4}UC-048 Validate and Issue Prescription}{39}{subsubsection.67}%
-\contentsline {subsubsection}{\numberline {3.4.5}UC-039/UC-040 Service Order, Allocation and Result}{40}{subsubsection.69}%
-\contentsline {subsubsection}{\numberline {3.4.6}UC-063/UC-065 Record Payment and Refund}{41}{subsubsection.71}%
-\contentsline {subsubsection}{\numberline {3.4.7}Additional Material Use-Case Specifications}{41}{subsubsection.73}%
-\contentsline {subsubsection}{\numberline {3.4.8}Cross-cutting Rejection and Recovery Contract}{43}{subsubsection.75}%
-\contentsline {subsubsection}{\numberline {3.4.9}Mutation, Concurrency, and Evidence Matrix}{44}{subsubsection.77}%
-\contentsline {subsubsection}{\numberline {3.4.10}Initial Section 2--3 Completeness and Maturity Review Register}{45}{subsubsection.79}%
-\contentsline {subsubsection}{\numberline {3.4.11}Senior Solution-Architecture Assurance Rubric and Gate Decision}{47}{subsubsection.92}%
-\contentsline {subsection}{\numberline {3.5}Functional Requirements}{50}{subsection.94}%
-\contentsline {subsubsection}{\numberline {3.5.1}Atomic Functional Acceptance Contracts}{50}{subsubsection.96}%
-\contentsline {subsection}{\numberline {3.6}Non-functional Requirements}{52}{subsection.98}%
-\contentsline {subsubsection}{\numberline {3.6.1}NFR Measurement and Operational Ownership}{53}{subsubsection.100}%
-\contentsline {subsection}{\numberline {3.7}Role-based Access Control Matrix}{55}{subsection.102}%
-\contentsline {subsection}{\numberline {3.8}Requirements Traceability and Use Case Validation}{55}{subsection.104}%
-\contentsline {subsection}{\numberline {3.9}Data Governance, Consent, and Release Decisions}{56}{subsection.106}%
-\contentsline {subsubsection}{\numberline {3.9.1}Post-correction Gate Reassessment}{57}{subsubsection.108}%
+\contentsline {section}{List of Figures}{5}{section*.2}%
+\contentsline {section}{List of Tables}{7}{section*.4}%
+\contentsline {section}{List of Abbreviations}{9}{section*.6}%
+\contentsline {section}{\numberline {1}Introduction and Problem Definition}{10}{section.9}%
+\contentsline {subsection}{\numberline {1.1}Background and Existing System}{10}{subsection.10}%
+\contentsline {subsection}{\numberline {1.2}Problem Statement and Motivation}{11}{subsection.11}%
+\contentsline {subsection}{\numberline {1.3}Project Objectives and Success Criteria}{11}{subsection.12}%
+\contentsline {subsection}{\numberline {1.4}System Scope, Assumptions, and Constraints}{12}{subsection.13}%
+\contentsline {subsection}{\numberline {1.5}Proposed Solution and System Overview}{13}{subsection.14}%
+\contentsline {section}{\numberline {2}Business Analysis and Domain Modeling}{15}{section.16}%
+\contentsline {subsection}{\numberline {2.1}Business Context and Operational Overview}{15}{subsection.17}%
+\contentsline {subsection}{\numberline {2.2}Stakeholders and Responsibilities}{15}{subsection.19}%
+\contentsline {subsection}{\numberline {2.3}Business Workflow and Controls}{17}{subsection.22}%
+\contentsline {subsection}{\numberline {2.4}Business Rules and Failure Semantics}{21}{subsection.32}%
+\contentsline {subsection}{\numberline {2.5}Domain Model and Core Entities}{21}{subsection.34}%
+\contentsline {subsubsection}{\numberline {2.5.1}Canonical Vocabulary and Lifecycle Dictionary}{23}{subsubsection.38}%
+\contentsline {section}{\numberline {3}System Requirements Analysis}{25}{section.41}%
+\contentsline {subsection}{\numberline {3.1}Functional Decomposition}{25}{subsection.42}%
+\contentsline {subsection}{\numberline {3.2}Actors and Overall Use Case Model}{25}{subsection.44}%
+\contentsline {subsection}{\numberline {3.3}Use Case Diagrams by Functional Group}{25}{subsection.46}%
+\contentsline {subsubsection}{\numberline {3.3.1}Patient Management}{28}{subsubsection.47}%
+\contentsline {subsubsection}{\numberline {3.3.2}Appointment, Check-in and Queue Management}{29}{subsubsection.49}%
+\contentsline {subsubsection}{\numberline {3.3.3}Medical Examination and Encounter Management}{31}{subsubsection.52}%
+\contentsline {subsubsection}{\numberline {3.3.4}Prescription, Billing and Governance}{34}{subsubsection.56}%
+\contentsline {subsection}{\numberline {3.4}Detailed Use Case Specifications}{36}{subsection.60}%
+\contentsline {subsubsection}{\numberline {3.4.1}UC-021 Book Appointment}{36}{subsubsection.61}%
+\contentsline {subsubsection}{\numberline {3.4.2}UC-027 Check In Patient}{37}{subsubsection.63}%
+\contentsline {subsubsection}{\numberline {3.4.3}UC-037/UC-038 Sign and Amend a Clinical Note}{38}{subsubsection.65}%
+\contentsline {subsubsection}{\numberline {3.4.4}UC-048 Validate and Issue Prescription}{38}{subsubsection.67}%
+\contentsline {subsubsection}{\numberline {3.4.5}UC-039/UC-040 Service Order, Allocation and Result}{39}{subsubsection.69}%
+\contentsline {subsubsection}{\numberline {3.4.6}UC-063/UC-065 Record Payment and Refund}{40}{subsubsection.71}%
+\contentsline {subsubsection}{\numberline {3.4.7}Additional Material Use-Case Specifications}{40}{subsubsection.73}%
+\contentsline {subsubsection}{\numberline {3.4.8}Cross-cutting Rejection and Recovery Contract}{42}{subsubsection.75}%
+\contentsline {subsubsection}{\numberline {3.4.9}Mutation, Concurrency, and Evidence Matrix}{43}{subsubsection.77}%
+\contentsline {subsubsection}{\numberline {3.4.10}Initial Section 2--3 Completeness and Maturity Review Register}{44}{subsubsection.79}%
+\contentsline {subsubsection}{\numberline {3.4.11}Senior Solution-Architecture Assurance Rubric and Gate Decision}{46}{subsubsection.92}%
+\contentsline {subsection}{\numberline {3.5}Functional Requirements}{49}{subsection.94}%
+\contentsline {subsubsection}{\numberline {3.5.1}Atomic Functional Acceptance Contracts}{49}{subsubsection.96}%
+\contentsline {subsection}{\numberline {3.6}Non-functional Requirements}{51}{subsection.98}%
+\contentsline {subsubsection}{\numberline {3.6.1}NFR Measurement and Operational Ownership}{52}{subsubsection.100}%
+\contentsline {subsection}{\numberline {3.7}Role-based Access Control Matrix}{54}{subsection.102}%
+\contentsline {subsection}{\numberline {3.8}Requirements Traceability and Use Case Validation}{54}{subsection.104}%
+\contentsline {subsection}{\numberline {3.9}Data Governance, Consent, and Release Decisions}{55}{subsection.106}%
+\contentsline {subsubsection}{\numberline {3.9.1}Post-correction Gate Reassessment}{56}{subsubsection.108}%
 \contentsline {section}{\numberline {4}System Design and Structural Modeling}{59}{section.110}%
-\contentsline {subsection}{\numberline {4.1}Architecture Review Gate and Evidence Baseline}{60}{subsection.111}%
-\contentsline {subsubsection}{\numberline {4.1.1}ADR-IMP-001: Modular Monolith and Transaction Ownership}{61}{subsubsection.113}%
-\contentsline {subsubsection}{\numberline {4.1.2}NFR-to-Mechanism and Failure-Containment Matrix}{62}{subsubsection.114}%
-\contentsline {subsubsection}{\numberline {4.1.3}Concrete Technology Stack and Runtime Boundary}{62}{subsubsection.116}%
-\contentsline {subsubsection}{\numberline {4.1.4}Network, Session, and Data-Flow Contract}{63}{subsubsection.118}%
-\contentsline {subsubsection}{\numberline {4.1.5}REST API Contract: Cross-cutting Rules}{64}{subsubsection.119}%
-\contentsline {subsubsection}{\numberline {4.1.6}Representative Endpoint Contracts}{64}{subsubsection.121}%
-\contentsline {subsubsection}{\numberline {4.1.7}Section 4 Solution-Architecture Review Register}{67}{subsubsection.137}%
-\contentsline {subsubsection}{\numberline {4.1.8}Section 4 Extreme Architecture Assurance Rubric and Gate}{69}{subsubsection.139}%
-\contentsline {subsection}{\numberline {4.2}System Architecture}{71}{subsection.141}%
-\contentsline {subsubsection}{\numberline {4.2.1}Logical Architecture}{71}{subsubsection.142}%
-\contentsline {subsubsection}{\numberline {4.2.2}Deployment Architecture}{72}{subsubsection.144}%
-\contentsline {subsection}{\numberline {4.3}Layered Design and Design Patterns}{72}{subsection.146}%
-\contentsline {subsubsection}{\numberline {4.3.1}Presentation, Business Logic, and Data Access Layers}{72}{subsubsection.148}%
-\contentsline {subsubsection}{\numberline {4.3.2}API and Web Service Design}{74}{subsubsection.149}%
-\contentsline {subsection}{\numberline {4.4}Database Design and Data Integrity}{74}{subsection.151}%
-\contentsline {subsubsection}{\numberline {4.4.1}Entity--Relationship Diagrams}{75}{subsubsection.152}%
-\contentsline {subsubsection}{\numberline {4.4.2}Relational Schema and Normalization}{75}{subsubsection.157}%
-\contentsline {subsubsection}{\numberline {4.4.3}Persistent Classes and Database Mapping}{75}{subsubsection.158}%
-\contentsline {subsubsection}{\numberline {4.4.4}Keys, Constraints, Data Types, and Multiplicities}{77}{subsubsection.160}%
-\contentsline {subsection}{\numberline {4.5}Structural UML Diagrams}{78}{subsection.162}%
-\contentsline {subsubsection}{\numberline {4.5.1}Overall Class Diagram}{78}{subsubsection.163}%
-\contentsline {subsubsection}{\numberline {4.5.2}Design Class Views}{78}{subsubsection.164}%
-\contentsline {subsubsection}{\numberline {4.5.3}Class Diagrams by Use Case Group}{78}{subsubsection.167}%
-\contentsline {subsubsection}{\numberline {4.5.4}Package Diagram}{79}{subsubsection.170}%
-\contentsline {subsubsection}{\numberline {4.5.5}Component Diagram}{79}{subsubsection.172}%
-\contentsline {subsubsection}{\numberline {4.5.6}Deployment Diagram}{79}{subsubsection.174}%
-\contentsline {subsubsection}{\numberline {4.5.7}Object Diagram}{79}{subsubsection.175}%
-\contentsline {subsection}{\numberline {4.6}Use Case-oriented Design}{79}{subsection.176}%
-\contentsline {subsubsection}{\numberline {4.6.1}Participating Classes and Their Responsibilities}{79}{subsubsection.177}%
-\contentsline {subsubsection}{\numberline {4.6.2}Collaboration Between System Components}{80}{subsubsection.179}%
-\contentsline {section}{\numberline {5}Behavioral Modeling and System Implementation}{87}{section.180}%
-\contentsline {subsection}{\numberline {5.1}Behavioral UML Diagrams}{87}{subsection.181}%
-\contentsline {subsection}{\numberline {5.2}Behavioral Design Review Gate: Required Replacement Artefacts}{87}{subsection.182}%
-\contentsline {subsubsection}{\numberline {5.2.1}State-source-of-truth and Transition Ownership}{90}{subsubsection.184}%
-\contentsline {subsubsection}{\numberline {5.2.2}What Counts as Implementation Evidence}{90}{subsubsection.185}%
-\contentsline {subsubsection}{\numberline {5.2.3}Section 5 Behavioral and Implementation Review Register}{90}{subsubsection.186}%
-\contentsline {subsubsection}{\numberline {5.2.4}Section 5 Extreme Behavioral and Implementation Assurance Rubric}{92}{subsubsection.188}%
-\contentsline {subsubsection}{\numberline {5.2.5}Sequence Diagrams for Key Use Cases}{94}{subsubsection.190}%
-\contentsline {subsubsection}{\numberline {5.2.6}Activity Diagrams for Complex Workflows}{95}{subsubsection.197}%
-\contentsline {subsubsection}{\numberline {5.2.7}State Machine Diagrams for Lifecycle-driven Entities}{95}{subsubsection.200}%
-\contentsline {subsection}{\numberline {5.3}Source Code Organization and Module Structure}{106}{subsection.207}%
-\contentsline {subsection}{\numberline {5.4}Implementation of Core Functionalities}{108}{subsection.226}%
-\contentsline {subsection}{\numberline {5.5}Development and Deployment Environment}{108}{subsection.228}%
-\contentsline {subsection}{\numberline {5.6}Proposed User Interfaces and API Evidence}{109}{subsection.230}%
-\contentsline {section}{\numberline {6}System Testing and Evaluation}{110}{section.234}%
-\contentsline {subsection}{\numberline {6.1}Testing Strategy and Test Environment}{110}{subsection.235}%
-\contentsline {subsection}{\numberline {6.2}Test Scenarios and Test Case Design}{111}{subsection.237}%
-\contentsline {subsection}{\numberline {6.3}Functional Testing and Use Case Coverage}{112}{subsection.239}%
-\contentsline {subsection}{\numberline {6.4}Exception Handling, Authorization, and Data Integrity Testing}{112}{subsection.241}%
-\contentsline {subsection}{\numberline {6.5}Test Execution Results and Evidence}{113}{subsection.242}%
-\contentsline {subsection}{\numberline {6.6}Evaluation Against Functional and Non-functional Requirements}{113}{subsection.244}%
-\contentsline {subsection}{\numberline {6.7}Limitations and Outstanding Issues}{114}{subsection.246}%
-\contentsline {section}{\numberline {7}Conclusion and Future Work}{114}{section.247}%
-\contentsline {subsection}{\numberline {7.1}Summary of Achievements}{114}{subsection.248}%
-\contentsline {subsection}{\numberline {7.2}Limitations of the Current System}{115}{subsection.249}%
-\contentsline {subsection}{\numberline {7.3}Future Improvements and Extensions}{115}{subsection.250}%
-\contentsline {section}{\numberline {A}Detailed Use Case Specifications}{115}{appendix.257}%
-\contentsline {subsection}{\numberline {A.1}UC-021 Book Appointment}{115}{subsection.258}%
-\contentsline {subsection}{\numberline {A.2}UC-027 Check In Patient}{116}{subsection.264}%
-\contentsline {subsection}{\numberline {A.3}UC-037/UC-038 Sign and Amend Clinical Note}{117}{subsection.270}%
-\contentsline {subsection}{\numberline {A.4}UC-048 Validate and Issue Prescription}{118}{subsection.276}%
-\contentsline {subsection}{\numberline {A.5}UC-039/UC-040 Schedule and Execute Service Order}{119}{subsection.282}%
-\contentsline {subsection}{\numberline {A.6}UC-063/UC-065 Record Payment and Refund}{120}{subsection.289}%
-\contentsline {section}{\numberline {B}Supplementary UML Diagrams}{121}{appendix.295}%
-\contentsline {section}{\numberline {C}API Specifications and Data Schemas}{122}{appendix.297}%
-\contentsline {subsection}{\numberline {C.1}Representative Appointment Data}{122}{subsection.298}%
-\contentsline {subsection}{\numberline {C.2}Representative Encounter Data}{122}{subsection.311}%
-\contentsline {subsection}{\numberline {C.3}Representative Audit Event Data}{123}{subsection.322}%
-\contentsline {section}{\numberline {D}Detailed Test Cases and Execution Results}{123}{appendix.335}%
-\contentsline {section}{References}{125}{section*.337}%
+\contentsline {subsection}{\numberline {4.1}Architecture Decision and Implementation Baseline}{59}{subsection.111}%
+\contentsline {subsubsection}{\numberline {4.1.1}ADR-IMP-001: Modular Monolith and Transaction Ownership}{59}{subsubsection.112}%
+\contentsline {subsubsection}{\numberline {4.1.2}Technology and Quality Mechanisms}{59}{subsubsection.113}%
+\contentsline {subsubsection}{\numberline {4.1.3}Session and Data-Flow Contract}{60}{subsubsection.115}%
+\contentsline {subsubsection}{\numberline {4.1.4}REST API Conventions}{60}{subsubsection.116}%
+\contentsline {subsection}{\numberline {4.2}System Architecture}{62}{subsection.118}%
+\contentsline {subsubsection}{\numberline {4.2.1}Logical Architecture}{62}{subsubsection.119}%
+\contentsline {subsubsection}{\numberline {4.2.2}Deployment Architecture}{64}{subsubsection.121}%
+\contentsline {subsection}{\numberline {4.3}Layered Design and Module Responsibilities}{64}{subsection.123}%
+\contentsline {subsection}{\numberline {4.4}Database Design and Data Integrity}{65}{subsection.125}%
+\contentsline {subsubsection}{\numberline {4.4.1}Schema Views}{65}{subsubsection.126}%
+\contentsline {subsubsection}{\numberline {4.4.2}Persistent Records and Integrity Rules}{65}{subsubsection.131}%
+\contentsline {subsection}{\numberline {4.5}Structural UML Views}{67}{subsection.133}%
+\contentsline {subsubsection}{\numberline {4.5.1}Code-Level Class Views}{67}{subsubsection.134}%
+\contentsline {subsubsection}{\numberline {4.5.2}Domain Class Views}{67}{subsubsection.137}%
+\contentsline {subsubsection}{\numberline {4.5.3}Package and Component Views}{67}{subsubsection.140}%
+\contentsline {subsection}{\numberline {4.6}Use Case Design and Transaction Ownership}{67}{subsection.144}%
+\contentsline {subsection}{\numberline {4.7}Verification and Open Architecture Work}{76}{subsection.146}%
+\contentsline {section}{\numberline {5}Behavioral Modeling and System Implementation}{80}{section.147}%
+\contentsline {subsection}{\numberline {5.1}Behavioral UML Diagrams}{80}{subsection.148}%
+\contentsline {subsection}{\numberline {5.2}Behavioral Design Review Gate: Required Replacement Artefacts}{80}{subsection.149}%
+\contentsline {subsubsection}{\numberline {5.2.1}State-source-of-truth and Transition Ownership}{83}{subsubsection.151}%
+\contentsline {subsubsection}{\numberline {5.2.2}What Counts as Implementation Evidence}{83}{subsubsection.152}%
+\contentsline {subsubsection}{\numberline {5.2.3}Section 5 Behavioral and Implementation Review Register}{83}{subsubsection.153}%
+\contentsline {subsubsection}{\numberline {5.2.4}Section 5 Extreme Behavioral and Implementation Assurance Rubric}{85}{subsubsection.155}%
+\contentsline {subsubsection}{\numberline {5.2.5}Sequence Diagrams for Key Use Cases}{87}{subsubsection.157}%
+\contentsline {subsubsection}{\numberline {5.2.6}Activity Diagrams for Complex Workflows}{88}{subsubsection.164}%
+\contentsline {subsubsection}{\numberline {5.2.7}State Machine Diagrams for Lifecycle-driven Entities}{88}{subsubsection.167}%
+\contentsline {subsection}{\numberline {5.3}Source Code Organization and Module Structure}{99}{subsection.174}%
+\contentsline {subsection}{\numberline {5.4}Implementation of Core Functionalities}{101}{subsection.193}%
+\contentsline {subsection}{\numberline {5.5}Development and Deployment Environment}{101}{subsection.195}%
+\contentsline {subsection}{\numberline {5.6}Proposed User Interfaces and API Evidence}{102}{subsection.197}%
+\contentsline {section}{\numberline {6}System Testing and Evaluation}{103}{section.201}%
+\contentsline {subsection}{\numberline {6.1}Testing Strategy and Test Environment}{103}{subsection.202}%
+\contentsline {subsection}{\numberline {6.2}Test Scenarios and Test Case Design}{104}{subsection.204}%
+\contentsline {subsection}{\numberline {6.3}Functional Testing and Use Case Coverage}{105}{subsection.206}%
+\contentsline {subsection}{\numberline {6.4}Exception Handling, Authorization, and Data Integrity Testing}{105}{subsection.208}%
+\contentsline {subsection}{\numberline {6.5}Test Execution Results and Evidence}{106}{subsection.209}%
+\contentsline {subsection}{\numberline {6.6}Evaluation Against Functional and Non-functional Requirements}{106}{subsection.211}%
+\contentsline {subsection}{\numberline {6.7}Limitations and Outstanding Issues}{107}{subsection.213}%
+\contentsline {section}{\numberline {7}Conclusion and Future Work}{107}{section.214}%
+\contentsline {subsection}{\numberline {7.1}Summary of Achievements}{107}{subsection.215}%
+\contentsline {subsection}{\numberline {7.2}Limitations of the Current System}{108}{subsection.216}%
+\contentsline {subsection}{\numberline {7.3}Future Improvements and Extensions}{108}{subsection.217}%
+\contentsline {section}{\numberline {A}Detailed Use Case Specifications}{108}{appendix.224}%
+\contentsline {subsection}{\numberline {A.1}UC-021 Book Appointment}{108}{subsection.225}%
+\contentsline {subsection}{\numberline {A.2}UC-027 Check In Patient}{109}{subsection.231}%
+\contentsline {subsection}{\numberline {A.3}UC-037/UC-038 Sign and Amend Clinical Note}{110}{subsection.237}%
+\contentsline {subsection}{\numberline {A.4}UC-048 Validate and Issue Prescription}{111}{subsection.243}%
+\contentsline {subsection}{\numberline {A.5}UC-039/UC-040 Schedule and Execute Service Order}{112}{subsection.249}%
+\contentsline {subsection}{\numberline {A.6}UC-063/UC-065 Record Payment and Refund}{113}{subsection.256}%
+\contentsline {section}{\numberline {B}Supplementary UML Diagrams}{114}{appendix.262}%
+\contentsline {section}{\numberline {C}API Specifications and Data Schemas}{115}{appendix.264}%
+\contentsline {subsection}{\numberline {C.1}Representative Appointment Data}{115}{subsection.265}%
+\contentsline {subsection}{\numberline {C.2}Representative Encounter Data}{115}{subsection.278}%
+\contentsline {subsection}{\numberline {C.3}Representative Audit Event Data}{116}{subsection.289}%
+\contentsline {section}{\numberline {D}Detailed Test Cases and Execution Results}{116}{appendix.302}%
+\contentsline {section}{References}{118}{section*.304}%

@@ -1,130 +1,162 @@
-﻿\documentclass[aspectratio=169,10pt]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 \usetheme{Madrid}
 \usecolortheme{seahorse}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
-\usepackage{booktabs}
+\usepackage{booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}[frame number]
 \setbeamercolor{structure}{fg=teal!65!black}
 \setbeamercolor{frametitle}{fg=teal!45!black}
-\title[MEDORA]{MEDORA}
-\subtitle{Integrated Clinic Management and Electronic Medical Records}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\evidence}[1]{\par\medskip{\scriptsize\color{black!72}Evidence: #1\par}}
+
+\title[MEDORA architecture review]{MEDORA architecture review}
+\subtitle{Design assessment for the single-clinic release}
 \author[Group 08]{System Design -- Group 08}
 \institute{Hanoi University of Science and Technology}
-\date{2026}
+\date{6 December 2026}
 
 \begin{document}
 
 \begin{frame}[plain]
   \titlepage
   \vspace{-0.5em}
-  \centering\small Report review and system concept
+  \centering\small Chapter 4 of \texttt{paper.pdf}, checked against the implementation in \texttt{src/}
 \end{frame}
 
-\begin{frame}{The outpatient workflow problem}
+\begin{frame}{The modular monolith fits the current release}
+  \begin{block}{Recommendation}
+    Keep a single Spring Boot deployable and PostgreSQL transaction boundary. Check-in and settlement coordinate several records, and each operation has a clear service owner.
+  \end{block}
   \begin{columns}[T,onlytextwidth]
-    \column{.53\textwidth}
-      \begin{block}{Need}
-        Clinic work spans registration, scheduling, queues, clinical notes, services and payment. Fragmented records and handoffs make the patient journey harder to coordinate and audit.
+    \column{.48\textwidth}
+      \begin{block}{Strengths}
+        \begin{itemize}
+          \item Server-side permissions and workflow decisions.
+          \item Database constraints back up key integrity rules.
+          \item Compose reproduces the local runtime.
+        \end{itemize}
       \end{block}
-      \begin{block}{MEDORA's focus}
-        One shared patient identity and encounter record, with explicit workflow states and role-based access.
+    \column{.48\textwidth}
+      \begin{block}{Review priorities}
+        \begin{itemize}
+          \item Make cross-module SQL dependencies explicit.
+          \item Document replay guarantees by endpoint.
+          \item Exercise backup and restore before rollout.
+        \end{itemize}
       \end{block}
-    \column{.43\textwidth}
-      \centering
-      \begin{tikzpicture}[node distance=0.55cm, every node/.style={draw,rounded corners,fill=teal!6,align=center,text width=3.1cm,minimum height=.54cm,font=\small}, arrow/.style={-{Stealth[length=2mm]},thick,teal!70!black}]
-        \node (a) {Register / identify};
-        \node[below=of a] (b) {Book or walk in};
-        \node[below=of b] (c) {Check in and queue};
-        \node[below=of c] (d) {Consult and document};
-        \node[below=of d] (e) {Services, close and bill};
-        \draw[arrow] (a)--(b); \draw[arrow] (b)--(c); \draw[arrow] (c)--(d); \draw[arrow] (d)--(e);
-      \end{tikzpicture}
   \end{columns}
+  \evidence{Chapter 4, printed pp.~59--79, especially ADR-IMP-001 and Table 34.}
 \end{frame}
 
-\begin{frame}{System boundary and users}
-  \begin{columns}[T,onlytextwidth]
-    \column{.5\textwidth}
-      \textbf{In scope}
-      \begin{itemize}\item Patient identity and longitudinal history
-        \item Appointments, walk-ins, check-in and queues
-        \item Screening, consultation, notes and prescriptions
-        \item Service orders, execution, invoices and payments
-        \item Reporting, audit trail and role/scope controls
-      \end{itemize}
-    \column{.46\textwidth}
-      \textbf{Role boundaries}
-      \begin{itemize}\item Reception: identity, appointments, queues
-        \item Nurse / doctor: screening and clinical decisions
-        \item Technician / medicine staff: record service execution
-        \item Cashier / finance: payments / authorized refunds
-        \item Manager, admin and auditor: oversight and governance
-      \end{itemize}
-  \end{columns}
-  \vspace{.3em}\footnotesize Patient self-service, insurer settlement, external diagnostic systems and advanced inventory are later-stage extensions.
-\end{frame}
-
-\begin{frame}{Core design: keep events and records distinct}
+\begin{frame}{Request and storage boundaries}
   \centering
-  \begin{tikzpicture}[node distance=.55cm and .5cm, box/.style={draw,rounded corners,fill=blue!5,minimum height=.8cm,text width=2.0cm,align=center,font=\small}, arr/.style={-{Stealth},thick,teal!70!black}]
-    \node[box] (p) {Patient};
-    \node[box,right=of p] (appt) {Appointment};
-    \node[box,right=of appt] (enc) {Encounter};
-    \node[box,right=of enc] (clin) {Notes, diagnoses, prescriptions};
-    \node[box,below=1.0cm of enc] (svc) {Service order and result};
-    \node[box,right=of svc] (inv) {Invoice and payment history};
-    \node[box,left=of svc] (audit) {Audit events};
-    \draw[arr] (p)--(appt); \draw[arr] (p) to[bend left=18] (enc); \draw[arr] (appt)--(enc); \draw[arr] (enc)--(clin);
-    \draw[arr] (enc)--(svc); \draw[arr] (svc)--(inv); \draw[arr] (enc) to[bend right=22] (audit); \draw[arr] (inv)--(audit);
+  \begin{tikzpicture}[
+    node distance=.48cm and .55cm,
+    box/.style={draw=teal!55!black,rounded corners,fill=teal!6,
+      minimum height=1cm,text width=2.48cm,align=center,font=\small},
+    arr/.style={-{Stealth[length=2mm]},thick,teal!70!black}]
+    \node[box] (browser) {Clinic staff\\browser};
+    \node[box,right=of browser] (web) {Next.js\\\texttt{frontend}};
+    \node[box,right=of web] (api) {Spring Boot\\\texttt{api}};
+    \node[box,right=of api] (db) {PostgreSQL 17\\\texttt{db}};
+    \node[box,below=of api] (blob) {Private file\\volume};
+    \draw[arr] (browser)--(web);
+    \draw[arr] (web)--(api);
+    \draw[arr] (api)--(db);
+    \draw[arr] (api)--(blob);
   \end{tikzpicture}
-  \vspace{1em}
-  \begin{block}{Integrity rules emphasized in the report}
-    A prescription is not a dispensing event; an order is not a result; signed notes are amended with a reason; refunds append a separate, authorized transaction.
+  \begin{block}{Assessment}
+    The browser calls same-origin \texttt{/api/*}. Next.js forwards to Spring Boot, which controls session and CSRF checks, facility scope and database or file access. Compose publishes the frontend and API on loopback. PostgreSQL stays on the bridge network.
   \end{block}
+  \raggedright
+  \evidence{Figures 15--16 and 26--27; \texttt{src/compose.yaml}; \texttt{src/frontend/next.config.ts}.}
 \end{frame}
 
-\begin{frame}{Requirements and proposed acceptance targets}
-  \begin{itemize}
-    \item Conflict-free booking under concurrent requests; no duplicate active encounter.
-    \item Server-side authorization by role, facility scope and workflow state.
-    \item Preserve signed clinical history; require accountable amendments and sensitive-action audit events.
-    \item Idempotent payment handling and separately authorized refunds.
-  \end{itemize}
-  \vspace{.5em}
-  \begin{block}{Targets stated by the report (not measured results)}
-    25\% lower median visit time; zero double-bookings in concurrency cases; at least 95\% completion of mandatory encounter fields; complete audit coverage for tested sensitive events; rejection of all negative authorization cases.
-  \end{block}
-  \footnotesize Targets require a baseline, agreed workload and execution evidence before they can be evaluated.
+\begin{frame}{Module ownership is clear; data dependencies need a contract}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{.25\textwidth}YY@{}}
+    \toprule
+    \textbf{Boundary} & \textbf{Observed design} & \textbf{Review action} \\
+    \midrule
+    Clinical and scheduling & \texttt{ClinicalService.checkIn} coordinates appointment transition, encounter creation and audit. & Specify the service owner and records in the transaction, as Chapter 4 does for check-in. \\
+    Finance and clinical & \texttt{BillingService} queries encounter and procedure-order tables to assemble eligible charges. & Document the fields and lifecycle states finance relies on. Review those dependencies when clinical schemas change. \\
+    Common and identity & \texttt{ClinicAccess} uses identity types for permission and facility checks. & Record this dependency explicitly in the package rules. Define which directions the project intends to enforce. \\
+    \bottomrule
+  \end{tabularx}
+  \evidence{Chapter 4, Table 32 and Figure 25; \texttt{ClinicalService}, \texttt{BillingService}, and \texttt{ClinicAccess}.}
 \end{frame}
 
-\begin{frame}{Evidence status: design baseline, not a working product}
+\begin{frame}{Database guarantees support the workflow rules}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{.24\textwidth}YY@{}}
+    \toprule
+    \textbf{Workflow} & \textbf{What protects it} & \textbf{What to verify} \\
+    \midrule
+    Booking and check-in & The booking exclusion constraint prevents overlapping active resource reservations. A partial unique index prevents a second active encounter per patient and facility. & Under concurrent requests, one conflicting reservation wins and the rejected request leaves no orphan booking. \\
+    Clinical documentation & Service checks enforce draft version, SOAP content and diagnosis. Flyway protects signed notes. & An incomplete draft cannot be signed, and an amendment preserves the signed predecessor. \\
+    Settlement & The billing transaction locks the invoice and checks the balance and refundable amount. Refund completion changes net paid. & Pending approval leaves the balance unchanged. Replaying a completed request adds no duplicate ledger event. \\
+    \bottomrule
+  \end{tabularx}
+  \evidence{Chapter 4, Tables 33--34; Flyway V4, V6 and V7; \texttt{Stage4IT} and \texttt{Stage56IT}.}
+\end{frame}
+
+\begin{frame}{Retry guarantees differ across endpoints}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{.24\textwidth}YY@{}}
+    \toprule
+    \textbf{Operation} & \textbf{Key scope} & \textbf{Matching replay} \\
+    \midrule
+    Book appointment & Facility and request key on the appointment record. & Returns the current appointment. Later changes can affect the returned state. \\
+    Record payment and other shared replay operations & Facility, actor, operation kind and request key in \texttt{request\_result}. & Returns the response saved with the original operation. \\
+    \bottomrule
+  \end{tabularx}
+  \begin{block}{Review action}
+    Publish the retry contract per route. Include tests for a booking replay after rescheduling, payment replay after a later transaction, and changed payloads reusing a key. A mismatched request hash returns HTTP 409.
+  \end{block}
+  \evidence{Chapter 4, \S4.1.4; \texttt{SchedulingService.book} and \texttt{RequestDeduplication}.}
+\end{frame}
+
+\begin{frame}{Production readiness depends on evidence beyond Compose}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
-      \begin{block}{Delivered in the report}
-        Business and requirements baseline, traceable use cases, domain concepts, behavioral models and a 13-case test plan.
+      \begin{block}{Controls visible in source}
+        \begin{itemize}
+          \item Session, CSRF and server-side record access controls.
+          \item Private file access and separate attachment metadata.
+          \item Upload rollback triggers an attempt to remove uncommitted bytes.
+        \end{itemize}
       \end{block}
     \column{.48\textwidth}
-      \begin{alertblock}{Not yet evidenced}
-        No application, schema, API, deployment, test environment or user feedback is reported. All 13 test cases are Not Run; no pass/fail or performance result is claimed.
-      \end{alertblock}
+      \begin{block}{Evidence needed for rollout}
+        \begin{itemize}
+          \item Verify production TLS and secure-cookie settings.
+          \item Restore PostgreSQL and attachment bytes together. Confirm files, metadata and checksums agree.
+          \item Measure availability and recovery in the intended environment.
+        \end{itemize}
+      \end{block}
   \end{columns}
-  \vspace{.4em}
-  \textbf{Open decisions:} clinical warning sources, consent and retention, approval thresholds, branch scope and patient-portal policy.
+  \evidence{Chapter 4, \S4.7; \texttt{AttachmentService}; \texttt{src/docs/TESTING.md}. External S3 remains unverified.}
 \end{frame}
 
-\begin{frame}{Recommended next steps}
-  \begin{enumerate}
-    \item Confirm clinic policies for clinical safety, authorization, corrections, finance and retention.
-    \item Approve architecture, persistence model and deployment assumptions.
-    \item Build a testable MVP for identity, booking/check-in, encounter notes, access control and audit evidence.
-    \item Run the planned tests with synthetic data; then extend prescription, service and finance workflows.
-  \end{enumerate}
-  \vfill
-  \centering\large Questions?
+\begin{frame}{Architecture decisions and next checks}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{.25\textwidth}Y@{}}
+    \toprule
+    \textbf{Decision or action} & \textbf{Evidence to close it} \\
+    \midrule
+    Keep one backend deployable & Revisit if measurements show a scaling bottleneck or a module needs an independent release. Measure contention before splitting a workflow. \\
+    Clarify module and API contracts & Record data ownership and allowed cross-module reads. Test the endpoint-specific replay behaviors. \\
+    Verify rollout prerequisites & Record TLS and session checks, a database-plus-attachment restore, and operational measurements in a representative environment. \\
+    Connect the report to executed checks & For each critical design rule, link the owning service or migration to a named test and its recorded result. \\
+    \bottomrule
+  \end{tabularx}
+  \evidence{Chapter 4, ADR-IMP-001 and \S4.7. This review used source, configuration and existing test evidence.}
 \end{frame}
 
 \end{document}

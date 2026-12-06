@@ -1361,503 +1361,300 @@ Traceability and report-wide consistency & Parent/child FR IDs preserve existing
 \textit{Approved release baseline.} MEDORA Release~1 supports one internal clinic facility, in-app notifications and staff-facing workflows only. Patient portal, SMS/e-mail, insurer, payment-gateway, LIS/PACS and external record sharing are outside the release boundary.
 
 \endgroup
+\clearpage
 \section{System Design and Structural Modeling}
 
-This section contains legacy proposed design models for MEDORA, bounded to outpatient clinic workflows. The Smart Hospital Management System project informs only the organization of UML views and the Boundary--Control--Entity (BCE) separation; its inpatient wards, bed allocation and hospital-wide departments are outside MEDORA's scope. These references do not establish MEDORA features or implementation status \citep{Saipraveen2026SmartHospital,SoftwareIdeas2024HospitalUML}. The source application and Flyway schema are available under \texttt{src/}, but the Chapter~4 diagrams have not yet been reconciled with them.
+MEDORA uses a Next.js staff interface, a Spring Boot API organized as a modular monolith, and PostgreSQL. 
+This chapter describes architecture applied in our project to fulfill the system requirement. 
+Release~1 serves staff within one outpatient clinic facility. 
+The source uses facility identifiers to scope access and records. 
+The WorkStation brief defines the release scope.
 
-\weak{\textbf{TEAMMATE HANDOFF -- Chapter 4 must be rewritten against \texttt{src/}.} The current figures remain legacy proposals and are not reliable implementation views. Replace BCE terms \texttt{Bill}/\texttt{Consultation Entity} with the canonical \texttt{Invoice}/\texttt{Encounter} vocabulary; add the actual repository/service boundary. Replace the ERDs with source-derived tables/fields including facility scope, appointment end/buffer, resource booking, user/role, queue, vitals, execution result, medicine event, audit and attachment. Include signed-note author/time/reason/predecessor, payment request-idempotency evidence, refund status/approval and the checked one-active-encounter-per-\emph{patient} rule. Add an ADR for the implemented modular monolith, security/session/record-scope/audit design, NFR-to-design mapping, API endpoints/error contract, module/interface dependencies, and the actual reverse-proxy/private-object-storage deployment.}
-
-\subsection{Architecture Review Gate and Evidence Baseline}
-This review gate distinguishes what is implemented from what is merely drawn. A system design report is not acceptable when an architecture diagram, a state model and the running code use different names or state transitions. The implementation evidence is a Spring Boot/Java~21 modular monolith under \texttt{src/backend}, a Next.js/TypeScript client under \texttt{src/frontend}, Flyway migrations V1--V7, and the three-service Compose deployment. The code is evidence of implementation, but not by itself proof of production readiness, browser usability, availability or clinical correctness.
-
-\begin{table}[H]
-\centering
-\scriptsize
-\renewcommand{\arraystretch}{1.13}
-\begin{tabularx}{\textwidth}{@{}P{0.22\textwidth}P{0.32\textwidth}Y@{}}
-\toprule
-Architecture claim & Evidence / current decision & Mentor acceptance condition \\
-\midrule
-Style and module boundary & One deployable Spring Boot application separates identity, patient, scheduling, clinical, care, attachment, finance, governance and common packages; no microservice contract exists. & ADR-IMP-001 must state why a modular monolith is selected, its permitted dependency direction, and the criterion for extracting a service later. \\
-Request boundary & Next.js calls same-origin \texttt{/api/*}; Compose routes the frontend to API service \texttt{api:8080}. Controllers are facility-scoped and service methods enforce business state. & Component diagram must show frontend, reverse/proxy boundary, API modules, PostgreSQL and private attachment store; it must not show an invented payment gateway. \\
-Persistence boundary & PostgreSQL 17, Flyway V1--V7, Hibernate validation and transactional JDBC store are configured. & ERD and component interfaces must use exact tables/terms/statuses from migrations; state only constraints actually implemented. \\
-Security boundary & HTTP-only, SameSite=Lax session cookie; CSRF/session handling; server-side facility/role/assignment guards; error messages do not expose stack traces. & Security view must separate authentication, authorization, assignment scope, audit emission and attachment authorization. Encryption at rest/in transit, retention and backup claims need separate deployment evidence. \\
-Operational boundary & Compose has frontend, API and database; database is not host-published; PostgreSQL and attachment volumes persist. Filesystem storage is tested; S3 is an adapter/configuration, not a verified deployment. & Deployment view must show the two volumes and private storage path/adapter. It must label public TLS termination, backup/restore and multi-node operation as undecided/unverified. \\
-\bottomrule
-\end{tabularx}
-\caption{Architecture evidence baseline and design-gate acceptance conditions}
-\label{tab:architecture-evidence-baseline}
-\end{table}
+\subsection{Architecture Decision and Implementation Baseline}
+\label{sec:implemented-architecture}
 
 \subsubsection{ADR-IMP-001: Modular Monolith and Transaction Ownership}
-\textbf{Context.} MEDORA has tightly coupled outpatient workflows: check-in creates the clinical context; encounter completion gates billing; finance refers to an existing payment; and authorization/audit are cross-cutting. Splitting these workflows into independent services now would create distributed transaction and identity-consistency risks without a confirmed scaling or organizational need.
+Check-in changes both scheduling and clinical records. Billing draws on a completed encounter and completed procedures. These workflows share identity, facility scope, and audit rules. The project deploys one Spring Boot API and uses a shared PostgreSQL transaction for related database writes. This keeps check-in and settlement atomic and lets the team operate one backend deployable.
 
-\textbf{Decision.} Retain one Spring Boot deployable with cohesive modules and one PostgreSQL transaction boundary. A controller accepts HTTP/DTO concerns, the service owns the use-case transaction and authorization/state decisions, repository/store code owns persistence queries, and audit is emitted in the same successful transaction. The frontend is a boundary client only; hiding an action in the UI is never authorization.
+Independent services would give teams separate release and scaling controls, at the cost of coordinating state and failures across network boundaries. Direct database access from the browser would expose the storage contract and bypass the API's central workflow and authorization checks. The browser therefore reaches the data through the API. Revisit the monolith decision if sustained load measurements identify a module that needs independent scaling, or if a module needs a separate release schedule and has a clear API and consistency model.
 
-\textbf{Consequences and constraints.} Modules may depend on \texttt{common} but must not create reverse or circular dependencies. A cross-module write must have one named transaction owner. Retry-sensitive creates use \texttt{Idempotency-Key}, stored request hash/result and a unique actor/facility/kind/key scope. \weak{MENTOR NOTE: before a teammate redraws the component/package figures, list every allowed module dependency and every cross-module transaction; arrows without named provided/required interfaces fail the review.}
+A controller maps the route and validates request DTOs. The application service owns the use case, including permission checks, state changes, and the transaction. Repositories and the JDBC \texttt{Store} handle persistence. For example, \texttt{ClinicalService.checkIn} is the transaction owner when reception checks in a patient with an appointment. It changes the appointment, creates the encounter, and records audit within that transaction.
 
-\subsubsection{NFR-to-Mechanism and Failure-Containment Matrix}
+\subsubsection{Technology and Quality Mechanisms}
+\label{sec:architecture-quality}
+In the default Compose configuration, the API waits for the PostgreSQL health check before startup. The API also exposes readiness for callers that need to distinguish an available process from a working database connection.
+
 \begin{table}[H]
 \centering
-\scriptsize
-\renewcommand{\arraystretch}{1.13}
-\begin{tabularx}{\textwidth}{@{}P{0.19\textwidth}P{0.35\textwidth}Y@{}}
+\small
+\begin{tabularx}{\textwidth}{@{}P{0.23\textwidth}YY@{}}
 \toprule
-Quality concern & Implemented mechanism & Evidence limitation / required diagram note \\
+Concern & Mechanism in the implementation & Evidence and verification boundary \\
 \midrule
-Authorization and confidentiality & Facility, permission and assignment checks occur at server boundary; private attachment download rechecks scope; session cookie is HTTP-only. & Show the enforcement point on every sensitive sequence. Do not claim encryption at rest, consent/retention compliance or a public TLS topology without deployment evidence. \\
-Integrity and concurrency & Version fields, database constraints/locks, state guards, Flyway constraints and transactions reject stale/invalid transitions. & For each mutation diagram, show expected version, rejection/rollback and unchanged state. Availability lookup is advisory; booking/allocation rechecks at commit. \\
-Financial correctness & Invoice line/price snapshot, append-only payment/refund evidence, refund reservation, separate approval and ledger-derived balance. & A pending/approved/rejected refund has no resulting balance; only COMPLETED changes net paid. Show original payment and refund as separate records. \\
-Replay safety & \texttt{request\_result} stores request hash/response for critical actions. Same key/body returns stored result; changed body/key conflicts. & Never model every duplicate as rejection. State the key scope and action-specific idempotency requirement. \\
-Availability and recovery & Health/readiness, Compose health check and persisted volumes exist; 99.5\%/RPO/RTO are provisional targets. & No measured SLA, backup/restore proof, multi-node or disaster-recovery design exists. Mark these as unverified, not compliant. \\
-Error containment & Exception handler maps safe errors; mutation success is reported only after server response; upload limit is 10 MiB. & The UI still requires executed browser evidence for 401, 403, 404, 409, 413, 5xx, empty and retry states. \\
+Web and API runtime & Next.js 16.4.5, React 19.3.1, TypeScript 5.9, Java 21 and Spring Boot 4.1.2 & \path{src/frontend/package.json} and \path{src/backend/pom.xml} specify the stack. \\
+Access and confidentiality (NFR-04--NFR-07) & Servlet session, CSRF checks, facility and assignment guards, and authorized attachment download & \texttt{SecurityFlowTest} exercises session and access behavior. Production TLS and retention require deployment and policy evidence. \\
+Integrity and concurrency (NFR-15) & Service transactions, version checks, database locks, unique and exclusion constraints, and protection of signed and issued evidence & Flyway V1--V7 define the schema. Hibernate validates it at startup. \texttt{Stage4IT} and \texttt{Stage56IT} cover representative workflows. \\
+Replay and error handling (NFR-08, NFR-15) & Appointment-specific replay, the shared \texttt{request\_result} table, and safe API errors & Reuse the same key and request for an unknown outcome on a keyed route. For version or state conflicts, reload the record and reconcile before retrying. \\
+Availability and recovery (NFR-02--NFR-03) & API \texttt{/health}, database-backed \texttt{/ready}, the Compose database health check, and persistent volumes & Availability, recovery-point and recovery-time targets require measured evidence. Volume persistence and restore are different verification activities. \\
 \bottomrule
 \end{tabularx}
-\caption{NFR-to-mechanism traceability required for the revised architecture}
+\caption{Implemented technology and quality mechanisms}
 \label{tab:nfr-mechanism-matrix}
 \end{table}
 
-\subsubsection{Concrete Technology Stack and Runtime Boundary}
-Table~\ref{tab:implemented-tech-stack} replaces generic technology prose with the versions and responsibilities present in the repository. A component is listed as ``implemented'' only where source/configuration exists; an adapter or operational property is not promoted to a production guarantee.
+\subsubsection{Session and Data-Flow Contract}
+The browser sends same-origin requests to Next.js, which rewrites \texttt{/api/*} to the Spring Boot API. The API applies authentication and CSRF checks before the use case, then the service checks the facility, permission, and assignment relevant to the record. The session cookie is HTTP-only and uses SameSite=Lax. Secure cookies depend on the deployment flag \texttt{SESSION\_COOKIE\_SECURE}.
 
-\begin{table}[H]
-\centering
-\scriptsize
-\renewcommand{\arraystretch}{1.13}
-\begin{tabularx}{\textwidth}{@{}P{0.19\textwidth}P{0.24\textwidth}P{0.28\textwidth}Y@{}}
-\toprule
-Layer & Implemented technology & Responsibility and boundary & Explicit non-claim \\
-\midrule
-Browser client & Next.js 16.4.5, React 19.3.1, TypeScript 5.9 & Role-aware workspace UI, form/client validation and same-origin request transport. It does not own authorization or financial/clinical state decisions. & No completed browser-UAT/accessibility proof. \\
-Web/API application & Java 21, Spring Boot 4.1.2, Spring MVC, Spring Security, Jakarta Validation & REST controllers receive DTOs; application services own authorization, lifecycle, transaction and audit work. & Not microservices; no external payment, LIS/PACS or insurer integration contract. \\
-Persistence & PostgreSQL 17; Flyway; Hibernate validation; transactional JDBC store plus selected JPA repositories & V1--V7 migrations create integrity constraints/triggers; Hibernate validates rather than alters schema. & No claim of HA, replication, managed backup or production restore. \\
-Attachment storage & Private filesystem adapter in tested Compose profile; AWS SDK S3 adapter/configuration exists & File metadata/checksum and scope-controlled download/archive are application-controlled. & S3 connectivity, antivirus/CDR and object-store lifecycle are not verified. \\
-Session/security & Servlet session, Spring Security, CSRF, password encoder, session-validity filter & JSESSIONID is HTTP-only/SameSite=Lax; session fixation changes ID; auth-version/status change invalidates a target session. & Secure cookie/TLS require production environment configuration; no JWT is used. \\
-Packaging/runtime & Docker Compose; frontend, API and PostgreSQL services; named PostgreSQL and attachment volumes & API connects to DB on private bridge network; only API/frontend bind to loopback host ports in Compose. & Compose is a development/test topology, not an availability architecture. \\
-Verification toolchain & Maven/Failsafe, embedded PostgreSQL integration tests, Node tests/lint/typecheck/build, HTTP workflow scripts & Source evidence includes security, integration, route and HTTP workflow checks with synthetic data. & Test evidence is not a clinical validation, performance SLA or browser acceptance run. \\
-\bottomrule
-\end{tabularx}
-\caption{Implemented technology stack and boundaries}
-\label{tab:implemented-tech-stack}
-\end{table}
+The client fetches a CSRF token before submitting the form login. A successful login returns HTTP 204 and rotates the session ID. The client fetches a fresh CSRF token before sending authenticated mutations. \texttt{SessionValidityFilter} checks account status and authentication version. Logout invalidates the session. Figure~\ref{fig:implemented-security-sequence} shows the session and access outcomes. On a protected mutation, the filter chain can return 403 for a failed CSRF check, and application authorization can also return 403.
 
-\subsubsection{Network, Session, and Data-Flow Contract}
-The normal request path is: browser $\rightarrow$ Next.js same-origin \texttt{/api/*} $\rightarrow$ Spring Boot API $\rightarrow$ PostgreSQL/private attachment store. The browser receives no database credential, bearer token or direct object-store URL. Compose resolves the API as \texttt{api:8080}; PostgreSQL is private to the Compose network. A production reverse proxy/TLS terminator may be introduced later, but it is not part of the verified Compose topology and must be modelled as a proposed node until deployed.
+\subsubsection{REST API Conventions}
+In Table~\ref{tab:representative-api-contracts}, \texttt{F} denotes \path{/api/facilities/{facility}}. Account administration uses \path{/api/admin/facilities/{facility}}. Resource identifiers are UUIDs. Business mutations generally accept JSON. Login uses form encoding, attachment upload uses multipart form data, and some routes take their inputs entirely from the path and headers. Pagination is route-specific. Patient search returns a page object with \texttt{items}, \texttt{page}, \texttt{size}, and \texttt{totalElements}. Appointment listing accepts \texttt{page} and \texttt{size} and returns an array. Date-only values use ISO dates, instants use ISO-8601, and amounts represent whole VND.
 
-The authentication sequence is deliberately stateful: (1) obtain CSRF token from \texttt{GET /api/auth/csrf}; (2) submit form login with that token; (3) obtain fresh CSRF after the 204 login; (4) send session cookie plus CSRF for mutation; and (5) logout invalidates the session/cookie. An expired, disabled, deleted or auth-version-changed account receives \texttt{401 UNAUTHENTICATED}; a valid account lacking permission, facility scope or assignment receives \texttt{403 FORBIDDEN}. This distinction must appear in the security sequence diagram and UI recovery design.
+Handled errors use \verb|{"error":"CODE"}|. Use the route's error code to distinguish validation (400), authentication (401), access denial (403), unavailable resource (404), conflict (409), and oversized upload (413). A network failure can occur after a server commit. For keyed operations, recover using the same key and body for the original request. The header is \texttt{Idempotency-Key}, with 8--100 letters, digits, periods, underscores, or hyphens. Booking uses \texttt{appointment}'s facility and request key and returns the current appointment on a matching replay. The shared \texttt{request\_result} mechanism scopes the key to facility, actor, and operation kind and returns the saved response on a matching replay. A different request hash returns \texttt{IDEMPOTENCY\_KEY\_REUSED} with HTTP 409.
 
-\subsubsection{REST API Contract: Cross-cutting Rules}
-All facility-scoped routes use \texttt{F = /api/facilities/\{facility\}}; account-administration routes use \texttt{A = /api/admin/facilities/\{facility\}}. UUIDs are API identifiers, while a future friendly display code is a UI concern and must not silently replace an identifier in a request. Mutations use JSON except multipart attachment upload. List routes use explicit \texttt{page} and \texttt{size}; a paged result has \texttt{items}, \texttt{page}, \texttt{size} and \texttt{totalElements}. Monetary VND fields are integer amounts; date-only values use \texttt{YYYY-MM-DD}; instants use ISO-8601 with offset/UTC.
-
-\begin{table}[H]
-\centering
-\scriptsize
-\renewcommand{\arraystretch}{1.13}
-\begin{tabularx}{\textwidth}{@{}P{0.20\textwidth}P{0.31\textwidth}Y@{}}
-\toprule
-Contract concern & Required rule & Consequence for caller/diagram \\
-\midrule
-CSRF and session & Every authenticated mutation sends valid session cookie and CSRF header; login is form-encoded and succeeds with 204/no JSON. & A sequence starts with session/CSRF context, not an invented JWT. 401 means authenticate again; do not retry a mutation blindly. \\
-Authorization & Controller authentication is necessary but not sufficient; services recheck permission, facility, assignment and lifecycle state. & A menu item or known UUID never authorizes access. Show the service guard before a sensitive read/write. \\
-Optimistic version & Update/transition requests carry the version just read when the route requires it. & A stale/current-state conflict is 409; reload/reconcile before retry, never overwrite. \\
-Idempotency & Critical POST routes require \texttt{Idempotency-Key}: 8--100 characters matching \texttt{[A-Za-z0-9.\_\-]}. Key scope includes facility, actor and operation kind. & Same key + same body returns saved result; same key + changed body is 409 \texttt{IDEMPOTENCY\_KEY\_REUSED}. \\
-Error envelope & Safe handled error body is \texttt{\{ "error": "CODE" \}}. & 400 invalid input; 401 unauthenticated; 403 forbidden; 404 unavailable resource; 409 state/version/data conflict; 413 file size. Preserve input when safe and give recovery guidance. \\
-Success semantics & A mutation is successful only after the server response: 200/201 data or 204 where specified. & UI must not render a completed booking/payment/refund before response. A network failure is unknown outcome, not automatic rejection. \\
-\bottomrule
-\end{tabularx}
-\caption{Cross-cutting API contract and caller obligations}
-\label{tab:api-cross-cutting-contract}
-\end{table}
-
-\subsubsection{Representative Endpoint Contracts}
-The complete route inventory is maintained in \texttt{src/docs/API.md}; Table~\ref{tab:representative-api-contracts} selects the high-risk endpoints that each detailed use case and its replacement sequence must realize. ``Guard'' is enforced server-side, and ``Failure'' names the expected class rather than promising every possible domain code.
-
-\begin{longtable}{@{}P{0.27\textwidth}P{0.63\textwidth}@{}}
+\begin{longtable}{@{}P{0.30\textwidth}P{0.63\textwidth}@{}}
 \caption{Representative implemented REST endpoint contracts}\label{tab:representative-api-contracts}\\
-\toprule Route(s) & Contract: request, guard, success and recovery \\
+\toprule Request & Input, outcome, and recovery \\
 \midrule
 \endfirsthead
-\toprule Route(s) & Contract: request, guard, success and recovery \\
+\toprule Request & Input, outcome, and recovery \\
 \midrule
 \endhead
-Authentication: \texttt{GET /api/auth/csrf}; \texttt{POST /api/auth/login} & Obtain CSRF, then submit form \texttt{username,password} plus CSRF; success is 204. Public endpoints establish session login and credentials length is filtered. Invalid credentials/expired session is 401: fetch fresh CSRF and authenticate; never expose password/token. \\
-Patient: \texttt{POST F/patients}; \texttt{POST F/patients/duplicate-check} & Send identity fields; creation supplies duplicate review/reason where candidate accepted. Reception scope applies. Duplicate check alone does not create/merge. Invalid identity is 400; version/domain conflict is 409; retain safe fields and review candidate. \\
-Booking: \texttt{POST F/appointments} & Send \texttt{Idempotency-Key}, patient/provider/service/room/start. Reception/same-facility/provider capability/schedule/buffer/resource conflict are rechecked transactionally; appointment event/audit is recorded. Return appointment. Invalid input is 400; scope 403; unavailable/conflict/key reuse 409. Reload/select another slot; do not create a duplicate booking. \\
-Check-in: \texttt{POST F/check-ins} & Send patientId, doctorId, identityVerified and optional appointmentId/nurseId. Reception validates identity, personnel/facility and no active encounter for patient; creates encounter/queue and updates linked appointment. Invalid identity/input 400; role/scope 403; duplicate active encounter 409. Do not enqueue twice. \\
-Clinical note: \texttt{POST F/encounters/\{id\}/notes/\{note\}/sign} & Send version. Assigned Doctor, active encounter, current draft, four SOAP sections and diagnosis are required; sign audit is recorded. Incomplete 400, unassigned 403, stale/non-draft 409. Reload rather than edit signed content. \\
-Prescription: \texttt{POST F/prescriptions/\{id\}/issue} & Send key, version, pharmacistId, acknowledgedWarnings and overrideReason. Assigned Doctor; server recalculates policy/profile/rule safety; issue creates no medicine event. Safety/input 400, scope 403, draft/version/key conflict 409. Correct/acknowledge/override only when allowed. \\
-Procedure order: \texttt{POST F/orders/\{id\}/actions} & Send action START/DELAY/COMPLETE/CANCEL/NOT\_PERFORMED, version, result/reason. Assigned staff and current state required; terminal result protected/audited. Missing result/reason 400; assignment 403; invalid state/stale version 409. Reload rather than force transition. \\
-Invoice/payment: \texttt{POST F/encounters/\{id\}/invoice}; \texttt{POST F/invoices/\{id\}/payments} & Send key; payment adds amount/currency/method/receivedVerified. Invoice requires completed encounter and effective price; payment requires ISSUED/PARTIALLY\_PAID invoice and positive verified amount not exceeding balance. Incomplete/no price/overpay/duplicate/key conflict is 409; no financial event on rejection. \\
-Refund: \texttt{POST F/refunds}; approval; execute & Send key; request paymentId/amount/reason; approval/execute send current version. Finance permission; reserve available amount; approver differs from requester; only APPROVED refund executes. Self/no authority is 403; amount/state/version/key is 409. Pending/approved/rejected response has no resulting balance. \\
-Attachment: upload/download & Upload multipart \texttt{file} and optional orderId; download is facility/encounter scoped. Private storage, allowed content, 10 MiB, checksum and archive reason/version guard apply. Invalid/empty 400; too large 413; scope 403; storage failure offers retry. \\
-Audit/report: \texttt{GET F/audit-events}; \texttt{GET F/reports/...csv} & Send bounded filter/page or from/to. Requires \texttt{audit.read}, \texttt{report.read} or \texttt{report.export}; export is auditable. Invalid range/page 400; scope 403; never report an empty/failed export as successful. \\
+\texttt{GET} \path{/api/auth/csrf} and \texttt{POST} \path{/api/auth/login}
+& Get the token and its header name. Send form fields \texttt{username} and \texttt{password} with the token. Login returns 204. Fetch a fresh token before the next mutation. \\
+\texttt{POST} \path{F/patients} and \texttt{POST} \path{F/patients/duplicate-check}
+& Submit patient identity fields. Duplicate checking returns candidates without creating a patient. When creation proceeds despite a candidate, submit the required verification and reason. \\
+\texttt{POST} \path{F/appointments}
+& Send the key and \texttt{patientId}, \texttt{providerId}, \texttt{serviceId}, \texttt{roomId}, and \texttt{startsAt}. Returns the appointment. If availability has changed, reload and choose another slot. \\
+\texttt{POST} \path{F/check-ins}
+& Send \texttt{patientId}, \texttt{doctorId}, and \texttt{identityVerified}. An \texttt{appointmentId} and \texttt{nurseId} are optional. Returns the encounter including its queue number. An existing active encounter returns 409. \\
+\texttt{POST} \path{F/encounters/{id}/notes/{note}/sign}
+& Send \texttt{version}. The assigned doctor signs a draft in an encounter in consultation. Missing SOAP content or diagnosis returns 409. Reconcile the draft and its latest version before retrying. \\
+\texttt{POST} \path{F/prescriptions/{id}/issue}
+& Send the key, \texttt{version}, \texttt{pharmacistId}, and warning acknowledgements or override reason when required. The assigned doctor receives the issued prescription after the service checks current safety rules. Dispensing is a separate operation. \\
+\texttt{POST} \path{F/orders/{id}/actions}
+& Send \texttt{action} and \texttt{version}. Supply a result or reason where the action requires one. The server checks assignment and legal state transitions. A stale version returns 409. This route uses a version check. \\
+\texttt{POST} \path{F/encounters/{id}/invoice} and \texttt{POST} \path{F/invoices/{id}/payments}
+& Send a key for either route. Invoice creation captures eligible completed charges in a draft. A payment request includes \texttt{amount}, \texttt{currency}, \texttt{method}, and \texttt{receivedVerified}. Payment updates the invoice and returns the payment and invoice. Overpayment returns 409. \\
+\texttt{POST} \path{F/refunds}, \texttt{POST} \path{F/refunds/{id}/approval}, and \texttt{POST} \path{F/refunds/{id}/execute}
+& Send a key for each operation. The request uses \texttt{paymentId}, \texttt{amount}, and \texttt{reason}. Approval and execution use the current \texttt{version}. Approval also takes an \texttt{action}. A request within the policy threshold can complete immediately. Above the threshold, an authorized approver other than the requester must approve it before execution. Only a completed refund changes net paid. \\
+\texttt{POST} \path{F/encounters/{id}/attachments} and \texttt{GET} \path{F/attachments/{id}/download}
+& Upload multipart \texttt{file} with optional \texttt{orderId} to the encounter attachment route. The API verifies scope, supported content and the 10 MiB limit. Download goes through authorization and checksum verification. An oversized upload returns 413. \\
+\texttt{GET} \path{F/audit-events} and report CSV routes
+& Use the route's time range and pagination parameters. Audit queries require \texttt{audit.read}. Financial CSV exports require \texttt{report.export} and \texttt{invoice.read} and record audit evidence. \\
 \bottomrule
 \end{longtable}
 
-\begin{lstlisting}[language=json,caption={Financial mutation/error examples for API and sequence diagrams},label={lst:api-finance-example}]
-POST F/invoices/{invoiceId}/payments
-Idempotency-Key: payment-20261204-001
-X-CSRF-TOKEN: <fresh-token>
-{"amount":140000,"currency":"VND","method":"CASH","receivedVerified":true}
-
-200     -> {"id":"<payment-uuid>","invoice":{"status":"PAID","balance":0}}
-409     -> {"error":"PAYMENT_EXCEEDS_BALANCE"}
-409     -> {"error":"IDEMPOTENCY_KEY_REUSED"}  // same key, different body
-
-POST F/refunds
-{"paymentId":"<payment-uuid>","amount":30000,"reason":"Duplicate payment"}
-200     -> {"id":"<refund-uuid>","status":"PENDING_APPROVAL"}
-// No resulting invoice balance is returned until status is COMPLETED.
-\end{lstlisting}
-
-\subsubsection{Section 4 Solution-Architecture Review Register}
-The following comments are intentionally retained in red until a teammate replaces the affected artefact and performs the stated recheck. They are not optional ``future work'': each gap can make a reviewer infer an unsupported integration, an unenforceable rule, or a false implementation claim.
-
-\begingroup
-\scriptsize
-\renewcommand{\arraystretch}{1.14}
-\begin{longtable}{@{}P{0.14\textwidth}P{0.23\textwidth}P{0.30\textwidth}P{0.22\textwidth}@{}}
-\caption{Section 4 detailed reviewer comments and release criteria}\label{tab:section4-review-register}\\
-\toprule
-Area & Observed deficiency / risk & \textcolor{red}{Required addition or correction} & Evidence and pass criterion \\
-\midrule
-\endfirsthead
-\toprule
-Area & Observed deficiency / risk & \textcolor{red}{Required addition or correction} & Evidence and pass criterion \\
-\midrule
-\endhead
-Architecture context & Legacy figures label a generic logical store and do not establish the real implementation boundary. & \textcolor{red}{State the actual modular-monolith decision, deployable unit, module ownership, permitted dependency direction, data owner and transaction owner for every cross-module workflow. Add alternatives considered: modular monolith vs microservices, direct DB access vs API boundary, and explain rejection/trade-off.} & \texttt{src/backend}, \texttt{src/frontend}, \texttt{compose.yaml}; ADR names decision, drivers, alternatives, consequences and review trigger. \\
-Logical/BCE model & Fig.~15 uses legacy names (Bill/Consultation Entity) and does not show the real service/repository distinction. & \textcolor{red}{Redraw with canonical terms Patient, Appointment, Encounter, Invoice, Payment, Refund. Show boundary $\rightarrow$ controller $\rightarrow$ service $\rightarrow$ store/repository, with no direct UI-to-database link. Name each interface/message.} & Reconcile against controller/service/store classes. Every node in figure maps to a source package or is labelled proposed. \\
-Package/component view & Boxes are capability groups, not a component design: interfaces, provided/required dependencies, cycles and forbidden access are absent. & \textcolor{red}{Add module diagram with identity, patient, scheduling, clinical, care, attachment, finance, governance and common. Show allowed arrows; explicitly prohibit frontend-to-DB and reverse dependency from common to domain modules.} & Dependency table lists source package, target package, reason and owner; no unexplained cycle. \\
-Deployment & The old deployment figure is generic and can be misread as a production topology. & \textcolor{red}{Draw verified Compose topology: browser, frontend, API, PostgreSQL, PostgreSQL volume and attachment volume; identify loopback-published ports and private Compose network. Put reverse proxy/TLS, S3, backup/restore, HA and multi-node in a separate proposed/unverified boundary.} & Reconcile with \texttt{compose.yaml}; every deployed artefact/node/link has configuration evidence or ``proposed'' label. \\
-Security architecture & Session/RBAC statements are scattered and do not show trust boundaries or enforcement point. & \textcolor{red}{Add security sequence/diagram: CSRF fetch, form login, session rotation, fresh CSRF, service guard, audit emission and invalidation after account/auth-version change. Separate authentication, permission, facility and assignment checks.} & Reconcile with \texttt{SecurityConfiguration}, \texttt{SessionValidityFilter}, \texttt{ClinicAccess}; show 401 versus 403 outcome. \\
-API surface & A route inventory alone is not a contract; consumer cannot determine headers, version/key use, status/body or recovery. & \textcolor{red}{For each high-risk mutation publish method/path, auth/permission, request schema, required header, success status/body, error codes/body, idempotency scope, version rule, state/audit effect and pagination/filter limits where relevant.} & DTO/controller plus API documentation; at least booking, check-in, note sign, prescription issue, order action, payment/refund, attachment and export have examples. \\
-Error contract & Domain errors appear as names, but no single mapping says what a caller should do. & \textcolor{red}{Maintain an error catalogue: code, HTTP status, source condition, mutation state effect, safe user message, retained input and recovery action. Distinguish invalid input, unauthenticated, forbidden, not-found, stale/version conflict, idempotency conflict, file-too-large and transient/server failure.} & Reconcile with \texttt{ApiExceptionHandler}, service exceptions and frontend transport tests. No UI claims an early success. \\
-Idempotency/concurrency & Existing prose may imply every duplicate is rejected; stored-result retry differs. & \textcolor{red}{Document request key grammar, facility/actor/kind scope, hash comparison, stored response, same-body replay and changed-body conflict. For booking/allocation, document advisory availability vs transaction-time recheck/lock.} & \texttt{RequestDeduplication}, scheduling/finance services and integration tests; sequence has explicit no-second-event branch. \\
-ERD completeness & Existing ERDs omit fields/relations required to enforce the stated rules. & \textcolor{red}{Produce a physical-logical ERD from Flyway: facilityId scope; appointment start/end/buffer/resource context; encounter patient/assignment/status/version; note SOAP, signer/time, predecessor/amendment reason; request-result key/hash/response; attachment metadata/checksum/archive; audit actor/action/target/time; prices/invoice line snapshots; payment and refund approval/execution.} & Migration V1--V7 gives source-of-truth table/constraint names. Every BR-002/003/005/009/010 field is visible or referenced by a precise note. \\
-Integrity constraints & Text says ``prevent'' but does not name whether DB, service or both enforce it. & \textcolor{red}{Add constraint matrix: rule, transaction owner, database constraint/trigger/index/lock, service check, rejection code and rollback/state effect. Explicitly include overlapping price period, booking conflict, one active encounter per patient, signed evidence immutability, issued invoice/prescription protection and refund reservation.} & Each row cites exact migration/service/test. A constraint not evidenced is labelled proposed, never implemented. \\
-Finance design & A payment diagram without ledger calculation, refund reservation or separation of duties is unsafe. & \textcolor{red}{Show invoice snapshot $\rightarrow$ append-only payment $\rightarrow$ separate refund/event chain. Define gross, net paid, balance, partial payment, auto-refund threshold, requester/approver separation and only-COMPLETED balance effect.} & Billing service/migration V6--V7 and payment/refund tests; pending/approved/rejected branch never returns resulting balance. \\
-Attachment/data protection & ``Private file'' has no architecture showing where the bytes and authorization live. & \textcolor{red}{Specify metadata vs blob location, permitted MIME/size, checksum, archive semantics, download scope check and failure behavior. Keep direct object-store/public URL out of the model unless a signed-URL implementation exists.} & Attachment service/controller/configuration; test proves unauthorized download and size/content rejection. \\
-NFR and operations & Targets are mixed with implementation claims; observability/backup capacity is underspecified. & \textcolor{red}{Map each NFR to mechanism, measurable acceptance, owner and evidence. Mark p95/SLA/RPO/RTO as targets until measured. Add health/readiness, log/audit boundary, migration strategy, secret handling and release/rollback decision.} & Test/ops evidence must distinguish automated test, Docker runtime, HTTP workflow and manual browser UAT. \\
-Diagram quality & Figures are not consistently tied to source, use case, error branch or acceptance test. & \textcolor{red}{Every Figure 15--26 needs a caption paragraph: purpose, abstraction level, evidence/source, normal flow/relationship, failure/edge path, design rationale, linked BR/FR/UC/TC, and explicit scope exclusion.} & Render at page size; score business/UML/flow/consistency/visual/naturalness $\geq9$. A figure below gate remains red. \\
-\bottomrule
-\end{longtable}
-\endgroup
-
-\subsubsection{Section 4 Extreme Architecture Assurance Rubric and Gate}
-This gate asks whether Chapter~4 could govern a real implementation, incident and future change---not whether it contains familiar diagram names. Each critical row must score at least 9/10, have an evidence link and survive the adversarial question in the third column. A clean compilation, a generic layer diagram or a controller endpoint is not evidence of architecture fitness.
-
-\begingroup
-\scriptsize
-\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{@{}p{0.19\textwidth}p{0.25\textwidth}p{0.12\textwidth}p{0.34\textwidth}@{}}
-\caption{Extreme solution-architecture rubric for Chapter~4}\label{tab:section4-extreme-rubric}\\
-\toprule
-Dimension and pass criterion & Adversarial reviewer question & Verdict & \textcolor{red}{Required correction and pass evidence} \\
-\midrule
-\endfirsthead
-\toprule
-Dimension and pass criterion & Adversarial reviewer question & Verdict & \textcolor{red}{Required correction and pass evidence} \\
-\midrule
-\endhead
-\textbf{Architecture decision and scope (critical).} Context, forces, alternatives, consequences and review trigger are explicit. & Why modular monolith now; why not microservices; what change would invalidate this choice; which integration is actually absent? & 7/10 -- conditional & \textcolor{red}{Promote ADR-IMP-001 into a signed decision record: workload/team/deployment drivers, rejected alternatives, module ownership, failure domain, migration path and measurable review trigger. Link each claimed integration boundary to config/source.} \\
-\textbf{Module boundaries and dependency rules (critical).} Each module owns use cases/data and permitted direction is enforceable. & Can finance query clinical tables directly? Can common depend on a domain module? Can UI bypass API? Is there a cycle? & 4/10 -- fail & \textcolor{red}{Add a source-derived package/component diagram plus dependency rule table. State owner, public interface, forbidden imports, transaction owner and data owner for identity, patient, scheduling, clinical, care, attachment, finance, governance and common. Add an automated architecture/dependency test or label rule manual.} \\
-\textbf{Runtime/deployment truthfulness (critical).} Verified topology and proposed production topology are never conflated. & Which exact container, port, volume, network, storage driver and health signal exists today? What is only intended? & 5/10 -- fail & \textcolor{red}{Replace Fig.~16 with Compose evidence: browser, Next.js, Spring API, PostgreSQL 17, named DB/attachment volumes, loopback ports and private network. Draw reverse proxy, TLS termination, S3, backup, HA and multi-node only in a clearly proposed boundary.} \\
-\textbf{Trust boundaries and security design (critical).} Authentication, authorization, session, CSRF, facility and assignment checks are separately located. & Where is a forged/stale session rejected? Which layer prevents cross-facility read, assignment escape, CSRF mutation and attachment leak? & 6/10 -- fail & \textcolor{red}{Add a threat/trust-boundary view and login/session design sequence. Trace CSRF fetch, login rotation, fresh token, SessionValidityFilter, PermissionGuard/ClinicAccess, attachment scope and audit. Prove 401 versus 403 with source/test evidence; do not claim encryption, TLS or compliance without configuration.} \\
-\textbf{API contract completeness.} Every high-risk route has schemas, headers, status, error, pagination, version/key and effect. & Could an independent client implement retry, stale-data recovery or a safe financial call using only this paper? & 6/10 -- fail & \textcolor{red}{Expand representative routes into a versioned API appendix/OpenAPI-derived contract. Include DTO fields, optionality, validation bounds, response examples, required CSRF/key/version headers, 200/201/204 semantics and exact recovery for booking, check-in, note, prescription, order, payment/refund, attachment and export.} \\
-\textbf{Data model and ownership (critical).} ERD exposes all invariants, cardinalities, scope and historical evidence. & Where are facility scope, end/buffer time, predecessor/reason, signer/time, request hash, price snapshot, approval/execution and archival fields enforced? & 4/10 -- fail & \textcolor{red}{Replace logical fragments with a physical-logical ERD generated from V1--V7. Show PK/FK/unique/check/trigger/exclusion constraints, optionality, tenant/facility partitioning and ownership. Every BR that says prevent/immutable/reserve must cite a field and mechanism.} \\
-\textbf{Transaction and rollback ownership (critical).} Cross-record mutation has one owner, atomic boundary and failure effect. & If audit/blob/booking/payment/refund update fails halfway, which writes roll back and which external side effect is compensated? & 4/10 -- fail & \textcolor{red}{Add transaction matrix for all critical mutations: service method, records locked, database constraints, audit write, blob synchronization, commit point, rollback/compensation and client outcome. Include storage failure after upload and network timeout after server commit.} \\
-\textbf{Concurrency and replay semantics (critical).} Lock/version/idempotency contracts are action-specific. & Can two callers reserve same resource, overpay, refund the same payment, or replay a key with altered body? Which response is deterministic? & 6/10 -- fail & \textcolor{red}{Publish a concurrency design section with a keyed-route inventory and versioned-route inventory. For each operation specify lock scope, key grammar/scope/hash, replay response, changed-body conflict, stale version response and reconciliation action. Do not describe procedure actions as keyed unless source proves it.} \\
-\textbf{Financial architecture (critical).} Ledger semantics, separation of duties and reconciliation are explicit. & How are gross, discount, net paid, balance, reservation and refund completion calculated; what prevents self-approval/double execution? & 6/10 -- fail & \textcolor{red}{Add finance calculation/invariant table and a source-derived ledger sequence: price snapshot, invoice item, payment, refund request/approval/execute/event, refresh status. Cover VND integer rule, partial payment, auto-refund limit, pending versus completed and report reconciliation.} \\
-\textbf{Attachment and privacy architecture.} Metadata/blob separation, content verification, access, archive and outage handling are designed. & Can a user obtain direct object URL, upload spoofed MIME, read archived content or lose evidence after a storage failure? & 6/10 -- conditional & \textcolor{red}{Add attachment component/data-flow and failure table: permitted signatures, 10 MiB limit, SHA-256, storage key secrecy, scope check, archive semantics, failed-upload cleanup, checksum mismatch and 503 recovery. Distinguish tested filesystem driver from unverified S3 adapter.} \\
-\textbf{Operations, resilience and observability (critical).} Each NFR has SLI/SLO, measurement, alert, runbook and recovery evidence. & Who detects DB full, migration failure, stuck notification, corrupt blob or failed readiness; how is restore performed and proven? & 3/10 -- fail & \textcolor{red}{Add operational architecture section: health/readiness ownership, log/audit/event correlation, metric/alert list, migration/rollback procedure, backup retention/restore runbook, incident roles and capacity assumptions. Keep 99.5\%, RPO/RTO as unverified targets until measured.} \\
-\textbf{Configuration and secret management.} Environment-specific controls, secret source, rotation and safe defaults are explicit. & Which properties are safe in Compose; where are production secrets, secure-cookie flag, storage credentials and facility zone controlled? & 5/10 -- fail & \textcolor{red}{Add configuration matrix sourced from application properties/Compose: key, environment, secret/non-secret, owner, rotation, default hazard and verification. Never place credentials in diagrams or report artifacts.} \\
-\textbf{Architecture testability.} The architecture can be verified beyond endpoint success. & Which tests prove dependency rules, access boundaries, transaction failure, migration compatibility and topology claims? & 5/10 -- fail & \textcolor{red}{Map ADR/module/deployment/security claims to Maven, frontend, HTTP and manual checks. Add negative architecture tests and state what cannot be tested without staging/production. A 128-route success inventory is not architecture coverage.} \\
-\textbf{Figure/model evidence quality.} Each structural model answers one design question at the correct abstraction. & Does the figure expose legacy names, missing interfaces, invented infrastructure or merely a stack of boxes? & 4/10 -- fail & \textcolor{red}{For Figures~15--26, retain a review record: intent, abstraction, source basis, scope exclusion, seven quality scores, defect/correction round and final decision. A diagram below 9/10 in any critical dimension remains red and cannot support an implemented claim.} \\
-\bottomrule
-\end{longtable}
-\endgroup
-
-\textcolor{red}{\textbf{Chapter 4 gate decision: FAIL -- do not call the architecture complete.} The current prose gives a credible source-aligned baseline, but module boundaries, physical ERD/constraints, transaction ownership, deployment truth, operational design and evidence-backed structural diagrams are still below the non-negotiable threshold. The next correction order is: (1) canonical module and data ownership; (2) source-derived ERD and transaction/concurrency matrix; (3) verified deployment/security topology; (4) operational/runbook design; (5) redraw and score every structural figure.}
+The DTOs, controllers, and \path{src/docs/API.md} provide the full route inventory. The table concentrates on the routes used in this chapter's workflow and data views.
 
 \subsection{System Architecture}
 
-The logical baseline is a clinic-focused, modular application. Role-specific workspaces submit requests to application workflows; controllers validate identity, role, scope, and current business state; domain entities represent patient, appointment, encounter, clinical, and financial records; and repositories provide a controlled persistence boundary. This separation supports the report's requirements for server-side authorization, conflict-free scheduling, signed-record integrity, and accountable financial events. It does not assume a microservices deployment or an external payment, messaging, or clinical decision service.
-
 \subsubsection{Logical Architecture}
-
-Figure~\ref{fig:bce-layered-model} summarizes representative patient-registration, consultation, and billing flows. The Boundary layer collects user input, the Control layer coordinates the workflow, and the Entity layer holds the affected domain records. The package view later in this section groups the broader functional areas, and the component view shows their application dependencies.
+Figure~\ref{fig:bce-layered-model} shows how the browser boundary, HTTP controller, application service, and data access components collaborate. In source, the service owns authorization and workflow decisions. This boundary matters at check-in, where a single service operation coordinates scheduling, clinical persistence, and audit.
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=0.92\textwidth,height=0.58\textheight,keepaspectratio]{asset/04-system-design/system-architecture/logical-architecture/figure/bce_layered_model.png}
-    \caption{Proposed BCE logical architecture for representative MEDORA clinic workflows}
+    \includegraphics[width=0.88\textwidth,height=0.62\textheight,keepaspectratio]{asset/04-system-design/system-architecture/logical-architecture/figure/bce_layered_model.png}
+    \caption{Request layers and responsibility boundaries in the implementation}
     \label{fig:bce-layered-model}
 \end{figure}
 
 \subsubsection{Deployment Architecture}
-
-The deployment view in Figure~\ref{fig:deployment-architecture} is a logical baseline: a clinic workstation or tablet accesses the web application, which uses a separate persistence connection to a relational data store. HTTPS/TLS follows the transport-security requirement. The diagram deliberately leaves the hosting provider, server count, network zones, database engine, backup topology, and recovery configuration open; none is established by the available implementation evidence.
-
+The system's deployment architecture is orchestrated via \texttt{src/compose.yaml}, which defines three containerized services communicating over an isolated \texttt{medora} bridge network. Within this topology, the Next.js frontend forwards API traffic to the backend service, which in turn connects to a PostgreSQL database. To restrict external exposure, only the frontend and API services publish default loopback ports (3000 and 8080, respectively), while the database remains strictly internal to the Compose network. Data persistence is managed through two dedicated volumes---\texttt{postgres\_data} for relational database records and \texttt{attachment\_data} for private files. By default, file storage relies on the local filesystem driver; although an S3 adapter is implemented in the source code, operation with external S3 providers remains unverified.
 \begin{figure}[p]
     \centering
-    \includegraphics[width=0.88\textwidth,height=0.54\textheight,keepaspectratio]{asset/04-system-design/system-architecture/deployment-architecture/figure/medora-deployment-view.png}
-    \caption{Proposed logical deployment baseline; physical infrastructure remains to be selected}
+    \includegraphics[width=0.95\textwidth,height=0.67\textheight,keepaspectratio]{asset/04-system-design/system-architecture/deployment-architecture/figure/medora-deployment-view.png}
+    \caption{Configured development and test topology from Docker Compose}
     \label{fig:deployment-architecture}
 \end{figure}
 
-\subsection{Layered Design and Design Patterns}
+\subsection{Layered Design and Module Responsibilities}
+\label{sec:module-ownership}
 
-The design applies BCE at the logical boundary and separates the application into presentation, workflow, domain, and data-access responsibilities. The main design choices are summarized in Table~\ref{tab:system-design-choices}.
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}P{0.23\textwidth}Y@{}}
-\toprule
-Design choice & MEDORA responsibility and boundary \\
+\begin{longtable}{@{}P{0.19\textwidth}P{0.34\textwidth}P{0.39\textwidth}@{}}
+\caption{Backend packages, data responsibilities, and representative dependencies}\label{tab:module-ownership}\\
+\toprule Package & Responsibility and main records & Source dependencies and entry points \\
 \midrule
-Boundary--Control--Entity & Screens and adapters collect requests; controllers coordinate use cases; entities represent the records and states those use cases change. \\
-Modular application & Identity, scheduling, clinical care, orders, finance, and governance remain separable modules within one proposed application. No microservice boundary is assumed. \\
-Service/controller layer & Enforces access scope and lifecycle rules, coordinates related changes, and returns a clear outcome to the caller. \\
-Repository boundary & Keeps persistence queries and transactions out of screens and workflow-specific code. Repository interfaces are proposed design seams, not verified source modules. \\
-Record integrity & Signed clinical-note amendments, payments, and refunds are appended as traceable changes rather than silently overwriting prior evidence. \\
-\bottomrule
-\end{tabularx}
-\caption{Proposed architecture and design choices}
-\label{tab:system-design-choices}
-\end{table}
-
-\subsubsection{Presentation, Business Logic, and Data Access Layers}
-
-The presentation layer contains role-specific workspaces for reception, clinicians, finance, and administration. The authenticated application boundary checks identity and permissions on the server. Workflow controllers coordinate booking, check-in, encounter documentation, service orders, and financial operations. Domain rules validate appointment availability, encounter state, signed-note versioning, and payment/refund relationships. Repository interfaces then read or update persistent records through transactions. User interfaces do not access the data store directly.
-
-The existing functional decomposition in Figure~\ref{fig:functional-decomposition} supplies the module vocabulary. Figure~\ref{fig:application-components} refines it into proposed components and their dependencies. The component boundaries are logical; they do not claim that corresponding software modules have already been implemented.
-
-\subsubsection{API and Web Service Design}
-
-The WorkStation brief calls for authenticated, versionable APIs, server-side authorization, bounded queries, and transaction-safe updates. Appendix~\ref{sec:api-data-schemas} currently contains only three representative JSON data shapes; it does \emph{not} contain request/response examples or a common error schema. \weak{TEAMMATE REQUIRED: replace this paragraph/table with the verified API contract in \texttt{src/docs/API.md}, including method/path, request, success response, authorization, idempotency/version requirement and documented 400/401/403/404/409/413/5xx recovery semantics.}
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}P{0.27\textwidth}Y@{}}
-\toprule
-Interface area & Proposed responsibility and required control \\
+\endfirsthead
+\toprule Package & Responsibility and main records & Source dependencies and entry points \\
 \midrule
-Identity and patient records & Search and maintain identity under role and record scope; prevent unauthorized access and retain merge history. \\
-Scheduling and reception & Check availability, create or change appointments, and record check-in and queue state without accepting conflicting allocations. \\
-Encounter and documentation & Link an actual visit to its patient and optional appointment; validate note completion and preserve signed versions. \\
-Orders and results & Link prescriptions and service orders to the encounter; represent execution and results separately from the request. \\
-Invoice and payment & Issue an invoice from eligible charges, support separate payment events, and keep refunds linked to the original payment. \\
-Governance and reporting & Apply scoped access, record sensitive actions, and control report and data exports. \\
+\endhead
+\texttt{identity} & Accounts, roles, facility assignments, sessions, and identity audit & \texttt{SecurityConfiguration}, \texttt{SessionValidityFilter}, and \texttt{PermissionGuard}. \\
+\texttt{patient} & Patient identity, search, registration, and duplicate review & \texttt{PatientController}, \texttt{PatientService}, and \texttt{PatientRepository}. Registration uses identity authorization. \\
+\texttt{scheduling} & Staff schedules, rooms, service availability, appointments and appointment events & \texttt{SchedulingService} and \texttt{SchedulingRepository}. Scheduling uses patient and identity data. \\
+\texttt{clinical} & Check-in, encounters, queue, vital signs, diagnosis, and signed notes & \texttt{ClinicalService} uses \texttt{PatientRepository}, scheduling services and repository, and common data and audit facilities. \\
+\texttt{care} & Medication catalogs, prescriptions, medication events, and procedure execution & \texttt{PrescriptionService} and \texttt{ProcedureService} use shared guards and SQL. Procedure allocation also uses \texttt{resource\_booking}. \\
+\texttt{attachment} & Private file metadata, upload, download, and archival & \texttt{AttachmentService} uses shared access checks and \texttt{BlobStorage}. \\
+\texttt{finance} & Prices, invoice snapshots, payments and refunds & \texttt{BillingService} reads \texttt{encounter} and \texttt{procedure\_order} using the shared JDBC store. \\
+\texttt{governance} & Facility policy, discharge decisions, merges, audit queries, reports, and internal notifications & \texttt{GovernanceService} uses the finance policy DTO. Reports read financial and operational data. \\
+\texttt{common}, \texttt{health} & Shared persistence, audit, access support and idempotency, plus runtime health and readiness & \texttt{ClinicAccess} calls identity types. \texttt{HealthController} queries the database for readiness. \\
 \bottomrule
-\end{tabularx}
-\caption{Proposed API responsibility groups; endpoint contract not yet specified}
-\label{tab:api-responsibilities}
-\end{table}
+\end{longtable}
 
-Every state-changing request should validate the caller's role and scope, re-check the current record state, and use a transaction for related updates. Duplicate-sensitive operations such as booking and payment should also use the idempotency and conflict controls specified by the requirements. Detailed payload fields, error codes, API versioning, and authentication/session protocols remain design decisions.
+The package boundaries organize code and responsibilities. The shared schema allows several services to read related tables. Figures~\ref{fig:logical-packages} and~\ref{fig:application-components} show selected Java dependencies and runtime interfaces respectively. The browser reaches persistence and attachment storage through the API.
 
 \subsection{Database Design and Data Integrity}
 
-The WorkStation brief defines a conceptual data model and explicitly leaves the physical schema, key types, and storage choices for design. Figures~\ref{fig:patient-visit-erd}--\ref{fig:financial-transactions-erd} therefore show logical entities and candidate key relationships, not a deployed database schema. The model is split into patient and visit identity, encounter documentation and orders, and financial transactions to keep each relationship view readable.
-
-\subsubsection{Entity--Relationship Diagrams}
-
-The patient and visit ERD distinguishes a planned appointment from an actual encounter. A walk-in encounter may have no appointment, while every encounter remains linked to its patient. Each patient has one longitudinal MedicalRecord, represented in the persistent mapping table because it is outside this focused view.
+\subsubsection{Schema Views}
+Figures~\ref{fig:patient-visit-erd}--\ref{fig:financial-transactions-erd} show selected physical fields from Flyway migrations V4--V7. In the figures, PK, FK, and UQ mean primary key, foreign key, and unique key. The tables use UUID primary keys, date-only patient birth dates, and timestamp-with-time-zone event fields. VND amounts use \texttt{NUMERIC(18,0)} in the financial tables.
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=0.88\textwidth,height=0.52\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/patient-visit-erd.png}
-    \caption{Logical ERD for patient identity, appointments, and encounters}
+    \includegraphics[width=0.97\textwidth,height=0.73\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/patient-visit-erd.png}
+    \caption{Patient, appointment, encounter, and resource booking tables from V4--V5}
     \label{fig:patient-visit-erd}
 \end{figure}
 
-The clinical record ERD keeps notes and diagnoses linked to the encounter. The companion orders ERD shows prescriptions and service orders, with prescription items linked to medication catalog entries and procedure orders linked to clinic services.
-
 \begin{figure}[p]
     \centering
-    \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/clinical-records-erd.png}
-    \caption{Logical ERD for encounter notes and diagnoses}
+    \includegraphics[width=0.97\textwidth,height=0.73\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/clinical-records-erd.png}
+    \caption{Encounter documentation and signed-note lineage from V4}
     \label{fig:clinical-records-erd}
 \end{figure}
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=0.94\textwidth,height=0.58\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/clinical-orders-erd.png}
-    \caption{Logical ERD for prescriptions, medication items, and service orders}
+    \includegraphics[width=0.97\textwidth,height=0.73\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/clinical-orders-erd.png}
+    \caption{Clinical orders, stored procedure results, and events from V5}
     \label{fig:clinical-orders-erd}
 \end{figure}
 
-The financial ERD separates the invoice from its line items and payment events. An encounter may have at most one invoice; an invoice can receive multiple payments; each refund refers to its original payment. This supports partial settlement and preserves the transaction history.
-
 \begin{figure}[p]
     \centering
-    \includegraphics[width=0.98\textwidth,height=0.62\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/financial-transactions-erd.png}
-    \caption{Logical ERD for invoices, payment events, and linked refunds}
+    \includegraphics[width=0.97\textwidth,height=0.73\textheight,keepaspectratio]{asset/04-system-design/database-design/entity-relationship/figure/financial-transactions-erd.png}
+    \caption{Invoice snapshots and payment and refund evidence from V6}
     \label{fig:financial-transactions-erd}
 \end{figure}
 
-\subsubsection{Relational Schema and Normalization}
-
-A relational implementation should keep identity, scheduling, clinical documentation, orders, and financial transactions in separate relations joined by stable keys. Repeating groups such as diagnosis lists, prescription lines, invoice lines, and role assignments belong in child or join relations rather than duplicated columns. This supports a normalized design for updateable records. Historical snapshots that preserve the meaning of a signed note or an issued charge should be retained deliberately and linked to their source record.
-
-The logical schema should prevent duplicate patient identifiers, overlapping provider/resource bookings, multiple active encounters for the same \emph{patient}, and duplicate payment submissions. Database transactions and uniqueness or exclusion constraints should reinforce the corresponding application checks. \weak{TEAMMATE REQUIRED: redraw the ERDs from the Flyway schema; the current logical figures omit several required fields and cannot by themselves prove these constraints.}
-
-\subsubsection{Persistent Classes and Database Mapping}
-
-Table~\ref{tab:persistent-mapping} maps the main domain concepts to proposed persisted records. It distinguishes stable identity, planned work, completed care, and financial events so that a change in one lifecycle does not rewrite another.
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}P{0.29\textwidth}P{0.28\textwidth}Y@{}}
-\toprule
-Domain concepts & Proposed persisted records & Mapping rule \\
+\subsubsection{Persistent Records and Integrity Rules}
+\begin{longtable}{@{}P{0.24\textwidth}P{0.33\textwidth}P{0.36\textwidth}@{}}
+\caption{Physical mapping and enforcement for selected design rules}\label{tab:data-integrity-constraints}\\
+\toprule Rule or concept & Physical representation & Enforcement and evidence \\
 \midrule
-Patient and access & Patient, UserAccount, Role, Permission & Keep patient identity separate from login credentials; represent many-to-many role assignments with a join relation. \\
-Appointment and visit & Appointment, Encounter, ResourceBooking & Preserve a planned appointment separately from a completed or walk-in encounter. \\
-Clinical record & MedicalRecord, ClinicalNote, Diagnosis, VitalSign & Link encounter facts to patient and author; retain signed-note versions and their history. \\
-Orders and results & Prescription, PrescriptionItem, Medication, ProcedureOrder, ExecutionResult & Store each order line or execution result separately and link it to its encounter and catalog item. \\
-Finance & Invoice, InvoiceItem, Payment, Refund & Preserve issued line values and record payments/refunds as separate events. \\
-Governance & AuditLog, Attachment, Notification & Store access metadata and controlled references; apply separate retention and access rules. \\
-\bottomrule
-\end{tabularx}
-\caption{Proposed domain-to-persistence mapping}
-\label{tab:persistent-mapping}
-\end{table}
-
-\subsubsection{Keys, Constraints, Data Types, and Multiplicities}
-
-Candidate primary and foreign keys are labeled in the logical ERDs. The final physical types have not been selected. Stable opaque identifiers are appropriate for primary keys; patient MRN requires a uniqueness constraint; exact money values should use a decimal representation; and event times should preserve an agreed time zone. Lifecycle status values should be constrained to the state transitions in Section~5. Key multiplicities and integrity rules are summarized in Table~\ref{tab:data-integrity-constraints}; the core domain relationships and business rules remain in Tables~\ref{tab:business-rules} and~\ref{tab:domain-relationships}.
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}P{0.29\textwidth}P{0.20\textwidth}Y@{}}
-\toprule
-Relationship or key & Multiplicity / constraint & Integrity meaning \\
+\endfirsthead
+\toprule Rule or concept & Physical representation & Enforcement and evidence \\
 \midrule
-Patient--MedicalRecord & 1 to 1 & One longitudinal record per patient; patient identifier is unique. \\
-Patient--Appointment & 1 to 0..* & A patient can have multiple appointments; provider and resource conflicts are rejected. \\
-Appointment--Encounter & 0..1 to 0..1 & An appointment may produce one encounter; walk-in encounters may have no appointment. \\
-Encounter--ClinicalNote / Diagnosis / Order & 1 to 0..* & Clinical facts and orders remain attached to their originating encounter. \\
-Encounter--Invoice & 1 to 0..1 & An encounter may have at most one invoice. \\
-Invoice--InvoiceItem / Payment & 1 to 1..*; 1 to 0..* & An invoice contains charge lines and may be paid in several events. \\
-Payment--Refund & 1 to 0..* & Each refund references the original payment; prior payment evidence is retained. \\
-UserAccount--Role & many to many & Access combines assigned role, action, and applicable record or facility scope. \\
+\endhead
+Patient and facility scope & \texttt{patient.code} is the unique patient code. Identity data uses \texttt{facility}, \texttt{user\_account}, and facility role assignments. & V2 and V4 define identity and patient keys. The patient national ID has a conditional unique index per facility in V4. Services check facility and record scope. \\
+Booking and allocation & \texttt{appointment} records start, end, and reserved-until. \texttt{clinic\_service} defines the buffer. A \texttt{resource\_booking} row belongs to either an appointment or a procedure order. & V4 excludes overlapping active bookings for the same resource kind and ID. V5 checks that each booking has exactly one owner. Availability is advisory. Scheduling and allocation recheck before saving. \\
+Active encounter and queue & \texttt{encounter.appointment\_id} is nullable and unique. The queue uses \texttt{encounter.queue\_number}. & V4's \texttt{uq\_active\_encounter} prevents a second non-completed encounter for the same patient and facility. The service also checks for an active encounter during check-in. \\
+Longitudinal medical record & The record view draws on patient history and prior encounter data. SOAP, signer, signing time, predecessor, and amendment reason live in \texttt{clinical\_note}. & V4 protects signed notes and constrains successor versions. \texttt{ClinicalService} checks assignment, encounter state, and required clinical content before signing. \\
+Procedure results and medication evidence & Execution results live in \texttt{procedure\_order.result}. \texttt{procedure\_event} and \texttt{medication\_event} preserve actions. & V5 defines order fields and event tables. V7 protects terminal procedure results and issued prescription evidence. \\
+Financial evidence & \texttt{invoice.encounter\_id} is unique. Invoice lines snapshot prices and refunds reference the original payment. & V6 excludes overlapping service price periods and protects payments and refund events. V7 protects issued invoices. \texttt{BillingService} locks the invoice and checks balance and refund reservation. \\
+Audit and replay & V3 and V4 define identity and application audit tables. V4 stores booking request key and hash on the appointment. V5 stores the shared request key, hash and response. & Audit, keyed replay, and business state are recorded within the owning database transaction for the illustrated mutations. V5 makes stored request results immutable. \\
+Attachment metadata and bytes & V5 stores attachment scope, content type, size, checksum, storage key, and archive metadata. The adapter stores the bytes privately. & \texttt{AttachmentService} checks content and access and compensates for upload rollback by attempting to remove uncommitted bytes. \\
 \bottomrule
-\end{tabularx}
-\caption{Proposed key multiplicities and integrity constraints}
-\label{tab:data-integrity-constraints}
-\end{table}
+\end{longtable}
 
-\subsection{Structural UML Diagrams}
+\FloatBarrier
+\subsection{Structural UML Views}
 
-\subsubsection{Overall Class Diagram}
+\subsubsection{Code-Level Class Views}
 
-Figure~\ref{fig:conceptual-domain-model} remains the overall conceptual class view: it defines the central Patient, Appointment, Encounter, clinical-record, order, and financial concepts. It is a domain model, not a complete code-level class inventory. The focused diagrams below expand the two class groups that carry important lifecycle and integrity rules.
-
-\subsubsection{Design Class Views}
-
-The local SHMS \texttt{/design} catalog provides a useful Boundary--Control--Entity pattern: role-specific screens delegate to workflow controllers, which coordinate domain records. Figures~\ref{fig:registration-encounter-design} and~\ref{fig:billing-design} adapt selected outpatient class responsibilities to MEDORA's terminology. The billing controller refers to an optional \texttt{PaymentProcessor} port; no provider or working integration is implied. These are proposed design views, while the following domain diagrams focus on data concepts and their relationships.
-
-\begin{figure}[p]
+\noindent\begin{minipage}{\textwidth}
+Figure~\ref{fig:registration-encounter-design} shows the Java types for registration and check-in. Each workflow enters through its own controller and service.
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/medora-registration-encounter-design.png}
-    \caption{Proposed boundary, controller, and entity responsibilities for patient registration and outpatient encounters}
+    \includegraphics[width=0.97\textwidth,height=0.68\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/medora-registration-encounter-design.png}
+    \caption{Controller, service, and repository dependencies for registration and check-in}
     \label{fig:registration-encounter-design}
 \end{figure}
+\end{minipage}\par\medskip
 
-\begin{figure}[p]
+
+\noindent\begin{minipage}{\textwidth}
+Figure~\ref{fig:billing-design} shows how \texttt{BillingService} coordinates the ledger workflow using the shared store, replay handling, and audit.
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/medora-billing-design.png}
-    \caption{Proposed billing responsibilities with an optional payment processor dependency}
+    \includegraphics[width=0.95\textwidth,height=0.68\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/medora-billing-design.png}
+    \caption{Billing service dependencies for persistence, replay, and audit}
     \label{fig:billing-design}
 \end{figure}
+\end{minipage}\par\medskip
 
-\subsubsection{Class Diagrams by Use Case Group}
 
-Figure~\ref{fig:appointment-encounter-classes} models patient identity, appointments, and encounters. The optional appointment-to-encounter association preserves the supported walk-in path and keeps planned and actual visits distinct.
+\subsubsection{Domain Class Views}
 
-\begin{figure}[p]
+\noindent\begin{minipage}{\textwidth}
+Figure~\ref{fig:appointment-encounter-classes} shows the domain relationships for check-in. An appointment can lead to one encounter, and a walk-in can create an encounter without an appointment.
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.86\textwidth,height=0.58\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/appointment-encounter-classes.png}
-    \caption{Domain class view for appointment booking and encounter creation}
+    \includegraphics[width=0.93\textwidth,height=0.68\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/appointment-encounter-classes.png}
+    \caption{Domain relationships for a patient, appointment, and encounter}
     \label{fig:appointment-encounter-classes}
 \end{figure}
+\end{minipage}\par\medskip
 
-Figure~\ref{fig:invoice-payment-classes} focuses on billing. Invoice lines belong to the invoice, but payment and refund records retain their own identities so partial settlement or a refund does not erase the original transaction.
 
-\begin{figure}[p]
+\noindent\begin{minipage}{\textwidth}
+Figure~\ref{fig:invoice-payment-classes} shows invoice settlement. A service-created invoice contains charge lines, can receive several payments, and preserves each refund against its original payment. Figure~\ref{fig:financial-transactions-erd} shows the corresponding database cardinalities.
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth,height=0.56\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/invoice-payment-classes.png}
-    \caption{Domain class view for invoice settlement and refund history}
+    \includegraphics[width=0.94\textwidth,height=0.68\textheight,keepaspectratio]{asset/04-system-design/structural-uml/class-diagram/by-function/figure/invoice-payment-classes.png}
+    \caption{Domain relationships for invoice settlement and refund history}
     \label{fig:invoice-payment-classes}
 \end{figure}
+\end{minipage}\par\medskip
 
-\subsubsection{Package Diagram}
 
-Figure~\ref{fig:logical-packages} groups the system into identity and access, scheduling and reception, clinical care, orders and execution, finance, and governance. These are proposed logical boundaries; governance applies authorization and audit controls across the workflow. The package model adapts the SHMS repository's subsystem organization while excluding its inpatient-only packages. Runtime dependencies are shown separately in Figure~\ref{fig:application-components}.
+\subsubsection{Package and Component Views}
 
-\begin{figure}[p]
+\noindent\begin{minipage}{\textwidth}
+Figure~\ref{fig:logical-packages} shows selected Java package dependencies used by the current build.
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.98\textwidth,height=0.60\textheight,keepaspectratio]{asset/04-system-design/structural-uml/package-component/figure/medora-logical-packages.png}
-    \caption{Proposed MEDORA logical package decomposition}
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{asset/04-system-design/structural-uml/package-component/figure/medora-logical-packages.png}
+    \caption{Selected Java package dependencies inside the Spring Boot application}
     \label{fig:logical-packages}
 \end{figure}
+\end{minipage}\par\medskip
 
-\subsubsection{Component Diagram}
 
-Figure~\ref{fig:application-components} shows the proposed runtime-independent component boundary: the user interface calls an authenticated application boundary, workflow controllers coordinate domain rules, and repository interfaces access persistent records. It makes no claim about a particular framework, database, payment processor, or messaging provider.
-
-\begin{figure}[p]
+\noindent\begin{minipage}{\textwidth}
+Figure~\ref{fig:application-components} follows the runtime path from the browser-facing frontend through the API to the database and attachment adapter.
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.98\textwidth,height=0.56\textheight,keepaspectratio]{asset/04-system-design/structural-uml/package-component/figure/medora-application-components.png}
-    \caption{Proposed application component dependencies}
+    \includegraphics[width=0.96\textwidth,height=0.67\textheight,keepaspectratio]{asset/04-system-design/structural-uml/package-component/figure/medora-application-components.png}
+    \caption{Runtime interfaces between the staff UI, API, database, and attachment adapter}
     \label{fig:application-components}
 \end{figure}
+\end{minipage}\par\medskip
 
-\subsubsection{Deployment Diagram}
 
-The deployment diagram is Figure~\ref{fig:deployment-architecture}. It is repeated by reference here rather than redrawn: logical nodes show the proposed client, application, and persistence boundary, while physical products and topology remain unselected.
+\noindent\begin{minipage}{\textwidth}
+Figure~\ref{fig:implemented-security-sequence} shows where the session, CSRF, and authorization checks occur along that request path.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\textwidth,height=0.82\textheight,keepaspectratio]{asset/04-system-design/system-architecture/logical-architecture/figure/medora-security-sequence.png}
+    \caption{Session establishment and authorization for a protected request}
+    \label{fig:implemented-security-sequence}
+\end{figure}
+\end{minipage}\par\medskip
 
-\subsubsection{Object Diagram}
+\subsection{Use Case Design and Transaction Ownership}
 
-A separate object diagram is omitted because no concrete runtime snapshot is needed to explain the design, and no implemented dataset is available to ground one. The class and ERD views show the relevant structural relationships without inventing example patient records.
+Table~\ref{tab:use-case-design-participants} connects the structural views to representative workflows. A rejected write rolls back changes to the database in the owning service transaction. Attachment upload also crosses the filesystem or object-store boundary, so the service registers a cleanup callback if the database transaction fails. Client recovery depends on whether the operation has a stored replay contract or requires reloading state.
 
-\subsection{Use Case-oriented Design}
-
-\subsubsection{Participating Classes and Their Responsibilities}
-
-Table~\ref{tab:use-case-design-participants} maps representative use cases to proposed boundary, control, and entity responsibilities. The names describe design roles; they are not claims about existing source-code classes.
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}P{0.23\textwidth}P{0.23\textwidth}P{0.26\textwidth}Y@{}}
-\toprule
-Use case group & Boundary & Control responsibility & Principal entities \\
+\begin{longtable}{@{}P{0.24\textwidth}P{0.37\textwidth}P{0.32\textwidth}@{}}
+\caption{Transaction owners and failure behavior for representative workflows}\label{tab:use-case-design-participants}\\
+\toprule Workflow and owner & Writes and audit evidence & Conflict, rollback, or replay \\
 \midrule
-Patient registration and matching & Registration workspace & Validate required identity data, detect possible duplicates, and coordinate a controlled merge request. & Patient, UserAccount, MedicalRecord, AuditLog \\
-Appointment and check-in & Reception and scheduling workspace & Check availability, save appointment changes, and create an encounter at check-in. & Appointment, Patient, Encounter, ResourceBooking \\
-Encounter and documentation & Clinician workspace & Validate encounter state, save clinical facts, and append signed-note amendments. & Encounter, ClinicalNote, Diagnosis, Prescription, ProcedureOrder \\
-Invoice and settlement & Billing workspace & Prepare eligible charges, issue an invoice, and record separate payment or refund events. & Invoice, InvoiceItem, Payment, Refund, AuditLog \\
+\endfirsthead
+\toprule Workflow and owner & Writes and audit evidence & Conflict, rollback, or replay \\
+\midrule
+\endhead
+UC-021, TC-003 \newline \texttt{SchedulingService}\newline \texttt{book()} & Appointment and active resource bookings. Appends a booking event and \texttt{APPOINTMENT\_BOOKED} audit. & Checks availability under the facility lock. Matching replay returns the current appointment. A changed hash or unavailable slot returns a conflict. \\
+UC-027, TC-004 \newline \texttt{ClinicalService}\newline \texttt{checkIn()} & Marks a linked appointment checked in, appends its event, creates an encounter with a queue number, and records \texttt{PATIENT\_CHECKED\_IN}. & Locks the patient and rejects a second active encounter. For an unknown outcome, check the appointment or queue before retrying. \\
+UC-037, TC-005 \newline \texttt{ClinicalService}\newline \texttt{sign()} & Signs the current draft and records \texttt{CLINICAL\_NOTE\_SIGNED}. & Checks the version, SOAP sections, diagnosis, and assignment. Reload before retrying a conflict. Signed evidence is protected by V4. \\
+UC-048, TC-006 \newline \texttt{PrescriptionService}\newline \texttt{issue()} & Updates the prescription with issuance and safety evidence and records \texttt{PRESCRIPTION\_ISSUED}. & Rechecks current policy and warnings. For a lost response, replay the original request with the original key. \\
+UC-039/UC-040, TC-007 \newline \texttt{ProcedureService}\newline \texttt{action()} & Updates procedure state or result, maintains allocation as needed, and records a procedure event and audit. & Checks the version, action, and assignment. Reload the procedure after a conflict. V7 protects a terminal result. \\
+UC-063/UC-065, TC-008/TC-009 \newline \texttt{BillingService} & Records payment or refund evidence, updates the invoice where applicable, and records audit. Refund approval records the decision and completion alters invoice settlement. & Locks the invoice, guards balance and refundable amount, and uses stored-result replay. Only a completed refund changes net paid. \\
+Attachment upload \newline \texttt{AttachmentService}\newline \texttt{upload()} & Writes private bytes, creates metadata, and records \texttt{ATTACHMENT\_UPLOADED}. & Rejects invalid content or scope before publishing metadata. On transaction rollback, the callback attempts cleanup of the blob. Filesystem and database persistence are verified separately. \\
 \bottomrule
-\end{tabularx}
-\caption{Proposed class responsibilities by use-case group}
-\label{tab:use-case-design-participants}
-\end{table}
+\end{longtable}
 
-\subsubsection{Collaboration Between System Components}
-
-The behavioral diagrams in Section~5 provide the interaction detail for these structural roles. Figures~\ref{fig:sequence-book-appointment} and~\ref{fig:sequence-check-in} show booking and reception interactions; Figure~\ref{fig:sequence-clinical-note} shows signed-note handling; Figure~\ref{fig:sequence-service-order} shows service scheduling and execution; and Figure~\ref{fig:sequence-payment-refund} shows payment and separately authorized refund events. Together, the views trace a request from a role-specific boundary through validation and workflow coordination to the affected records. Protected reads and writes must enforce role and scope on the server and retain the audit evidence required by the business rules.
+\subsection{Verification and Open Architecture Work}
+For authorized and unauthorized requests, use TC-001 and the security suite. The booking and check-in scenarios use TC-003 and TC-004. TC-005 through TC-009 cover signed evidence, orders, and settlement. The repository records backend integration, security, Docker Compose, and HTTP workflow evidence in \path{src/docs/TESTING.md}. Route coverage measures successful invocation of recorded routes. Architecture verification also depends on checking database invariants, authorization boundaries, and recovery paths. Source and configuration references in this chapter establish the current design. Browser acceptance, externally hosted S3, production TLS, service-level measurements, and backup restoration require separate evidence. Dependency restrictions beyond the current package map remain design decisions.
 
 \section{Behavioral Modeling and System Implementation}
 
@@ -1959,7 +1756,7 @@ Dimension and pass criterion & Adversarial reviewer question & Verdict & \textco
 \textbf{Implementation mapping (critical).} Chapter text reflects actual source organization, stack and test evidence. & Why does this chapter still state no code and propose NestJS/Prisma while source contains Next.js/Spring Boot/PostgreSQL/Flyway/Compose? & 1/10 -- fail & \textcolor{red}{Delete or fully replace every obsolete no-code, NestJS/Prisma and proposed-only paragraph/table/listing. Insert actual frontend route/modules, backend packages/services/controllers, migration sequence, Compose services, test suites and evidence commands. This contradiction is a stop-ship documentation defect.} \\
 \textbf{Operational implementation proof.} Build/runtime/test claims are reproducible and bounded. & Which command/version/environment produced evidence; what remains browser-UAT, load, restore or production-unverified? & 4/10 -- fail & \textcolor{red}{Add an implementation evidence ledger: commit/build identifier, command, environment, synthetic seed, artifact/link, success and negative result, limitation. Separate unit/integration/HTTP-through-frontend/browser/performance/restore.} \\
 \textbf{Observability and audit behavior.} Critical reads/writes yield inspectable evidence without leaking sensitive data. & Which actor/facility/target/action/time/reason exists for successful and rejected attempts; can operator correlate API failure to audit? & 4/10 -- fail & \textcolor{red}{Document audit-event matrix and operational correlation ID/logging decision. Identify which denials are audited, how sensitive values are redacted and how audit/report queries are scope-protected. Do not invent SIEM/central logging.} \\
-\textbf{Behavioral figure quality and traceability.} Every diagram has one purpose, readable flow and linked tests. & Can a reviewer locate the specific BR/FR/UC/TC, normal path, failure branch and rationale without reading a generic paragraph? & 5/10 -- fail & \textcolor{red}{For every Figure~27--42 add a local analysis paragraph and review record: intended question, abstraction, source/test, normal/alternate/error branch, design reason, score and unresolved limitation. Replace figures below 9/10; page placement alone is not semantic validation.} \\
+\textbf{Behavioral figure quality and traceability.} Every diagram has one purpose, readable flow and linked tests. & Can a reviewer locate the specific BR/FR/UC/TC, normal path, failure branch and rationale without reading a generic paragraph? & 5/10 -- fail & \textcolor{red}{For every behavioral figure add a local analysis paragraph and review record: intended question, abstraction, source/test, normal/alternate/error branch, design reason, score and unresolved limitation. Replace figures below 9/10; page placement alone is not semantic validation.} \\
 \bottomrule
 \end{longtable}
 \endgroup
