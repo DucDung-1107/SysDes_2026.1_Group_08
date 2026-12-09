@@ -20,8 +20,18 @@ public class ClinicalController {
         @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
         return service.queue(facility, page, size);
     }
+    @GetMapping("/active-encounters")
+    public vn.medora.api.identity.AccountDtos.PageView<Map<String, Object>> activeEncounters(
+        @PathVariable UUID facility, @RequestParam(required = false) String status,
+        @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
+        return service.activeEncounters(facility, status, page, size);
+    }
     @GetMapping("/encounters/{id}") public Map<String, Object> get(@PathVariable UUID facility, @PathVariable UUID id) {
         return service.get(facility, id);
+    }
+    @GetMapping("/encounters/{id}/closure-checklist")
+    public ClinicalDtos.ClosureChecklist checklist(@PathVariable UUID facility, @PathVariable UUID id) {
+        return service.closureChecklist(facility, id);
     }
     @PutMapping("/encounters/{id}/nurse") public Map<String, Object> nurse(@PathVariable UUID facility,
         @PathVariable UUID id, @Valid @RequestBody AssignmentInput r) { return service.assignNurse(facility, id, r); }

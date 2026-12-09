@@ -41,6 +41,13 @@ public class PermissionGuard {
             AccountStatus.ACTIVE);
     }
 
+    public boolean hasRole(UUID facilityId, String roleCode) {
+        UserAccount actor = currentActor();
+        return assignments.findByAccount_IdAndFacility_Id(actor.getId(), facilityId).stream()
+            .anyMatch(assignment -> assignment.getFacility().isEnabled()
+                && assignment.getRole().getCode().equals(roleCode));
+    }
+
     public UserAccount require(UUID facilityId, String permission) {
         UserAccount actor = currentActor();
         if (!assignments.findPermissionCodes(actor.getId(), facilityId,

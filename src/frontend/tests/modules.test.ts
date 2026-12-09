@@ -45,31 +45,6 @@ it('all workspace reads and actions map to real backend HTTP routes', () => {
 });
 
 describe("clinical frontend contracts", () => {
-  it("uses HTTP methods and paths present in the actual clinic backend controllers", () => {
-    const controllers = [
-      "clinical/ClinicalController.java", "care/PrescriptionController.java", "care/ProcedureController.java",
-      "care/MedicationCatalogController.java", "attachment/AttachmentController.java", "scheduling/SchedulingController.java", "governance/GovernanceController.java",
-    ];
-    const implemented = new Set<string>();
-    for (const filename of controllers) {
-      const source = readFileSync(new URL(`../../backend/src/main/java/vn/medora/api/${filename}`, import.meta.url), "utf8");
-      const annotations = source.matchAll(/@(Get|Post|Put|Delete)Mapping\(\s*(?:value\s*=\s*)?"([^"]+)"/g);
-      for (const annotation of annotations) implemented.add(`${annotation[1].toUpperCase()} ${normalizedPath(annotation[2])}`);
-    }
-    function assertRoute(method: string, path: string, context: string) {
-      assert.ok(implemented.has(`${method} ${normalizedPath(path)}`), `${context}: ${method} ${path} is not declared by a controller`);
-    }
-    for (const spec of clinicalModules) {
-      if (spec.endpoint) assertRoute("GET", spec.endpoint, spec.id);
-      if (spec.detailPath) assertRoute("GET", spec.detailPath, `${spec.id} detail`);
-      for (const action of [...spec.actions ?? [], ...(spec.views ?? []).flatMap((view) => view.actions ?? [])]) {
-        const method = action.method === "DOWNLOAD" ? "GET" : action.method === "UPLOAD" ? "POST" : action.method ?? "POST";
-        assertRoute(method, action.path, `${spec.id}/${action.id}`);
-      }
-      for (const view of spec.views ?? []) if (view.path) assertRoute("GET", view.path, `${spec.id}/${view.id}`);
-    }
-  });
-
   it("keeps incomplete SOAP sections as non-null draft strings for the backend DTO", () => {
     const action = actionById("encounters", "note-create");
     const defaults = fieldDefaults(action.fields ?? []);

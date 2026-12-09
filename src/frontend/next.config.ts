@@ -4,6 +4,7 @@ if (!/^https?:\/\/[^/]+$/.test(backend)) throw new Error('MEDORA_API_ORIGIN must
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  logging: {incomingRequests: false},
   output: process.env.MEDORA_STANDALONE === 'true' ? 'standalone' : undefined,
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${backend}/api/:path*` },
@@ -12,7 +13,8 @@ const config: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: [
       {key:'X-Content-Type-Options',value:'nosniff'}, {key:'X-Frame-Options',value:'DENY'},
-      {key:'Referrer-Policy',value:'same-origin'}, {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'}
+      {key:'Referrer-Policy',value:'no-referrer'}, {key:'Cache-Control',value:'no-store'},
+      {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'}
     ]}];
   }
 };

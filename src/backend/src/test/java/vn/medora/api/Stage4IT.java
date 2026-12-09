@@ -30,7 +30,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 // This isolated database never uses a developer's datasource or clinic records.
 class Stage4IT extends IntegrationSupport {
     @Test void migrationsHibernateAndDatabaseGuardsAreReal() {
-        assertThat(jdbc.queryForObject("select count(*) from public.flyway_schema_history where success", Integer.class)).isEqualTo(7);
+        assertThat(jdbc.queryForObject("select count(*) from public.flyway_schema_history where success", Integer.class)).isEqualTo(11);
         assertThat(jdbc.queryForObject("show server_version", String.class)).startsWith("17.");
         assertThat(jdbc.queryForObject("select count(*) from medora.app_role", Integer.class)).isEqualTo(11);
         UUID event = UUID.randomUUID();
@@ -74,7 +74,7 @@ class Stage4IT extends IntegrationSupport {
         ok(request(receptionistSession, put(url("/patients/" + patient)), changed), 409);
         ok(request(adminSession, get(url("/patients/" + patient)), null), 403);
         ok(request(receptionistSession, get("/api/facilities/" + otherFacility + "/patients/" + patient), null), 403);
-        ok(request(receptionistSession, get(url("/patients")).param("size", "101"), null), 400);
+        ok(request(receptionistSession, get(url("/patients")).param("size", "101"), null), 422);
     }
     @Test void bookingRetriesBufferCancellationAndAbsenceAreAtomic() throws Exception {
         UUID p = patient("Appointment Test"); var r = resources();
@@ -109,6 +109,7 @@ class Stage4IT extends IntegrationSupport {
                 results.add(executor.submit(() -> {
                     gate.await(); var token = index == 0 ? token1 : token2;
                     return mvc.perform(post(url("/appointments")).session(index == 0 ? receptionistSession : secondSession)
+                        .header("X-Medora-Actor", reception).header("X-Medora-Facility", facility)
                         .header(token.get("headerName").asText(), token.get("token").asText())
                         .header("Idempotency-Key", "parallel-key-" + index).contentType("application/json")
                         .content(json.writeValueAsString(input))).andReturn().getResponse().getStatus();
@@ -187,7 +188,7 @@ class Stage4IT extends IntegrationSupport {
         UUID history = id(ok(request(nurseSession, post(url("/encounters/" + encounter + "/history")),
             Map.of("kind", "ALLERGY", "content", "Synthetic unverified allergy history")), 201));
         ok(request(nurseSession, post(url("/encounters/" + encounter + "/history")),
-            Map.of("kind", "HISTORY", "content", "Wrong predecessor type", "supersedesId", history, "correctionReason", "Test")), 400);
+            Map.of("kind", "HISTORY", "content", "Wrong predecessor type", "supersedesId", history, "correctionReason", "Test")), 422);
     }
     @Test void signedNoteAmendmentsAndClosurePreserveOriginalAndRejectStaleVersions() throws Exception {
         UUID encounter = walkIn(patient("Clinical Test")); start(encounter);

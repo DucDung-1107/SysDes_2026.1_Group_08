@@ -9,13 +9,43 @@ import static vn.medora.api.clinical.ClinicalDtos.*;
 
 @Repository
 public class ClinicalRepository {
+    private static final String OPERATIONAL_SELECT = """
+        select e.id,e.code,e.patient_id,p.code as patient_code,p.full_name as patient_name,
+            e.appointment_id,a.code as appointment_code,e.doctor_id,d.display_name as doctor_name,
+            e.nurse_id,n.display_name as nurse_name,e.status,e.queue_number,e.created_at,e.version
+        """;
+    private static final String OPERATIONAL_FROM = """
+        from medora.encounter_display e
+        join medora.patient p on p.id=e.patient_id and p.facility_id=e.facility_id
+        left join medora.appointment a on a.id=e.appointment_id and a.facility_id=e.facility_id
+        join medora.user_account d on d.id=e.doctor_id
+        left join medora.user_account n on n.id=e.nurse_id
+        """;
+    // Count and rows share the facility/assignment predicate and projection joins.
+    private static final String ACTIVE_FROM = OPERATIONAL_FROM + """
+        where e.facility_id=? and e.status<>'COMPLETED' and (? or e.doctor_id=? or e.nurse_id=?)
+            and (cast(? as varchar) is null or e.status=?)
+        """;
     private final JdbcTemplate jdbc;
     public ClinicalRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
     private Map<String, Object> one(String sql, Object... params) {
         return jdbc.query(sql, MAPPER, params).stream().findFirst().orElseThrow(() -> missing());
     }
     public Map<String, Object> encounter(UUID facility, UUID id, boolean lock) {
-        return one("select * from medora.encounter where facility_id=? and id=?" + (lock ? " for update" : ""), facility, id);
+        if (lock) {
+            return one("select * from medora.encounter where facility_id=? and id=? for update", facility, id);
+        }
+        return one("""
+            select e.*,p.code as patient_code,p.full_name as patient_name,a.code as appointment_code,
+                d.display_name as doctor_name,d.username as doctor_code,n.display_name as nurse_name,n.username as nurse_code,
+                s.id as service_id,s.name as service_name,s.code as service_code
+            from medora.encounter_display e join medora.patient p on p.id=e.patient_id and p.facility_id=e.facility_id
+            left join medora.appointment a on a.id=e.appointment_id and a.facility_id=e.facility_id
+            left join medora.clinic_service s on s.id=coalesce(a.service_id,e.consultation_service_id) and s.facility_id=e.facility_id
+            join medora.user_account d on d.id=e.doctor_id
+            left join medora.user_account n on n.id=e.nurse_id
+            where e.facility_id=? and e.id=?
+            """, facility, id);
     }
     public boolean activeEncounter(UUID facility, UUID patient) {
         return Boolean.TRUE.equals(jdbc.queryForObject("""
@@ -30,13 +60,21 @@ public class ClinicalRepository {
         return encounter(facility, id, false);
     }
     public List<Map<String, Object>> queue(UUID facility, UUID actor, boolean reception, int page, int size) {
-        return jdbc.query("""
-            select e.id,e.patient_id,e.appointment_id,e.doctor_id,e.nurse_id,e.status,e.queue_number,e.version,
-                p.code as patient_code,p.full_name as patient_name,e.created_at
-            from medora.encounter e join medora.patient p on p.id=e.patient_id
-            where e.facility_id=? and e.status<>'COMPLETED' and (? or e.doctor_id=? or e.nurse_id=?)
-            order by e.queue_number limit ? offset ?
-            """, MAPPER, facility, reception, actor, actor, size, (long) page * size);
+        return activeEncounters(facility, actor, reception, null, page, size);
+    }
+
+    public long activeCount(UUID facility, UUID actor, boolean reception, String status) {
+        return jdbc.queryForObject("select count(*) " + ACTIVE_FROM, Long.class,
+            facility, reception, actor, actor, status, status);
+    }
+
+    public List<Map<String, Object>> activeEncounters(UUID facility, UUID actor, boolean reception,
+        String status, int page, int size) {
+        return jdbc.query(OPERATIONAL_SELECT + ACTIVE_FROM + " order by e.queue_number,e.id limit ? offset ?", MAPPER,
+            facility, reception, actor, actor, status, status, size, (long) page * size);
+    }
+    public Map<String, Object> operationalEncounter(UUID facility, UUID id) {
+        return one(OPERATIONAL_SELECT + OPERATIONAL_FROM + " where e.facility_id=? and e.id=?", facility, id);
     }
     public void assignNurse(UUID id, UUID nurse) {
         jdbc.update("update medora.encounter set nurse_id=?,version=version+1 where id=?", nurse, id);
@@ -52,15 +90,21 @@ public class ClinicalRepository {
     }
     public List<Map<String, Object>> history(UUID facility, UUID patient, int page, int size) {
         return jdbc.query("""
-            select h.*,exists(select 1 from medora.patient_history n where n.supersedes_id=h.id) as superseded
-            from medora.patient_history h where h.facility_id=? and h.patient_id in (
+            select h.*,e.code as encounter_code,exists(select 1 from medora.patient_history n where n.supersedes_id=h.id) as superseded
+            from medora.patient_history h left join medora.encounter_reference e
+                on e.encounter_id=h.encounter_id and e.facility_id=h.facility_id
+            where h.facility_id=? and h.patient_id in (
                 with recursive tree as (select id from medora.patient where id=? union all
                 select p.id from medora.patient p join tree t on p.merged_into_id=t.id) select id from tree)
             order by h.recorded_at desc,h.id limit ? offset ?
             """, MAPPER, facility, patient, size, (long) page * size);
     }
     public Map<String, Object> historyEntry(UUID facility, UUID id) {
-        return one("select * from medora.patient_history where facility_id=? and id=?", facility, id);
+        return one("""
+            select h.*,e.code as encounter_code from medora.patient_history h
+            left join medora.encounter_reference e on e.encounter_id=h.encounter_id and e.facility_id=h.facility_id
+            where h.facility_id=? and h.id=?
+            """, facility, id);
     }
     public Map<String, Object> addHistory(UUID facility, UUID encounter, UUID patient, UUID actor, HistoryInput r) {
         UUID id = UUID.randomUUID();
@@ -72,8 +116,8 @@ public class ClinicalRepository {
     }
     public List<Map<String, Object>> timeline(UUID facility, UUID patient, int page, int size) {
         return jdbc.query("""
-            select id,patient_id,doctor_id,status,queue_number,created_at,completed_at,summary,instructions,follow_up
-            from medora.encounter where facility_id=? and patient_id in (
+            select id,code,patient_id,doctor_id,status,queue_number,created_at,completed_at,summary,instructions,follow_up
+            from medora.encounter_display where facility_id=? and patient_id in (
                 with recursive tree as (select id from medora.patient where id=? union all
                 select p.id from medora.patient p join tree t on p.merged_into_id=t.id) select id from tree)
             order by created_at desc,id limit ? offset ?
@@ -129,6 +173,13 @@ public class ClinicalRepository {
             select * from medora.clinical_note where facility_id=? and encounter_id=?
             order by sequence_number desc limit ? offset ?
             """, MAPPER, facility, encounter, size, (long) page * size);
+    }
+    public List<Map<String, Object>> signedNotes(UUID facility, UUID encounter) {
+        return jdbc.query("""
+            select * from medora.clinical_note where facility_id=? and encounter_id=?
+                and status in ('SIGNED','AMENDED_SIGNED_VERSION')
+            order by sequence_number desc limit 100
+            """, MAPPER, facility, encounter);
     }
     public Map<String, Object> note(UUID facility, UUID encounter, UUID id) {
         return one("select * from medora.clinical_note where facility_id=? and encounter_id=? and id=?", facility, encounter, id);

@@ -1,6 +1,7 @@
 package vn.medora.api.scheduling;
 
 import org.springframework.stereotype.Service;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.transaction.annotation.Transactional;
 import vn.medora.api.common.*;
 import vn.medora.api.identity.*;
@@ -35,7 +36,23 @@ public class SchedulingService {
     }
     public Map<String, Object> room(UUID facility, UUID id, RoomInput request) {
         var actor = guard.require(facility, "schedule.manage"); lockClinic(facility);
-        if (id != null) { repository.room(facility, id); }
+        var equipment = RoomRequirements.equipment(request.equipment());
+        if (equipment.stream().anyMatch(code -> code.length() > 40)) {
+            throw bad("INVALID_EQUIPMENT_CODE");
+        }
+        request = new RoomInput(request.code(), request.name(), request.roomType(),
+            String.join(",", new TreeSet<>(equipment)), request.enabled(), request.version());
+        if (id != null) {
+            var previous = repository.room(facility, id);
+            expected(previous, request.version());
+            boolean changesAvailability = !request.enabled()
+                || !request.code().equals(previous.get("code"))
+                || !request.roomType().strip().equalsIgnoreCase(Objects.toString(previous.get("roomType")))
+                || !RoomRequirements.equipment(request.equipment()).equals(RoomRequirements.equipment(previous.get("equipment")));
+            if (changesAvailability && repository.hasOngoingRoomUse(id)) {
+                throw conflict("ROOM_HAS_ACTIVE_BOOKINGS");
+            }
+        }
         var result = repository.saveRoom(facility, id, request);
         audit.record(actor.getId(), facility, "ROOM_SAVED", "ROOM", uuid(result, "id"));
         return result;
@@ -58,6 +75,10 @@ public class SchedulingService {
         requireServiceStaff(facility, request.providerId());
         range(request.startsAt(), request.endsAt(), 31);
         accounts.findForUpdate(request.providerId()).orElseThrow(ApiSupport::missing);
+        // The parent-user lock serializes empty-range checks across facilities too.
+        if (repository.overlapsSchedule(request.providerId(), request.kind(), request.startsAt(), request.endsAt())) {
+            throw conflict("STAFF_SCHEDULE_CONFLICT");
+        }
         if (request.kind().equals("ABSENCE") && repository.hasActiveAppointments(
             request.providerId(), request.startsAt(), request.endsAt())) {
             throw conflict("RESCHEDULE_APPOINTMENTS_BEFORE_ABSENCE");
@@ -76,6 +97,7 @@ public class SchedulingService {
         requireStaff(facility, provider, "DOCTOR");
         var resource = enabled(repository.room(facility, room));
         var definition = enabled(repository.service(facility, service));
+        if (!RoomRequirements.matches(resource, definition)) { throw conflict("ROOM_REQUIREMENTS_NOT_MET"); }
         long duration = number(definition, "durationMinutes");
         long buffer = number(definition, "bufferMinutes");
         List<Map<String, Object>> result = new ArrayList<>();
@@ -91,17 +113,18 @@ public class SchedulingService {
     }
     public List<Map<String, Object>> list(UUID facility, Instant from, Instant to, int page, int size) {
         var actor = guard.require(facility, "schedule.read"); range(from, to, 31); page(page, size, "id");
-        boolean reception = guard.permissions(facility).contains("appointment.write");
+        boolean reception = guard.hasRole(facility, "RECEPTIONIST");
         return repository.appointments(facility, from, to, actor.getId(), reception, page, size);
     }
     public Map<String, Object> book(UUID facility, String key, BookingInput request) {
         var actor = guard.require(facility, "appointment.write"); lockClinic(facility);
+        requireAppointmentScope(facility, request.providerId());
         if (key == null || !key.matches("[A-Za-z0-9._-]{8,100}")) { throw bad("IDEMPOTENCY_KEY_REQUIRED"); }
         String hash = fingerprint(request);
         var previous = repository.byKey(facility, key);
         if (previous.isPresent()) {
             if (!hash.equals(previous.get().get("requestHash"))) { throw conflict("IDEMPOTENCY_KEY_REUSED"); }
-            return publicAppointment(previous.get());
+            return publicAppointment(repository.appointment(facility, uuid(previous.get(), "id")));
         }
         patients.findByIdAndFacilityId(request.patientId(), facility).orElseThrow(ApiSupport::missing);
         if (db.exists("select exists(select 1 from medora.patient where id=? and merged_into_id is not null)", request.patientId())) {
@@ -113,9 +136,26 @@ public class SchedulingService {
         record(actor.getId(), facility, uuid(result, "id"), "BOOKED", null);
         return publicAppointment(result);
     }
+
+    public Map<String, Object> bookingStatus(UUID facility, String key) {
+        var actor = guard.require(facility, "appointment.write");
+        if (!key.matches("[A-Za-z0-9._-]{8,100}")) { throw bad("INVALID_INPUT"); }
+        var previous = repository.byKey(facility, key);
+        if (previous.isPresent()) { requireAppointmentScope(facility, uuid(previous.get(), "providerId")); }
+        audit.record(actor.getId(), facility, "BOOKING_STATUS_READ", "FACILITY", facility);
+        if (previous.isEmpty()) {
+            // The original request may still be in flight. Absence is not failure.
+            return Map.of("status", "UNKNOWN");
+        }
+        return Map.of("status", "RECORDED", "result",
+            publicAppointment(repository.appointment(facility, uuid(previous.get(), "id"))));
+    }
     public Map<String, Object> reschedule(UUID facility, UUID id, RescheduleInput request) {
         var actor = guard.require(facility, "appointment.write"); lockClinic(facility);
-        var previous = repository.appointment(facility, id); expected(previous, request.version());
+        var previous = repository.appointment(facility, id);
+        requireAppointmentScope(facility, uuid(previous, "providerId"));
+        requireAppointmentScope(facility, request.providerId());
+        expected(previous, request.version());
         requireBookable(previous);
         Instant[] times = validateBooking(facility, request.providerId(), request.roomId(),
             request.serviceId(), request.startsAt(), id);
@@ -125,7 +165,9 @@ public class SchedulingService {
     }
     public Map<String, Object> transition(UUID facility, UUID id, TransitionInput request) {
         var actor = guard.require(facility, "appointment.write"); lockClinic(facility);
-        var previous = repository.appointment(facility, id); expected(previous, request.version());
+        var previous = repository.appointment(facility, id);
+        requireAppointmentScope(facility, uuid(previous, "providerId"));
+        expected(previous, request.version());
         requireBookable(previous);
         String status = switch (request.action()) {
             case "CONFIRM" -> {
@@ -147,10 +189,19 @@ public class SchedulingService {
         return publicAppointment(result);
     }
     public List<Map<String, Object>> events(UUID facility, UUID id) {
-        guard.require(facility, "appointment.write"); repository.appointment(facility, id);
+        guard.require(facility, "appointment.write");
+        var appointment = repository.appointment(facility, id);
+        requireAppointmentScope(facility, uuid(appointment, "providerId"));
         return repository.events(facility, id);
     }
+    public void requireAppointmentScope(UUID facility, UUID provider) {
+        var actor = guard.require(facility, "appointment.write");
+        if (!guard.hasRole(facility, "RECEPTIONIST") && !actor.getId().equals(provider)) {
+            throw new AccessDeniedException("APPOINTMENT_NOT_ASSIGNED");
+        }
+    }
     public void requireStaff(UUID facility, UUID account, String role) {
+        if (!assignments.existsByAccount_IdAndFacility_Id(account, facility)) { throw missing(); }
         var staff = accounts.findById(account).orElseThrow(ApiSupport::missing);
         if (staff.getStatus() != AccountStatus.ACTIVE || assignments.findByAccount_IdAndFacility_Id(account, facility)
             .stream().noneMatch(a -> a.getRole().getCode().equals(role) && a.getFacility().isEnabled())) {
@@ -158,6 +209,7 @@ public class SchedulingService {
         }
     }
     private void requireServiceStaff(UUID facility, UUID account) {
+        if (!assignments.existsByAccount_IdAndFacility_Id(account, facility)) { throw missing(); }
         var staff = accounts.findById(account).orElseThrow(ApiSupport::missing);
         if (staff.getStatus() != AccountStatus.ACTIVE || assignments.findByAccount_IdAndFacility_Id(account, facility)
             .stream().noneMatch(a -> Set.of("DOCTOR", "TECHNICIAN").contains(a.getRole().getCode()) && a.getFacility().isEnabled())) {
@@ -168,8 +220,9 @@ public class SchedulingService {
     private Instant[] validateBooking(UUID facility, UUID provider, UUID room, UUID service, Instant start, UUID exclude) {
         requireStaff(facility, provider, "DOCTOR");
         accounts.findForUpdate(provider).orElseThrow(ApiSupport::missing);
-        enabled(repository.room(facility, room));
+        var resource = enabled(repository.room(facility, room));
         var definition = enabled(repository.service(facility, service));
+        if (!RoomRequirements.matches(resource, definition)) { throw conflict("ROOM_REQUIREMENTS_NOT_MET"); }
         if (!start.isAfter(Instant.now())) { throw bad("APPOINTMENT_MUST_BE_IN_FUTURE"); }
         Instant end = start.plusSeconds(number(definition, "durationMinutes") * 60);
         Instant until = end.plusSeconds(number(definition, "bufferMinutes") * 60);

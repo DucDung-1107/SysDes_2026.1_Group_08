@@ -11,7 +11,7 @@ import java.util.Objects;
 public final class ApiSupport {
     private ApiSupport() { }
     public static ResponseStatusException bad(String code) {
-        return new ResponseStatusException(HttpStatus.BAD_REQUEST, code);
+        return new ResponseStatusException(HttpStatus.valueOf(422), code);
     }
     public static ResponseStatusException conflict(String code) {
         return new ResponseStatusException(HttpStatus.CONFLICT, code);

@@ -37,6 +37,7 @@ public class ClinicalService {
     }
     public Map<String, Object> checkIn(UUID facility, CheckInInput r) {
         var actor = guard.require(facility, "appointment.write"); scheduling.lockClinic(facility);
+        scheduling.requireAppointmentScope(facility, r.doctorId());
         if (!r.identityVerified()) { throw bad("PATIENT_IDENTITY_REQUIRES_VERIFICATION"); }
         if (db.exists("select exists(select 1 from medora.patient where id=? and facility_id=? and merged_into_id is not null)", r.patientId(), facility)) {
             throw conflict("PATIENT_MERGED_USE_CANONICAL_RECORD");
@@ -67,21 +68,40 @@ public class ClinicalService {
     }
     public List<Map<String, Object>> queue(UUID facility, int page, int size) {
         var actor = guard.require(facility, "queue.read"); page(page, size, "id");
-        return repository.queue(facility, actor.getId(), guard.permissions(facility).contains("appointment.write"), page, size);
+        return repository.queue(facility, actor.getId(), guard.hasRole(facility, "RECEPTIONIST"), page, size);
+    }
+
+    @Transactional(readOnly = true, isolation = org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
+    public vn.medora.api.identity.AccountDtos.PageView<Map<String, Object>> activeEncounters(
+        UUID facility, String status, int page, int size) {
+        var actor = guard.require(facility, "queue.read");
+        page(page, size, "id");
+        String filter = optional(status);
+        if (filter != null && !Set.of("WAITING", "IN_CONSULTATION", "AWAITING_SERVICE", "AWAITING_CLOSURE").contains(filter)) {
+            throw bad("INVALID_QUEUE_STATE");
+        }
+        boolean fullScope = guard.hasRole(facility, "RECEPTIONIST");
+        long total = repository.activeCount(facility, actor.getId(), fullScope, filter);
+        var items = repository.activeEncounters(facility, actor.getId(), fullScope, filter, page, size);
+        return new vn.medora.api.identity.AccountDtos.PageView<>(items, page, size, total);
     }
     public Map<String, Object> assignNurse(UUID facility, UUID id, AssignmentInput r) {
-        var actor = guard.require(facility, "appointment.write"); scheduling.lockClinic(facility);
+        var actor = guard.require(facility, "appointment.write");
+        if (!guard.hasRole(facility, "RECEPTIONIST")) {
+            throw new AccessDeniedException("RECEPTIONIST_REQUIRED");
+        }
+        scheduling.lockClinic(facility);
         var encounter = repository.encounter(facility, id, true); expected(encounter, r.version()); open(encounter);
         if (r.nurseId() != null) { scheduling.requireStaff(facility, r.nurseId(), "NURSE"); }
         repository.assignNurse(id, r.nurseId());
         audit.record(actor.getId(), facility, "ENCOUNTER_NURSE_ASSIGNED", "ENCOUNTER", id);
-        // Reception sees operational metadata only.
-        var result = new LinkedHashMap<>(repository.encounter(facility, id, false));
-        result.remove("summary"); result.remove("instructions"); result.remove("followUp");
-        return result;
+        return repository.operationalEncounter(facility, id);
     }
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
     public Map<String, Object> get(UUID facility, UUID id) {
         var encounter = access(facility, id, "clinical.read", false);
+        encounter.put("hasNoteDraft", repository.hasDraft(id));
+        encounter.put("latestSignedNoteId", repository.latestSigned(id).map(note -> note.get("id")).orElse(null));
         record(facility, id, "ENCOUNTER_READ"); return encounter;
     }
     public Map<String, Object> start(UUID facility, UUID id, Long version) {
@@ -102,8 +122,8 @@ public class ClinicalService {
             select p.id from medora.patient p join tree t on p.merged_into_id=t.id where p.facility_id=?)
             select exists(select 1 from tree where id=?)
             """, encounter.get("patientId"), facility, facility, historical.get("patientId"))) { throw missing(); }
-        record(facility, visit, "LONGITUDINAL_VISIT_READ");
-        return Map.of("encounter", historical, "notes", repository.notes(facility, visit, 0, 100),
+        audit.record(guard.currentActor().getId(), facility, "LONGITUDINAL_VISIT_READ", "ENCOUNTER", context, visit, null);
+        return Map.of("encounter", historical, "notes", repository.signedNotes(facility, visit),
             "vitals", repository.vitals(facility, visit, 0, 100), "diagnoses", repository.diagnoses(facility, visit));
     }
     public List<Map<String, Object>> history(UUID facility, UUID id, int page, int size) {
@@ -203,6 +223,8 @@ public class ClinicalService {
         repository.abandon(note); recordEntry(facility, id, note, "NOTE_AMENDMENT_ABANDONED");
     }
     public Map<String, Object> submit(UUID facility, UUID id, Long version) {
+        // Policy writes take the same facility lock before encounter locks.
+        guard.require(facility, "clinical.write"); scheduling.lockClinic(facility);
         var encounter = access(facility, id, "clinical.write", true); expected(encounter, version);
         requireState(encounter, "IN_CONSULTATION"); checklist(facility, id);
         repository.state(id, "AWAITING_CLOSURE"); record(facility, id, "ENCOUNTER_SUBMITTED_FOR_CLOSURE");
@@ -214,22 +236,69 @@ public class ClinicalService {
         record(facility, id, "ENCOUNTER_RETURNED_FOR_CORRECTION"); return repository.encounter(facility, id, false);
     }
     public Map<String, Object> complete(UUID facility, UUID id, CloseInput r) {
+        // Policy writes take the same facility lock before encounter locks.
+        guard.require(facility, "clinical.write"); scheduling.lockClinic(facility);
         var encounter = access(facility, id, "clinical.write", true); expected(encounter, r.version());
         requireState(encounter, "AWAITING_CLOSURE"); checklist(facility, id);
         repository.complete(id, guard.currentActor().getId(), r);
         record(facility, id, "ENCOUNTER_COMPLETED"); return repository.encounter(facility, id, false);
     }
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
+    public ClosureChecklist closureChecklist(UUID facility, UUID id) {
+        var encounter = access(facility, id, "clinical.read", false);
+        var state = closureState(facility, id);
+        String status = encounter.get("status").toString();
+        boolean doctorCanWrite = guard.currentActor().getId().equals(encounter.get("doctorId"))
+            && guard.permissions(facility).contains("clinical.write");
+        record(facility, id, "CLOSURE_CHECKLIST_READ");
+        return new ClosureChecklist(id, number(encounter, "version"), status, state.ready(),
+            doctorCanWrite && state.ready() && status.equals("IN_CONSULTATION"),
+            doctorCanWrite && state.ready() && status.equals("AWAITING_CLOSURE"), state.items());
+    }
+
+    private record ClosureState(boolean noDraft, boolean signed, boolean diagnosed, boolean verified,
+        boolean noDraftPrescription, boolean proceduresReviewed, boolean dischargeRequired, boolean dischargeApproved) {
+        boolean coreReady() { return noDraft && signed && diagnosed && verified; }
+        boolean workReady() { return noDraftPrescription && proceduresReviewed; }
+        boolean ready() { return coreReady() && workReady() && dischargeApproved; }
+        List<ChecklistItem> items() {
+            return List.of(new ChecklistItem("NO_NOTE_DRAFT", noDraft, true),
+                new ChecklistItem("SIGNED_NOTE", signed, true), new ChecklistItem("DIAGNOSIS", diagnosed, true),
+                new ChecklistItem("VERIFIED_VITALS", verified, true),
+                new ChecklistItem("NO_DRAFT_PRESCRIPTION", noDraftPrescription, true),
+                new ChecklistItem("PROCEDURES_REVIEWED", proceduresReviewed, true),
+                new ChecklistItem("DISCHARGE_APPROVED", dischargeApproved, dischargeRequired));
+        }
+    }
+
+    private ClosureState closureState(UUID facility, UUID encounter) {
+        boolean noDraft = !repository.hasDraft(encounter);
+        boolean signed = repository.latestSigned(encounter).isPresent();
+        boolean diagnosed = !repository.diagnoses(facility, encounter).isEmpty();
+        boolean verified = repository.verifiedVitals(encounter);
+        boolean noDraftPrescription = !db.exists(
+            "select exists(select 1 from medora.prescription where encounter_id=? and status='DRAFT')", encounter);
+        boolean proceduresReviewed = !db.exists("""
+            select exists(select 1 from medora.procedure_order where encounter_id=?
+                and (status not in ('COMPLETED','CANCELED','NOT_PERFORMED') or reviewed_at is null))
+            """, encounter);
+        boolean dischargeRequired = db.exists(
+            "select exists(select 1 from medora.clinic_policy where facility_id=? and discharge_approval_required)", facility);
+        boolean dischargeApproved = !dischargeRequired || db.exists(
+            "select exists(select 1 from medora.discharge_request where encounter_id=? and status='APPROVED')", encounter);
+        return new ClosureState(noDraft, signed, diagnosed, verified, noDraftPrescription,
+            proceduresReviewed, dischargeRequired, dischargeApproved);
+    }
+
     private void checklist(UUID facility, UUID encounter) {
-        if (repository.hasDraft(encounter) || repository.latestSigned(encounter).isEmpty()
-            || repository.diagnoses(facility, encounter).isEmpty() || !repository.verifiedVitals(encounter)) {
+        var state = closureState(facility, encounter);
+        if (!state.coreReady()) {
             throw conflict("CLOSURE_CHECKLIST_INCOMPLETE");
         }
-        if (db.exists("select exists(select 1 from medora.prescription where encounter_id=? and status='DRAFT')", encounter)
-            || db.exists("select exists(select 1 from medora.procedure_order where encounter_id=? and (status not in ('COMPLETED','CANCELED','NOT_PERFORMED') or reviewed_at is null))", encounter)) {
+        if (!state.workReady()) {
             throw conflict("CLINICAL_WORK_REMAINS_UNRESOLVED");
         }
-        if (db.exists("select exists(select 1 from medora.clinic_policy where facility_id=? and discharge_approval_required)", facility)
-            && !db.exists("select exists(select 1 from medora.discharge_request where encounter_id=? and status='APPROVED')", encounter)) {
+        if (!state.dischargeApproved()) {
             throw conflict("DISCHARGE_APPROVAL_REQUIRED");
         }
     }
@@ -238,6 +307,9 @@ public class ClinicalService {
         var encounter = repository.encounter(facility, id, lock);
         if (!actor.getId().equals(encounter.get("doctorId")) && !actor.getId().equals(encounter.get("nurseId"))) {
             throw new AccessDeniedException("ENCOUNTER_NOT_ASSIGNED");
+        }
+        if (permission.equals("clinical.write") && !actor.getId().equals(encounter.get("doctorId"))) {
+            throw new AccessDeniedException("ASSIGNED_DOCTOR_REQUIRED");
         }
         return encounter;
     }

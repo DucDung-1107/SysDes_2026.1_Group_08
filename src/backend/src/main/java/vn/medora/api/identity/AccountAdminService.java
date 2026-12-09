@@ -70,8 +70,11 @@ public class AccountAdminService {
             throw conflict("ACCOUNT_ALREADY_EXISTS");
         }
         List<Role> selectedRoles = resolveRoles(request.roles());
-        var account = accounts.saveAndFlush(new UserAccount(username,
-            request.displayName().strip(), passwords.encode(request.password())));
+        requireAvailableEmail(request.email(), new UUID(0, 0));
+        var account = new UserAccount(username, request.displayName().strip(),
+            passwords.encode(request.password()));
+        account.setEmail(request.email());
+        account = accounts.saveAndFlush(account);
         for (Role role : selectedRoles) {
             assignments.save(new UserRoleAssignment(account, role, facility));
         }
@@ -89,6 +92,10 @@ public class AccountAdminService {
         // Profile/status belongs to the global account: require control of ALL scopes.
         Set<UUID> scopes = requireAllScopes(accountId);
         AccountStatus previousStatus = target.getStatus();
+        if (request.email() != null) {
+            requireAvailableEmail(request.email(), accountId);
+            target.setEmail(request.email());
+        }
         target.updateProfile(request.displayName(), request.status());
         accounts.flush();
         for (UUID scope : scopes) {
@@ -194,8 +201,16 @@ public class AccountAdminService {
             account.getId(), facilityId).stream().map(a -> a.getRole().getCode())
             .collect(Collectors.toCollection(TreeSet::new));
         return new AccountView(account.getId(), account.getUsername(),
-            account.getDisplayName(), account.getStatus(), account.getVersion(),
+            account.getDisplayName(), account.getEmail(), account.getStatus(), account.getVersion(),
             account.getCreatedAt(), codes);
+    }
+
+    private void requireAvailableEmail(String email, UUID accountId) {
+        if (email != null && !email.isBlank() && accounts.emailInUse(email, accountId)) {
+            throw conflict("EMAIL_ALREADY_EXISTS");
+        }
+        // The unique database index also rejects simultaneous requests after
+        // this friendly pre-check. The exception handler returns the same error.
     }
 
     private void record(UUID actor, UUID target, UUID facility, String action,
@@ -212,7 +227,7 @@ public class AccountAdminService {
     }
 
     private ResponseStatusException badRequest(String code) {
-        return new ResponseStatusException(HttpStatus.BAD_REQUEST, code);
+        return new ResponseStatusException(HttpStatus.valueOf(422), code);
     }
 
     private ResponseStatusException conflict(String code) {

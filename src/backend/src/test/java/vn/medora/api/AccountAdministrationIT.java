@@ -24,7 +24,7 @@ class AccountAdministrationIT extends IntegrationSupport {
         assertThat(ok(request(adminSession, get(adminUrl("/accounts/" + target)), null), 200)
             .get("username").asText()).isEqualTo("created." + suffix);
         assertThat(ok(request(adminSession, get(adminUrl("/roles")), null), 200).isArray()).isTrue();
-        ok(request(adminSession, get(adminUrl("/accounts")).param("size", "101"), null), 400);
+        ok(request(adminSession, get(adminUrl("/accounts")).param("size", "101"), null), 422);
         ok(request(nurseSession, get(adminUrl("/accounts")), null), 403);
         ok(request(adminSession, get("/api/admin/facilities/" + otherFacility + "/accounts/" + target), null), 403);
         assertThat(ok(request(adminSession, get("/api/auth/me"), null), 200).get("id").asText()).isEqualTo(admin.toString());

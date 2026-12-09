@@ -99,7 +99,8 @@ def run(base, username, env_file):
         reception.request("POST", root+f"/appointments/{appointment['id']}/transitions", {"action": "CANCEL", "version": appointment["version"], "reason": "Demo crossed midnight"})
         intake.pop("appointmentId")
         encounter = reception.request("POST", root+"/check-ins", intake)
-        clinician.request("PUT", root+f"/encounters/{encounter['id']}/consultation-service", {"serviceId": service})
+        clinician.request("PUT", root+f"/encounters/{encounter['id']}/consultation-service",
+                          {"serviceId": service, "version": encounter["version"]})
         encounter = clinician.request("GET", root+f"/encounters/{encounter['id']}")
     visit = root + f"/encounters/{encounter['id']}"
     clinician.request("POST", visit + "/start", {"version": encounter["version"]})

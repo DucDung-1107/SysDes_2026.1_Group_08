@@ -1,5 +1,34 @@
 import type { DataRecord, FieldSpec, PermissionSpec } from './schema.ts';
-export const zone = process.env.NEXT_PUBLIC_FACILITY_ZONE || 'Asia/Ho_Chi_Minh';
+import {message} from './messages.ts';
+import type {Locale} from './messages.ts';
+export let zone = process.env.NEXT_PUBLIC_FACILITY_ZONE || 'Asia/Ho_Chi_Minh';
+export function configureFacilityZone(value:string) {
+  new Intl.DateTimeFormat('en', {timeZone:value}).format();
+  zone = value;
+}
+
+export function validDateOnly(value:string):boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  if (year < 1 || month < 1 || month > 12 || day < 1) return false;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31,leap ? 29 : 28,31,30,31,30,31,31,30,31,30,31];
+  return day <= days[month - 1];
+}
+export function displayDateInput(value:unknown, withTime = false):string {
+  const text = String(value ?? '');
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?$/.exec(text);
+  if (!match) return text;
+  return `${match[3]}/${match[2]}/${match[1]}${withTime ? ` ${match[4] ?? ''}` : ''}`;
+}
+export function parseDateInput(value:string, withTime = false):string {
+  const pattern = withTime ? /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})$/ : /^(\d{2})\/(\d{2})\/(\d{4})$/;
+  const match = pattern.exec(value);
+  if (!match) return value;
+  const day = `${match[3]}-${match[2]}-${match[1]}`;
+  if (!validDateOnly(day) || withTime && (Number(match[4]) > 23 || Number(match[5]) > 59)) return value;
+  return withTime ? `${day}T${match[4]}:${match[5]}` : day;
+}
 export function allowed(permissions:string[], permission?:PermissionSpec, all?:string[]) {
   return (!permission || (Array.isArray(permission) ? permission.some(p=>permissions.includes(p)) : permissions.includes(permission))) && (!all || all.every(p=>permissions.includes(p)));
 }
@@ -82,27 +111,122 @@ export function serializeFields(fields:FieldSpec[],values:DataRecord):DataRecord
     return [f.name,value];
   }));
 }
-export function validateFields(fields:FieldSpec[],values:DataRecord):Record<string,string> {
-  const errors:Record<string,string>={};
-  for(const f of fields) {
-    const v=values[f.name]; const text=String(v??'').trim();
-    if(f.required && (v===false||!text||Array.isArray(v)&&!v.length)) errors[f.name]='Vui lòng nhập hoặc xác nhận trường này.';
-    else if(f.type==='uuid'&&text&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(text)) errors[f.name]='Mã định danh UUID không hợp lệ.';
-    else if(f.type==='date'&&text&&(!/^\d{4}-\d{2}-\d{2}$/.test(text)||Number.isNaN(Date.parse(text))||new Date(text).toISOString().slice(0,10)!==text)) errors[f.name]='Ngày không hợp lệ.';
-    else if(f.name==='dateOfBirth'&&text>localDateTime(new Date().toISOString()).slice(0,10)) errors[f.name]='Ngày sinh không được ở tương lai.';
-    else if(f.type==='datetime'&&text&&Number.isNaN(Date.parse(text))) errors[f.name]='Ngày giờ không hợp lệ.';
-    else if(f.pattern&&text&&!new RegExp(`^(?:${f.pattern})$`).test(text)) errors[f.name]='Giá trị chưa đúng định dạng yêu cầu.';
-    else if(f.maxLength&&text.length>f.maxLength) errors[f.name]=`Tối đa ${f.maxLength} ký tự.`;
-    else if(f.type==='password'&&text&&((f.min!==undefined&&[...text].length<f.min)||new TextEncoder().encode(text).length>72)) errors[f.name]='Mật khẩu cần ít nhất 12 ký tự và tối đa 72 byte UTF-8.';
-    else if(f.name==='version'&&text&&!Number.isSafeInteger(Number(v))) errors[f.name]='Phiên bản phải là số nguyên không âm.';
-    else if(f.type==='number'&&text&&(!Number.isFinite(Number(v)) || f.min!==undefined&&Number(v)<f.min || f.max!==undefined&&Number(v)>f.max)) errors[f.name]='Giá trị nằm ngoài giới hạn cho phép.';
-    else if(f.type==='array') {
-      if(Array.isArray(v)&&v.some(row=>Object.keys(validateFields(f.fields||[],asRecord(row))).length)) errors[f.name]='Kiểm tra các trường trong từng dòng.';
-      if(Array.isArray(v)&&((f.min!==undefined&&v.length<f.min)||(f.max!==undefined&&v.length>f.max))) errors[f.name]=`Số dòng phải từ ${f.min??0} đến ${f.max??'không giới hạn'}.`;
+
+// Retry only the same operation. A different target is a new mutation intent,
+// even when both requests have no JSON body (for example, invoice creation).
+export function mutationIntent(method:string, path:string, body:string|undefined):string {
+  return JSON.stringify([method.toUpperCase(),path,body ?? null]);
+}
+
+// An explicit conflict confirmation keeps local edits and adopts fresh values for untouched fields.
+export function rebaseDraft(fields:FieldSpec[], baseline:DataRecord, values:DataRecord, latest:DataRecord):DataRecord {
+  const previous = fieldDefaults(fields,baseline);
+  const fresh = fieldDefaults(fields,latest);
+  return Object.fromEntries(fields.map(field => {
+    const edited = JSON.stringify(values[field.name]) !== JSON.stringify(previous[field.name]);
+    return [field.name,field.name === 'version' || !edited ? fresh[field.name] : values[field.name]];
+  }));
+}
+
+// A new doctor changes eligible services; a new service changes eligible rooms.
+// Clear those selections instead of silently keeping a value from the old scope.
+export function changeWithDependencies(fields:FieldSpec[], values:DataRecord, name:string, value:unknown):DataRecord {
+  const next={...values,[name]:value};
+  const pending=[name];
+  const cleared=new Set([name]);
+  for (const changed of pending) {
+    if (changed.endsWith('Id') && values[changed] !== next[changed]) {
+      delete next[changed.replace(/Id$/,'Name')];
+      delete next[changed.replace(/Id$/,'Code')];
+    }
+    for (const field of fields) {
+      if (!cleared.has(field.name) && Object.values(field.lookup?.dependsOn ?? {}).includes(changed)) {
+        next[field.name]='';
+        cleared.add(field.name);
+        pending.push(field.name);
+      }
     }
   }
-  for(const [start,end] of [['from','to'],['startsAt','endsAt']]) {
-    if(values[start]&&values[end]&&String(values[start])>=String(values[end])) errors[end]='Thời điểm kết thúc phải sau thời điểm bắt đầu.';
+  return next;
+}
+
+// A name is valid only for the ID from the same authorized snapshot.
+export function referenceContextLabel(field:FieldSpec, value:unknown, record:DataRecord):string|undefined {
+  if (!value || getValue(record,field.source ?? field.name) !== value) return undefined;
+  const name = record[field.name.replace(/Id$/,'Name')];
+  return typeof name === 'string' && name ? name : undefined;
+}
+
+export function validateFields(fields:FieldSpec[], values:DataRecord, locale:Locale = 'vi'):Record<string,string> {
+  const errors:Record<string,string> = {};
+  const fail = (key:Parameters<typeof message>[1], values?:Record<string,string|number>) => message(locale,key,values);
+  for (const field of fields) {
+    const value = values[field.name];
+    const text = String(value ?? '').trim();
+    if (field.required && (value === false || !text || Array.isArray(value) && !value.length)) {
+      errors[field.name] = fail('validation.required');
+    } else if (field.type === 'uuid' && text && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(text)) {
+      errors[field.name] = fail('validation.identifier');
+    } else if (field.type === 'email' && text && !/^[^\s@]+@[^\s@]+$/.test(text)) {
+      errors[field.name] = fail('error.emailFormat');
+    } else if (field.type === 'date' && text && !validDateOnly(text)) {
+      errors[field.name] = fail('validation.date');
+    } else if (field.name === 'dateOfBirth' && text > localDateTime(new Date().toISOString()).slice(0,10)) {
+      errors[field.name] = fail('validation.futureBirth');
+    } else if (field.type === 'datetime' && text) {
+      try {
+        if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(text)) throw new Error();
+        zonedInstant(text);
+      } catch { errors[field.name] = fail('validation.datetime'); }
+    } else if (field.name === 'q' && text && [...text.normalize('NFC')].length < 2) {
+      errors[field.name] = fail('common.searchMinimum');
+    } else if (field.pattern && text && !new RegExp(`^(?:${field.pattern})$`).test(text)) {
+      errors[field.name] = fail('validation.format');
+    } else if (field.maxLength && (field.name === 'q' ? [...text.normalize('NFC')].length : text.length) > field.maxLength) {
+      errors[field.name] = fail('validation.length',{max:field.maxLength});
+    } else if (field.type === 'password' && text && ((field.min !== undefined && [...text].length < field.min)
+      || new TextEncoder().encode(text).length > 72)) {
+      errors[field.name] = fail('validation.password');
+    } else if (field.name === 'version' && text && !Number.isSafeInteger(Number(value))) {
+      errors[field.name] = fail('validation.version');
+    } else if (field.type === 'number' && text && (!Number.isFinite(Number(value))
+      || field.min !== undefined && Number(value) < field.min || field.max !== undefined && Number(value) > field.max)) {
+      errors[field.name] = fail('validation.number');
+    } else if (field.type === 'array' && Array.isArray(value)) {
+      if (value.some(row => Object.keys(validateFields(field.fields ?? [],asRecord(row),locale)).length)
+        || field.min !== undefined && value.length < field.min || field.max !== undefined && value.length > field.max) {
+        errors[field.name] = fail('validation.rows');
+      }
+    }
+  }
+  for (const [start,end] of [['from','to'],['startsAt','endsAt']]) {
+    if (errors[start] || errors[end] || !values[start] || !values[end]) continue;
+    const dateOnly = fields.find(field => field.name === start)?.type === 'date'
+      && fields.find(field => field.name === end)?.type === 'date';
+    if (String(values[start]) > String(values[end]) || !dateOnly && values[start] === values[end]) {
+      errors[end] = fail('validation.order');
+    }
+  }
+  return errors;
+}
+
+export function validateFilterPeriod(values:DataRecord, days:number, locale:Locale = 'vi', fields:FieldSpec[] = []):Record<string,string> {
+  if (!values.from || !values.to) return {};
+  const errors:Record<string,string> = {};
+  const times:Record<string,number> = {};
+  for (const name of ['from','to']) {
+    const value = String(values[name]);
+    const dateOnly = (fields.find(field => field.name === name)?.type
+      ?? (/^\d{4}-\d{2}-\d{2}$/.test(value) ? 'date' : 'datetime')) === 'date';
+    try {
+      if (dateOnly && !validDateOnly(value)) throw new Error('Invalid date');
+      const instant = dateOnly ? `${value}T00:00:00Z` : zonedInstant(value);
+      times[name] = Date.parse(instant ?? '');
+      if (!Number.isFinite(times[name])) throw new Error('Invalid range');
+    } catch {errors[name] = message(locale,dateOnly ? 'validation.date' : 'validation.datetime');}
+  }
+  if (!Object.keys(errors).length && times.to - times.from > days * 86400000) {
+    errors.to = message(locale,'validation.range',{days});
   }
   return errors;
 }

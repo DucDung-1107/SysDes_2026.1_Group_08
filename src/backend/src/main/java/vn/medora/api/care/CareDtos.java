@@ -44,5 +44,5 @@ public final class CareDtos {
         @NotNull @PositiveOrZero Long version, @NotBlank @Size(max=2000) String reason) { }
     public record OrderAction(@NotNull @Pattern(regexp="START|DELAY|COMPLETE|CANCEL|NOT_PERFORMED") String action,
         @NotNull @PositiveOrZero Long version, @Size(max=10000) String result, @Size(max=2000) String reason) { }
-    public record ServiceSelection(@NotNull UUID serviceId) { }
+    public record ServiceSelection(@NotNull UUID serviceId, @NotNull @PositiveOrZero Long version) { }
 }

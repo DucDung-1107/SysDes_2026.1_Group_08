@@ -14,6 +14,10 @@ import static vn.medora.api.care.CareDtos.*;
 
 @Service @Transactional
 public class PrescriptionService {
+    private static final String DISPLAY = """
+        select p.*,e.code as encounter_code from medora.prescription_display p
+        join medora.encounter_reference e on e.encounter_id=p.encounter_id and e.facility_id=p.facility_id
+        """;
     private final Store db; private final ClinicAccess access; private final AuditService audit; private final RequestDeduplication dedup;
     public PrescriptionService(Store db,ClinicAccess access,AuditService audit,RequestDeduplication dedup) {
         this.db=db; this.access=access; this.audit=audit; this.dedup=dedup;
@@ -21,7 +25,9 @@ public class PrescriptionService {
     private Map<String,Object> rx(UUID facility,UUID id) { return db.one("select * from medora.prescription where id=? and facility_id=?",id,facility); }
     private List<Map<String,Object>> items(UUID id) { return db.list("select * from medora.prescription_item where prescription_id=? order by id",id); }
     private Map<String,Object> view(Map<String,Object> row) {
-        var result=new LinkedHashMap<>(row); result.put("items",items(uuid(row,"id"))); return result;
+        var display = row.containsKey("code") ? row : db.one(DISPLAY + " where p.id=? and p.facility_id=?",
+            row.get("id"), row.get("facilityId"));
+        var result=new LinkedHashMap<>(display); result.put("items",items(uuid(row,"id"))); return result;
     }
     private Map<String,Object> doctor(UUID facility,Map<String,Object> row) {
         var visit=access.doctor(facility,uuid(row,"encounterId"),true); access.open(visit);
@@ -30,11 +36,11 @@ public class PrescriptionService {
     public List<Map<String,Object>> list(UUID facility,UUID encounter) {
         access.encounter(facility,encounter,"clinical.read",false);
         audit.record(access.actor(),facility,"PRESCRIPTIONS_READ","ENCOUNTER",encounter);
-        return db.list("select * from medora.prescription where facility_id=? and encounter_id=? order by created_at desc limit 100",facility,encounter).stream().map(this::view).toList();
+        return db.list(DISPLAY + " where p.facility_id=? and p.encounter_id=? order by p.created_at desc limit 100",facility,encounter).stream().map(this::view).toList();
     }
     public List<Map<String,Object>> pharmacy(UUID facility,int page,int size) {
         UUID actor=access.require(facility,"prescription.read"); page(page,size,"id");
-        return db.list("select * from medora.prescription where facility_id=? and pharmacist_id=? order by created_at desc limit ? offset ?",facility,actor,size,(long)page*size)
+        return db.list(DISPLAY + " where p.facility_id=? and p.pharmacist_id=? order by p.created_at desc limit ? offset ?",facility,actor,size,(long)page*size)
             .stream().map(this::view).toList();
     }
     public Map<String,Object> get(UUID facility,UUID id,boolean export) {

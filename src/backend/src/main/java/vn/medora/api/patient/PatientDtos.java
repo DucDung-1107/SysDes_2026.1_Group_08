@@ -6,6 +6,7 @@ import java.util.UUID;
 
 public final class PatientDtos {
     private PatientDtos() { }
+    public record SearchInput(String q, @Min(0) int page, @Min(1) @Max(100) int size) { }
     public record PatientInput(
         @NotBlank @Size(max = 160) String fullName,
         @NotNull @PastOrPresent LocalDate dateOfBirth,

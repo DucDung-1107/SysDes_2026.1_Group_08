@@ -16,14 +16,29 @@ public class PatientService {
     private final FacilityRepository facilities;
     private final PermissionGuard guard;
     private final AuditService audit;
+    private final BusinessCodes codes;
     public PatientService(PatientRepository patients, FacilityRepository facilities,
-        PermissionGuard guard, AuditService audit) {
+        PermissionGuard guard, AuditService audit, BusinessCodes codes) {
         this.patients = patients; this.facilities = facilities;
         this.guard = guard; this.audit = audit;
+        this.codes = codes;
     }
     public PageView<PatientView> search(UUID facility, String q, int page, int size) {
         var actor = guard.require(facility, "patient.admin.read");
-        if (q.length() > 160) { throw bad("SEARCH_TOO_LONG"); }
+        q = SearchTerms.prepare(q, 160);
+        page(page, size, "code");
+        var reference = q.isBlank() ? Optional.<Patient>empty() : patients.byBusinessCode(facility, q.strip());
+        if (reference.isPresent()) {
+            var canonical = reference.get();
+            Set<UUID> visited = new HashSet<>();
+            while (canonical.getMergedIntoId() != null) {
+                if (!visited.add(canonical.getId())) { throw conflict("PATIENT_MERGE_CHAIN_INVALID"); }
+                canonical = patients.findByIdAndFacilityId(canonical.getMergedIntoId(), facility)
+                    .orElseThrow(ApiSupport::missing);
+            }
+            audit.record(actor.getId(), facility, "PATIENT_SEARCH", "FACILITY", facility);
+            return new PageView<>(page == 0 ? List.of(PatientView.of(canonical)) : List.of(), page, size, 1);
+        }
         var result = patients.search(facility, like(q), page(page, size, "code"));
         audit.record(actor.getId(), facility, "PATIENT_SEARCH", "FACILITY", facility);
         return new PageView<>(result.getContent().stream().map(PatientView::of).toList(),
@@ -44,7 +59,8 @@ public class PatientService {
         var actor = guard.require(facility, "patient.admin.create");
         facilities.lock(facility).orElseThrow(ApiSupport::missing);
         boolean duplicate = reviewDuplicates(facility, null, request);
-        var patient = patients.saveAndFlush(new Patient(facility, request));
+        var patient = patients.saveAndFlush(new Patient(facility,
+            codes.next(BusinessCodes.Kind.PATIENT, facility), request));
         audit.record(actor.getId(), facility, "PATIENT_CREATED", "PATIENT", patient.getId());
         if (duplicate) { recordReview(actor.getId(), facility, patient.getId(), request); }
         return PatientView.of(patient);

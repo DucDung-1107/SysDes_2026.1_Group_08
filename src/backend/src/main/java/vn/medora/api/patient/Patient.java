@@ -8,8 +8,10 @@ import static vn.medora.api.common.ApiSupport.*;
 
 @Entity @Table(name = "patient", schema = "medora")
 public class Patient extends ScopedEntity {
-    @Column(nullable = false, unique = true, length = 40, updatable = false)
+    @Column(nullable = false, unique = true, length = 80, updatable = false)
     String code;
+    @Column(name = "legacy_code", length = 40, updatable = false)
+    String legacyCode;
     @Column(name = "full_name", nullable = false, length = 160)
     String fullName;
     @Column(name = "normalized_name", nullable = false, length = 160)
@@ -25,9 +27,9 @@ public class Patient extends ScopedEntity {
     public UUID getMergedIntoId() { return mergedIntoId; }
 
     protected Patient() { }
-    Patient(UUID facility, PatientDtos.PatientInput request) {
+    Patient(UUID facility, String code, PatientDtos.PatientInput request) {
         facilityId = facility;
-        code = "PT-" + UUID.randomUUID();
+        this.code = code;
         update(request);
     }
     void update(PatientDtos.PatientInput request) {

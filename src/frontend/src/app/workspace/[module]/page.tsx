@@ -5,5 +5,5 @@ export async function generateMetadata({params}:{params:Promise<{module:string}>
 export default async function Page({params,searchParams}:{params:Promise<{module:string}>;searchParams:Promise<Record<string,string|string[]|undefined>>}){
   const [{module:id},search]=await Promise.all([params,searchParams]);if(!modules.some(m=>m.id===id))notFound();
   const query=Object.fromEntries(Object.entries(search).map(([k,v])=>[k,Array.isArray(v)?v[0]:v||'']));
-  return <Workspace key={`${id}:${JSON.stringify(query)}`} moduleId={id} initialQuery={query}/>;
+  return <Workspace key={id} moduleId={id} initialQuery={query}/>;
 }
