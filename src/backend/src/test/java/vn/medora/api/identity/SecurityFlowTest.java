@@ -40,7 +40,7 @@ class SecurityFlowTest {
     @Import({SecurityConfiguration.class, PasswordConfiguration.class,
         AccountUserDetailsService.class, PermissionGuard.class, AuthController.class,
         AccountAdminController.class, AccountAdminService.class, PasswordPolicy.class,
-        ApiExceptionHandler.class})
+        ApiExceptionHandler.class, WebConfiguration.class, RequestContextInterceptor.class})
     static class TestConfiguration {
         @Bean UserAccountRepository accounts() { return mock(UserAccountRepository.class); }
         @Bean UserRoleAssignmentRepository assignments() {
@@ -74,7 +74,8 @@ class SecurityFlowTest {
             .thenReturn(Set.of("account.read", "account.create", "account.update",
                 "account.assign_role"));
         when(accounts.findInFacility(eq(FACILITY_ID), any())).thenReturn(Page.empty());
-        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
+        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity())
+            .defaultRequest(get("/").header("X-Medora-Actor", ACTOR_ID).header("X-Medora-Facility", FACILITY_ID)).build();
     }
 
     record Token(MockHttpSession session, String header, String value) { }
@@ -173,7 +174,7 @@ class SecurityFlowTest {
         MockHttpSession session = login();
         UUID otherFacility = UUID.randomUUID();
         mvc.perform(get("/api/admin/facilities/" + otherFacility + "/accounts")
-            .session(session)).andExpect(status().isForbidden());
+            .session(session).header("X-Medora-Facility", otherFacility)).andExpect(status().isForbidden());
         verify(accounts, never()).findInFacility(eq(otherFacility), any());
         mvc.perform(get("/api/admin/facilities/" + FACILITY_ID + "/accounts")
             .session(session)).andExpect(status().isOk());

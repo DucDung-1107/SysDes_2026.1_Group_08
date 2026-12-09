@@ -86,6 +86,7 @@ public class MedicationCatalogService {
         UUID patient=uuid(visit,"patientId");
         var previous=db.optional("select * from medora.medication_profile where patient_id=? and facility_id=?",patient,facility);
         if(previous.isPresent()) { expected(previous.get(),r.version()); }
+        else if(r.version()!=null) { throw conflict("STALE_VERSION"); }
         db.update("""
             insert into medora.medication_profile(patient_id,facility_id,allergy_status,allergy_codes,condition_codes,current_medication_ids,recorded_by)
             values(?,?,?,?,?,?,?) on conflict(patient_id) do update set allergy_status=excluded.allergy_status,
@@ -94,11 +95,23 @@ public class MedicationCatalogService {
             """,patient,facility,r.allergyStatus(),String.join(",",new TreeSet<>(r.allergyCodes())),String.join(",",new TreeSet<>(r.conditionCodes())),
             r.currentMedicationIds().stream().map(UUID::toString).sorted().collect(java.util.stream.Collectors.joining(",")),access.actor());
         audit.record(access.actor(),facility,"MEDICATION_PROFILE_RECORDED","ENCOUNTER",encounter);
-        return db.one("select * from medora.medication_profile where patient_id=?",patient);
+        return profileDisplay(facility, db.one("select * from medora.medication_profile where patient_id=?",patient));
     }
     public Map<String,Object> profile(UUID facility,UUID encounter) {
         var visit=access.encounter(facility,encounter,"clinical.read",false); access.open(visit);
         audit.record(access.actor(),facility,"MEDICATION_PROFILE_READ","ENCOUNTER",encounter);
-        return db.one("select * from medora.medication_profile where patient_id=? and facility_id=?",visit.get("patientId"),facility);
+        var profile = db.optional("select * from medora.medication_profile where patient_id=? and facility_id=?",visit.get("patientId"),facility)
+            .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.NOT_FOUND, "MEDICATION_PROFILE_NOT_FOUND"));
+        return profileDisplay(facility, profile);
+    }
+    private Map<String,Object> profileDisplay(UUID facility, Map<String,Object> profile) {
+        var result = new LinkedHashMap<>(profile);
+        // Keep the original ID list, including unresolved legacy references. Never silently drop them.
+        result.put("currentMedications", db.list("""
+            select id,code,name,enabled from medora.medication
+            where facility_id=? and id::text=any(string_to_array(?,',')) order by code
+            """, facility, profile.get("currentMedicationIds")));
+        return result;
     }
 }

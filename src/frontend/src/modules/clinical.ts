@@ -5,7 +5,7 @@ import type { ActionSpec, ColumnSpec, DataRecord, FieldSpec, ModuleSpec } from "
 const version: FieldSpec = { name: "version", label: "Phiên bản đang xem", type: "number", required: true, min: 0, source: "version", help: "Dùng phiên bản từ lần đọc gần nhất. Khi có xung đột, tải lại và đối chiếu trước khi gửi lại." };
 const reason: FieldSpec = { name: "reason", label: "Lý do", type: "textarea", required: true, maxLength: 500 };
 const correctionReason: FieldSpec = { name: "correctionReason", label: "Lý do đính chính", type: "textarea", required: true, maxLength: 500 };
-const encounterQuery: FieldSpec = { name: "encounterId", label: "Mã lượt khám", type: "uuid", required: true, help: "Mã lượt khám được phân công. Quyền xem do backend kiểm tra." };
+const encounterQuery: FieldSpec = { name: "encounterId", label: "Mã lượt khám", type: "uuid", required: true, help: "Dùng lượt khám được phân công cho tài khoản của bạn." };
 const recordId: ColumnSpec = { key: "id", label: "Mã bản ghi" };
 const recordedAt: ColumnSpec = { key: "recordedAt", label: "Thời điểm ghi", format: "datetime" };
 const recordedBy: ColumnSpec = { key: "recordedBy", label: "Người ghi" };
@@ -87,7 +87,7 @@ const rxItemColumns: ColumnSpec[] = [
 const prescriptionActions: ActionSpec[] = [
   { id: "rx-save", label: "Lưu nháp đơn thuốc", scope: "record", method: "PUT", path: "/prescriptions/{id}", permission: "clinical.write", when: { field: "status", values: ["DRAFT"] }, fields: [rxItems, version] },
   { id: "rx-issue", label: "Phát hành đơn thuốc", scope: "record", path: "/prescriptions/{id}/issue", permission: "clinical.write", when: { field: "status", values: ["DRAFT"] }, idempotent: true, danger: true, confirm: "Phát hành đơn thuốc đang chọn sau khi đã đọc lại từng thuốc và toàn bộ cảnh báo an toàn?", fields: [
-    version, uuid("pharmacistId", "Mã dược sĩ được phân công", true, "Cần tài khoản PHARMACIST đang hoạt động tại cơ sở. Danh bạ nhân sự chưa có API tra cứu."),
+    version, uuid("pharmacistId", "Mã dược sĩ được phân công", true, "Chọn nhân sự dược đang hoạt động và được phân công tại cơ sở."),
     { name: "acknowledgedWarnings", label: "Các mã cảnh báo đã đọc và xác nhận", type: "string-list", defaultValue: [], max: 100, help: "Xem mục Kiểm tra an toàn trước. Nhập chính xác toàn bộ mã cảnh báo, phân cách bằng dấu phẩy; để trống khi máy chủ trả về không có cảnh báo. Không tự suy luận rằng thuốc an toàn." },
     textarea("overrideReason", "Lý do ghi đè cảnh báo cho phép ghi đè", 500, false),
   ], help: "Chỉ bác sĩ được phân công. Phải có hồ sơ dị ứng xác định và nguồn chính sách được bật. Cảnh báo BLOCK không cho ghi đè sẽ chặn phát hành; loại cho ghi đè còn cần prescription.override và lý do." },
@@ -170,10 +170,11 @@ export const clinicalModules: ModuleSpec[] = [
       { id: "history-add", label: "Ghi tiền sử / dị ứng", scope: "record", path: "/encounters/{id}/history", permission: "history.write", fields: historyFields, help: "Đây là ghi nhận diễn giải. Hồ sơ dị ứng có cấu trúc để kiểm tra thuốc nằm ở Hồ sơ an toàn thuốc." },
       { id: "vitals-add", label: "Ghi sinh hiệu", scope: "record", path: "/encounters/{id}/vitals", permission: "screening.write", fields: vitalFields, help: "Cần ít nhất một số đo. Huyết áp tâm thu phải lớn hơn tâm trương nếu nhập cả hai. Màu sắc không đánh giá số đo có an toàn hay không." },
       { id: "diagnosis-add", label: "Ghi chẩn đoán", scope: "record", path: "/encounters/{id}/diagnoses", permission: "clinical.write", when: { field: "status", values: ["IN_CONSULTATION"] }, fields: [
-        { name: "code", label: "Chẩn đoán trong danh mục", required: true, maxLength: 32, lookup: { path: "/diagnosis-catalog", valueKey: "code", labelKey: "name" } }, textarea("symptoms", "Triệu chứng", 4000),
+        { name: "code", label: "Chẩn đoán trong danh mục", type: "select", required: true, maxLength: 32, lookup: { path: "/diagnosis-catalog", valueKey: "code", labelKey: "name" } }, textarea("symptoms", "Triệu chứng", 4000),
       ] },
       { id: "note-create", label: "Tạo ghi chú SOAP", scope: "record", path: "/encounters/{id}/notes", permission: "clinical.write", when: { field: "status", values: ["IN_CONSULTATION"] }, fields: soapFields, body: soapBody, help: "Có thể lưu nháp chưa đủ nội dung. Nếu đã có nháp, dùng Lưu bản nháp; nếu đã có bản ký, tạo bản bổ sung từ bản ký mới nhất." },
       { id: "consultation-service", label: "Chọn dịch vụ khám cho walk-in", scope: "record", method: "PUT", path: "/encounters/{id}/consultation-service", permission: "clinical.write", fields: [
+        version,
         { ...uuid("serviceId", "Dịch vụ khám"), lookup: { path: "/services", valueKey: "id", labelKey: "name", permission: "schedule.read" } },
       ], help: "Chỉ bác sĩ được phân công. Dịch vụ của lượt có lịch hẹn đã cố định theo lịch hẹn." },
       { id: "discharge-request", label: "Gửi yêu cầu duyệt ra về", scope: "record", path: "/encounters/{id}/discharge-requests", permission: "clinical.write", when: { field: "status", values: ["IN_CONSULTATION", "AWAITING_SERVICE", "AWAITING_CLOSURE"] }, fields: [textarea("reason", "Lý do đề nghị ra về", 2000)], confirm: "Gửi yêu cầu ra về cho người có quyền phê duyệt? Thao tác này không tự kết thúc lượt khám.", help: "Chỉ bác sĩ được phân công. Khi chính sách yêu cầu duyệt ra về, gửi yêu cầu trước bước kiểm tra kết thúc; cung cấp mã tham chiếu và phiên bản trong kết quả cho quản lý tại màn Duyệt ra về. Người yêu cầu không được tự phê duyệt." },
@@ -211,7 +212,7 @@ export const clinicalModules: ModuleSpec[] = [
       encounterQuery, select("allergyStatus", "Tình trạng dị ứng", [{ value: "UNKNOWN", label: "Chưa xác định" }, { value: "KNOWN_NONE", label: "Đã xác minh không ghi nhận dị ứng" }, { value: "RECORDED", label: "Có ghi nhận dị ứng" }]),
       { name: "allergyCodes", label: "Các mã hoạt chất dị ứng", type: "string-list", max: 40, defaultValue: [], help: "KNOWN_NONE yêu cầu danh sách rỗng; RECORDED yêu cầu ít nhất một mã. Mã chữ hoa A–Z, số, dấu chấm, gạch dưới hoặc gạch ngang." },
       { name: "conditionCodes", label: "Các mã tình trạng chống chỉ định", type: "string-list", max: 40, defaultValue: [] },
-      { name: "currentMedicationIds", label: "Các mã thuốc đang sử dụng", type: "string-list", max: 40, defaultValue: [], help: "Danh sách UUID thuốc thực tế trong danh mục; phân cách bằng dấu phẩy." },
+      { name: "currentMedicationIds", label: "Các mã thuốc đang sử dụng", type: "string-list", max: 40, defaultValue: [], help: "Các tham chiếu thuốc trong danh mục; phân cách bằng dấu phẩy." },
       { ...version, required: false, help: "Bỏ trống khi chưa có hồ sơ. Khi sửa hồ sơ hiện có, dùng phiên bản vừa đọc." },
     ], body: (values) => ({ allergyStatus: values.allergyStatus, allergyCodes: values.allergyCodes ?? [], conditionCodes: values.conditionCodes ?? [], currentMedicationIds: values.currentMedicationIds ?? [], version: nullable(values.version) }) }],
     help: "404 có thể là chưa có hồ sơ; không đồng nghĩa không dị ứng. Trạng thái UNKNOWN chặn kiểm tra / phát hành đơn. Thông tin này hỗ trợ quy tắc đã cấu hình, không phải kết luận điều trị.",
@@ -251,7 +252,7 @@ export const clinicalModules: ModuleSpec[] = [
     endpoint: "/encounters/{encounterId}/attachments", queryFields: [encounterQuery], paginated: true, columns: attachmentColumns,
     detailFields: [...attachmentColumns, { key: "encounterId", label: "Lượt khám" }, { key: "sha256", label: "SHA-256" }, { key: "archived", label: "Đã lưu trữ", format: "boolean" }],
     actions: [
-      { id: "attachment-upload", label: "Tải tệp lên", scope: "collection", method: "UPLOAD", path: "/encounters/{encounterId}/attachments", permission: "attachment.write", fields: [encounterQuery, uuid("orderId", "Mã chỉ định liên quan", false, "Bắt buộc với kỹ thuật viên; chỉ được tải lên cho chỉ định được phân công đang có lịch hoặc đang thực hiện."), { name: "file", label: "Tệp hồ sơ", type: "file", required: true, help: "Từ 1 byte đến 10 MiB. Chỉ PDF, PNG, JPEG hoặc văn bản UTF-8; không SVG / HTML. Backend kiểm tra nội dung tệp." }], help: "Gửi tệp theo multipart, không tạo URL công khai. Lỗi kho lưu trữ không được coi là tải lên thành công." },
+      { id: "attachment-upload", label: "Tải tệp lên", scope: "collection", method: "UPLOAD", path: "/encounters/{encounterId}/attachments", permission: "attachment.write", fields: [encounterQuery, uuid("orderId", "Mã chỉ định liên quan", false, "Bắt buộc với kỹ thuật viên; chỉ được tải lên cho chỉ định được phân công đang có lịch hoặc đang thực hiện."), { name: "file", label: "Tệp hồ sơ", type: "file", required: true, help: "Từ 1 byte đến 10 MiB. Chỉ PDF, PNG, JPEG hoặc văn bản UTF-8; không SVG / HTML. Nội dung tệp được kiểm tra khi tải lên." }], help: "Gửi tệp theo multipart, không tạo URL công khai. Lỗi kho lưu trữ không được coi là tải lên thành công." },
       { id: "attachment-download", label: "Tải tệp có kiểm tra quyền", scope: "record", method: "DOWNLOAD", path: "/attachments/{id}/download", permission: "attachment.read" },
       { id: "attachment-archive", label: "Lưu trữ tệp", scope: "record", path: "/attachments/{id}/archive", permission: "attachment.write", fields: [version, reason], confirm: "Lưu trữ tệp đang chọn? Tệp sẽ không còn trong danh sách tệp đang dùng; lịch sử và lý do được giữ lại.", help: "Backend kiểm tra quyền và trạng thái lượt khám / chỉ định; đây là lưu trữ, không phải xóa tệp công khai." },
     ],

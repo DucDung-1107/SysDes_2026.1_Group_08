@@ -51,6 +51,8 @@ public class SchedulingController {
     public Map<String, Object> book(@PathVariable UUID facility,
         @RequestHeader(value = "Idempotency-Key", required = false) String key,
         @Valid @RequestBody BookingInput r) { return service.book(facility, key, r); }
+    @GetMapping("/appointments/requests/{key}") public Map<String, Object> bookingStatus(@PathVariable UUID facility,
+        @PathVariable String key) { return service.bookingStatus(facility, key); }
     @PutMapping("/appointments/{id}/schedule") public Map<String, Object> reschedule(@PathVariable UUID facility,
         @PathVariable UUID id, @Valid @RequestBody RescheduleInput r) { return service.reschedule(facility, id, r); }
     @PostMapping("/appointments/{id}/transitions") public Map<String, Object> transition(@PathVariable UUID facility,

@@ -121,6 +121,7 @@ describe("session and CSRF transport", { concurrency: false }, () => {
       assert.ok(error instanceof ApiError);
       assert.equal(error.status, 0);
       assert.equal(error.code, "NETWORK_ERROR");
+      assert.equal(error.mayHaveRun,true);
       return true;
     });
     assert.equal(calls.filter((call) => String(call.input) === "/api/mutate").length, 1);
@@ -130,7 +131,7 @@ describe("session and CSRF transport", { concurrency: false }, () => {
     const controller = new AbortController();
     controller.abort();
     const calls = mockFetch(({ init }) => {
-      assert.equal(init?.signal, controller.signal);
+      assert.equal(init?.signal?.aborted, true);
       throw new DOMException("Cancelled by the caller", "AbortError");
     });
     await assert.rejects(request("/api/record", { signal: controller.signal }), (error: unknown) => {
@@ -138,7 +139,7 @@ describe("session and CSRF transport", { concurrency: false }, () => {
       assert.equal(error.name, "AbortError");
       return true;
     });
-    assert.equal(calls.length, 1);
+    assert.equal(calls.length, 0);
   });
 
   it("handles 401 safely without a browser window and invalidates cached CSRF", async () => {
@@ -163,7 +164,9 @@ describe("session and CSRF transport", { concurrency: false }, () => {
   it("dispatches the session-expired event when a browser-like window exists", async () => {
     const windowEvents = new EventTarget();
     let expired = 0;
-    windowEvents.addEventListener("medora:expired", () => { expired += 1; });
+    windowEvents.addEventListener("medora:identity-loss", event => {
+      if ((event as CustomEvent).detail === 'expired') expired += 1;
+    });
     Object.defineProperty(globalThis, "window", { value: windowEvents, configurable: true });
     mockFetch(() => json({ error: "UNAUTHENTICATED" }, 401));
 

@@ -14,6 +14,8 @@ public interface UserAccountRepository
     extends JpaRepository<UserAccount,UUID>    {
     Optional<UserAccount> findByUsername(String username);
     boolean existsByUsername(String username);
+    @Query("select (count(u) > 0) from UserAccount u where lower(u.email)=lower(:email) and u.id<>:id")
+    boolean emailInUse(@Param("email") String email, @Param("id") UUID id);
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
         SELECT u

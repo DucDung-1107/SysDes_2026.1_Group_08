@@ -22,6 +22,9 @@ public class BillingService {
     private Map<String,Object> invoice(UUID facility,UUID id) {
         return db.one("select * from medora.invoice where id=? and facility_id=? for update",id,facility);
     }
+    private Map<String,Object> invoiceRead(UUID facility,UUID id) {
+        return db.one("select * from medora.invoice where id=? and facility_id=?",id,facility);
+    }
     private BigDecimal paid(UUID id) {
         return money(db.one("""
             select coalesce((select sum(amount) from medora.payment where invoice_id=?),0)
@@ -30,6 +33,13 @@ public class BillingService {
     }
     private Map<String,Object> balance(Map<String,Object> row) {
         var result=new LinkedHashMap<>(row); BigDecimal total=money(row,"subtotal").subtract(money(row,"discount"));
+        if (!row.containsKey("code")) {
+            result.putAll(db.one("""
+                select i.code,e.code as encounter_code from medora.invoice_reference i
+                join medora.encounter_reference e on e.encounter_id=? and e.facility_id=i.facility_id
+                where i.invoice_id=? and i.facility_id=?
+                """, row.get("encounterId"), row.get("id"), row.get("facilityId")));
+        }
         BigDecimal net=paid(uuid(row,"id")); result.put("total",total); result.put("netPaid",net); result.put("balance",total.subtract(net)); return result;
     }
     private void refresh(UUID id) {
@@ -90,9 +100,17 @@ public class BillingService {
         return dedup.save(facility,actor,"INVOICE_CREATE",key,fingerprint,details(facility,id));
     }
     private Map<String,Object> details(UUID facility,UUID id) {
-        var result=balance(invoice(facility,id)); result.put("items",db.list("select * from medora.invoice_item where invoice_id=? order by id",id));
-        result.put("payments",db.list("select * from medora.payment where invoice_id=? order by recorded_at,id",id));
-        result.put("refunds",db.list("select r.* from medora.refund r join medora.payment p on p.id=r.payment_id where p.invoice_id=? order by r.requested_at,r.id",id)); return result;
+        var result=balance(invoiceRead(facility,id)); result.put("items",db.list("select * from medora.invoice_item where invoice_id=? order by id",id));
+        result.put("payments",db.list("""
+            select p.*,i.code as invoice_code from medora.payment_display p
+            join medora.invoice_reference i on i.invoice_id=p.invoice_id and i.facility_id=p.facility_id
+            where p.invoice_id=? and p.facility_id=? order by p.recorded_at,p.id
+            """,id,facility));
+        result.put("refunds",db.list("""
+            select r.*,p.code as payment_code from medora.refund_display r
+            join medora.payment_display p on p.id=r.payment_id and p.facility_id=r.facility_id
+            where p.invoice_id=? and p.facility_id=? order by r.requested_at,r.id
+            """,id,facility)); return result;
     }
     public Map<String,Object> get(UUID facility,UUID id) {
         UUID actor=access.require(facility,"invoice.read"); var result=details(facility,id);
@@ -101,7 +119,11 @@ public class BillingService {
     public List<Map<String,Object>> list(UUID facility,int page,int size) {
         UUID actor=access.require(facility,"invoice.read"); page(page,size,"id");
         audit.record(actor,facility,"INVOICE_LIST_READ","FACILITY",facility);
-        return db.list("select * from medora.invoice where facility_id=? order by created_at desc,id limit ? offset ?",facility,size,(long)page*size).stream().map(this::balance).toList();
+        return db.list("""
+            select i.*,e.code as encounter_code from medora.invoice_display i
+            join medora.encounter_reference e on e.encounter_id=i.encounter_id and e.facility_id=i.facility_id
+            where i.facility_id=? order by i.created_at desc,i.id limit ? offset ?
+            """,facility,size,(long)page*size).stream().map(this::balance).toList();
     }
     public Map<String,Object> discount(UUID facility,UUID id,DiscountInput r) {
         UUID actor=access.require(facility,"invoice.discount"); access.lock(facility); var row=invoice(facility,id); state(row,"DRAFT"); expected(row,r.version());
@@ -124,15 +146,44 @@ public class BillingService {
         UUID payment=UUID.randomUUID(); db.update("insert into medora.payment(id,facility_id,invoice_id,amount,currency,method,receipt_number,recorded_by) values(?,?,?,?,?,?,?,?)",
             payment,facility,id,r.amount(),r.currency(),r.method(),"RCPT-"+payment,actor);
         refresh(id); audit.record(actor,facility,"PAYMENT_RECORDED","PAYMENT",payment,id,null);
-        var result=new LinkedHashMap<>(db.one("select * from medora.payment where id=?",payment)); result.put("invoice",balance(invoice(facility,id)));
+        var result=new LinkedHashMap<>(paymentDisplay(facility,payment)); result.put("invoice",balance(invoice(facility,id)));
         return dedup.save(facility,actor,"PAYMENT",key,fingerprint,result);
     }
     public Map<String,Object> receipt(UUID facility,UUID id) {
-        UUID actor=access.require(facility,"invoice.read"); var payment=db.one("select * from medora.payment where id=? and facility_id=?",id,facility);
+        UUID actor=access.require(facility,"invoice.read"); var payment=paymentDisplay(facility,id);
         audit.record(actor,facility,"RECEIPT_EXPORTED","PAYMENT",id); return payment;
+    }
+
+    public Map<String, Object> paymentStatus(UUID facility, UUID invoiceId, String key) {
+        UUID actor = access.require(facility, "payment.write");
+        access.require(facility, "invoice.read");
+        db.one("select id from medora.invoice where id=? and facility_id=?", invoiceId, facility);
+        var saved = dedup.completed(facility, actor, "PAYMENT", key);
+        audit.record(actor, facility, "PAYMENT_STATUS_READ", "INVOICE", invoiceId);
+        if (saved.isEmpty()) { return Map.of("status", "UNKNOWN"); }
+        if (!invoiceId.toString().equals(Objects.toString(saved.get().get("invoiceId"), ""))) { throw missing(); }
+        return Map.of("status", "RECORDED", "result", saved.get());
+    }
+
+    public Map<String, Object> invoiceCreationStatus(UUID facility, UUID encounterId, String key) {
+        UUID actor = access.require(facility, "invoice.write");
+        access.require(facility, "invoice.read");
+        db.one("select id from medora.encounter where id=? and facility_id=?", encounterId, facility);
+        var saved = dedup.completed(facility, actor, "INVOICE_CREATE", key);
+        audit.record(actor, facility, "INVOICE_CREATION_STATUS_READ", "ENCOUNTER", encounterId);
+        if (saved.isEmpty()) { return Map.of("status", "UNKNOWN"); }
+        if (!encounterId.toString().equals(Objects.toString(saved.get().get("encounterId"), ""))) { throw missing(); }
+        return Map.of("status", "RECORDED", "result", saved.get());
     }
     private Map<String,Object> paymentForRefund(UUID facility,UUID payment) {
         return db.one("select * from medora.payment where id=? and facility_id=?",payment,facility);
+    }
+    private Map<String,Object> paymentDisplay(UUID facility,UUID payment) {
+        return db.one("""
+            select p.*,i.code as invoice_code from medora.payment_display p
+            join medora.invoice_reference i on i.invoice_id=p.invoice_id and i.facility_id=p.facility_id
+            where p.id=? and p.facility_id=?
+            """,payment,facility);
     }
     private BigDecimal reservedRefunds(UUID payment) {
         return money(db.one("select coalesce(sum(amount),0) as amount from medora.refund where payment_id=? and status in ('PENDING_APPROVAL','APPROVED','COMPLETED')",payment),"amount");
@@ -156,9 +207,13 @@ public class BillingService {
         refresh(invoice); refundEvent(facility,id,actor,"COMPLETED",null);
     }
     private Map<String,Object> refundResult(UUID facility,UUID id,boolean completed) {
-        var row=db.one("select * from medora.refund where id=? and facility_id=?",id,facility);
+        var row=db.one("""
+            select r.*,p.code as payment_code from medora.refund_display r
+            join medora.payment_reference p on p.payment_id=r.payment_id and p.facility_id=r.facility_id
+            where r.id=? and r.facility_id=?
+            """,id,facility);
         var result=new LinkedHashMap<>(row);
-        if(completed) { var payment=paymentForRefund(facility,uuid(row,"paymentId")); result.put("invoice",balance(invoice(facility,uuid(payment,"invoiceId")))); }
+        if(completed) { var payment=paymentForRefund(facility,uuid(row,"paymentId")); result.put("invoice",balance(invoiceRead(facility,uuid(payment,"invoiceId")))); }
         return result;
     }
     public Map<String,Object> approve(UUID facility,UUID id,String key,ApprovalInput r) {

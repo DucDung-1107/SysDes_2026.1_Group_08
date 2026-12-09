@@ -1,9 +1,11 @@
 import type { ColumnSpec, DataRecord, FieldSpec, ModuleSpec } from "@/lib/schema";
 
-// These definitions follow PatientController, SchedulingController and the
-// operational endpoints in ClinicalController. No staff-directory API exists.
-const staffHelp =
-  "Nhập mã định danh nhân sự do quản trị cơ sở cung cấp. Danh bạ nhân sự dùng cho tiếp nhận chưa có API; hệ thống kiểm tra vai trò và cơ sở khi gửi.";
+// Operational choices are scoped by facility and role; saving revalidates them.
+const staffHelp = "Tìm theo tên hoặc tên đăng nhập, rồi chọn nhân sự đúng vai trò tại cơ sở.";
+const staffLookup = (role: string): FieldSpec['lookup'] => ({
+  path: "/scheduling-references/staff", labelKey: "name", permission: "schedule.read",
+  search: true, query: { role },
+});
 
 const version: FieldSpec = {
   name: "version", label: "Phiên bản đang chỉnh sửa", type: "number",
@@ -12,24 +14,25 @@ const version: FieldSpec = {
 };
 const patient: FieldSpec = {
   name: "patientId", label: "Bệnh nhân", type: "uuid", required: true,
-  lookup: { path: "/patients", valueKey: "id", labelKey: "fullName", permission: "patient.admin.read" },
-  help: "Tìm và chọn đúng hồ sơ; đối chiếu mã bệnh nhân và ngày sinh. Nếu không có quyền tìm, cần mã hồ sơ được cung cấp hợp lệ.",
+  lookup: { path: "/patients", valueKey: "id", labelKey: "fullName", permission: "patient.admin.read", search: true },
+  help: "Tìm và chọn đúng hồ sơ; đối chiếu mã bệnh nhân và ngày sinh.",
 };
 const provider: FieldSpec = {
   name: "providerId", label: "Bác sĩ phụ trách", type: "uuid", required: true,
-  source: "providerId", help: staffHelp,
+  source: "providerId", help: staffHelp, lookup: staffLookup("DOCTOR"),
 };
 const room: FieldSpec = {
   name: "roomId", label: "Phòng", type: "uuid", required: true, source: "roomId",
-  lookup: { path: "/rooms", valueKey: "id", labelKey: "name", permission: "schedule.read" },
+  lookup: { path: "/scheduling-references/rooms", labelKey: "name", permission: "schedule.read", dependsOn: { serviceId: "serviceId" } },
 };
 const service: FieldSpec = {
   name: "serviceId", label: "Dịch vụ khám", type: "uuid", required: true, source: "serviceId",
-  lookup: { path: "/services", valueKey: "id", labelKey: "name", permission: "schedule.read" },
+  lookup: { path: "/scheduling-references/services", labelKey: "name", permission: "schedule.read", dependsOn: { providerId: "providerId" } },
 };
 const nurse: FieldSpec = {
   name: "nurseId", label: "Điều dưỡng phụ trách", type: "uuid", source: "nurseId",
   help: `Có thể để trống nếu chưa phân công. ${staffHelp}`,
+  lookup: staffLookup("NURSE"),
 };
 const identityVerified: FieldSpec = {
   name: "identityVerified", label: "Tôi đã đối chiếu và xác minh danh tính bệnh nhân",
@@ -105,26 +108,29 @@ export const receptionModules: ModuleSpec[] = [
   },
   {
     id: "appointments", title: "Lịch hẹn", group: "Tiếp nhận",
+    maxPeriodDays: 31,
     description: "Theo dõi lịch khám theo thời gian, đặt lịch và xác nhận bệnh nhân đến.",
     permission: "schedule.read", endpoint: "/appointments", paginated: true, queryFields: range,
     columns: [
+      { key: "code", label: "Mã lịch hẹn" },
       { key: "startsAt", label: "Bắt đầu", format: "datetime" },
       { key: "patientName", label: "Bệnh nhân" }, { key: "patientCode", label: "Mã bệnh nhân" },
       { key: "status", label: "Trạng thái lịch", format: "status" }, { key: "endsAt", label: "Kết thúc", format: "datetime" },
     ],
     detailFields: [
+      { key: "code", label: "Mã lịch hẹn" },
       { key: "patientName", label: "Bệnh nhân" }, { key: "patientCode", label: "Mã bệnh nhân" },
-      { key: "patientId", label: "Định danh hồ sơ", module: "patients" },
-      { key: "providerId", label: "Định danh bác sĩ" }, { key: "roomId", label: "Định danh phòng", module: "rooms" },
-      { key: "serviceId", label: "Định danh dịch vụ", module: "services" },
+      { key: "providerName", label: "Bác sĩ" }, { key: "roomName", label: "Phòng" },
+      { key: "serviceName", label: "Dịch vụ" },
       { key: "startsAt", label: "Bắt đầu", format: "datetime" }, { key: "endsAt", label: "Kết thúc", format: "datetime" },
       { key: "status", label: "Trạng thái", format: "status" }, { key: "version", label: "Phiên bản" },
     ],
-    help: "Khoảng tìm tối đa 31 ngày. Nhân sự chỉ thấy lịch được phép; không có số tổng lịch hẹn trong phản hồi. Danh bạ bác sĩ chưa có API, cần định danh nhân sự được cơ sở cung cấp.",
+    help: "Khoảng tìm tối đa 31 ngày. Nhân sự chỉ thấy lịch trong phạm vi được phép.",
     actions: [
       {
         id: "book", label: "Tạo lịch hẹn", scope: "collection", permission: "appointment.write",
         method: "POST", path: "/appointments", fields: bookingFields, idempotent: true,
+        recoveryPath: "/appointments/requests/{key}",
         help: "Tra khung trống trước khi đặt. Không đổi nội dung khi thử lại cùng một yêu cầu có mã chống trùng.",
       },
       {
@@ -164,16 +170,23 @@ export const receptionModules: ModuleSpec[] = [
     }],
   },
   {
-    id: "queue", title: "Hàng đợi tiếp nhận", group: "Tiếp nhận",
+    id: "queue", title: "Lượt khám đang hoạt động", group: "Tiếp nhận",
     description: "Theo dõi lượt khám đang hoạt động và điều dưỡng được phân công.",
-    permission: "queue.read", endpoint: "/queue", paginated: true,
+    permission: "queue.read", endpoint: "/active-encounters", paginated: true,
+    queryFields: [{ name: "status", label: "Trạng thái lượt khám", type: "select", options: [
+      { value: "", label: "Tất cả trạng thái đang hoạt động" },
+      { value: "WAITING", label: "Chờ khám" },
+      { value: "IN_CONSULTATION", label: "Đang khám" },
+      { value: "AWAITING_SERVICE", label: "Chờ dịch vụ" },
+      { value: "AWAITING_CLOSURE", label: "Chờ kiểm tra kết thúc" },
+    ] }],
     columns: [{ key: "queueNumber", label: "Số thứ tự" }, { key: "patientName", label: "Bệnh nhân" }, { key: "patientCode", label: "Mã bệnh nhân" }, { key: "status", label: "Trạng thái lượt", format: "status" }, { key: "createdAt", label: "Tiếp nhận lúc", format: "datetime" }],
-    detailFields: [{ key: "patientName", label: "Bệnh nhân" }, { key: "patientCode", label: "Mã bệnh nhân" }, { key: "patientId", label: "Định danh hồ sơ", module: "patients" }, { key: "doctorId", label: "Định danh bác sĩ" }, { key: "nurseId", label: "Định danh điều dưỡng" }, { key: "appointmentId", label: "Định danh lịch hẹn" }, { key: "queueNumber", label: "Số thứ tự" }, { key: "status", label: "Trạng thái", format: "status" }, { key: "version", label: "Phiên bản" }],
+    detailFields: [{ key: "patientName", label: "Bệnh nhân" }, { key: "patientCode", label: "Mã bệnh nhân" }, { key: "patientId", label: "Định danh hồ sơ" }, { key: "doctorId", label: "Định danh bác sĩ" }, { key: "nurseId", label: "Định danh điều dưỡng" }, { key: "appointmentId", label: "Định danh lịch hẹn" }, { key: "queueNumber", label: "Số thứ tự" }, { key: "status", label: "Trạng thái", format: "status" }, { key: "version", label: "Phiên bản" }],
     help: "Chỉ hiển thị lượt chưa hoàn tất trong phạm vi được phép. Thứ tự là số do máy chủ cấp; không tự sắp lại hàng đợi khi thao tác.",
     actions: [
       {
         id: "walk-in", label: "Tiếp nhận không hẹn", scope: "collection", permission: "appointment.write",
-        path: "/check-ins", fields: [patient, { name: "doctorId", label: "Bác sĩ phụ trách", type: "uuid", required: true, help: staffHelp }, nurse, identityVerified],
+        path: "/check-ins", fields: [patient, { name: "doctorId", label: "Bác sĩ phụ trách", type: "uuid", required: true, help: staffHelp, lookup: staffLookup("DOCTOR") }, nurse, identityVerified],
         confirm: "Đã xác minh danh tính và tiếp nhận bệnh nhân không có lịch hẹn?",
         body: (values) => ({ patientId: values.patientId, doctorId: values.doctorId, appointmentId: null, nurseId: optional(values.nurseId), identityVerified: values.identityVerified === true }),
         help: "Chỉ thực hiện khi cơ sở cho phép tiếp nhận không hẹn; không được tạo lượt hoạt động trùng.",
@@ -188,15 +201,17 @@ export const receptionModules: ModuleSpec[] = [
   },
   {
     id: "availability", title: "Khung giờ trống", group: "Tiếp nhận",
+    maxPeriodDays: 1,
     description: "Đối chiếu bác sĩ, phòng và dịch vụ trước khi tạo lịch hẹn.",
     permission: "schedule.read", endpoint: "/availability",
-    queryFields: [provider, room, service, ...range],
+    queryFields: [provider, service, room, ...range],
     columns: [{ key: "startsAt", label: "Bắt đầu", format: "datetime" }, { key: "endsAt", label: "Kết thúc khám", format: "datetime" }, { key: "reservedUntil", label: "Giữ nguồn lực đến", format: "datetime" }],
     detailFields: [{ key: "startsAt", label: "Bắt đầu", format: "datetime" }, { key: "endsAt", label: "Kết thúc khám", format: "datetime" }, { key: "reservedUntil", label: "Bao gồm thời gian đệm đến", format: "datetime" }, { key: "providerId", label: "Định danh bác sĩ" }, { key: "roomId", label: "Định danh phòng", module: "rooms" }],
     help: "Tra tối đa một ngày; các khung cách nhau 5 phút, tối đa 100 kết quả. Khung trống chỉ là ảnh chụp tại thời điểm tra, máy chủ kiểm tra lại khi đặt lịch.",
     actions: [{
       id: "book-slot", label: "Đặt khung giờ", scope: "record", permission: "appointment.write",
       path: "/appointments", fields: bookingFields, idempotent: true,
+      recoveryPath: "/appointments/requests/{key}",
       help: "Giữ đúng bác sĩ, phòng, dịch vụ đã tra và xác minh bệnh nhân. Các khung trùng nhau có thể dùng chung nguồn lực.",
     }],
   },
@@ -215,7 +230,7 @@ export const receptionModules: ModuleSpec[] = [
           { name: "code", label: "Mã phòng", required: true, maxLength: 32, pattern: "[A-Z0-9_-]{1,32}", source: "code", help: "Chữ in hoa, chữ số, dấu gạch ngang hoặc gạch dưới." },
           { name: "name", label: "Tên phòng", required: true, maxLength: 160, source: "name" },
           { name: "roomType", label: "Loại phòng", required: true, maxLength: 40, source: "roomType" },
-          { name: "equipment", label: "Thiết bị", type: "textarea" as const, maxLength: 500, source: "equipment", defaultValue: "" },
+          { name: "equipment", label: "Thiết bị", type: "textarea" as const, maxLength: 500, source: "equipment", defaultValue: "", help: "Mỗi mã thiết bị trên một dòng hoặc cách nhau bằng dấu phẩy." },
           { name: "enabled", label: "Cho phép sử dụng", type: "checkbox" as const, defaultValue: true, source: "enabled" },
           ...(mode === "edit" ? [version] : []),
         ],
@@ -248,7 +263,7 @@ export const receptionModules: ModuleSpec[] = [
         method: "PUT", path: "/services/{id}/requirements",
         fields: [
           { name: "requiredRoomType", label: "Loại phòng yêu cầu", maxLength: 40, source: "requiredRoomType", help: "Để trống nếu không ràng buộc loại phòng." },
-          { name: "requiredEquipment", label: "Thiết bị yêu cầu", type: "textarea", maxLength: 500, defaultValue: "", source: "requiredEquipment", help: "Để trống nếu không có yêu cầu thiết bị." },
+          { name: "requiredEquipment", label: "Thiết bị yêu cầu", type: "textarea", maxLength: 500, defaultValue: "", source: "requiredEquipment", help: "Mỗi mã trên một dòng hoặc cách nhau bằng dấu phẩy; để trống nếu không có yêu cầu." },
           version,
         ],
         body: (values, record) => ({ requiredRoomType: optional(values.requiredRoomType), requiredEquipment: values.requiredEquipment ?? "", version: values.version ?? record.version }),
@@ -258,6 +273,7 @@ export const receptionModules: ModuleSpec[] = [
   },
   {
     id: "staff-schedules", title: "Ca làm và nghỉ", group: "Nguồn lực",
+    maxPeriodDays: 31,
     description: "Theo dõi thời gian làm việc và thời gian vắng mặt của nhân sự.",
     permission: "schedule.read", endpoint: "/staff-schedules", queryFields: range,
     columns: [{ key: "providerName", label: "Nhân sự" }, { key: "kind", label: "Loại thời gian", format: "status" }, { key: "startsAt", label: "Bắt đầu", format: "datetime" }, { key: "endsAt", label: "Kết thúc", format: "datetime" }],
@@ -266,7 +282,7 @@ export const receptionModules: ModuleSpec[] = [
     actions: [{
       id: "add-schedule", label: "Thêm ca làm hoặc nghỉ", scope: "collection", permission: "schedule.manage",
       path: "/staff-schedules", fields: [
-        { name: "providerId", label: "Nhân sự", type: "uuid", required: true, help: staffHelp },
+        { name: "providerId", label: "Nhân sự", type: "uuid", required: true, help: staffHelp, lookup: staffLookup("SERVICE_STAFF") },
         { name: "kind", label: "Loại thời gian", type: "select", required: true, options: [{ value: "WORK", label: "Ca làm" }, { value: "ABSENCE", label: "Vắng mặt / nghỉ" }] },
         { name: "startsAt", label: "Bắt đầu", type: "datetime", required: true }, { name: "endsAt", label: "Kết thúc", type: "datetime", required: true },
       ],
@@ -280,8 +296,8 @@ export const receptionModules: ModuleSpec[] = [
     help: "Backend hiện hỗ trợ bổ sung năng lực; chưa có API liệt kê hoặc gỡ năng lực. Trang này không thể xác nhận danh sách phân công hiện hành.",
     actions: [{
       id: "add-capability", label: "Bổ sung năng lực", scope: "collection", permission: "schedule.manage",
-      path: "/provider-services", fields: [{ name: "providerId", label: "Bác sĩ hoặc kỹ thuật viên", type: "uuid", required: true, help: staffHelp }, service],
-      help: "Nhân sự phải đang hoạt động, có vai trò bác sĩ hoặc kỹ thuật viên tại cơ sở. Thêm lại cùng một năng lực không tạo bản ghi trùng.",
+      path: "/provider-services", fields: [{ name: "providerId", label: "Bác sĩ hoặc kỹ thuật viên", type: "uuid", required: true, help: staffHelp, lookup: staffLookup("SERVICE_STAFF") }, { ...service, lookup: { ...service.lookup!, dependsOn: undefined } }],
+      help: "Nhân sự phải đang hoạt động, có vai trò bác sĩ hoặc kỹ thuật viên tại cơ sở. Mỗi cặp nhân sự và dịch vụ chỉ được thêm một lần.",
     }],
   },
 ];

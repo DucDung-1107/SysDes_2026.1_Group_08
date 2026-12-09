@@ -13,7 +13,7 @@ public final class PasswordPolicy {
     public String encode(String password) {
         try { validate(password); }
         catch (IllegalArgumentException exception) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+            throw new ResponseStatusException(HttpStatus.valueOf(422),
                 "PASSWORD_MUST_HAVE_12_CHARACTERS_AND_AT_MOST_72_UTF8_BYTES");
         }
         return encoder.encode(password);

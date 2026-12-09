@@ -7,7 +7,8 @@ import java.util.UUID;
 public final class SchedulingDtos {
     private SchedulingDtos() { }
     public record RoomInput(@NotBlank @Pattern(regexp = "[A-Z0-9_-]{1,32}") String code,
-        @NotBlank @Size(max = 160) String name, @NotBlank @Size(max = 40) String roomType,
+        @NotBlank @Size(max = 160) String name,
+        @NotBlank @Size(max = 40) @Pattern(regexp = "\\s*[A-Za-z][A-Za-z0-9_-]{0,39}\\s*") String roomType,
         @NotNull @Size(max = 500) String equipment, boolean enabled, @PositiveOrZero Long version) { }
     public record ServiceInput(@NotBlank @Pattern(regexp = "[A-Z0-9_-]{1,32}") String code,
         @NotBlank @Size(max = 160) String name, @Min(5) @Max(240) int durationMinutes,

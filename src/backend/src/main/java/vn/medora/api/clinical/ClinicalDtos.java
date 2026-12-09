@@ -4,6 +4,7 @@ import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
+import java.util.List;
 
 public final class ClinicalDtos {
     private ClinicalDtos() { }
@@ -36,4 +37,7 @@ public final class ClinicalDtos {
         @NotBlank @Size(max = 10000) String instructions,
         @NotBlank @Size(max = 2000) String followUp) { }
     public record AssignmentInput(UUID nurseId, @NotNull @PositiveOrZero Long version) { }
+    public record ChecklistItem(String code, boolean satisfied, boolean applicable) { }
+    public record ClosureChecklist(UUID encounterId, long version, String status, boolean ready,
+        boolean canSubmit, boolean canComplete, List<ChecklistItem> items) { }
 }

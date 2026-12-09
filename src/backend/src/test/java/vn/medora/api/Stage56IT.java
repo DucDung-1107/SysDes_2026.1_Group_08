@@ -30,7 +30,9 @@ class Stage56IT extends IntegrationSupport {
         return Map.of("medicationId",medication,"dose","Synthetic dose","route","Synthetic route","frequency","Synthetic frequency","durationDays",2,"quantity",4,"instructions","Synthetic instructions; no medical advice");
     }
     UUID prescription(UUID encounter,UUID medication) throws Exception {
-        return id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/prescriptions")),Map.of("items",List.of(rxItem(medication)))),200));
+        var prescription=ok(request(doctorSession,post(url("/encounters/"+encounter+"/prescriptions")),Map.of("items",List.of(rxItem(medication)))),200);
+        assertThat(prescription.get("code").asText()).startsWith("DT-");
+        return id(prescription);
     }
     void policyAndProfile(UUID encounter,String allergyStatus,List<String> codes) throws Exception {
         ok(request(managerSession,put(url("/medication-policy")),Map.of("source","Synthetic reviewed teaching rules","dataVersion","test-1","enabled",true)),200);
@@ -51,13 +53,33 @@ class Stage56IT extends IntegrationSupport {
         JsonNode awaiting=ok(request(doctorSession,post(url("/encounters/"+encounter+"/submit-for-closure")),Map.of("version",current.get("version").asLong())),200);
         return ok(request(doctorSession,post(url("/encounters/"+encounter+"/complete")),Map.of("version",awaiting.get("version").asLong(),"summary","Synthetic closure","instructions","Synthetic instructions","followUp","No follow-up in this teaching example")),200);
     }
+    void consultation(UUID encounter, UUID service) throws Exception {
+        long version = ok(request(doctorSession, get(url("/encounters/" + encounter)), null), 200).get("version").asLong();
+        ok(request(doctorSession, put(url("/encounters/" + encounter + "/consultation-service")),
+            Map.of("serviceId", service, "version", version)), 200);
+    }
     record InvoiceFixture(UUID encounter,UUID invoice,UUID service) { }
+    @Test void invoiceDisplayDoesNotWaitForAnUncommittedWriterRowLock() throws Exception {
+        var fixture = issuedInvoice();
+        var executor = Executors.newSingleThreadExecutor();
+        try (var connection = java.util.Objects.requireNonNull(jdbc.getDataSource()).getConnection()) {
+            connection.setAutoCommit(false);
+            try (var statement = connection.prepareStatement("select id from medora.invoice where id=? for update")) {
+                statement.setObject(1, fixture.invoice());
+                try (var rows = statement.executeQuery()) { assertThat(rows.next()).isTrue(); }
+            }
+            var reader = executor.submit(() -> request(cashierSession, get(url("/invoices/" + fixture.invoice())), null));
+            try { assertThat(ok(reader.get(5, TimeUnit.SECONDS), 200).get("code").asText()).startsWith("HD-"); }
+            finally { connection.rollback(); }
+        } finally { executor.shutdownNow(); }
+    }
     InvoiceFixture issuedInvoice() throws Exception {
         UUID encounter=visit("Finance "+suffix); var resources=resources();
-        ok(request(doctorSession,put(url("/encounters/"+encounter+"/consultation-service")),Map.of("serviceId",resources.service())),200);
+        consultation(encounter, resources.service());
         ok(request(managerSession,post(url("/service-prices")),Map.of("serviceId",resources.service(),"amount",100000,"currency","VND","effectiveFrom",Instant.now().minusSeconds(86400).toString())),200);
         noteAndVitals(encounter); complete(encounter);
         JsonNode draft=ok(request(cashierSession,post(url("/encounters/"+encounter+"/invoice")).header("Idempotency-Key","invoice-create-1"),null),200);
+        assertThat(draft.get("code").asText()).startsWith("HD-");
         UUID invoice=id(draft);
         ok(request(cashierSession,post(url("/invoices/"+invoice+"/issue")),Map.of("version",0)),200);
         return new InvoiceFixture(encounter,invoice,resources.service());
@@ -91,7 +113,7 @@ class Stage56IT extends IntegrationSupport {
         ok(request(nurseSession,put(url("/encounters/"+encounter+"/medication-profile")),Map.of("version",0,"allergyStatus","KNOWN_NONE","allergyCodes",List.of(),"conditionCodes",List.of("COND1"),"currentMedicationIds",List.of())),200);
         JsonNode rule=ok(request(managerSession,post(url("/medication-rules")),Map.of("medicationId",medication,"kind","CONTRAINDICATION","conditionCode","COND1","severity","BLOCK","overridable",true,"message","Synthetic overridable warning","source","Synthetic rule source","enabled",true)),200);
         String warning=rule.get("id").asText();
-        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","override-no-reason"),issueInput(0,List.of(warning))),400);
+        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","override-no-reason"),issueInput(0,List.of(warning))),422);
         var valid=issueInput(0,List.of(warning)); valid.put("overrideReason","Synthetic approved override decision");
         ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","override-valid-1"),valid),200);
         assertThat(jdbc.queryForObject("select status from medora.prescription where id=?",String.class,rx)).isEqualTo("ISSUED");
@@ -118,11 +140,17 @@ class Stage56IT extends IntegrationSupport {
         ok(request(doctorSession,put(url("/orders/"+order+"/allocation")),Map.of("version",0,"staffId",technician,"roomId",r.room(),"startsAt",Instant.now().minusSeconds(1).toString(),"reason","Synthetic allocation")),200);
         ok(request(otherDoctorSession,post(url("/orders/"+order+"/actions")),Map.of("action","START","version",1)),403);
         ok(request(technicianSession,post(url("/orders/"+order+"/actions")),Map.of("action","START","version",1)),200);
-        ok(request(technicianSession,post(url("/orders/"+order+"/actions")),Map.of("action","COMPLETE","version",2)),400);
+        ok(request(technicianSession,post(url("/orders/"+order+"/actions")),Map.of("action","COMPLETE","version",2)),422);
         ok(request(technicianSession,post(url("/orders/"+order+"/actions")),Map.of("action","COMPLETE","version",2,"result","Synthetic lab outcome")),200);
         assertThat(jdbc.queryForObject("select count(*) from medora.resource_booking where procedure_order_id=? and active",Integer.class,order)).isZero();
         assertThatThrownBy(()->jdbc.update("update medora.procedure_order set result='tampered' where id=?",order)).hasMessageContaining("immutable");
-        ok(request(doctorSession,post(url("/orders/"+order+"/review")),Map.of("version",3,"reason","Synthetic result reviewed")),200);
+        var reviewed=ok(request(doctorSession,post(url("/orders/"+order+"/review")),Map.of("version",3,"reason","Synthetic result reviewed")),200);
+        String evidence=jdbc.queryForObject("select row_to_json(o)::text from medora.procedure_order o where id=?",String.class,order);
+        var repeated=ok(request(doctorSession,post(url("/orders/"+order+"/review")),Map.of("version",reviewed.get("version").asLong(),"reason","Must not overwrite recorded review")),409);
+        assertThat(repeated.get("error").asText()).isEqualTo("PROCEDURE_ALREADY_REVIEWED");
+        assertThat(jdbc.queryForObject("select row_to_json(o)::text from medora.procedure_order o where id=?",String.class,order)).isEqualTo(evidence);
+        assertThat(jdbc.queryForObject("select count(*) from medora.procedure_event where order_id=? and action='RESULT_REVIEWED'",Integer.class,order)).isEqualTo(1);
+        assertThatThrownBy(()->jdbc.update("update medora.procedure_order set reviewed_at=reviewed_at+interval '1 second' where id=?",order)).hasMessageContaining("immutable");
         noteAndVitals(encounter); complete(encounter);
     }
     @Test void privateAttachmentsValidateContentAndScopeAndArchiveWithoutDeletingEvidence() throws Exception {
@@ -130,11 +158,11 @@ class Stage56IT extends IntegrationSupport {
         var file=new MockMultipartFile("file","result.txt","text/plain",content);
         JsonNode saved=ok(request(doctorSession,multipart(url("/encounters/"+encounter+"/attachments")).file(file),null),200);
         UUID attachment=id(saved); assertThat(saved.has("storageKey")).isFalse();
-        var download=mvc.perform(get(url("/attachments/"+attachment+"/download")).session(doctorSession)).andReturn().getResponse();
+        var download=mvc.perform(get(url("/attachments/"+attachment+"/download")).session(doctorSession).header("X-Medora-Actor",doctor).header("X-Medora-Facility",facility)).andReturn().getResponse();
         assertThat(download.getStatus()).isEqualTo(200); assertThat(download.getContentAsByteArray()).isEqualTo(content);
         assertThat(download.getHeader("Content-Disposition")).contains("attachment;");
         ok(request(adminSession,get(url("/attachments/"+attachment+"/download")),null),403);
-        ok(request(doctorSession,multipart(url("/encounters/"+encounter+"/attachments")).file(new MockMultipartFile("file","evil.pdf","application/pdf","<script>bad</script>".getBytes())),null),400);
+        ok(request(doctorSession,multipart(url("/encounters/"+encounter+"/attachments")).file(new MockMultipartFile("file","evil.pdf","application/pdf","<script>bad</script>".getBytes())),null),422);
         ok(request(doctorSession,post(url("/attachments/"+attachment+"/archive")),Map.of("version",0,"reason","Superseded synthetic upload")),200);
         ok(request(doctorSession,get(url("/attachments/"+attachment+"/download")),null),404);
         assertThat(jdbc.queryForObject("select archived from medora.attachment where id=?",Boolean.class,attachment)).isTrue();
@@ -142,6 +170,7 @@ class Stage56IT extends IntegrationSupport {
     @Test void paymentRetriesAndPartialSettlementAreAppendOnlyAndScoped() throws Exception {
         var fixture=issuedInvoice(); UUID invoice=fixture.invoice();
         JsonNode first=ok(request(cashierSession,post(url("/invoices/"+invoice+"/payments")).header("Idempotency-Key","payment-first-key"),payment(40000)),200);
+        assertThat(first.get("code").asText()).startsWith("TT-");
         JsonNode retry=ok(request(cashierSession,post(url("/invoices/"+invoice+"/payments")).header("Idempotency-Key","payment-first-key"),payment(40000)),200);
         assertThat(id(first)).isEqualTo(id(retry)); assertThat(first.get("invoice").get("balance").asInt()).isEqualTo(60000);
         ok(request(cashierSession,post(url("/invoices/"+invoice+"/payments")).header("Idempotency-Key","payment-first-key"),payment(50000)),409);
@@ -170,6 +199,46 @@ class Stage56IT extends IntegrationSupport {
         assertThat(jdbc.queryForObject("select amount from medora.payment where id=?",Integer.class,id(payment))).isEqualTo(100000);
         assertThatThrownBy(()->jdbc.update("delete from medora.refund where id=?",refund)).hasMessageContaining("immutable");
     }
+    @Test void samePaymentIntentIsAtomicAndReadOnlyRecoveryChecksCurrentPermissions() throws Exception {
+        var fixture = issuedInvoice();
+        var second = login("cash." + suffix);
+        String path = "/invoices/" + fixture.invoice() + "/payments";
+        String key = "same-payment-intent";
+        var gate = new CountDownLatch(1);
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var first = executor.submit(() -> {
+                gate.await();
+                return request(cashierSession, post(url(path)).header("Idempotency-Key", key), payment(40000));
+            });
+            var retry = executor.submit(() -> {
+                gate.await();
+                return request(second, post(url(path)).header("Idempotency-Key", key), payment(40000));
+            });
+            gate.countDown();
+            assertThat(id(ok(first.get(30, TimeUnit.SECONDS), 200)))
+                .isEqualTo(id(ok(retry.get(30, TimeUnit.SECONDS), 200)));
+        }
+        String statusPath = "/invoices/" + fixture.invoice() + "/payment-requests/" + key;
+        var recorded = ok(request(cashierSession, get(url(statusPath)), null), 200);
+        assertThat(recorded.get("status").asText()).isEqualTo("RECORDED");
+        assertThat(recorded.get("result").get("amount").asInt()).isEqualTo(40000);
+        assertThat(ok(request(cashierSession, get(url(statusPath + "-unknown")), null), 200)
+            .get("status").asText()).isEqualTo("UNKNOWN");
+        var invoiceStatus = ok(request(cashierSession, get(url("/encounters/" + fixture.encounter()
+            + "/invoice-requests/invoice-create-1")), null), 200);
+        assertThat(invoiceStatus.get("status").asText()).isEqualTo("RECORDED");
+        assertThat(jdbc.queryForObject("select count(*) from medora.payment where invoice_id=?", Integer.class,
+            fixture.invoice())).isEqualTo(1);
+        assertThat(jdbc.queryForObject("select count(*) from medora.request_result where facility_id=?", Integer.class,
+            facility)).isEqualTo(2); // Only invoice creation and payment; status reads never insert a result.
+
+        jdbc.update("delete from medora.user_role_assignment where user_account_id=? and facility_id=?", cashier, facility);
+        ok(request(cashierSession, get(url(statusPath)), null), 403);
+        ok(request(cashierSession, post(url(path)).header("Idempotency-Key", key), payment(40000)), 403);
+        assertThat(jdbc.queryForObject("select count(*) from medora.payment where invoice_id=?", Integer.class,
+            fixture.invoice())).isEqualTo(1);
+    }
+
     @Test void concurrentPaymentsCannotOverpayAndPriceSnapshotsStayFixed() throws Exception {
         var fixture=issuedInvoice(); MockHttpSession second=login("cash."+suffix);
         JsonNode token1=json.readTree(mvc.perform(get("/api/auth/csrf").session(cashierSession)).andReturn().getResponse().getContentAsString());
@@ -180,6 +249,7 @@ class Stage56IT extends IntegrationSupport {
             for(int i=0;i<2;i++) { final int index=i; results.add(executor.submit(()->{
                 gate.await(); var token=index==0?token1:token2;
                 return mvc.perform(post(url("/invoices/"+fixture.invoice()+"/payments")).session(index==0?cashierSession:second)
+                    .header("X-Medora-Actor",cashier).header("X-Medora-Facility",facility)
                     .header(token.get("headerName").asText(),token.get("token").asText()).header("Idempotency-Key","parallel-payment-"+index)
                     .contentType("application/json").content(json.writeValueAsString(payment(70000)))).andReturn().getResponse().getStatus();
             })); }
@@ -194,7 +264,7 @@ class Stage56IT extends IntegrationSupport {
         JsonNode revenue=ok(request(managerSession,get(url("/reports/revenue")).param("from",from).param("to",to),null),200);
         assertThat(revenue.get("netCash").asInt()).isEqualTo(25000);
         ok(request(doctorSession,get(url("/reports/revenue")).param("from",from).param("to",to),null),403);
-        var csv=mvc.perform(get(url("/reports/revenue.csv")).session(managerSession).param("from",from).param("to",to)).andReturn().getResponse();
+        var csv=mvc.perform(get(url("/reports/revenue.csv")).session(managerSession).header("X-Medora-Actor",manager).header("X-Medora-Facility",facility).param("from",from).param("to",to)).andReturn().getResponse();
         assertThat(csv.getStatus()).isEqualTo(200); assertThat(csv.getContentAsString()).contains("netCash","25000");
         JsonNode audits=ok(request(auditorSession,get(url("/audit-events")).param("from",from).param("to",to).param("action","REVENUE_REPORT_EXPORTED"),null),200);
         assertThat(audits.size()).isEqualTo(1);
@@ -239,7 +309,7 @@ class Stage56IT extends IntegrationSupport {
         ok(request(managerSession,post(url("/discharge-requests/"+request+"/decision")),Map.of("version",0,"action","APPROVE","reason","Synthetic approval")),200);
         complete(encounter);
         ok(request(adminSession,post("/api/admin/facilities/"+facility+"/accounts/"+doctor+"/revoke-sessions"),Map.of("version",0)),200);
-        assertThat(mvc.perform(get("/api/auth/me").session(doctorSession)).andReturn().getResponse().getStatus()).isEqualTo(401);
+        assertThat(mvc.perform(get("/api/auth/me").session(doctorSession).header("X-Medora-Actor",doctor).header("X-Medora-Facility",facility)).andReturn().getResponse().getStatus()).isEqualTo(401);
     }
     @Test void pendingRefundReservationsPreventConcurrentOverRefundAndRejectionReleasesThem() throws Exception {
         var fixture=issuedInvoice(); UUID payment=id(ok(request(cashierSession,post(url("/invoices/"+fixture.invoice()+"/payments")).header("Idempotency-Key","reserve-pay-key"),payment(100000)),200));
@@ -251,7 +321,7 @@ class Stage56IT extends IntegrationSupport {
             List<Future<Integer>> results=new ArrayList<>();
             for(int i=0;i<2;i++) { final int index=i; results.add(executor.submit(()->{
                 gate.await();var token=index==0?token1:token2;
-                return mvc.perform(post(url("/refunds")).session(index==0?financeSession:second).header(token.get("headerName").asText(),token.get("token").asText())
+                return mvc.perform(post(url("/refunds")).session(index==0?financeSession:second).header("X-Medora-Actor",finance).header("X-Medora-Facility",facility).header(token.get("headerName").asText(),token.get("token").asText())
                     .header("Idempotency-Key","parallel-refund-"+index).contentType("application/json").content(json.writeValueAsString(input))).andReturn().getResponse().getStatus();
             })); }
             gate.countDown();assertThat(List.of(results.get(0).get(30,TimeUnit.SECONDS),results.get(1).get(30,TimeUnit.SECONDS))).containsExactlyInAnyOrder(200,409);
@@ -303,7 +373,7 @@ class Stage56IT extends IntegrationSupport {
         UUID p=patient("Booking list "+suffix);
         UUID appt=id(ok(request(receptionistSession,post(url("/appointments")).header("Idempotency-Key","list-book-key"),booking(p,r.room(),r.service(),r.at())),201));
         assertThat(ok(request(receptionistSession,get(url("/appointments")).param("from",r.at().minusSeconds(3600).toString()).param("to",r.at().plusSeconds(3600).toString()),null),200).toString()).contains(appt.toString());
-        assertThat(ok(request(receptionistSession,get(url("/patients")).param("q","Booking list"),null),200).get("items").toString()).contains(p.toString());
+        assertThat(ok(request(receptionistSession,post(url("/patients/search")),Map.of("q","Booking list","page",0,"size",20)),200).get("items").toString()).contains(p.toString());
         assertThat(ok(request(receptionistSession,get(url("/patients/"+p)),null),200).get("fullName").asText()).isEqualTo("Booking list "+suffix);
     }
 
@@ -373,7 +443,7 @@ class Stage56IT extends IntegrationSupport {
 
     @Test void discountedInvoiceReadReceiptRefundAndCsvMatchTheLedger() throws Exception {
         UUID encounter=visit("Finance reads "+suffix);var r=resources();
-        ok(request(doctorSession,put(url("/encounters/"+encounter+"/consultation-service")),Map.of("serviceId",r.service())),200);
+        consultation(encounter, r.service());
         ok(request(managerSession,post(url("/service-prices")),Map.of("serviceId",r.service(),"amount",100000,"currency","VND","effectiveFrom",Instant.now().minusSeconds(86400).toString())),200);
         assertThat(ok(request(managerSession,get(url("/service-prices")).param("serviceId",r.service().toString()),null),200).get(0).get("amount").asInt()).isEqualTo(100000);
         noteAndVitals(encounter);complete(encounter);
@@ -389,7 +459,7 @@ class Stage56IT extends IntegrationSupport {
         var refund=ok(request(financeSession,post(url("/refunds")).header("Idempotency-Key","read-refund-key"),Map.of("paymentId",pay,"amount",10000,"reason","Synthetic refund")),200);
         var pending=ok(request(financeSession,get(url("/refunds/"+id(refund))),null),200);
         assertThat(pending.get("status").asText()).isEqualTo("PENDING_APPROVAL");assertThat(pending.has("invoice")).isFalse();
-        var csv=mvc.perform(get(url("/reports/invoices.csv")).session(managerSession).param("from",Instant.now().minusSeconds(3600).toString()).param("to",Instant.now().plusSeconds(3600).toString())).andReturn().getResponse();
+        var csv=mvc.perform(get(url("/reports/invoices.csv")).session(managerSession).header("X-Medora-Actor",manager).header("X-Medora-Facility",facility).param("from",Instant.now().minusSeconds(3600).toString()).param("to",Instant.now().plusSeconds(3600).toString())).andReturn().getResponse();
         assertThat(csv.getStatus()).isEqualTo(200);assertThat(csv.getContentType()).contains("text/csv");assertThat(csv.getContentAsString()).contains(invoice.toString());
         ok(request(doctorSession,get(url("/payments/"+pay+"/receipt")),null),403);
     }

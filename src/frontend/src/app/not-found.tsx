@@ -1,2 +1,3 @@
 import Link from 'next/link';
-export default function NotFound(){return <section className="empty"><h1>Không tìm thấy màn hình</h1><p>Đường dẫn này không tồn tại trong MEDORA.</p><Link href="/" className="button primary">Về công việc hôm nay</Link></section>;}
+import {Text} from '@/components/locale';
+export default function NotFound(){return <section className="empty"><h1><Text>Không tìm thấy màn hình</Text></h1><Link href="/" className="button primary"><Text>Hôm nay</Text></Link></section>;}

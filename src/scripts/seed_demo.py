@@ -212,7 +212,11 @@ class Seed:
         patient = self.patient(label)
         encounter = self.step("intake:" + label, lambda: next((item for item in self.clients["rec"].request("GET", self.root + "/queue?page=0&size=100") if item["patientId"] == patient["id"]), None) or self.clients["rec"].request("POST", self.root + "/check-ins", {"patientId": patient["id"], "doctorId": self.data["accounts"]["doc"]["id"], "nurseId": self.data["accounts"]["nurse"]["id"], "identityVerified": True}))
         visit = f"/encounters/{encounter['id']}"
-        self.step("consult-service:" + label, lambda: self.clients["doc"].request("PUT", self.root + visit + "/consultation-service", {"serviceId": self.data["fixtures"]["resource:CONSULT"]["serviceId"]}))
+        def select_service():
+            current = self.clients["doc"].request("GET", self.root + visit)
+            return self.clients["doc"].request("PUT", self.root + visit + "/consultation-service", {
+                "serviceId": self.data["fixtures"]["resource:CONSULT"]["serviceId"], "version": current["version"]})
+        self.step("consult-service:" + label, select_service)
         self.data["fixtures"][label] = {"patientId": patient["id"], "encounterId": encounter["id"]}
         self.save()
         if stage == "waiting":

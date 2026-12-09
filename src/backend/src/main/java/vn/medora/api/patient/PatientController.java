@@ -13,7 +13,16 @@ public class PatientController {
     public PatientController(PatientService service) { this.service = service; }
     @GetMapping public PageView<PatientView> search(@PathVariable UUID facility,
         @RequestParam(defaultValue = "") String q, @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "20") int size) { return service.search(facility, q, page, size); }
+        @RequestParam(defaultValue = "20") int size) {
+        if (!q.isBlank()) {
+            throw new org.springframework.web.server.ResponseStatusException(HttpStatus.BAD_REQUEST, "SEARCH_BODY_REQUIRED");
+        }
+        return service.search(facility, q, page, size);
+    }
+    @PostMapping("/search") public PageView<PatientView> searchBody(@PathVariable UUID facility,
+        @Valid @RequestBody SearchInput request) {
+        return service.search(facility, request.q(), request.page(), request.size());
+    }
     @GetMapping("/{id}") public PatientView get(@PathVariable UUID facility,
         @PathVariable UUID id) { return service.get(facility, id); }
     @PostMapping("/duplicate-check") public List<PatientView> duplicates(@PathVariable UUID facility,

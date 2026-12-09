@@ -1,3 +1,7 @@
 'use client';
 import {Button,Notice} from '@/components/ui';
-export default function ErrorPage({reset}:{reset:()=>void}){return <section><h1>Không tải được màn hình</h1><Notice kind="error">Đã xảy ra lỗi khi hiển thị. Không có thao tác nghiệp vụ nào được tự động gửi lại.</Notice><Button onClick={reset}>Thử tải lại</Button></section>;}
+import {useLocale} from '@/components/locale';
+export default function ErrorPage({reset}:{reset:()=>void}) {
+  const {t}=useLocale();
+  return <section><h1>{t('error.server')}</h1><Notice kind="error">{t('error.generic')}</Notice><Button onClick={reset}>{t('common.retry')}</Button></section>;
+}

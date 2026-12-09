@@ -1,61 +1,177 @@
-type Csrf = {headerName:string;token:string};
-let csrf:Csrf|null=null;
-let csrfPending:Promise<Csrf>|null=null;
-export class ApiError extends Error {
-  status:number;
-  code:string;
-  constructor(status:number,code:string) { super(errorMessage(code,status));this.status=status;this.code=code; }
-}
-const messages:Record<string,string>={
-  INVALID_CREDENTIALS:'Tên đăng nhập hoặc mật khẩu chưa đúng.',UNAUTHENTICATED:'Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.',
-  FORBIDDEN:'Bạn không có quyền thực hiện thao tác này hoặc phiên xác thực cần được làm mới.',
-  STALE_VERSION:'Dữ liệu đã được cập nhật ở nơi khác. Giữ nội dung đang nhập, tải bản mới và đối chiếu trước khi gửi lại.',
-  SLOT_UNAVAILABLE:'Khung giờ vừa được đặt. Vui lòng tìm khung giờ khác.',DATA_CONFLICT:'Dữ liệu xung đột. Kiểm tra trạng thái mới nhất trước khi tiếp tục.',
-  RESOURCE_NOT_FOUND:'Không tìm thấy dữ liệu hoặc dữ liệu không thuộc phạm vi được phép.',
-  DUPLICATE_PATIENT:'Có hồ sơ nghi trùng. Vui lòng rà soát và ghi lý do xác minh.',
-  NETWORK_ERROR:'Không kết nối được máy chủ. Nếu vừa gửi thao tác, hãy kiểm tra trạng thái trước khi thử lại.',
-  INVALID_INPUT:'Thông tin chưa hợp lệ. Kiểm tra các trường nhập và quy tắc nghiệp vụ.',
+import {message} from './messages.ts';
+import type {Locale, MessageKey} from './messages.ts';
+import {assertCurrent, requestContext, signalIdentityLoss, trackRequest} from './session-context.ts';
+
+type Csrf = {headerName:string; token:string};
+let csrf:Csrf|null = null;
+let csrfPending:Promise<Csrf>|null = null;
+let csrfGeneration = 0;
+
+const errorKeys:Record<string,MessageKey> = {
+  INVALID_CREDENTIALS:'error.credentials', UNAUTHENTICATED:'auth.expired', CONTEXT_MISMATCH:'auth.changed',
+  FORBIDDEN:'error.forbidden', RESOURCE_NOT_FOUND:'error.notFound', STALE_VERSION:'error.stale',
+  DATA_CONFLICT:'error.conflict', SLOT_UNAVAILABLE:'error.slot', NETWORK_ERROR:'error.network',
+  INVALID_INPUT:'error.input', EMAIL_ALREADY_EXISTS:'error.email', INVALID_EMAIL:'error.emailFormat',
+  DUPLICATE_PATIENT:'error.duplicate', POSSIBLE_DUPLICATE_REQUIRES_REVIEW:'error.duplicate',
+  ROOM_REQUIREMENTS_NOT_MET:'error.room', STAFF_NOT_AVAILABLE_IN_FACILITY:'error.staff',
+  RESOURCE_DISABLED:'error.disabled', APPOINTMENT_MUST_BE_IN_FUTURE:'error.future',
+  IDEMPOTENCY_KEY_REUSED:'error.key', PROCEDURE_ALREADY_REVIEWED:'error.reviewed',
+  SEARCH_TOO_SHORT:'common.searchMinimum', SEARCH_TOO_LONG:'error.input',
+  ROOM_HAS_ACTIVE_BOOKINGS:'error.resourceInUse', SERVICE_REQUIREMENTS_IN_USE:'error.serviceInUse',
+  PROVIDER_SERVICE_EXISTS:'error.capabilityExists', STAFF_SCHEDULE_CONFLICT:'error.scheduleConflict',
+  RESCHEDULE_APPOINTMENTS_BEFORE_ABSENCE:'error.scheduleConflict',
+  ROOM_REQUIREMENTS_NOT_AVAILABLE:'error.requirements', INVALID_EQUIPMENT_CODE:'error.requirements',
+  INVALID_QUEUE_STATE:'error.input',
 };
-export function errorMessage(code:string,status=0) {
-  return messages[code] || (status===413?'Tệp vượt quá giới hạn 10 MiB.':status>=500?'Máy chủ chưa sẵn sàng. Vui lòng thử tải lại.':`Yêu cầu chưa được chấp nhận (${code}). Dữ liệu đang nhập được giữ lại.`);
+export function errorMessage(code:string, status = 0, locale:Locale = 'vi'):string {
+  const key = Object.hasOwn(errorKeys,code) ? errorKeys[code] : (status === 401 ? 'auth.expired' : status === 403 ? 'error.forbidden'
+    : status === 404 ? 'error.notFound' : status === 413 ? 'error.upload'
+    : status === 422 ? 'error.input' : status === 400 ? 'error.malformed'
+    : status >= 500 ? 'error.server' : 'error.generic');
+  return message(locale, key);
 }
-export function resetCsrf(){csrf=null;csrfPending=null;}
+export class ApiError extends Error {
+  readonly status:number;
+  readonly code:string;
+  readonly fieldErrors:Record<string,string>;
+  readonly traceId:string;
+  readonly recovery:string;
+  readonly mayHaveRun:boolean;
+  constructor(status:number, code:string, fieldErrors:Record<string,string> = {}, traceId = '', recovery = '', mayHaveRun = false) {
+    super(errorMessage(code, status));
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = /^[A-Z][A-Z0-9_]{0,79}$/.test(code) ? code : 'REQUEST_REJECTED';
+    this.fieldErrors = Object.fromEntries(Object.entries(fieldErrors ?? {}).filter(([field,value]) =>
+      /^[a-zA-Z][a-zA-Z0-9_.\[\]]{0,99}$/.test(field) && typeof value === 'string')
+      .map(([field,value]) => [field,Object.hasOwn(errorKeys,value) ? value : 'INVALID_INPUT']));
+    this.traceId = typeof traceId==='string' && /^[a-zA-Z0-9-]{8,80}$/.test(traceId) ? traceId : '';
+    this.recovery = typeof recovery==='string' && /^[A-Z_]{1,40}$/.test(recovery) ? recovery : '';
+    this.mayHaveRun = mayHaveRun;
+  }
+}
+export function publicError(error:unknown, locale:Locale = 'vi'):string {
+  return error instanceof ApiError ? errorMessage(error.code, error.status, locale)
+    : message(locale, 'error.generic');
+}
+export function resetCsrf():void {
+  csrf = null;
+  csrfPending = null;
+  csrfGeneration += 1;
+}
 export async function getCsrf():Promise<Csrf> {
-  if(csrf)return csrf;
-  if(!csrfPending) csrfPending=fetch('/api/auth/csrf',{credentials:'same-origin',cache:'no-store'}).then(async r=>{
-    if(!r.ok)throw new ApiError(r.status,'NETWORK_ERROR');
-    const token=await r.json() as Csrf; csrf=token;return token;
-  }).catch(e=>{if(e instanceof ApiError)throw e;throw new ApiError(0,'NETWORK_ERROR');}).finally(()=>{csrfPending=null;});
-  return csrfPending;
+  if (csrf) return csrf;
+  if (csrfPending) return csrfPending;
+  const generation = csrfGeneration;
+  const pending = fetch('/api/auth/csrf', {credentials:'same-origin', cache:'no-store',signal:AbortSignal.timeout(10000)})
+    .then(async response => {
+      if (!response.ok) throw new ApiError(response.status, 'REQUEST_REJECTED');
+      const token = await response.json() as Csrf|null;
+      if (!token || typeof token.headerName !== 'string' || typeof token.token !== 'string') throw new ApiError(0,'NETWORK_ERROR');
+      if (generation === csrfGeneration) csrf = token;
+      return token;
+    }).catch(error => {
+      if (error instanceof ApiError) throw error;
+      throw new ApiError(0, 'NETWORK_ERROR');
+    }).finally(() => {
+      if (generation === csrfGeneration) csrfPending = null;
+    });
+  csrfPending = pending;
+  return pending;
 }
-export async function request<T=unknown>(path:string,options:RequestInit={}):Promise<T> {
-  const method=(options.method||'GET').toUpperCase(); const headers=new Headers(options.headers);
-  if(!['GET','HEAD'].includes(method)) {
-    const token=await getCsrf();headers.set(token.headerName,token.token);
-    if(options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type','application/json');
+
+async function exchange(path:string, options:RequestInit, blob = false):Promise<unknown> {
+  const context = requestContext();
+  const method = (options.method ?? 'GET').toUpperCase();
+  const mutation = !['GET','HEAD'].includes(method);
+  const headers = new Headers(options.headers);
+  const scoped = /^\/api\/(?:admin\/)?facilities\//.test(path) || path.startsWith('/api/auth/permissions?');
+  if (scoped) {
+    headers.set('X-Medora-Actor', context.actor);
+    headers.set('X-Medora-Facility', context.facility);
   }
-  let response:Response;
-  try {response=await fetch(path,{...options,method,headers,credentials:'same-origin',cache:'no-store'});}
-  catch(e) {if(e instanceof Error && e.name==='AbortError')throw e;throw new ApiError(0,'NETWORK_ERROR');}
-  if(!response.ok) {
-    const body=await response.json().catch(()=>({error:'NETWORK_ERROR'})) as {error?:string};
-    if(response.status===401) {resetCsrf();if(typeof window!=='undefined'&&!path.endsWith('/login')&&!path.endsWith('/me')) window.dispatchEvent(new Event('medora:expired'));}
-    if(response.status===403)resetCsrf();
-    throw new ApiError(response.status,body.error||`HTTP_${response.status}`);
+  if (mutation) {
+    try {
+      const token = await getCsrf();
+      assertCurrent(context); // A context change while obtaining CSRF must stop the send.
+      headers.set(token.headerName, token.token);
+      if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
+        headers.set('Content-Type','application/json');
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') throw new ApiError(0,'NETWORK_ERROR');
+      throw error;
+    }
   }
-  if(response.status===204)return undefined as T;
-  if(response.headers.get('Content-Type')?.includes('json'))return response.json() as Promise<T>;
-  return response.text() as Promise<T>;
+  assertCurrent(context);
+  const controller = new AbortController();
+  const untrack = trackRequest(controller);
+  const signal = AbortSignal.any([controller.signal,AbortSignal.timeout(30000),...(options.signal ? [options.signal] : [])]);
+  let transmitted = false;
+  try {
+    signal.throwIfAborted();
+    let response:Response;
+    try {
+      transmitted = true;
+      response = await fetch(path, {...options, method, headers, signal, credentials:'same-origin', cache:'no-store'});
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') throw error;
+      throw new ApiError(0,'NETWORK_ERROR',{},'','',!['GET','HEAD'].includes(method));
+    }
+    assertCurrent(context);
+    if (!response.ok) {
+      const parsed:unknown = await response.json().catch(() => ({}));
+      const data = parsed && typeof parsed==='object' && !Array.isArray(parsed) ? parsed as Record<string,unknown> : {};
+      assertCurrent(context);
+      const fields = data.fieldErrors && typeof data.fieldErrors==='object' && !Array.isArray(data.fieldErrors)
+        ? data.fieldErrors as Record<string,string> : {};
+      const error = new ApiError(response.status, typeof data.error==='string' ? data.error : 'REQUEST_REJECTED',
+        fields, typeof data.traceId==='string' ? data.traceId : response.headers.get('X-Request-ID') ?? '',
+        typeof data.recovery==='string' ? data.recovery : '',!['GET','HEAD'].includes(method) && response.status>=500);
+      if (response.status === 401) {
+        resetCsrf();
+        if (!path.endsWith('/login') && !path.endsWith('/me')) signalIdentityLoss('expired');
+      } else if (error.code === 'CONTEXT_MISMATCH') {
+        resetCsrf();
+        signalIdentityLoss('context');
+      } else if (response.status === 403) {
+        resetCsrf();
+        if (scoped) signalIdentityLoss('access');
+      }
+      throw error;
+    }
+    const result = response.status === 204 ? undefined : blob ? await response.blob()
+      : response.headers.get('Content-Type')?.includes('json') ? await response.json() : await response.text();
+    assertCurrent(context);
+    if (typeof window !== 'undefined' && context.actor) window.dispatchEvent(new Event('medora:contact'));
+    return blob ? {blob:result, response} : result;
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    if (!mutation && error instanceof Error && error.name === 'AbortError') throw error;
+    // A successful HTTP status does not undo a commit if reading its body fails.
+    throw new ApiError(0,'NETWORK_ERROR',{},'','',mutation && transmitted);
+  } finally {
+    untrack();
+  }
 }
-export async function download(path:string,name?:string) {
-  let response:Response;
-  try{response=await fetch(path,{credentials:'same-origin',cache:'no-store'});}catch{throw new ApiError(0,'NETWORK_ERROR');}
-  if(!response.ok) {const data=await response.json().catch(()=>({error:'NETWORK_ERROR'}));if(response.status===401&&typeof window!=='undefined')window.dispatchEvent(new Event('medora:expired'));throw new ApiError(response.status,data.error);}
-  const blob=await response.blob(); const url=URL.createObjectURL(blob);
-  const disposition=response.headers.get('Content-Disposition')||'';
-  const encoded=disposition.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
-  let filename=name||disposition.match(/filename="?([^";]+)"?/i)?.[1]||'medora-export';
-  if(!name&&encoded)try{filename=decodeURIComponent(encoded);}catch{/* use fallback */}
-  if(filename==='medora-export'&&response.headers.get('Content-Type')?.includes('json'))filename+='.'+'json';
-  const a=document.createElement('a');a.href=url;a.download=filename.replace(/[\\/]/g,'_');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+export async function request<T = unknown>(path:string, options:RequestInit = {}):Promise<T> {
+  return await exchange(path, options) as T;
+}
+export async function download(path:string, name?:string):Promise<void> {
+  const result = await exchange(path, {}, true) as {blob:Blob; response:Response};
+  const disposition = result.response.headers.get('Content-Disposition') ?? '';
+  const encoded = disposition.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
+  let filename = name ?? disposition.match(/filename="?([^";]+)"?/i)?.[1] ?? 'medora-export';
+  if (!name && encoded) {
+    try { filename = decodeURIComponent(encoded); } catch { /* Preserve the safe fallback filename. */ }
+  }
+  if (filename === 'medora-export' && result.response.headers.get('Content-Type')?.includes('json')) filename += '.json';
+  const url = URL.createObjectURL(result.blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename.replace(/[\\/]/g,'_');
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
 }

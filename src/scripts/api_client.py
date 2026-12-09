@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import http.cookiejar
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import urllib.error
@@ -59,10 +60,25 @@ class Api:
     def __init__(self, base):
         self.base = base.rstrip("/")
         self.calls = []
+        self.actor_id = None
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def raw(self, method, path, body=None, *, headers=None, form=False, csrf=True):
+        # Person search terms travel only in the body, including for older owned callers.
+        parts = urllib.parse.urlsplit(path)
+        parameters = urllib.parse.parse_qs(parts.query)
+        if method == "GET" and parameters.get("q", [""])[0].strip() and parts.path.endswith("/patients"):
+            method, path = "POST", parts.path + "/search"
+            body = {"q": parameters["q"][0], "page": int(parameters.get("page", [0])[0]),
+                    "size": int(parameters.get("size", [20])[0])}
         headers = dict(headers or {})
+        scoped = re.match(r"/api/(?:admin/)?facilities/([^/?]+)", path)
+        if scoped and self.actor_id:
+            headers["X-Medora-Actor"] = self.actor_id
+            headers["X-Medora-Facility"] = scoped.group(1)
+        elif path.startswith("/api/auth/permissions") and self.actor_id:
+            headers["X-Medora-Actor"] = self.actor_id
+            headers["X-Medora-Facility"] = urllib.parse.parse_qs(urllib.parse.urlsplit(path).query).get("facilityId", [""])[0]
         if method not in {"GET", "HEAD"} and csrf:
             token = self.request("GET", "/api/auth/csrf")
             headers[token["headerName"]] = token["token"]
@@ -92,7 +108,9 @@ class Api:
 
     def login(self, username, password):
         self.request("POST", "/api/auth/login", {"username": username, "password": password}, form=True)
-        return self.request("GET", "/api/auth/me")
+        user = self.request("GET", "/api/auth/me")
+        self.actor_id = user["id"]
+        return user
 
     def upload(self, path, filename, content, *, media_type="text/plain", order_id=None):
         if any(character in filename for character in ['"', "\r", "\n", "\\", "/"]):

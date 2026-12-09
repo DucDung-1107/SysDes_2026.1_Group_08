@@ -1,5 +1,29 @@
 @import "./tokens.css";
 
+.language-switch { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; }
+.language-switch select { min-height: 2.5rem; width: auto; padding: .35rem .65rem; }
+.login-form-panel > .language-switch { position: absolute; top: 1rem; right: 1rem; }
+.login-form-panel { position: relative; }
+.required-label { font-size: .75rem; font-weight: 400; color: var(--color-text-muted); }
+.form-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
+.filters form { padding: 0 1rem 1rem; }
+.filter-submit { gap: .5rem; }
+.reconciliation td, .reconciliation th { white-space: pre-wrap; overflow-wrap: anywhere; }
+.uncertain-request { display: grid; gap: .75rem; }
+.reference-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-left: .5rem; }
+[hidden] { display: none !important; }
+
+.encounter-workbench, .encounter-header, .encounter-tabpanel, .prior-visit { display: grid; gap: var(--space-4); min-width: 0; }
+.encounter-header { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+.encounter-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.encounter-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2); }
+.encounter-tabs button { min-height: var(--control-min); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); }
+.encounter-tabs button[aria-selected="true"] { background: var(--color-selected); color: var(--color-action); border-color: var(--color-action); font-weight: 600; }
+.clinical-entry { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-panel); display: grid; gap: var(--space-3); }
+.closure-checklist { list-style: none; margin: 0; padding: 0; }
+.closure-checklist li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.encounter-header code { overflow-wrap: anywhere; }
+
 /* One clinical workstation vocabulary: readable context, quiet surfaces, clear actions. */
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-padding-top: 5rem; }
@@ -128,7 +152,7 @@ strong { font-weight: 600; }
 .panel + .panel { margin-top: 1.5rem; }
 .panel > .notice, .panel > p, .panel > .action-bar { margin: 1.25rem 1.5rem; }
 .panel > .record-details { padding: 1.25rem 1.5rem; }
-.table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.table-scroll { position: relative; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
 .table-scroll:focus-visible { outline-offset: -3px; }
 table { width: 100%; min-width: 40rem; border-collapse: collapse; background: var(--color-surface); font-size: var(--font-sm); text-align: left; }
 th { padding: .875rem 1rem; border-bottom: 1px solid var(--color-border); background: #f8fafd; color: #53677b; font-weight: 500; line-height: 1.5; white-space: normal; }
@@ -225,6 +249,8 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 /* Native dialog supplies focus containment; its own scrolling keeps actions reachable. */
 .modal { width: min(48rem, calc(100vw - 3rem)); max-width: 48rem; max-height: min(90svh, 64rem); margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #b9cbdd; border-radius: var(--radius-panel); background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); }
 .modal::backdrop { background: rgb(18 40 61 / 40%); }
+/* Leave room for the sticky heading and action bar when an error link moves focus. */
+.modal { scroll-padding-block: 7rem 6rem; }
 .modal-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--color-border); background: white; }
 .modal-header > div { min-width: 0; }
 .modal-header h2 { margin-top: .25rem; }
@@ -380,4 +406,11 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+@media (max-width: 640px) {
+  .user-menu { flex-wrap: wrap; justify-content: flex-end; }
+  .breadcrumb { display: none; }
+  .modal-header { flex-wrap: wrap; gap: .5rem; }
+  .modal-header > div { flex: 1; }
+  .modal-header .language-switch { font-size: .75rem; gap: .25rem; }
 }

@@ -35,7 +35,7 @@ abstract class IntegrationSupport {
     static final String JDBC_URL;
     static {
         try {
-            Path root = Files.createDirectories(Path.of("target", "postgres-it", UUID.randomUUID().toString()).toAbsolutePath());
+            Path root = Files.createTempDirectory("medora-postgres-it-");
             POSTGRES = EmbeddedPostgres.builder().setOverrideWorkingDirectory(root.resolve("bin").toFile())
                 .setDataDirectory(root.resolve("data")).setServerConfig("listen_addresses", "127.0.0.1").start();
             try (var connection = POSTGRES.getPostgresDatabase().getConnection()) {
@@ -98,6 +98,14 @@ abstract class IntegrationSupport {
     }
     Result request(MockHttpSession session, org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder<?> request, Object body) throws Exception {
         if (session != null) {
+            var security = (org.springframework.security.core.context.SecurityContext) session.getAttribute("SPRING_SECURITY_CONTEXT");
+            if (security != null && security.getAuthentication().getPrincipal() instanceof vn.medora.api.identity.AccountPrincipal principal) {
+                var built = request.buildRequest(context.getServletContext());
+                var matcher = java.util.regex.Pattern.compile("/api/(?:admin/)?facilities/([^/]+)").matcher(built.getRequestURI());
+                String scope = matcher.find() ? matcher.group(1) : built.getParameter("facilityId");
+                if (built.getHeader("X-Medora-Actor") == null) { request.header("X-Medora-Actor", principal.getAccountId()); }
+                if (scope != null && built.getHeader("X-Medora-Facility") == null) { request.header("X-Medora-Facility", scope); }
+            }
             var csrf = mvc.perform(get("/api/auth/csrf").session(session)).andReturn();
             var token = json.readTree(csrf.getResponse().getContentAsString());
             request.session(session).header(token.get("headerName").asText(), token.get("token").asText());
@@ -119,8 +127,10 @@ abstract class IntegrationSupport {
         return id(ok(request(receptionistSession, post(url("/patients")), patientInput(name)), 201));
     }
     UUID walkIn(UUID patient) throws Exception {
-        return id(ok(request(receptionistSession, post(url("/check-ins")), Map.of("patientId", patient,
-            "doctorId", doctor, "nurseId", nurse, "identityVerified", true)), 201));
+        var encounter=ok(request(receptionistSession, post(url("/check-ins")), Map.of("patientId", patient,
+            "doctorId", doctor, "nurseId", nurse, "identityVerified", true)), 201);
+        assertThat(encounter.get("code").asText()).startsWith("LK-");
+        return id(encounter);
     }
     JsonNode start(UUID encounter) throws Exception {
         return ok(request(doctorSession, post(url("/encounters/" + encounter + "/start")), Map.of("version", 0)), 200);

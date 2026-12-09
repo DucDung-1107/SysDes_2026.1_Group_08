@@ -32,6 +32,7 @@ const reference: ColumnSpec = { key: "id", label: "Mã tham chiếu" };
 const status: ColumnSpec = { key: "status", label: "Trạng thái", format: "status" };
 const accountColumns: ColumnSpec[] = [
   { key: "displayName", label: "Nhân sự" }, { key: "username", label: "Tên đăng nhập" },
+  { key: "email", label: "Email công việc" },
   { key: "roles", label: "Vai trò tại cơ sở", format: "list" }, status,
 ];
 const roleField: FieldSpec = {
@@ -42,6 +43,11 @@ const roleField: FieldSpec = {
 const password: FieldSpec = {
   name: "password", label: "Mật khẩu mới", type: "password", required: true, min: 12, maxLength: 72,
   help: "Ít nhất 12 ký tự, tối đa 72 byte UTF-8. Không dùng mật khẩu có sẵn trong dữ liệu minh họa.",
+};
+const email: FieldSpec = {
+  name: "email", label: "Email công việc", type: "email", maxLength: 254,
+  source: "email", placeholder: "ten@phongkham.vn",
+  help: "Không bắt buộc. Mỗi email chỉ dùng cho một tài khoản; không dùng email để đăng nhập.",
 };
 const refundColumns: ColumnSpec[] = [
   { key: "id", label: "Yêu cầu hoàn", module: "refunds" }, status,
@@ -80,13 +86,13 @@ export const administrationModules: ModuleSpec[] = [
         fields: [
           { name: "username", label: "Tên đăng nhập", required: true, maxLength: 64,
             pattern: "[A-Za-z0-9][A-Za-z0-9._-]{2,63}", help: "3–64 ký tự: chữ không dấu, số, dấu chấm, gạch nối hoặc gạch dưới." },
-          { name: "displayName", label: "Tên hiển thị", required: true, maxLength: 160 }, password, roleField,
+          { name: "displayName", label: "Tên hiển thị", required: true, maxLength: 160 }, email, password, roleField,
         ],
       },
       {
         id: "update-account", label: "Sửa thông tin tài khoản", scope: "record", method: "PUT",
         path: "/@admin/accounts/{id}", permission: "account.update",
-        fields: [{ name: "displayName", label: "Tên hiển thị", required: true, maxLength: 160 },
+        fields: [{ name: "displayName", label: "Tên hiển thị", required: true, maxLength: 160 }, email,
           { name: "status", label: "Trạng thái", type: "select", required: true,
             options: [{ value: "ACTIVE", label: "Đang hoạt động" }, { value: "LOCKED", label: "Đã khóa" },
               { value: "DISABLED", label: "Ngừng sử dụng" }] }, version],
@@ -132,6 +138,7 @@ export const administrationModules: ModuleSpec[] = [
       {
         id: "create-invoice", label: "Lập hóa đơn từ lượt khám", scope: "collection",
         path: "/encounters/{encounterId}/invoice", permission: "invoice.write", idempotent: true,
+        recoveryPath: "/encounters/{encounterId}/invoice-requests/{key}",
         fields: [uuid("encounterId", "Mã lượt khám đã kết thúc")], body: () => undefined,
         help: "Giá và các dòng hóa đơn được tính bởi hệ thống từ dịch vụ đã thực hiện; không nhập tổng tiền thủ công.",
       },
@@ -147,6 +154,7 @@ export const administrationModules: ModuleSpec[] = [
       },
       {
         id: "record-payment", label: "Ghi nhận thanh toán", scope: "record", path: "/invoices/{id}/payments",
+        recoveryPath: "/invoices/{id}/payment-requests/{key}",
         permission: "payment.write", idempotent: true, when: { field: "status", values: ["ISSUED", "PARTIALLY_PAID"] },
         fields: [money("amount", "Số tiền đã nhận"), currency,
           { name: "method", label: "Phương thức", type: "select", required: true,
@@ -350,7 +358,7 @@ export const administrationModules: ModuleSpec[] = [
       permission: "notification.send", idempotent: true, fields: [
         { ...uuid("templateId", "Mẫu thông báo"), lookup: { path: "/notification-templates", labelKey: "code", permission: "notification.send" } },
         uuid("appointmentId", "Mã lịch hẹn"), { ...uuid("recipientId", "Mã nhân sự nhận tại cơ sở"),
-          help: "Nhập mã nhân sự đã được xác nhận. Hệ thống chưa cung cấp danh bạ nhân sự cho vai trò lễ tân." }],
+          help: "Dùng tham chiếu nhân sự đã được xác nhận tại cơ sở." }],
       confirm: "Đưa thông báo lịch hẹn vào hàng đợi chuyển đến nhân sự được chọn?" }],
   },
   {
