@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 // Full application, actual PostgreSQL 17 + Flyway + Hibernate + MVC/Security filters.
 // This isolated database never uses a developer's datasource or clinic records.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-    properties = {"server.address=127.0.0.1", "debug=false", "logging.level.org.springframework=INFO"})
+    properties = {"server.address=127.0.0.1", "debug=false", "logging.level.org.springframework=INFO", "medora.notifications.poll-ms=3600000"})
 abstract class IntegrationSupport {
     static final EmbeddedPostgres POSTGRES;
     static final String JDBC_URL;
@@ -48,6 +48,7 @@ abstract class IntegrationSupport {
         properties.add("spring.datasource.url", () -> JDBC_URL);
         properties.add("spring.datasource.username", () -> "postgres");
         properties.add("spring.datasource.password", () -> "");
+        properties.add("medora.storage.driver", () -> "filesystem");
         properties.add("medora.storage.path", () -> Path.of("target", "test-attachments").toAbsolutePath().toString());
         properties.add("medora.notifications.poll-ms", () -> "600000");
     }
@@ -87,31 +88,42 @@ abstract class IntegrationSupport {
         return account.getId();
     }
     MockHttpSession login(String username) throws Exception {
-        var csrf = mvc.perform(get("/api/auth/csrf")).andReturn();
+        return login(mvc, username);
+    }
+    MockHttpSession login(MockMvc activeMvc, String username) throws Exception {
+        var csrf = activeMvc.perform(get("/api/auth/csrf")).andReturn();
         var token = json.readTree(csrf.getResponse().getContentAsString());
         var session = (MockHttpSession) csrf.getRequest().getSession();
-        var result = mvc.perform(post("/api/auth/login").session(session)
+        var result = activeMvc.perform(post("/api/auth/login").session(session)
             .header(token.get("headerName").asText(), token.get("token").asText())
             .param("username", username).param("password", PASSWORD)).andReturn();
         assertThat(result.getResponse().getStatus()).isEqualTo(204);
+        // Login clears the pre-login token. Initialize the new session token before concurrent fixture requests.
+        var authenticatedCsrf = activeMvc.perform(get("/api/auth/csrf").session(session)).andReturn().getResponse();
+        assertThat(authenticatedCsrf.getStatus()).isEqualTo(200);
+        assertThat(json.readTree(authenticatedCsrf.getContentAsString()).get("token").asText()).isNotBlank();
         return session;
     }
     Result request(MockHttpSession session, org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder<?> request, Object body) throws Exception {
+        return request(mvc, context, session, request, body);
+    }
+    Result request(MockMvc activeMvc, WebApplicationContext activeContext, MockHttpSession session,
+        org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder<?> request, Object body) throws Exception {
         if (session != null) {
             var security = (org.springframework.security.core.context.SecurityContext) session.getAttribute("SPRING_SECURITY_CONTEXT");
             if (security != null && security.getAuthentication().getPrincipal() instanceof vn.medora.api.identity.AccountPrincipal principal) {
-                var built = request.buildRequest(context.getServletContext());
+                var built = request.buildRequest(activeContext.getServletContext());
                 var matcher = java.util.regex.Pattern.compile("/api/(?:admin/)?facilities/([^/]+)").matcher(built.getRequestURI());
                 String scope = matcher.find() ? matcher.group(1) : built.getParameter("facilityId");
                 if (built.getHeader("X-Medora-Actor") == null) { request.header("X-Medora-Actor", principal.getAccountId()); }
                 if (scope != null && built.getHeader("X-Medora-Facility") == null) { request.header("X-Medora-Facility", scope); }
             }
-            var csrf = mvc.perform(get("/api/auth/csrf").session(session)).andReturn();
+            var csrf = activeMvc.perform(get("/api/auth/csrf").session(session)).andReturn();
             var token = json.readTree(csrf.getResponse().getContentAsString());
             request.session(session).header(token.get("headerName").asText(), token.get("token").asText());
         }
         if (body != null) { request.contentType("application/json").content(json.writeValueAsString(body)); }
-        var response = mvc.perform(request).andReturn().getResponse();
+        var response = activeMvc.perform(request).andReturn().getResponse();
         String content = response.getContentAsString();
         return new Result(response.getStatus(), content.isEmpty() ? json.nullNode() : json.readTree(content));
     }

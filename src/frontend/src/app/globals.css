@@ -4,7 +4,7 @@
 .language-switch select { min-height: 2.5rem; width: auto; padding: .35rem .65rem; }
 .login-form-panel > .language-switch { position: absolute; top: 1rem; right: 1rem; }
 .login-form-panel { position: relative; }
-.required-label { font-size: .75rem; font-weight: 400; color: var(--color-text-muted); }
+.required-label { font-size: .75rem; font-weight: 400; color: var(--color-danger); }
 .form-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
 .filters form { padding: 0 1rem 1rem; }
 .filter-submit { gap: .5rem; }

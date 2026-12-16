@@ -46,12 +46,12 @@ public class SchedulingReferenceController {
 
     private List<Map<String, Object>> findStaff(UUID facility, String role, String q, UUID serviceId) {
         var actor = guard.require(facility, "schedule.read");
-        if (role == null || !Set.of("DOCTOR", "NURSE", "TECHNICIAN", "SERVICE_STAFF").contains(role)) {
+        if (role == null || !Set.of("DOCTOR", "NURSE", "TECHNICIAN", "SERVICE_STAFF", "PHARMACIST").contains(role)) {
             throw bad("INVALID_INPUT");
         }
+        if (role.equals("PHARMACIST")) { guard.require(facility, "clinical.write"); }
         q = SearchTerms.prepare(q, 80);
-        String query = "%" + q.strip().toLowerCase(Locale.ROOT).replace("!", "!!")
-            .replace("%", "!%").replace("_", "!_") + "%";
+        String query = vn.medora.api.common.ApiSupport.like(q);
         var result = jdbc.query("""
             select u.id, u.display_name as name, u.username as code
             from medora.user_account u
@@ -60,7 +60,8 @@ public class SchedulingReferenceController {
                 join medora.facility f on f.id=a.facility_id and f.enabled
                 where a.user_account_id=u.id and a.facility_id=?
                 and (a.role_code=? or (?='SERVICE_STAFF' and a.role_code in ('DOCTOR','TECHNICIAN'))))
-            and (lower(u.display_name) like ? escape '!' or lower(u.username) like ? escape '!')
+            and (
+            """ + SearchTerms.foldedColumn("u.display_name") + " like ? escape '!' or lower(u.username) like ? escape '!') " + """
             and (?::uuid is null or exists (
                 select 1 from medora.provider_service ps
                 join medora.clinic_service s on s.id=ps.service_id and s.enabled
@@ -74,8 +75,9 @@ public class SchedulingReferenceController {
 
     @GetMapping("/services")
     public List<Map<String, Object>> services(@PathVariable UUID facility,
-        @RequestParam(required = false) UUID providerId) {
+        @RequestParam(required = false) UUID providerId,@RequestParam(defaultValue="") String q) {
         guard.require(facility, "schedule.read");
+        String query=vn.medora.api.common.ApiSupport.like(SearchTerms.prepare(q,80));
         return jdbc.query("""
             select s.id, s.code, s.name, s.duration_minutes, s.buffer_minutes
             from medora.clinic_service s where s.facility_id=? and s.enabled
@@ -86,14 +88,16 @@ public class SchedulingReferenceController {
                 and exists (select 1 from medora.user_role_assignment a
                     where a.user_account_id=u.id and a.facility_id=s.facility_id
                     and a.role_code in ('DOCTOR','TECHNICIAN'))))
-            order by s.code limit 100
-            """, MAPPER, facility, providerId, providerId);
+            and (lower(s.code) like ? escape '!' or
+            """+SearchTerms.foldedColumn("s.name")+" like ? escape '!') order by s.code limit 100",
+            MAPPER, facility, providerId, providerId,query,query);
     }
 
     @GetMapping("/rooms")
     public List<Map<String, Object>> rooms(@PathVariable UUID facility,
-        @RequestParam(required = false) UUID serviceId) {
+        @RequestParam(required = false) UUID serviceId,@RequestParam(defaultValue="") String q) {
         guard.require(facility, "schedule.read");
+        String query=vn.medora.api.common.ApiSupport.like(SearchTerms.prepare(q,80));
         return jdbc.query("""
             select r.id, r.code, r.name, r.room_type
             from medora.room r where r.facility_id=? and r.enabled
@@ -106,7 +110,8 @@ public class SchedulingReferenceController {
                     where btrim(item)<>'') @>
                     array(select upper(btrim(item)) from unnest(regexp_split_to_array(s.required_equipment, E'[,\\r\\n]+')) item
                     where btrim(item)<>'')))
-            order by r.code limit 100
-            """, MAPPER, facility, serviceId, serviceId);
+            and (lower(r.code) like ? escape '!' or
+            """+SearchTerms.foldedColumn("r.name")+" like ? escape '!') order by r.code limit 100",
+            MAPPER, facility, serviceId, serviceId,query,query);
     }
 }

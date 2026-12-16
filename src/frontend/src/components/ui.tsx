@@ -27,11 +27,44 @@ export function Badge({value}:{value:unknown}) {
   const s=String(value??'');const tone=/CANCEL|FAIL|REJECT|LOCK|BLOCK/.test(s)?'danger':/PENDING|WAIT|DRAFT|PARTIALLY/.test(s)?'warning':/PAID|COMPLETED|CLOSED|SIGNED|ACTIVE|SUCCEEDED/.test(s)?'success':'info';
   return <span className={`badge ${tone}`}>{label(value,locale)||'—'}</span>;
 }
-export function DataTable({data,columns,onSelect,caption='Danh sách dữ liệu'}:{data:DataRecord[];columns:ColumnSpec[];onSelect?:(r:DataRecord)=>void;caption?:string}) {
+export function DataTable({data,columns,onSelect,caption='Danh sách dữ liệu',minWidth}:{data:DataRecord[];columns:ColumnSpec[];onSelect?:(r:DataRecord)=>void;caption?:string;minWidth?:number}) {
   const {locale,text,t}=useLocale();
   const display=(value:unknown,kind?:ColumnSpec['format'])=>format(value,kind,locale);
   if(!data.length)return <Empty/>;
-  return <div className="table-scroll" role="region" tabIndex={0} aria-label={text(caption)}><table><caption className="sr-only">{text(caption)}</caption><thead><tr>{columns.map(c=><th key={c.key} scope="col"><Text>{c.label}</Text></th>)}{onSelect?<th scope="col"><span className="sr-only">{text('Thao tác')}</span></th>:null}</tr></thead><tbody>{data.map((row,i)=><tr key={String(row.id??i)}>{columns.map((c,j)=>{const v=getValue(row,c.key);const shown=displayValue(row,c.key);return <td key={c.key} className={j===0?'primary-cell':''}>{c.module&&v&&shown!==null&&shown!==undefined&&shown!==''?<Link href={`/workspace/${c.module}?id=${encodeURIComponent(String(v))}`}>{display(shown,c.format)}</Link>:c.format==='status'?<Badge value={v}/>:display(shown,c.format)}</td>;})}{onSelect?<td className="row-action"><Button variant="quiet" onClick={()=>onSelect(row)} aria-label={`${t('common.detail')} ${display(displayValue(row,columns[0]?.key||'id'))}`}>{t('common.detail')}</Button></td>:null}</tr>)}</tbody></table></div>;
+  return <div className="table-scroll" role="region" tabIndex={0} aria-label={text(caption)}><table style={minWidth ? {minWidth} : undefined}>
+    <caption className="sr-only">{text(caption)}</caption>
+    <thead><tr>{columns.map(column => <th key={column.key} scope="col"><Text>{column.label}</Text></th>)}
+      {onSelect ? <th scope="col"><span className="sr-only">{text('Thao tác')}</span></th> : null}</tr></thead>
+    <tbody>{data.map((row,index) => <tr key={String(row.id ?? index)}>
+      {columns.map((column,columnIndex) => {
+        const value = getValue(row,column.key);
+        const shown = displayValue(row,column.key);
+        const hasLabel = shown !== null && shown !== undefined && shown !== '';
+        return <td key={column.key} className={columnIndex === 0 ? 'primary-cell' : ''}>
+          {column.module && value && hasLabel
+            ? <Link href={`/workspace/${column.module}?id=${encodeURIComponent(String(value))}`}>{display(shown,column.format)}</Link>
+            : column.referenceDetails && hasLabel ? <ReferenceDetails record={row} column={column}/>
+            : column.format === 'status' ? <Badge value={value}/> : display(shown,column.format)}
+        </td>;
+      })}
+      {onSelect ? <td className="row-action"><Button variant="quiet" onClick={() => onSelect(row)}
+        aria-label={`${t('common.detail')} ${display(displayValue(row,columns[0]?.key || 'id'))}`}>{t('common.detail')}</Button></td> : null}
+    </tr>)}</tbody>
+  </table></div>;
+}
+function ReferenceDetails({record,column}:{record:DataRecord;column:ColumnSpec}) {
+  const [open,setOpen] = useState(false);
+  const {locale,text,t} = useLocale();
+  const fields = column.referenceDetails ?? [];
+  // Only the declared fields of this authorized row belong in the reference detail.
+  const detail = Object.fromEntries(fields.map(field => [field.key,getValue(record,field.key)]));
+  return <><Button variant="quiet" aria-haspopup="dialog" onClick={() => setOpen(true)}
+    aria-label={`${text(column.label)}: ${format(getValue(record,column.key),column.format,locale)}`}>
+    {format(getValue(record,column.key),column.format,locale)}
+  </Button>{open ? <Modal title={column.label} onClose={() => setOpen(false)}>
+    <div className="action-form"><RecordDetails data={detail} fields={fields}/>
+      <Button onClick={() => setOpen(false)}>{t('common.close')}</Button></div>
+  </Modal> : null}</>;
 }
 const names:Record<string,string>={
   encounterCode:'Lượt khám',invoiceCode:'Hóa đơn',paymentCode:'Mã khoản thanh toán',appointmentCode:'Mã lịch hẹn',
@@ -50,14 +83,18 @@ export function RecordDetails({data,fields}:{data:unknown;fields?:ColumnSpec[]})
   const baseFields:ColumnSpec[]=fields?.length ? fields : Object.keys(record)
     .filter(key => !Array.isArray(record[key]))
     .map(key => ({key,label:fieldName(key),format:key==='status'?'status':/(At|Until)$/.test(key)?'datetime':key==='dateOfBirth'?'date':undefined}));
-  const isTechnical=(field:ColumnSpec) => field.key==='version' ||
-    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(getValue(record,field.key)??''));
+  const isTechnical=(field:ColumnSpec) => field.key==='version' || field.key==='sha256' ||
+    !(field.module && displayValue(record,field.key)) &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(getValue(record,field.key)??''));
   const technicalFields=baseFields.filter(isTechnical);
   if (record.id && !baseFields.some(field => field.key==='id')) technicalFields.push({key:'id',label:'ID'});
   const visibleFields=baseFields.filter(field => !isTechnical(field));
   function details(columns:ColumnSpec[]) {
     return <dl className="record-details">{columns.map(column => <div key={column.key}>
       <dt><Text>{column.label}</Text></dt><dd>{column.format==='status' ? <Badge value={getValue(record,column.key)}/>
+        : column.referenceDetails && getValue(record,column.key) ? <ReferenceDetails record={record} column={column}/>
+        : column.module && getValue(record,column.key) && displayValue(record,column.key)
+          ? <Link href={`/workspace/${column.module}?id=${encodeURIComponent(String(getValue(record,column.key)))}`}>{format(displayValue(record,column.key),column.format,locale)}</Link>
         : <span>{format(getValue(record,column.key),column.format,locale)}</span>}
         {column.key==='code' && record.code ? <CopyReference code={String(record.code)}/> : null}</dd>
     </div>)}</dl>;
@@ -82,7 +119,7 @@ export function Result({value,columns}:{value:unknown;columns?:ColumnSpec[]}) {
     return <DataTable data={data} columns={cols} caption="Kết quả yêu cầu"/>;
   }
   if(value===undefined || value===null)return null;
-  if(typeof value==='object')return <><RecordDetails data={value}/>{Object.entries(asRecord(value)).filter(([,v])=>Array.isArray(v)).map(([k,v])=><section key={k}><h3><Text>{fieldName(k)}</Text></h3><Result value={v}/></section>)}</>;
+  if(typeof value==='object')return <><RecordDetails data={value} fields={columns}/>{!columns && Object.entries(asRecord(value)).filter(([,v])=>Array.isArray(v)).map(([k,v])=><section key={k}><h3><Text>{fieldName(k)}</Text></h3><Result value={v}/></section>)}</>;
   return <p>{String(value)}</p>;
 }
 export function Modal({title,children,onClose,dirty=false,busy=false}:{title:string;children:ReactNode;onClose:()=>void;dirty?:boolean;busy?:boolean}) {

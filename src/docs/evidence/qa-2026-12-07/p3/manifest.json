@@ -1,0 +1,81 @@
+{
+  "synthetic": true,
+  "phase": "P3",
+  "screenshots": [
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-capability-created.png",
+      "bytes": 65539,
+      "sha256": "e17b63c467b524c3088d6b5473d74d2447c50cbc776c0f72935ec62e4f17ccea"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-capability-duplicate-retains-form.png",
+      "bytes": 81252,
+      "sha256": "dd78489a402c20dfdbd351c9d7056dfa19718cbe228c9ce8e5ebdc5a33650b77"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-queue-role-denied.png",
+      "bytes": 49835,
+      "sha256": "92c8273a201f12b0f179f7171b5ab5416cc4f1646b3f22c200b228857471c410"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-room-created.png",
+      "bytes": 67713,
+      "sha256": "818f729bc087c6138eee5fb0a9e7b0d2aa1a7aa1e025c0177191d04aba7d6471"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-service-requirements.png",
+      "bytes": 87171,
+      "sha256": "28331e508a956c1eb9ac91bc0f3688e0ceae142ce94cb79cebe6b041bf12801d"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-staff-shift-created.png",
+      "bytes": 65625,
+      "sha256": "57c06c8f5027d0f8fc5fd6d1d2c7b67e8911eb69adb3d68a842334daf0673a02"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-full-list-second-page-walk-in.png",
+      "bytes": 75049,
+      "sha256": "fcbba67f4b9aa70a8cd91ca3a747fca2e180d9e500b6ee63cc89e671b2c05ec0"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-injected-load-failure.png",
+      "bytes": 64410,
+      "sha256": "23d93ff98329a22cbc5a4942f49ea7673a7bf174b8fdba237037f857033d64af"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-closed.png",
+      "bytes": 55429,
+      "sha256": "918d56d1ca415a9b19959c21f7939a8d328203eaced06e08504cc5359bc4155a"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-open.png",
+      "bytes": 78787,
+      "sha256": "46ff92b8b74b81abcc3bdb8033c5cd5ee99b673ee59d38bde5c4bb25312fe398"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-date-range-retained.png",
+      "bytes": 87178,
+      "sha256": "4b1b18340eef81bb37c56a2520162d9f5a137e2079d94091c3e615c0b2cd8e0d"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-nurse-assignment.png",
+      "bytes": 86745,
+      "sha256": "ed284de8d866c35755ac3659588e20a2c5a1972df64ed2791ce5d44fdbe0467a"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-active-queue-empty.png",
+      "bytes": 73281,
+      "sha256": "dd9f542a97ce8f207f72809e5a1cf987ddcfdd50f7b86fe0e7c3b490e1464c2c"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-full-active-queue.png",
+      "bytes": 109768,
+      "sha256": "47e72d6b72db73157c88ac56af8fd95eddb3bf65e4e2b590a8267b088fd0db66"
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p3/p3-today-five-and-total.png",
+      "bytes": 104289,
+      "sha256": "1572f00958e672280fed71c9bd0deae839f12f3a252ce81ba0873aa46dad8c21"
+    }
+  ]
+}

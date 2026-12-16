@@ -249,7 +249,7 @@ class Seed:
         self.step("profile:rx", lambda: self.clients["nurse"].request("PUT", self.root + visit + "/medication-profile", {"allergyStatus": "KNOWN_NONE", "allergyCodes": [], "conditionCodes": [], "currentMedicationIds": []}))
         rx = self.post("doc", visit + "/prescriptions", {"items": [{"medicationId": self.data["fixtures"]["medicine:A"]["id"], "dose": "Liều giả lập", "route": "Đường dùng giả lập", "frequency": "Tần suất giả lập", "durationDays": 2, "quantity": 4, "instructions": "DEMO: không phải đơn dùng cho người thật."}]}, "rx:draft")
         safety = self.clients["doc"].request("GET", self.root + f"/prescriptions/{rx['id']}/safety")
-        issued = self.post("doc", f"/prescriptions/{rx['id']}/issue", {"version": rx["version"], "pharmacistId": self.data["accounts"]["pharm"]["id"], "acknowledgedWarnings": [warning["id"] for warning in safety["warnings"]]}, "rx:issue", True)
+        issued = self.post("doc", f"/prescriptions/{rx['id']}/issue", {"version": rx["version"], "pharmacistId": self.data["accounts"]["pharm"]["id"], "acknowledgedWarnings": [warning["id"] for warning in safety["warnings"]], "safetyRevision": safety["safetyRevision"]}, "rx:issue", True)
         self.post("pharm", f"/prescriptions/{rx['id']}/medicine-events", {"itemId": issued["items"][0]["id"], "kind": "DISPENSED", "quantity": 1, "performedAt": issued["issuedAt"]}, "rx:partial-dispense", True)
         self.data["fixtures"][label].update({"prescriptionId": rx["id"], "itemId": issued["items"][0]["id"]})
         self.save()
@@ -257,9 +257,9 @@ class Seed:
     def procedure(self, label, in_progress=False):
         visit = self.encounter(label, "signed")
         resource = self.data["fixtures"]["resource:LAB"]
-        order = self.post("doc", visit + "/orders", {"serviceId": resource["serviceId"], "reason": "DEMO: chỉ định thử nghiệm.", "priority": "ROUTINE", "preparation": "DEMO: không chuẩn bị cho thủ thuật thật.", "required": True, "kind": "LAB"}, "order:" + label)
+        order = self.post("doc", visit + "/orders", {"serviceId": resource["serviceId"], "reason": "DEMO: chỉ định thử nghiệm.", "priority": "ROUTINE", "preparation": "DEMO: không chuẩn bị cho thủ thuật thật.", "required": True, "kind": "LAB"}, "order:" + label, True)
         at = self.plan("allocation:" + label, lambda: instant(self.server_now() - timedelta(seconds=1) if in_progress else self.server_now() + timedelta(minutes=30)))
-        allocated = self.step("allocate:" + label, lambda: self.clients["doc"].request("PUT", self.root + f"/orders/{order['id']}/allocation", {"version": order["version"], "staffId": resource["staffId"], "roomId": resource["roomId"], "startsAt": at, "reason": "DEMO: phân lịch tài nguyên thử nghiệm."}))
+        allocated = self.step("allocate:" + label, lambda: self.clients["doc"].request("PUT", self.root + f"/orders/{order['id']}/allocation", {"version": order["version"], "staffId": resource["staffId"], "roomId": resource["roomId"], "startsAt": at, "reason": "DEMO: phân lịch tài nguyên thử nghiệm."}, headers={"Idempotency-Key":self.key("allocate:"+label)}))
         if in_progress:
             if "order-start:" + label not in self.data["steps"]:
                 current = self.clients["doc"].request("GET", self.root + f"/orders/{order['id']}")
@@ -270,10 +270,10 @@ class Seed:
                     allocated = self.clients["doc"].request("PUT", self.root + f"/orders/{order['id']}/allocation", {
                         "version": current["version"], "staffId": resource["staffId"], "roomId": resource["roomId"],
                         "startsAt": instant(now - timedelta(seconds=1)), "reason": "DEMO: resume an unfinished seed in the current server time slot.",
-                    })
+                    }, headers={"Idempotency-Key":self.key("allocate-resume:"+label+":"+str(current["version"]))})
                     self.data["steps"]["allocate:" + label] = allocated
                     self.save()
-            self.post("tech", f"/orders/{order['id']}/actions", {"action": "START", "version": allocated["version"]}, "order-start:" + label)
+            self.post("tech", f"/orders/{order['id']}/actions", {"action": "START", "version": allocated["version"]}, "order-start:" + label, True)
             content = "DEMO: tệp kết quả thử nghiệm, không có thông tin người thật.\n".encode("utf-8")
             attachment = self.step("attachment:" + label, lambda: self.clients["tech"].upload(self.root + visit + "/attachments", "DEMO-result.txt", content, order_id=order["id"]))
             self.data["fixtures"][label]["attachmentId"] = attachment["id"]

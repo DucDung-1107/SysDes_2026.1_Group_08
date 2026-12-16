@@ -1,0 +1,861 @@
+{
+  "date": "2026-12-09",
+  "phase": "P4",
+  "stage": "architecture",
+  "status": "completed-verified-with-final-pass-fix-limitation",
+  "attemptsUsed": 4,
+  "architectureAttempts": 2,
+  "implementationAttempts": 2,
+  "logicalMaximum": {
+    "architecture": 3,
+    "implementation": 2
+  },
+  "requests": [
+    {
+      "name": "p4-architecture-1",
+      "stage": "architecture",
+      "ordinal": 1,
+      "model": "claude-opus-5-5-high",
+      "status": "completed",
+      "proposalBytes": 18644,
+      "proposalSha256": "94eaaf4c4521c62b76ee90fc325234e4c2ee5187de83a0ca776fece6eb881f1a",
+      "taskBytes": 679,
+      "files": [
+        {
+          "path": "src/docs/qa/P4.md",
+          "coverage": "whole",
+          "bytes": 11919,
+          "sha256": "074e906464a3fecce33d79fff4066292a3250093460f04374d4d70c8c8519c27"
+        },
+        {
+          "path": "src/docs/qa/qa-register.json",
+          "coverage": "selected requirements and expectation strings only for12,13,14,38;40alias",
+          "selectedBytes": 6630
+        }
+      ],
+      "noSecretsOrRealPatientData": true,
+      "mode": "Deep",
+      "permissions": "strict explicit deny; plan mode; no tools",
+      "workspaceFrozenDuringRequest": true,
+      "result": {
+        "task_id": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+        "conversation_id": "85f48198-185d-4ae4-a31e-466a1e69d9ac",
+        "phase": "architecture",
+        "rounds": {
+          "architecture": 1,
+          "implementation": 0
+        },
+        "feedback": "**Independent architecture review: P4 encounter workbench**\n\nI reviewed only the proposal text. I had no source code, no `CareDtos`/DDL, no current constraints and no existing test list, so I couldn't check any line numbers. Evidence below points to the function or contract named in the proposal.\n\n**High**\n\n1. **Saving the medication safety profile can silently drop medications.** The profile response builds `currentMedications` from the catalog of the same facility only. If a legacy `currentMedicationIds` value points to another facility's medication, or to one that has been deleted, the UI never shows that row. When the user saves, the UI serializes only the rows it showed into the `Set<UUID>`, so the missing ID is lost. Fix: return unresolved IDs as opaque rows, or block the save. Test with a legacy profile that contains a cross-facility ID.\n2. **A 404 on the profile is ambiguous.** \"Profile not created yet\" and \"encounter or patient not found or hidden\" can both come back as 404. Adding `errorStatus` alone could enable the create form when the context isn't actually valid. Fix: branch on a sanitized error code such as `PROFILE_NOT_FOUND`, and only after the encounter GET in the same epoch has succeeded.\n3. **Two first-time profile creates can race.** Both requests send `version=null`, see no row and insert. The proposal plans no new schema, so it must confirm a unique key already exists (patient/facility) and that a unique violation maps to `409 STALE_VERSION`, not 500. Add a concurrent-create IT.\n4. **Prior-visit reads widen who can see what.** `GET past visit` through the current encounter lets the assigned doctor or nurse read encounters assigned to other staff. The proposal doesn't define:\n   - facility scope;\n   - how merged canonical patients are handled;\n   - whether nurses see SOAP and diagnosis there;\n   - what happens once the current encounter is closed;\n   - whether the audit records the encounter used as context.\n\n   Each of these needs an explicit rule and a matching 403 test.\n5. **Reassignment and authorship of SOAP drafts are undefined.** The exact-doctor guard checks the doctor assigned *now*. After a reassignment, doctor B could sign or amend a draft written by doctor A. Decide whether signing requires the author or the current assignee, and test it.\n\n**Medium**\n\n6. **The workflow bar's version can go stale.** If history, vitals, diagnosis, note or profile writes increase `encounter.version`, the workflow buttons will hit 409 after every tab action. Re-read the encounter after each successful tab mutation and test that sequence in the browser.\n7. **Error precedence for `consultation-service` is undefined.** For a booked encounter that also sends a stale version, it's unclear whether `STALE_VERSION` or `CONSULTATION_SERVICE_FIXED_BY_APPOINTMENT` comes first. Also, a missing `version` must return 400, not skip the check. Updating `seed_demo.py` and `test_api_workflows.py` confirms this is a breaking API change. Test it.\n8. **Checklist meaning may change existing behaviour.**\n   - `NO_NOTE_DRAFT` (does an open amendment draft block closure today?) and `PROCEDURES_REVIEWED` must match current submit/complete logic exactly, or the shared calculator becomes a hidden behaviour change.\n   - When discharge isn't required, `DISCHARGE_APPROVED` with `satisfied=true` reads as an approval. Use explicit not-applicable wording.\n   - Add a test where several conditions fail at once and the error order is checked.\n9. **Paging is assumed, not confirmed.** The proposal says history, vitals and notes page at 20 rows but doesn't say whether the current endpoints accept page parameters. If they don't, that's an unplanned backend change. Use stable ordering (`created_at, id`).\n10. **Normalizing legacy comma lists is lossy.** Splitting on commas affects codes that contain commas, whitespace, empty items or duplicates. Add a round-trip test where nothing is changed and the stored value comes back the same.\n11. **Profile write permissions are unspecified.** It isn't stated which roles (doctor or nurse) may write the profile or in which encounter states. Since the profile belongs to the patient but is written through an encounter, a completed encounter must not stay a way to write it.\n\n**Low**\n\n12. **Drafts held in memory need a purge test.** Quarantined drafts should be cleared on logout, session expiry and facility switch, and a late response must never restore them into another patient.\n13. **Audit on denied reads.** Confirm whether a 403 on the checklist writes an audit row, and that nothing written contains PHI.\n14. **Over-grant tests are narrow.** Cover admin and reception holding `clinical.write`, not only nurses. Also check that the checklist returns `canSubmit=false` for them.\n\n**Unresolved disagreements and assumptions**\n\n- The proposal says \"no new layer\" but adds an embedded mode to View and an `openAction`/`renderView` callback. That's acceptable only if no mutation logic is duplicated, and it should be verified in implementation review.\n- Using `REPEATABLE_READ` without `readOnly` for the checklist GET is sound. The GET result must still never be accepted as authority for a mutation.\n- The billing order (complete first, invoice after) is correct as described.\n",
+        "integrity": {
+          "unchanged": true,
+          "changed": []
+        },
+        "reviewer_permissions": "strict",
+        "tool_steps": 0
+      }
+    },
+    {
+      "name": "p4-architecture-2",
+      "stage": "architecture",
+      "ordinal": 2,
+      "model": "gemini-4-carbon-high",
+      "status": "completed",
+      "taskId": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+      "conversationId": "85f48198-185d-4ae4-a31e-466a1e69d9ac",
+      "messageBytes": 4696,
+      "messageSha256": "ef519fa34063d1b07d0d2292074e47272ac69b081e479640fbb9b73ef5b9796e",
+      "scope": "Same-conversation challenge of revised proposal and source-verified decisions; no implementation code",
+      "noSecretsOrRealPatientData": true,
+      "result": {
+        "task_id": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+        "conversation_id": "85f48198-185d-4ae4-a31e-466a1e69d9ac",
+        "phase": "architecture",
+        "rounds": {
+          "architecture": 2,
+          "implementation": 0
+        },
+        "feedback": "**Missing context:** No source files, `V5` DDL, `EncounterStatus` enum, `CareDtos`, or controller signatures supplied; line numbers unavailable.\n\n**High**\n\n1. **\"Open check\" on `GET profile` and `GET past visit` breaks `CLOSURE_SUBMITTED` and `COMPLETED` review (`ClinicalService`, `EncounterWorkbench`)**\n   - *Trigger*: Opening Profile or Prior Visits after `submit` (QA-12 S06) or `complete` (S08), or viewing Profile without `history.write`.\n   - *Bug/Security*: Decision 2 gates `404 MEDICATION_PROFILE_NOT_FOUND` behind an open check; Clarify 4 returns `409` when closed. If `CLOSURE_SUBMITTED` fails that check, doctors reviewing before `return`/`complete` hit `409`. Blocking `GET profile` on `COMPLETED` visits breaks read-only review of recorded safety data; if Prior Visits intentionally returns `409` post-completion to time-bound longitudinal PHI access, render a neutral notice rather than an error. Also gate Create-Profile UI on `MEDICATION_PROFILE_NOT_FOUND`, mutable state, and `history.write`.\n   - *Test*: Read Profile and Prior Visits across `IN_PROGRESS`, `CLOSURE_SUBMITTED`, `COMPLETED`, and `clinical.read`-only users.\n\n2. **Lookup editor drops or leaks unresolved legacy `currentMedicationIds` (`EncounterWorkbench`, `profile-save`)**\n   - *Trigger*: Opening `profile-save` when legacy comma-list contains cross-facility, disabled, or non-UUID tokens.\n   - *Bug*: Same-facility `<select>` options either clear unmatched IDs on mount (dropping them despite Decision 1) or expose raw UUIDs as primary labels (`TC-QA38-F03`). Non-UUID tokens serialized as `Set<UUID>` fail Jackson binding with `400` instead of semantic `422`.\n   - *Test*: Render unresolved tokens as neutral rows (UUID inside technical disclosure); test disabled, cross-facility, and non-UUID tokens.\n\n3. **`medication_profile` `patient_id` PK vs `facility-lock` assumption (`V5` DDL, `ClinicalService`)**\n   - *Trigger*: Concurrent `version=null` creates or updates when a canonical/merged patient spans facilities.\n   - *Disagreement*: Decision 3 relies on `facility-lock` over sole PK `patient_id`. If patients can span facilities (implied by cross-facility legacy IDs in Decision 1), `facility-lock` neither prevents cross-facility PK `500`s nor lets Facility B save without stripping Facility A's IDs. Prove `patient_id` is single-facility by FK, or lock `patient_id` and map unique violations to `409`.\n\n**Medium**\n\n4. **Paginated SOAP gating and metadata skew (`GET encounter`, Notes tab)**\n   - *Trigger*: Viewing Notes page >1 when `latestSignedNoteId != null && !hasNoteDraft`, or refreshing Notes alone.\n   - *Bug*: Gate `note-create` on `!hasNoteDraft && latestSignedNoteId == null` (not current page rows). Notes Retry/paging must refresh `GET encounter` so `hasNoteDraft`/`latestSignedNoteId` match rendered rows.\n\n5. **`ActionDialog` `404->200` refresh race and draft quarantine (`Resource`, `ActionDialog`)**\n   - *Trigger*: `profile-save` from `404` (`version=null`) hits `409` after concurrent create and refreshes; or user clicks a QA-38 link mid-draft.\n   - *Bug/Test*: Refreshing `404` to `200` (`version=0`) must display concurrent data before draft restore, not overwrite it. Key RAM drafts by `(facilityId, encounterId, patientId, action)` (`TC-QA38-F02`).\n\n6. **Underspecified contracts (`GET encounter`, `closure-checklist`, Prior Visits, callbacks)**\n   - `GET encounter`: Use `LEFT JOIN clinic_service` without `enabled=true` filter (`TC-QA38-F01` null walk-in and disabled historical services); confirm `BN`, `LK`, and staff labels need no `staff.read`.\n   - `closure-checklist`: Define whether `canSubmit`/`canComplete` include `ready`; test `DISCHARGE_APPROVED` (`applicable=false, satisfied=true`) renders \"Not required\", never \"Approved\".\n   - Prior Visits: Name the endpoint listing unassigned same-facility canonical-patient visits excluding `currentId` server-side with context audit.\n   - Callbacks: Restrict \"doctor-only writes\" to `clinical.write` so assigned nurses keep history, vitals, and profile writes.\n",
+        "integrity": {
+          "unchanged": true,
+          "changed": []
+        },
+        "reviewer_permissions": "strict",
+        "tool_steps": 0
+      }
+    },
+    {
+      "name": "p4-implementation-1",
+      "bytes": 71453,
+      "sections": [
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalDtos.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 2324,
+          "sourceSha256": "aee5d7be9b70b2bbc5a800e510a467c657beabe22872360b138bdac6fcd628da",
+          "baselineBytes": 2037,
+          "baselineSha256": "a6360f20ba46dc3aa98d0b47f8853f58a185c82b307be267805cae38bb7af094",
+          "excerptBytes": 741
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalController.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 6961,
+          "sourceSha256": "6ace62b5214e11e759c67fe3f197eac9662ba7e8808fc740bce1fe39e061b26d",
+          "baselineBytes": 6741,
+          "baselineSha256": "89f1b73f7d82251d835eaee74163f8e6ceee265166a80b3658b25a925356632a",
+          "excerptBytes": 661
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 13543,
+          "sourceSha256": "4ead588904123795e380f69d62f8df8fd89d7647fa2acbbd677755f3722ec7aa",
+          "baselineBytes": 13326,
+          "baselineSha256": "5566ae9136bfae2d1990a24422a141b6e19f9d258339a672bf8eda7330bca236",
+          "excerptBytes": 958
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 21553,
+          "sourceSha256": "9542ecb930b43dc2e1916504e8cf77517aaa04a55bfc13144a2452734e5b1a19",
+          "baselineBytes": 18435,
+          "baselineSha256": "bd109a05d2a29a0632d2908afdc529f32488ab0720a43d053758c69e80fbc0fa",
+          "excerptBytes": 5680
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/CareDtos.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 3715,
+          "sourceSha256": "14f939520c8239ef4ddf6d4736964fcd8c5a8b86898d39606924e7276782a03b",
+          "baselineBytes": 3676,
+          "baselineSha256": "be97de0a4770b700bf4f9e917f0b10b600396bd5264a2899a0313e37c3025b8e",
+          "excerptBytes": 542
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 14284,
+          "sourceSha256": "be01d0cea6dad72ff2054ea747ed43138e398a586a29ea116f4801229177654f",
+          "baselineBytes": 14247,
+          "baselineSha256": "e1665c21eba1655270039d89891ddcd1e61a8a8218939e3ca6ba509fea1e2ee4",
+          "excerptBytes": 447
+        },
+        {
+          "file": "src/frontend/src/components/workspace.tsx",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 21895,
+          "sourceSha256": "6c983d02de77aab7dcfb5be28ea88fb38e6bd83280bf8f8ec91409237069eca2",
+          "baselineBytes": 19646,
+          "baselineSha256": "31b06319a62f2e7caec00eaf80878c7fe9a3a68c3a1d010a89e198ec8b543ca1",
+          "excerptBytes": 5870
+        },
+        {
+          "file": "src/frontend/src/components/forms.tsx",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 22306,
+          "sourceSha256": "42d47f4a3dc30a06e59c3c49ef34ea4b38b336e414291b5aa257b8a9c4b351c4",
+          "baselineBytes": 21641,
+          "baselineSha256": "aab68e0c209ab36445f5bf9e55182afab3bafc755218a2df5bf1e8b6b8bd7028",
+          "excerptBytes": 1531
+        },
+        {
+          "file": "src/frontend/src/components/ui.tsx",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 10267,
+          "sourceSha256": "c8f589a8b55f00590e7d36348eb868bff1ce808fca1f51634edd36cf17013ccf",
+          "baselineBytes": 10260,
+          "baselineSha256": "10da341d3e0b7594cb0532b7eb50124e46c1e08ae3fe64c99bbd50db6b653181",
+          "excerptBytes": 431
+        },
+        {
+          "file": "src/frontend/src/lib/use-api.ts",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 1769,
+          "sourceSha256": "afca8c7a8a0106ded42896464d023ef5e959900ef6fbe0e7655506d9c2d5f62c",
+          "baselineBytes": 1555,
+          "baselineSha256": "f8b9c6715db9a03a069cb198723cc5df4377760b2efc2a0f56018293ac7eefe4",
+          "excerptBytes": 697
+        },
+        {
+          "file": "src/frontend/src/modules/clinical.ts",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 44976,
+          "sourceSha256": "466779b4e692b6dc3bf4084b4b80b20c8d197ac7ee8ac1979cbbab804acfef28",
+          "baselineBytes": 44958,
+          "baselineSha256": "e39f59db31f049178052598b1c0905ea284040ae5bc9b5bf389a5e276093bad4",
+          "excerptBytes": 324
+        },
+        {
+          "file": "src/scripts/seed_demo.py",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 27017,
+          "sourceSha256": "6e27b608d0e1c7a1da807d608c3883b2b1634cfb458e01b9c2ea1770c4a31bad",
+          "baselineBytes": 26837,
+          "baselineSha256": "6f512404268bc251eec28e96939e02a0dab34d0a217c1e62f8964dcee01beee8",
+          "excerptBytes": 821
+        },
+        {
+          "file": "src/scripts/test_api_workflows.py",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 16013,
+          "sourceSha256": "93162fec1ecaec87b57ea074b0081fd93da63fa5741e0928321fd4c14ebaf10b",
+          "baselineBytes": 15954,
+          "baselineSha256": "d0c60baf59e24faf251bee5bbc5eae5e98a103263a0e84dc408929da96e99338",
+          "excerptBytes": 578
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/Stage56IT.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 52331,
+          "sourceSha256": "a539156bdbc748a5579c596a43bc651de46500c10f0a9f2c747f60ffc55d9e73",
+          "baselineBytes": 52133,
+          "baselineSha256": "39feaab7764c6815bd1a86f69c5c0db8b92fb95f19683736afdda0e23ce87375",
+          "excerptBytes": 1243
+        },
+        {
+          "file": "src/frontend/src/components/encounter-workbench.tsx",
+          "label": "Complete current file",
+          "fromLine": 1,
+          "toLine": 222,
+          "sourceBytes": 15570,
+          "sourceSha256": "b4f629aa59b5b216b6bcfc9a98afe07969149b44f960b2c26d0a4f2166e1da24",
+          "excerptBytes": 15570
+        },
+        {
+          "file": "src/frontend/src/lib/encounter.ts",
+          "label": "Complete current file",
+          "fromLine": 1,
+          "toLine": 44,
+          "sourceBytes": 2118,
+          "sourceSha256": "f81a6352cf1fdb85294af4cc45ee1bddc6b8be567ceab1b503f6cdc4e16b2b32",
+          "excerptBytes": 2118
+        },
+        {
+          "file": "src/frontend/tests/encounter.test.ts",
+          "label": "Complete current file",
+          "fromLine": 1,
+          "toLine": 55,
+          "sourceBytes": 3285,
+          "sourceSha256": "5c50eb3f1215fe605da0598de3a2a267fd0f52195e15113983104e46713759b7",
+          "excerptBytes": 3285
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/common/ClinicAccess.java",
+          "label": "Complete current file",
+          "fromLine": 1,
+          "toLine": 53,
+          "sourceBytes": 2982,
+          "sourceSha256": "5510ef973456155d3d6e03c0022c3302a69128a5bd62bf1ab782311035672b3a",
+          "excerptBytes": 2982
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete current method access",
+          "fromLine": 301,
+          "toLine": 311,
+          "sourceBytes": 21553,
+          "sourceSha256": "9542ecb930b43dc2e1916504e8cf77517aaa04a55bfc13144a2452734e5b1a19",
+          "excerptBytes": 634
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete current method submit",
+          "fromLine": 225,
+          "toLine": 230,
+          "sourceBytes": 21553,
+          "sourceSha256": "9542ecb930b43dc2e1916504e8cf77517aaa04a55bfc13144a2452734e5b1a19",
+          "excerptBytes": 425
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete current method complete",
+          "fromLine": 236,
+          "toLine": 241,
+          "sourceBytes": 21553,
+          "sourceSha256": "9542ecb930b43dc2e1916504e8cf77517aaa04a55bfc13144a2452734e5b1a19",
+          "excerptBytes": 436
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete current method pastVisit",
+          "fromLine": 117,
+          "toLine": 128,
+          "sourceBytes": 21553,
+          "sourceSha256": "9542ecb930b43dc2e1916504e8cf77517aaa04a55bfc13144a2452734e5b1a19",
+          "excerptBytes": 1005
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+          "label": "Complete current method verifiedVitals",
+          "fromLine": 147,
+          "toLine": 153,
+          "sourceBytes": 13543,
+          "sourceSha256": "4ead588904123795e380f69d62f8df8fd89d7647fa2acbbd677755f3722ec7aa",
+          "excerptBytes": 392
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/MedicationCatalogService.java",
+          "label": "Complete current method profile",
+          "fromLine": 80,
+          "toLine": 99,
+          "sourceBytes": 8867,
+          "sourceSha256": "8f837b7bdf4908eb370dfafb9c7b9feae24bd2b1a8436bfc1fbbd48a2dd59ee8",
+          "excerptBytes": 2004
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/MedicationCatalogService.java",
+          "label": "Complete current method profile",
+          "fromLine": 100,
+          "toLine": 107,
+          "sourceBytes": 8867,
+          "sourceSha256": "8f837b7bdf4908eb370dfafb9c7b9feae24bd2b1a8436bfc1fbbd48a2dd59ee8",
+          "excerptBytes": 652
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Test imports/class and synthetic-role cleanup",
+          "fromLine": 1,
+          "toLine": 22,
+          "sourceBytes": 25510,
+          "sourceSha256": "87c7877114f7abf3cb91c004ab292bd8368a81e5d58a217e24fb90c99b5dae28",
+          "excerptBytes": 907
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Complete current method checklistIsScopedAndOverGrantedNurseAdminAndReceptionCannotWriteClinicalRecords",
+          "fromLine": 57,
+          "toLine": 95,
+          "sourceBytes": 25510,
+          "sourceSha256": "87c7877114f7abf3cb91c004ab292bd8368a81e5d58a217e24fb90c99b5dae28",
+          "excerptBytes": 3174
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Complete current method closureRechecksSnapshotPredicatesInOriginalErrorOrderAndDoesNotRequirePayment",
+          "fromLine": 97,
+          "toLine": 139,
+          "sourceBytes": 25510,
+          "sourceSha256": "87c7877114f7abf3cb91c004ab292bd8368a81e5d58a217e24fb90c99b5dae28",
+          "excerptBytes": 4311
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Complete current method profileMissingIsSpecificAndConcurrentFirstCreationHasOneWinner",
+          "fromLine": 172,
+          "toLine": 182,
+          "sourceBytes": 25510,
+          "sourceSha256": "87c7877114f7abf3cb91c004ab292bd8368a81e5d58a217e24fb90c99b5dae28",
+          "excerptBytes": 943
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Complete test helpers used by selected tests; other five test bodies omitted",
+          "fromLine": 248,
+          "toLine": 307,
+          "sourceBytes": 25510,
+          "sourceSha256": "87c7877114f7abf3cb91c004ab292bd8368a81e5d58a217e24fb90c99b5dae28",
+          "excerptBytes": 3876
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/MedicationCatalogService.java",
+          "label": "Complete current method profileDisplay",
+          "fromLine": 108,
+          "toLine": 116,
+          "sourceBytes": 8867,
+          "sourceSha256": "8f837b7bdf4908eb370dfafb9c7b9feae24bd2b1a8436bfc1fbbd48a2dd59ee8",
+          "excerptBytes": 543
+        },
+        {
+          "file": "src/backend/src/main/resources/db/migration/V4__stage2_to_stage4.sql",
+          "label": "Existing single-facility patient PK/FK contract",
+          "fromLine": 19,
+          "toLine": 36,
+          "sourceBytes": 13724,
+          "sourceSha256": "c5160ecff131d09160e0d817a8e8a1795a1493f09cec610daa2b5d03b5467146",
+          "excerptBytes": 837
+        },
+        {
+          "file": "src/backend/src/main/resources/db/migration/V4__stage2_to_stage4.sql",
+          "label": "Existing immutable signed-note guard",
+          "fromLine": 206,
+          "toLine": 215,
+          "sourceBytes": 13724,
+          "sourceSha256": "c5160ecff131d09160e0d817a8e8a1795a1493f09cec610daa2b5d03b5467146",
+          "excerptBytes": 449
+        },
+        {
+          "file": "src/backend/src/main/resources/db/migration/V5__medicines_and_procedures.sql",
+          "label": "Existing medication profile PK/composite FK",
+          "fromLine": 51,
+          "toLine": 58,
+          "sourceBytes": 10335,
+          "sourceSha256": "a6a64bad19ee14da8703738334fbc74b9f3d98855998556b7d74fa1cc0a5a547",
+          "excerptBytes": 612
+        }
+      ],
+      "underlyingFiles": 22,
+      "file": "src/docs/qa/p4-review-material.md",
+      "sha256": "62f2e6faf0ae634c4fa50f2e71880da64c9f508e4f9f2ce9172f564cbfd92f21",
+      "privateSnapshot": "p4-implementation-1.material.md",
+      "omissions": "Explicit omissions: unchanged PermissionGuard/session/API transport/form submission foundation, most unchanged Resource JSX, CSS/translation source, all Playwright source and five other P4 IT bodies. Execution evidence is not source-review coverage. No env/runtime fixture/cookie/token/real PHI; all data fictional.\n\n",
+      "stage": "implementation",
+      "ordinal": 1,
+      "model": "claude-opus-5-5-high",
+      "status": "complete",
+      "logicalAttemptReserved": true,
+      "focus": "P4 implementation1/2 Opus on SAME phase task. Review concrete bugs/security/missing tests in current workbench, same-patient scope, role-overgrant, immutable signed history/closure predicates and context/version races. One existing mutation/quarantine path reused. All P4 production-logic changes supplied as complete diffs or current methods; full new UI/profile helper. Explicit coverage/omissions, exact hashes and private pre-P4 baselines in manifest. Underlying tests13unit+96IT,67frontendunit/lint/typecheck/build and full42browser passed locally; reviewer cannot run tests. All synthetic. No env/secrets/real PHI, no tools/edits. Respect actual states and contracts, preserve existing safe closed-context restriction and typed version error422. Distinguish omitted test source from missing tests. Return top concrete findings and necessary missing context, max500words. No architecture redesign or implementation delegation. Workspace frozen.",
+      "maximumImplementationAttempts": 2,
+      "result": {
+        "task_id": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+        "conversation_id": "d0fe3875-ce1b-4259-b485-b0647995fefa",
+        "phase": "implementation",
+        "rounds": {
+          "architecture": 2,
+          "implementation": 1
+        },
+        "feedback": "# Independent review: P4 implementation (synthetic data, source-only)\n\nI reviewed only the source in the material. I did not run any tests.\n\n## Findings\n\n**1. High — doctor-only writes are not enforced on care endpoints.**\n- **Where:** `ClinicAccess.encounter(..., \"clinical.write\", ...)`, and `ProcedureService` around line 68, the consultation-service write.\n- **Problem:** The assigned-doctor check was added only to `ClinicalService.access`. `ClinicAccess.encounter` still lets the assigned nurse through when the permission is `clinical.write`. Only `ClinicAccess.doctor()` checks for the doctor.\n- **Trigger:** An over-granted assigned nurse could create or issue prescriptions, place procedure orders, request discharge or select the consultation service. That works only if those endpoints call `encounter()` rather than `doctor()`.\n- **Test gap:** The over-grant test covers start, notes, diagnoses and submit only. It needs prescription create/issue, procedure order, consultation-service, discharge request and complete.\n- **Missing context:** Which of those methods call `encounter()` and which call `doctor()`.\n\n**2. Medium — submit and complete can pass on stale data.**\n- **Where:** `submit`/`complete` call `closureState`.\n- **Problem:** These methods lock only the encounter row. Under the default isolation level, a nurse's vitals insert, a prescription change or a discharge decision can commit after the check but before the state change. Unless those writers also lock the encounter row, submit can succeed on predicates that are already stale.\n- **Test gap:** The \"ready GET is not authority\" test runs the steps one after another, so it doesn't test this race.\n- **Missing context:** Which locks the vitals, prescription and discharge-decision writers take.\n\n**3. Medium — prior-visit lookup misses the canonical record if the patient was merged.**\n- **Where:** `ClinicalService.pastVisit`.\n- **Problem:** The recursive query only walks down from the current encounter's patient to records merged into it. If that patient was merged after the encounter was created, the canonical record and its other merged records give a 404. That would contradict \"canonical-patient\" scope.\n- **Test gap:** No shown test covers merged children, a merged context patient, or a foreign or cross-facility visit returning 404. These may be in the five omitted test bodies.\n\n**4. Medium — prior reads may expose other staff's draft notes.**\n- **Where:** `pastVisit` calls `repository.notes(facility, visit, 0, 100)`.\n- **Missing context:** Whether that query excludes drafts and abandoned notes. If it doesn't, a nurse could read another doctor's unsigned historical drafts.\n\n**5. Medium — the conflict comparison can hide real changes.**\n- **Where:** `forms.tsx`, `comparisonValue`.\n- **Problem:** UUID fields whose label can't be resolved (foreign, legacy or invalid medication IDs) show \"—\" in both the old and new columns. When the medication profile is reloaded after a version conflict, two different unresolved lists look identical. Show the raw ID or the \"unresolved\" label as a fallback.\n- **Test gap:** No frontend unit test covers this.\n\n**6. Medium — form fields with a lookup now default to a select box everywhere.**\n- **Where:** `forms.tsx`, `Field`: `type ?? (lookup ? 'select' : 'text')`.\n- **Problem:** This is a global behaviour change. Any untyped lookup field outside the encounter screen that relied on free text now becomes a select. No audit of those fields or test for this was supplied.\n\n**7. Low/Medium — version check ordering on consultation-service is unverified.**\n- **Where:** `ProcedureService`, `expected(visit, r.version())`.\n- **Problem:** Only the single added line was supplied. I can't confirm it runs after the locked read and before the booked/fixed-service check, so \"stale 409 before booked fixed\" is unconfirmed.\n- **Test gap:** No shown test covers missing version → 422, stale → 409, or the order of the booked/appointment checks.\n\n**8. Low — possible deadlock between facility and encounter locks.**\n- **Where:** `MedicationCatalogService.profile` (write).\n- **Problem:** It locks the facility before the encounter row. Any path that locks the encounter first and then the facility could deadlock with it.\n- **Missing context:** The lock order used by other writers.\n\n**9. Low — \"latest\" vitals is ordered by entry time, not measurement time.**\n- **Where:** `verifiedVitals`.\n- **Problem:** It orders by `recorded_at`, so a back-dated verified measurement entered later wins over a newer unverified one. Ties break on a random UUID. This may be intended, but no test pins it down.\n\n**10. Low — prior-visit page number carries over to a new encounter.**\n- **Where:** `EncounterWorkbench`.\n- **Problem:** `page` is not reset when `encounterId` changes, so the prior-visit list can open a new encounter on page 2 or later.\n- **Note:** Unmounting the panels does clear the patient content, which is correct.\n\n## Verified sound in the supplied source\n- The checklist and the submit/complete mutations use the same `closureState` predicates.\n- A denied checklist read records no audit entry and returns no body.\n- \"Not applicable\" on discharge displays as Not required, not as approved.\n- The 404 for a missing profile comes after context authorisation.\n- Unresolved original medication IDs are kept.\n\n## Missing tests (where test source was supplied)\n- **Frontend:** No unit tests for the `canAct` gating rules (doctor vs nurse, note create/amend, closed encounter, appointment-locked service) or for `comparisonValue`.\n- **Backend:** No test of first profile creation racing against an encounter that completes concurrently.\n\n## Missing context needed to settle the above\n- The bodies of the care-module write endpoints.\n- `repository.notes`.\n- The vitals/discharge write locking and the transaction isolation used by submit/complete.\n- The full consultation-service method.\n- The five omitted P4 IT bodies.\n",
+        "integrity": {
+          "unchanged": true,
+          "changed": []
+        },
+        "reviewer_permissions": "strict",
+        "tool_steps": 0
+      },
+      "startedAt": "2026-12-08T18:16:56.028Z",
+      "finishedAt": "2026-12-08T18:18:28.821Z",
+      "conversationId": "d0fe3875-ce1b-4259-b485-b0647995fefa"
+    },
+    {
+      "name": "p4-implementation-2",
+      "bytes": 76156,
+      "sections": [
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalDtos.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 2324,
+          "sourceSha256": "aee5d7be9b70b2bbc5a800e510a467c657beabe22872360b138bdac6fcd628da",
+          "baselineBytes": 2037,
+          "baselineSha256": "a6360f20ba46dc3aa98d0b47f8853f58a185c82b307be267805cae38bb7af094",
+          "excerptBytes": 741
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalController.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 6961,
+          "sourceSha256": "6ace62b5214e11e759c67fe3f197eac9662ba7e8808fc740bce1fe39e061b26d",
+          "baselineBytes": 6741,
+          "baselineSha256": "89f1b73f7d82251d835eaee74163f8e6ceee265166a80b3658b25a925356632a",
+          "excerptBytes": 661
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 13912,
+          "sourceSha256": "5603416e4e67d3cc4d22f0ad465696d810d056ebd821aad43d5b29e75b85bb78",
+          "baselineBytes": 13326,
+          "baselineSha256": "5566ae9136bfae2d1990a24422a141b6e19f9d258339a672bf8eda7330bca236",
+          "excerptBytes": 1388
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 21873,
+          "sourceSha256": "d3a3bc14ee4fc9827d37128381862f26036143e7926a18c24ecfc2996513528d",
+          "baselineBytes": 18435,
+          "baselineSha256": "bd109a05d2a29a0632d2908afdc529f32488ab0720a43d053758c69e80fbc0fa",
+          "excerptBytes": 6310
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/CareDtos.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 3715,
+          "sourceSha256": "14f939520c8239ef4ddf6d4736964fcd8c5a8b86898d39606924e7276782a03b",
+          "baselineBytes": 3676,
+          "baselineSha256": "be97de0a4770b700bf4f9e917f0b10b600396bd5264a2899a0313e37c3025b8e",
+          "excerptBytes": 542
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 14284,
+          "sourceSha256": "be01d0cea6dad72ff2054ea747ed43138e398a586a29ea116f4801229177654f",
+          "baselineBytes": 14247,
+          "baselineSha256": "e1665c21eba1655270039d89891ddcd1e61a8a8218939e3ca6ba509fea1e2ee4",
+          "excerptBytes": 447
+        },
+        {
+          "file": "src/frontend/src/components/workspace.tsx",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 21967,
+          "sourceSha256": "8f24820187535915d7cda32c292157c4386c5f25942e8120591c4b209fb25bc8",
+          "baselineBytes": 19646,
+          "baselineSha256": "31b06319a62f2e7caec00eaf80878c7fe9a3a68c3a1d010a89e198ec8b543ca1",
+          "excerptBytes": 6993
+        },
+        {
+          "file": "src/frontend/src/components/forms.tsx",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 22197,
+          "sourceSha256": "33de19713b5bfa7963febe8719d2fbdf96cf83e4733b1f36f34de1ce10eb2303",
+          "baselineBytes": 21641,
+          "baselineSha256": "aab68e0c209ab36445f5bf9e55182afab3bafc755218a2df5bf1e8b6b8bd7028",
+          "excerptBytes": 1618
+        },
+        {
+          "file": "src/frontend/src/components/ui.tsx",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 10267,
+          "sourceSha256": "c8f589a8b55f00590e7d36348eb868bff1ce808fca1f51634edd36cf17013ccf",
+          "baselineBytes": 10260,
+          "baselineSha256": "10da341d3e0b7594cb0532b7eb50124e46c1e08ae3fe64c99bbd50db6b653181",
+          "excerptBytes": 431
+        },
+        {
+          "file": "src/frontend/src/lib/use-api.ts",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 1769,
+          "sourceSha256": "afca8c7a8a0106ded42896464d023ef5e959900ef6fbe0e7655506d9c2d5f62c",
+          "baselineBytes": 1555,
+          "baselineSha256": "f8b9c6715db9a03a069cb198723cc5df4377760b2efc2a0f56018293ac7eefe4",
+          "excerptBytes": 697
+        },
+        {
+          "file": "src/frontend/src/modules/clinical.ts",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 44707,
+          "sourceSha256": "7d9c073b16d04c6a46d36e33d870933af0b0ac2de5660d89a8eae795ad49feeb",
+          "baselineBytes": 44958,
+          "baselineSha256": "e39f59db31f049178052598b1c0905ea284040ae5bc9b5bf389a5e276093bad4",
+          "excerptBytes": 847
+        },
+        {
+          "file": "src/scripts/seed_demo.py",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 27017,
+          "sourceSha256": "6e27b608d0e1c7a1da807d608c3883b2b1634cfb458e01b9c2ea1770c4a31bad",
+          "baselineBytes": 26837,
+          "baselineSha256": "6f512404268bc251eec28e96939e02a0dab34d0a217c1e62f8964dcee01beee8",
+          "excerptBytes": 821
+        },
+        {
+          "file": "src/scripts/test_api_workflows.py",
+          "label": "Complete P4 diff; trailing line endings/space ignored, no semantic hunk omitted",
+          "sourceBytes": 16013,
+          "sourceSha256": "93162fec1ecaec87b57ea074b0081fd93da63fa5741e0928321fd4c14ebaf10b",
+          "baselineBytes": 15954,
+          "baselineSha256": "d0c60baf59e24faf251bee5bbc5eae5e98a103263a0e84dc408929da96e99338",
+          "excerptBytes": 578
+        },
+        {
+          "file": "src/frontend/src/components/encounter-workbench.tsx",
+          "label": "Complete current file",
+          "fromLine": 1,
+          "toLine": 222,
+          "sourceBytes": 15615,
+          "sourceSha256": "a65d780a24ec1cb05af5330d8515a569954d85bcb4976b202814841de9c75717",
+          "excerptBytes": 15615
+        },
+        {
+          "file": "src/frontend/src/lib/encounter.ts",
+          "label": "Complete current file",
+          "fromLine": 1,
+          "toLine": 44,
+          "sourceBytes": 2118,
+          "sourceSha256": "f81a6352cf1fdb85294af4cc45ee1bddc6b8be567ceab1b503f6cdc4e16b2b32",
+          "excerptBytes": 2118
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/common/ClinicAccess.java",
+          "label": "Complete current file",
+          "fromLine": 1,
+          "toLine": 53,
+          "sourceBytes": 2982,
+          "sourceSha256": "5510ef973456155d3d6e03c0022c3302a69128a5bd62bf1ab782311035672b3a",
+          "excerptBytes": 2982
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete current method access",
+          "fromLine": 305,
+          "toLine": 315,
+          "sourceBytes": 21873,
+          "sourceSha256": "d3a3bc14ee4fc9827d37128381862f26036143e7926a18c24ecfc2996513528d",
+          "excerptBytes": 634
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete current method pastVisit",
+          "fromLine": 117,
+          "toLine": 128,
+          "sourceBytes": 21873,
+          "sourceSha256": "d3a3bc14ee4fc9827d37128381862f26036143e7926a18c24ecfc2996513528d",
+          "excerptBytes": 1003
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+          "label": "Complete current method verifiedVitals",
+          "fromLine": 147,
+          "toLine": 153,
+          "sourceBytes": 13912,
+          "sourceSha256": "5603416e4e67d3cc4d22f0ad465696d810d056ebd821aad43d5b29e75b85bb78",
+          "excerptBytes": 392
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+          "label": "Complete current method consultation",
+          "fromLine": 67,
+          "toLine": 75,
+          "sourceBytes": 14284,
+          "sourceSha256": "be01d0cea6dad72ff2054ea747ed43138e398a586a29ea116f4801229177654f",
+          "excerptBytes": 853
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/PrescriptionService.java",
+          "label": "Prescription create guard/lock prefix; remainder omitted",
+          "fromLine": 53,
+          "toLine": 56,
+          "sourceBytes": 14743,
+          "sourceSha256": "b2273d3e55815a957326762e477067aa194c7288f717ea7d4dac3157f1fe9db6",
+          "excerptBytes": 427
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/PrescriptionService.java",
+          "label": "Prescription issue guard/lock prefix; remainder omitted",
+          "fromLine": 121,
+          "toLine": 124,
+          "sourceBytes": 14743,
+          "sourceSha256": "b2273d3e55815a957326762e477067aa194c7288f717ea7d4dac3157f1fe9db6",
+          "excerptBytes": 319
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+          "label": "Procedure create guard/lock prefix; remainder omitted",
+          "fromLine": 76,
+          "toLine": 79,
+          "sourceBytes": 14284,
+          "sourceSha256": "be01d0cea6dad72ff2054ea747ed43138e398a586a29ea116f4801229177654f",
+          "excerptBytes": 415
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/governance/GovernanceService.java",
+          "label": "Discharge request guard/lock prefix; remainder omitted",
+          "fromLine": 76,
+          "toLine": 79,
+          "sourceBytes": 10837,
+          "sourceSha256": "7f25f99e85318c9ba08e051d8a2a73bf5e263336bc4074f2c70f5072e2cf0c64",
+          "excerptBytes": 588
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/PrescriptionService.java",
+          "label": "Doctor scope helper and create/update locking contract",
+          "fromLine": 32,
+          "toLine": 35,
+          "sourceBytes": 14743,
+          "sourceSha256": "b2273d3e55815a957326762e477067aa194c7288f717ea7d4dac3157f1fe9db6",
+          "excerptBytes": 248
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/governance/GovernanceService.java",
+          "label": "Complete current method decideMerge",
+          "fromLine": 53,
+          "toLine": 75,
+          "sourceBytes": 10837,
+          "sourceSha256": "7f25f99e85318c9ba08e051d8a2a73bf5e263336bc4074f2c70f5072e2cf0c64",
+          "excerptBytes": 2370
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/governance/GovernanceService.java",
+          "label": "Complete current method decideDischarge",
+          "fromLine": 81,
+          "toLine": 88,
+          "sourceBytes": 10837,
+          "sourceSha256": "7f25f99e85318c9ba08e051d8a2a73bf5e263336bc4074f2c70f5072e2cf0c64",
+          "excerptBytes": 900
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+          "label": "Complete current method addVitals",
+          "fromLine": 150,
+          "toLine": 170,
+          "sourceBytes": 21873,
+          "sourceSha256": "d3a3bc14ee4fc9827d37128381862f26036143e7926a18c24ecfc2996513528d",
+          "excerptBytes": 1219
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/MedicationCatalogService.java",
+          "label": "Complete current method profile",
+          "fromLine": 80,
+          "toLine": 99,
+          "sourceBytes": 8867,
+          "sourceSha256": "8f837b7bdf4908eb370dfafb9c7b9feae24bd2b1a8436bfc1fbbd48a2dd59ee8",
+          "excerptBytes": 2004
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/MedicationCatalogService.java",
+          "label": "Complete current method profile",
+          "fromLine": 100,
+          "toLine": 107,
+          "sourceBytes": 8867,
+          "sourceSha256": "8f837b7bdf4908eb370dfafb9c7b9feae24bd2b1a8436bfc1fbbd48a2dd59ee8",
+          "excerptBytes": 652
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Test imports/class and synthetic-role cleanup",
+          "fromLine": 1,
+          "toLine": 22,
+          "sourceBytes": 31114,
+          "sourceSha256": "d3fb4f7b6ba5e160eba1f5fcd5ce970d3c806286e0885263b9101a9d356264de",
+          "excerptBytes": 907
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Complete current method checklistIsScopedAndOverGrantedNurseAdminAndReceptionCannotWriteClinicalRecords",
+          "fromLine": 57,
+          "toLine": 108,
+          "sourceBytes": 31114,
+          "sourceSha256": "d3fb4f7b6ba5e160eba1f5fcd5ce970d3c806286e0885263b9101a9d356264de",
+          "excerptBytes": 4705
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Complete current method closureWaitsForThePolicyTransactionBeforeCheckingSubmitOrComplete",
+          "fromLine": 263,
+          "toLine": 296,
+          "sourceBytes": 31114,
+          "sourceSha256": "d3fb4f7b6ba5e160eba1f5fcd5ce970d3c806286e0885263b9101a9d356264de",
+          "excerptBytes": 2973
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Complete current method firstProfileCreationSerializesWithEncounterCompletion",
+          "fromLine": 298,
+          "toLine": 307,
+          "sourceBytes": 31114,
+          "sourceSha256": "d3fb4f7b6ba5e160eba1f5fcd5ce970d3c806286e0885263b9101a9d356264de",
+          "excerptBytes": 863
+        },
+        {
+          "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+          "label": "Complete test helpers used by selected tests; other seven test bodies omitted",
+          "fromLine": 309,
+          "toLine": 368,
+          "sourceBytes": 31114,
+          "sourceSha256": "d3fb4f7b6ba5e160eba1f5fcd5ce970d3c806286e0885263b9101a9d356264de",
+          "excerptBytes": 3876
+        },
+        {
+          "file": "src/backend/src/main/java/vn/medora/api/care/MedicationCatalogService.java",
+          "label": "Complete current method profileDisplay",
+          "fromLine": 108,
+          "toLine": 116,
+          "sourceBytes": 8867,
+          "sourceSha256": "8f837b7bdf4908eb370dfafb9c7b9feae24bd2b1a8436bfc1fbbd48a2dd59ee8",
+          "excerptBytes": 543
+        },
+        {
+          "file": "src/backend/src/main/resources/db/migration/V4__stage2_to_stage4.sql",
+          "label": "Existing immutable signed-note guard",
+          "fromLine": 206,
+          "toLine": 215,
+          "sourceBytes": 13724,
+          "sourceSha256": "c5160ecff131d09160e0d817a8e8a1795a1493f09cec610daa2b5d03b5467146",
+          "excerptBytes": 449
+        },
+        {
+          "file": "src/backend/src/main/resources/db/migration/V5__medicines_and_procedures.sql",
+          "label": "Existing medication profile PK/composite FK",
+          "fromLine": 51,
+          "toLine": 58,
+          "sourceBytes": 10335,
+          "sourceSha256": "a6a64bad19ee14da8703738334fbc74b9f3d98855998556b7d74fa1cc0a5a547",
+          "excerptBytes": 612
+        }
+      ],
+      "underlyingFiles": 22,
+      "file": "src/docs/qa/p4-review-material.md",
+      "sha256": "8fb46d803334e46cad1b7c5866aeedce6654663e02cadf81c3703a35634a616b",
+      "privateSnapshot": "p4-implementation-2.material.md",
+      "omissions": "Explicit omissions: unchanged PermissionGuard/session/API transport/form submission foundation, most unchanged Resource JSX, CSS/translation source, Stage56 caller-test diff, unchanged patient DDL, all Playwright/frontend unit source and seven other P4 IT bodies. Execution evidence is not source-review coverage. No env/runtime fixture/cookie/token/real PHI; all data fictional.\n\n",
+      "stage": "implementation",
+      "ordinal": 2,
+      "model": "gemini-4-carbon-high",
+      "status": "complete",
+      "logicalAttemptReserved": true,
+      "focus": "P4 implementation2/2 independent Carbon on SAME phase task ffab370b, fresh implementation conversation. Only current source/contracts/tests supplied, no previous implementation feedback. Review concrete security/assignment/privacy/state/version/concurrency bugs and necessary test gaps. Full new workbench/profile helper and complete changed production diffs, exact writer locks, consultation method and merge guard context included. Selected3of10P4 IT source, full67unit/98IT/42browser execution evidence explicitly distinguished from source coverage; omissions manifest. All actual source tests green:13unit+98IT,67frontendunit/lint/typecheck/build,42browser one command. Preserve safe open-context prior/profile restriction, doctor-only care writes, immutable signed evidence and version error422. No tools/edits, plan strict deny, synthetic data only; no env/secrets/PHI. Return top concrete findings and missing context, maximum500words; no redesign.",
+      "maximumImplementationAttempts": 2,
+      "runJob": "p4-implementation-2-dispatch",
+      "result": {
+        "task_id": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+        "conversation_id": "9db21b73-2ea7-4137-8a94-945669366d49",
+        "phase": "implementation",
+        "rounds": {
+          "architecture": 2,
+          "implementation": 2
+        },
+        "feedback": "### Findings\n\n1. **[High — Concurrency] Lock-order deadlock between encounter-only and facility-first writers** (`ClinicalService.java:151,227,240`; `MedicationCatalogService.java:81-82`; `ProcedureService.java:68,77`; `PrescriptionService.java:54-55`).\n   `addVitals` (and note/diagnosis/history writers without `lockClinic`) locks `medora.encounter FOR UPDATE` first, then `INSERT`s rows referencing `medora.facility(id)` (`FOR KEY SHARE` on `facility`). Concurrent `submitForClosure`/`complete`/`profile`/care writers lock `medora.facility` before `medora.encounter`. If `lockClinic`/`FacilityRepository.lock` uses `FOR UPDATE` (as in `P4WorkflowsIT.java:276`) instead of `FOR NO KEY UPDATE`, PostgreSQL deadlocks (`40P01`).\n\n2. **[High — Data Integrity] Profile `PUT` rejects retained legacy medication UUIDs with `404` and persists duplicates** (`MedicationCatalogService.java:85,95`; `encounter.ts:16-20`).\n   `profileDisplay` and `medicationProfileRecord` preserve unresolved legacy UUIDs in the edit payload, but `PUT` runs `db.one` against `medora.medication` for every submitted ID—including unchanged IDs from `previous`—throwing `404` and blocking post-merge `UNKNOWN` allergy reconciliation unless clinicians delete legacy IDs. Line 95 also sorts `currentMedicationIds` without `.distinct()`, storing duplicates on direct API calls.\n\n3. **[Medium — UI State & Audit] Module switching keeps stale tab; timeline paging duplicates longitudinal audits** (`workspace.tsx:28-38,218`; `encounter-workbench.tsx:39,78,99,183-184`).\n   `encounters`, `longitudinal`, and `medication-profile` resolve to the same `encounters` `spec`, `<Resource>` lacks `key={moduleId}`, and `EncounterWorkbench` (`key={String(chosen.id)}`) reads `initialTab` only in `useState`, so switching menu entries with an encounter selected does not switch tabs. Also, `onPage` calls `onRefresh()`, reloading the encounter (`REPEATABLE_READ`) and re-fetching selected `PriorVisits` `detail`, emitting duplicate `LONGITUDINAL_VISIT_READ` audits per page turn.\n\n4. **[Medium — Rebase, Gating & Display]**\n   - **Row rebase** (`workspace.tsx:250,261-262`): `View.refreshRow` discards `await request(parentPath)` (ignoring concurrent `COMPLETED` transition, unlike `encounter-workbench.tsx:158`) and queries only the current 20-row `page`, missing rows shifted across pages.\n   - **409 comparison** (`forms.tsx:300-308,331`): `comparisonValue` resolves UUIDs only from `row` (`referenceContextLabel`), not `/medications` lookup options, mislabeling newly chosen valid medications as `encounter.unresolved` unless omitted `forms.tsx` code sets `row.medicationName`.\n   - **State/display** (`encounter-workbench.tsx:52,111,212`; `workspace.tsx:279`; `ProcedureService.java:74`): `canAct` blocks `note-*`/`diagnosis-*` in `AWAITING_SERVICE` while leaving `rx`/`orders` row actions enabled in `WAITING`/`AWAITING_CLOSURE` (`context.status` is `row.status`, vs `PrescriptionService:34,55`/`ProcedureService:78`). `BusinessReference` shows `encounter.unresolved` when `nurseId` or walk-in `serviceId` is `null`; `ClosureChecklist` shows live `ready`/`blocked` on `COMPLETED` encounters; `consultation` returns `medora.encounter_display`, lacking `service*`/`hasNoteDraft`/`latestSignedNoteId`.\n\n### Missing Tests\n- Concurrent `addVitals`/note write vs facility-locked closure/profile write (deadlock check).\n- `PUT /medication-profile` with retained unresolved medication UUIDs and duplicate UUIDs.\n- Unassigned `otherDoctorSession` on `clinical.write` mutations; over-granted nurse on `note-sign/amend/abandon`, `rx` edit/cancel, `order` review/cancel.\n- UI switching across `encounters`/`longitudinal`/`medication-profile` with active selection, and `PriorVisits` paging audit count.\n\n### Missing Context, Assumptions & Disagreements\n- **Missing**: `lockClinic`/`FacilityRepository.lock` SQL; unchanged `ClinicalService` state guards and `ClinicalRepository.notes` joins vs `signedNotes`; `@Valid`/`ProfileInput` comma/length limits; omitted `forms.tsx`/`workspace.tsx` lines; `medora.encounter_display` DDL; 7 omitted `P4WorkflowsIT` tests and all frontend/Playwright test sources.\n- **Assumptions/Disagreements**: Assumes `pastVisit` (`ClinicalService:117-128`, non-`REPEATABLE_READ`) intentionally reads concurrent open same-patient encounters, and `DISCHARGE_APPROVED` (`ClinicalService:268,285`) intentionally emits `satisfied:true, applicable:false`. Unresolved: whether `PUT /medication-profile` must retain existing unresolved UUIDs or force removal on edit.\n",
+        "integrity": {
+          "unchanged": true,
+          "changed": []
+        },
+        "reviewer_permissions": "strict",
+        "tool_steps": 0
+      },
+      "conversationId": "9db21b73-2ea7-4137-8a94-945669366d49",
+      "startedAt": "2026-12-08T18:50:32.852Z",
+      "finishedAt": "2026-12-08T18:56:11.845Z"
+    }
+  ],
+  "attemptedAt": "2026-12-08T18:50:32.852Z",
+  "taskId": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+  "conversationId": "85f48198-185d-4ae4-a31e-466a1e69d9ac",
+  "opusDecisions": "Codex architecture decisions after Opus, verified against current code/DDL (no P4 implementation). Accept1: preserve union of EVERY legacy currentMedicationIds token when constructing form rows, attach names only for same-facility matches; unresolved IDs stay neutral/technical with warning, never silently filter/drop. Server validates IDs; unchanged invalid legacy save must fail without row/audit mutation; explicit replacement/removal is deliberate. Accept2: add specific sanitized MEDICATION_PROFILE_NOT_FOUND404 only AFTER successful encounter authorization/open check; useApi exposes keyed errorStatus+errorCode. Create UI only after current-epoch encounter GET and this exact code, never any404. Accept3 test, challenge need for new constraint: V5 medication_profile patient_id is existing PRIMARY KEY, writes already facility-lock then encounter-lock, serializing all profile writes even different visits. Second version-null create sees row and expected(null)409; test one200+409 with one audit/version0. Clarify4 existing longitudinal contract: same enabled facility; current assigned doctor OR nurse with clinical.read, current context must be open; canonical patient tree includes merged descendants; same relationship grants read-only historical SOAP/vitals/diagnosis independent of historical staff, no write. Different patient/missing/crossfacility404, current unassigned403, closed context409. Add explicit context target + visit related_id audit, no PHI. Challenge5 new authorship restriction: no doctor-reassignment API or draft author column exists. Preserve current assigned doctor as signer (signed_by immutable); no invented handover or author migration. Synthetic SQL reassignment test may verify old assignee403/current doctor signs with actual signer, labeled setup. Accept6 all mutations reuse Resource ActionDialog onComplete refresh, reread encounter+active tab; preserve tab enum while data hidden/loading, clear child PHI; no duplicate mutation client. Accept7 expected version precedes booked-service fixed check after permission/doctor lock. Missing version uses project semantic validation422, NOT Opus400; malformed transport400. Update current Drax callers, keep archive unchanged. Accept8 preserve exact predicates: hasDraft includes AMENDMENT_DRAFT, all terminal orders still require reviewed_at, error order core->unresolved work->discharge. Checklist item applicable=false when discharge not required; satisfied=true then means no requirement, never approval claim. Accept9 already confirmed Controller page/size; notes sequence_number unique desc, history/vitals recorded_at,id and timeline created_at,id are deterministic. Accept10 semantic round-trip tests; valid codes exclude commas/whitespace by existing regex, writes are Set and stored sorted so byte order is not meaningful. Invalid legacy tokens must be retained/rejected, not silently normalize away. Clarify11 history.write + assigned doctor/nurse + open context for profile; completed409, no broadened write role. Accept12 reuse/extend existing real session/draft tests for encounter-specific late switch. Clarify13 existing convention audits successful authorized reads only; denied/rollback has no new audit or PHI. Accept14 over-granted nurse/admin/reception mutations403; unassigned/admin/reception checklist403 entirely, NOT canSubmit=false payload that would leak contents. Assigned nurse checklist readable with canSubmit/canComplete=false. View embedded/callback is presentation reuse only; one mutation/security/recovery path retained. Additional concrete UI need: authorized GET encounter adds hasNoteDraft and latestSignedNoteId metadata from existing repository methods, so notes pagination can show create/amend only for correct latest row/no draft without fetching all notes or inventing client authority. UI still rechecks server. No new dependency/table/migration/layer; exact source included in implementation review. Proposal now explicit; next Carbon same conversation architecture2, no code until final decisions.",
+  "finalArchitectureDecisions": "Final P4 architecture decisions after Carbon, source verified; no third architecture request needed for resolved source facts. Carbon1 challenge invented IN_PROGRESS/CLOSURE_SUBMITTED states: actual V4 states WAITING,IN_CONSULTATION,AWAITING_SERVICE,AWAITING_CLOSURE,COMPLETED. Existing open() rejects ONLY COMPLETED, so profile/prior remain readable in awaiting closure. Preserve existing post-completion longitudinal/profile restriction; render neutral closed-context notice, no widened PHI window. Create only exact missing-profile code + current authorized open context + history.write. Carbon2 accept neutral unresolved rows retaining original IDs; same-facility disabled medications remain readable by current catalog, not auto removed. NonUUID legacy tokens remain in row and client UUID validation blocks sending until user deliberately replaces/removes; malformed UUID transport stays400 per existing API, not falsely422. Add lossless/disabled/crossfacility tests. Carbon3 challenge cross-facility patient assumption with DDL: V4 patient.id globally unique PRIMARY KEY, patient.facility_id NOT NULL, unique(id,facility_id); V5 medication_profile(patient_id,facility_id) FK points to same patient row. Crossfacility MEDICATION legacy ID does not make PATIENT span facilities. Existing same-facility facility lock serializes all profile writers; no extra row lock/migration needed. Concurrent first-create test remains required. Carbon4 accept hasNoteDraft/latestSignedNoteId from coherent GET encounter using REPEATABLE_READ with audit; pagination/retry refresh encounter and active view, controlled page index held outside PHI child so it does not reset on loading. Create/amend gating uses metadata, never only current page; mutation rechecks regardless snapshot skew. Carbon5 accept explicit404->200 stale comparison and no auto overwrite; one existing ActionDialog carries immutable actor/facility/action/encounter+patient snapshot and epoch; native modal isolates navigation, late A->B tests must show no header/content mix. Carbon6 accept LEFT JOIN service by coalesce appointment/walk-in ID and same facility, no enabled filter; labels supplied by assigned clinical DTO require no account admin read. canSubmit/canComplete include ready AND state AND exact assigned doctor with clinical.write; assigned nurse false; unassigned403 whole response. Discharge applicable=false shown Not required. Prior endpoint is existing GET /encounters/{context}/record plus /record/{visit}; it intentionally includes current row (Stage56 merge regression asserts2). Preserve public timeline contract, remove current only in Workbench presentation while paging uses raw row count; no new endpoint/flag merely to change that list. Existing timeline audit already identifies context; prior detail audit adds context target + visit related. Doctor-only gate applies clinical.write only; assigned nurse retains history/screening/profile rights. No framework/table/dependency/new authorship policy or hidden phase expansion. Both architecture requests succeeded strict0tools/full unchanged. Proceed with minimal implementation, actual tests and required Opus+Carbon implementation reviews on same task, max2.",
+  "opusImplementationDecisions": "Codex verified Opus P4 implementation1 d0fe3875-ce1b-4259-b485-b0647995fefa (strict0tools/full unchanged), same task ffab370b. 1 Challenge claimed care overgrant: PrescriptionService create/update/issue/amend/cancel and ProcedureService consultation/create/review call ClinicAccess.doctor, Governance.discharge also doctor, exact assigned-doctor enforced. Expanded real MVC over-granted nurse regression to Rx create/issue, consultation, procedure create, discharge request and complete; valid PROCEDURE fixture corrected after422. 2 Accept serialization risk specifically facility policy/discharge decision writers: vitals lock encounter, Rx/orders facility->encounter, discharge decisions facility only. Added guard+facility lock BEFORE encounter in submit/complete, same order as all facility writers. Deterministic PostgreSQL test holds policy update transaction, observes pg_blocking_pids for each submit/complete, releases commit and expects409DISCHARGE_APPROVAL_REQUIRED with unchanged encounter state. No global facility lock on screening. 3 Challenge upward canonical traversal: official merge approval holds facility+patients and rejects source OR target active encounters; current context must open, so merged current patient cannot arise through API. Downward canonical tree retained; no privacy-broadening traversal. 4 Accept minimum-disclosure hardening: pastVisit now returns only SIGNED/AMENDED_SIGNED_VERSION notes; SQL-injected legacy draft in completed historical visit excluded, same-context/visit audit retained. 5 Accept real comparison ambiguity: UUID with no authorized label now neutral unavailable label plus explicit technical disclosure with exact ID; array comparisons render children as React nodes. Real conflict browser uses two valid same-facility meds, label-removal injection only, compares distinct IDs and preserves untouched newest medicine after rebase; passed. 6 Accept narrow fix: reverted global default-lookup-to-select change; diagnosis code explicitly type select, existing UUID/other field behavior unchanged. 7 Challenge unknown ordering by source: full consultation method does access.require->facility lock->doctor locked/open->expected(version)->enabled same-facility service->booked fixed check. P4 endpoint tests pin missing422, stale409 before booked fixed, labels and scoped403. 8 No encounter->facility lock path found in Clinical/Care; submit/complete now consistent facility->encounter; profile already same. 9 Preserve existing latest-entry verifiedVitals semantics recorded_at,id, no new measurement-time policy/migration. 10 Challenge page carryover: outer detail section already keyed chosen.id and unmounts all workbench state. Added explicit Workbench key as clarity; late-response test asserts patient A never under B. Additional missing profile/complete race tested with real two-thread MVC: either profile200-before-complete or409-after, complete200; post-completion write409 and no profile audit. Existing browser covers doctor/nurse mutation visibility, SOAP create/amend constraints and closed-context read notice; no claim exhaustive UI gate unit coverage. Contextual menu aliases now choose assigned encounter and reuse same workbench/profile mutation path instead of typed UUID lookup. First post-fix10P4 tests +13unit and lint/typecheck passed; broader regression currently running after final test fixture corrections. Tests by Codex only; no reviewer tools. No secret/real PHI/new dependencies/migrations/framework or colleague changes.",
+  "opusPostFixVerification": {
+    "backend": "Full13unit+98IT passed after valid fixture corrections; zero failure/error/skip",
+    "frontend": "67unit/lint/typecheck passed; full42browser/build running before Carbon"
+  },
+  "localDispatchFailures": [
+    {
+      "job": "p4-implementation-2",
+      "stage": "local QA status authorization before MCP imports/connect/callTool",
+      "reason": "Driver accepts prepared/prepared-correction; orchestrator used carbon-implementation2-prepared",
+      "bridgeRequestsSpent": 0,
+      "evidence": "No journal/client creation; driver process exited; official get_discussion implementation1,2architecture unchanged; total local attemptsUsed remains3",
+      "run": {
+        "name": "p4-implementation-2",
+        "model": "gemini-4-carbon-high",
+        "tool": "review_code",
+        "taskId": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+        "status": "attempted",
+        "startedAt": "2026-12-08T18:48:17.967Z",
+        "journal": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\p4-implementation-2.journal.jsonl"
+      },
+      "stderr": "p4-implementation-2.stderr.log",
+      "recoveryJob": "p4-implementation-2-dispatch",
+      "countersPreserved": true,
+      "resolution": "Corrected local preflight then SAME implementation2 completed9db21b73; no additional bridge request or reset"
+    }
+  ],
+  "carbonImplementationDecisions": "Codex final P4 Carbon decisions9db21b73-2ea7-4137-8a94-945669366d49, strict0tools/full unchanged, same task ffab370b implementation2/2 exhausted; no new task/retry. Finding1 conditional premise NOT met: installed hibernate-core7.4.13.Final PostgreSQLDialect.getForUpdateString compiled code returns FOR NO KEY UPDATE; FacilityRepository @Lock(PESSIMISTIC_WRITE) with default timeout uses that dialect. Kept production lock unchanged. New real MVC/PostgreSQL test holds ACTUAL facilities.lock in a separate JPA transaction while nurse vitals+history FK inserts finish and concurrent profile writer remains waiting until release; passed with full12P4 tests. First full attempt had early-profile-completion fixture assertion, focused rerun passed; initialized session CSRF before concurrent first nurse requests to avoid fixture token initialization race (initial early response not captured, not claimed40P01). Policy submit/complete lock test remains separate. Finding2 CHALLENGE both claims: ProfileInput.currentMedicationIds is Set<UUID>; real JSON duplicate UUID input round-trips to one stored ID, tested. Retained foreign/nonUUID legacy references intentionally remain visible/unchanged but invalid saves404/400 without overwrite until explicitly resolved, per both architecture decisions and accepted privacy/business rule. Do not whitelist foreign IDs or silently drop them to reconcile UNKNOWN. Finding3 CHALLENGE stale menu state: actual app/workspace/[module]/page.tsx returns Workspace key={id}, so module switches remount Resource/Workbench; alias route browser tests select current assigned encounter correctly. Revalidation on paging is intentional authorization freshness; every successful read is audited. Redundant actual reads, if any, are not duplicate mutation evidence; no audit suppression or new caching layer. Finding4 ACCEPT parent closure guard: embedded View.refreshRow now inspects fresh parent and rejects COMPLETED before row rebase. Row moving beyond current page remains safe404 with draft retained/manual reload; no unbounded scanning/new3read endpoints solely for rare rebase. Neutral technical fallback for newly selected UUID whose name absent from record is accurate current-snapshot metadata, not invalidity claim; exact IDs already distinguish changes, no unauthorized/global lookup cache added. CHALLENGE note/diagnosis AWAITING_SERVICE concern: actual ClinicalService methods require IN_CONSULTATION. ACCEPT Rx UI gating to IN_CONSULTATION/AWAITING_SERVICE for clinical.write and suppress already-reviewed order review; backend still rechecks. Missing nurse/service references already neutral, not fabrication. ACCEPT completed checklist notice: current policy predicates are labeled current/live and cannot revise recorded completion; can flags remainfalse. CHALLENGE consultation response shape as stale-header bug: existing mutation response is not authoritative detail; one ActionDialog completion refreshes GET encounter, supplying labels/note metadata; actual browser selected-service header and business patient-link navigation pass. No circular service dependency or duplicate projection. Additional actor endpoint permutations rely on the same verified exact-doctor helper/clinical access; current tests cover over-granted nurse across clinical/care and unrelated reads, no claim every permutation has independent test. Additional new real order create->cancel->review scenario proves outstanding and terminal-unreviewed checklist false/submission409 then reviewed/submit/complete200 without SQL injection. Final current frontend67unit/lint/typecheck/build and full42browser passed. Full12P4IT passed; full backend100IT rollup running to completion. Final small UI changes and new tests after Carbon are locally verified, NOT independently re-reviewed due exhausted2/2 cap. No new migrations/dependencies/framework, shared/other-contributor edits or real PHI.",
+  "finalVerification": {
+    "file": "src/docs/qa/verification-p4.json",
+    "unit": 13,
+    "integration": 100,
+    "frontendUnit": 67,
+    "browser": 42,
+    "lint": true,
+    "typecheck": true,
+    "build": true,
+    "afterFinalReview": "Small Codex UI/test fixes; no extra model rounds"
+  },
+  "sourceArchive": {
+    "original": "src/docs/qa/p4-review-material.md",
+    "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-p4-review-material.md",
+    "bytes": 76156,
+    "sha256": "8fb46d803334e46cad1b7c5866aeedce6654663e02cadf81c3703a35634a616b",
+    "note": "Original bytes/SHA of archived review input; current .md is index, not model-reviewed payload. Review/history/counters unchanged."
+  }
+}

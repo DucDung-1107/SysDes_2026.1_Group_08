@@ -106,7 +106,16 @@ test('assigned doctor completes the real clinical workbench, signed amendment hi
   await dialog.getByLabel(/^Mạch \(lần\/phút\)/).fill('80');
   await dialog.getByLabel(/^Thời điểm đo/).fill(displayDateInput(localDateTime(new Date(Date.now()-2000).toISOString()),true));
   await dialog.getByRole('checkbox',{name:'Đã xác minh thông tin đo'}).check();
+  const recordedVital=page.waitForResponse(response=>response.request().method()==='POST'&&response.url().endsWith(`/encounters/${encounter.id}/vitals`));
   await save(page,'Ghi sinh hiệu');
+  const originalVital=await(await recordedVital).json();
+  await page.getByRole('button',{name:'Đính chính sinh hiệu',exact:true}).click();dialog=page.getByRole('dialog');
+  await expect(dialog.locator('[name="supersedesId"]')).toHaveCount(0);
+  await dialog.getByLabel(/^Mạch \(lần\/phút\)/).fill('82');
+  await dialog.getByLabel(/^Lý do đính chính/).fill('Synthetic corrected pulse');
+  const correctedVital=page.waitForResponse(response=>response.request().method()==='POST'&&response.url().endsWith(`/encounters/${encounter.id}/vitals`));
+  await save(page,'Đính chính sinh hiệu');
+  expect((await correctedVital).request().postDataJSON().supersedesId).toBe(originalVital.id);
   await page.getByRole('button',{name:'Đăng xuất'}).click(); await login(page,'doctor');
   await page.goto(`/workspace/encounters?id=${encounter.id}`);
   await page.getByRole('tab',{name:'Tiền sử / dị ứng',exact:true}).click();
@@ -114,7 +123,23 @@ test('assigned doctor completes the real clinical workbench, signed amendment hi
   dialog = page.getByRole('dialog');
   await dialog.getByRole('combobox',{name:/^Loại thông tin/}).selectOption('ALLERGY');
   await dialog.getByLabel(/^Nội dung/).fill('Synthetic narrative allergy, not a structured safety profile');
+  const recordedHistory=page.waitForResponse(response=>response.request().method()==='POST'&&response.url().endsWith(`/encounters/${encounter.id}/history`));
   await save(page,'Ghi tiền sử / dị ứng');
+  const originalHistory=await(await recordedHistory).json();
+  await page.getByRole('button',{name:'Đính chính tiền sử',exact:true}).click();dialog=page.getByRole('dialog');
+  await expect(dialog.locator('[name="supersedesId"]')).toHaveCount(0);
+  await dialog.getByLabel(/^Nội dung/).fill('Synthetic corrected narrative allergy');
+  await dialog.getByLabel(/^Lý do đính chính/).fill('Synthetic corrected history');
+  const correctedHistory=page.waitForResponse(response=>response.request().method()==='POST'&&response.url().endsWith(`/encounters/${encounter.id}/history`));
+  await save(page,'Đính chính tiền sử');
+  expect((await correctedHistory).request().postDataJSON().supersedesId).toBe(originalHistory.id);
+  const doctor=await actor('doctor');const nurse=await actor('nurse');
+  try {
+    const history=await(await call(doctor,'doctor','GET',`/encounters/${encounter.id}/history`)).json();
+    const vitals=await(await call(nurse,'nurse','GET',`/encounters/${encounter.id}/vitals`)).json();
+    expect(history.find((row:{id:string})=>row.id===originalHistory.id).content).toBe(originalHistory.content);
+    expect(vitals.find((row:{id:string})=>row.id===originalVital.id).pulseBpm).toBe(80);
+  } finally {await doctor.dispose();await nurse.dispose();}
   await page.getByRole('tab',{name:'Chẩn đoán',exact:true}).click();
   await page.getByRole('button',{name:'Ghi chẩn đoán',exact:true}).click();
   dialog = page.getByRole('dialog');

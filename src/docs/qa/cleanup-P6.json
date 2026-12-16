@@ -1,0 +1,1151 @@
+{
+    "phase":  "P6",
+    "date":  "2026-12-15",
+    "entries":  [
+                    {
+                        "directory":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments",
+                        "pattern":  "*.blob",
+                        "deletedFiles":  309,
+                        "freedBytes":  251662833,
+                        "origin":  "IntegrationSupport medora.storage.path synthetic P5/P6A attachment test blobs",
+                        "reason":  "Disposable test-generated blobs inside target/test-attachments; all P6A evidence preserved",
+                        "recreate":  "mvn -Ppostgres-it verify or browser-tests.mjs"
+                    }
+                ],
+    "codexP6B":  {
+                     "phase":  "P6B",
+                     "status":  "deleted-verified-generated-files",
+                     "files":  [
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\00423adb-3b96-43e6-b18d-65c47e8ba68e.blob",
+                                       "bytes":  18,
+                                       "sha256":  "508fa1f582e5d1bf16df2a005a5b2d5e76f7f114e7dae9291499786efad72841",
+                                       "createdAt":  "2026-12-15T14:01:13.8339762Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\042caa6b-5095-4fb6-af1e-32ae291b0f36.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T12:52:55.7257835Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\0ac6565b-fa57-4621-bdbd-040cc1626782.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T14:01:00.2806024Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\0be69bdd-ee5d-493d-8739-8a1acc83050d.blob",
+                                       "bytes":  1,
+                                       "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                       "createdAt":  "2026-12-15T14:00:57.5022472Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\15f50180-a64f-4da7-952c-f2a683c4f9cd.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T14:01:00.4013768Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\1707be9f-ed6d-40ad-b787-aa371716769e.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T12:52:55.6027470Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\19bb5598-35f1-468e-b356-73f8fd667242.blob",
+                                       "bytes":  1,
+                                       "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                       "createdAt":  "2026-12-15T12:54:17.5085445Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\1dbcd72e-a3a9-4449-92a6-342058158d00.blob",
+                                       "bytes":  24,
+                                       "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                       "createdAt":  "2026-12-15T12:55:48.4605985Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\2188e012-a3ac-46e2-8bcc-4e74372c8cd7.blob",
+                                       "bytes":  24,
+                                       "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                       "createdAt":  "2026-12-15T14:04:31.6026251Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\38ec276a-a8fe-4183-9f35-56150353c722.blob",
+                                       "bytes":  10485760,
+                                       "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                       "createdAt":  "2026-12-15T12:53:11.2073588Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\3c0f1cf2-aeaf-40b4-95de-f1d8e9d82d96.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T14:02:27.2788817Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\3cdc8928-ebaf-489e-87d3-be4469fd832f.blob",
+                                       "bytes":  9,
+                                       "sha256":  "275f1bcbbb585c71e3b2184304eccfa0e37de92022ca3b6f4e9c10df32318d85",
+                                       "createdAt":  "2026-12-15T14:01:18.0426573Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\3d524dd8-528e-4ab2-ae0a-8c0cea4d35b9.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T12:54:13.8574959Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\49b56e86-8e1a-4c8f-b896-f85efe6335b4.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T14:01:00.6904343Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\573301a4-de61-4306-8c0a-b86f2e3290e4.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T12:52:55.5657592Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\5db0d263-b689-4add-9649-7c95ed3beeec.blob",
+                                       "bytes":  1,
+                                       "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                       "createdAt":  "2026-12-15T14:01:18.4445226Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\6052ca45-c71b-4b0a-9c22-521d0e17d34f.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T12:54:13.9177323Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\60fd03dd-6d9d-4ec2-9882-233c27cda606.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T12:52:55.6745957Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\715b9eca-1acc-48a9-90d5-63aa297d4b52.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T14:01:00.7205983Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\72d77f22-fdd2-481c-a9cf-a9cb11a12f0b.blob",
+                                       "bytes":  4,
+                                       "sha256":  "2501302c0464719ae433103d7f70c01350d8dceee909f52197fe284905e20a96",
+                                       "createdAt":  "2026-12-15T14:01:18.0663807Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\74fe01d6-620a-43b3-8e53-1e387d9725dd.blob",
+                                       "bytes":  18,
+                                       "sha256":  "9ccc599289a4777202661728b1b56814831bc48b4acf57306d4163d603bb4691",
+                                       "createdAt":  "2026-12-15T12:53:11.0592894Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\7921d81d-83f9-4624-80b0-002ae204f654.blob",
+                                       "bytes":  18,
+                                       "sha256":  "9ccc599289a4777202661728b1b56814831bc48b4acf57306d4163d603bb4691",
+                                       "createdAt":  "2026-12-15T14:01:18.0839813Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\7ae72472-f92f-458d-96ba-30e1ad0f0f20.blob",
+                                       "bytes":  24,
+                                       "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                       "createdAt":  "2026-12-15T09:26:50.5890801Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\85341387-9e70-4fb8-96ba-42a632f810de.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T14:02:27.3579111Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\8fcd964c-e69e-4760-afba-5feb9f5c85d3.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T14:01:26.6806610Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\9537cfb6-0ad6-413f-a586-4cc5faf90b9a.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T12:52:55.8967177Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\9ba1842f-50e9-406f-85e9-5fd71de3f06a.blob",
+                                       "bytes":  18,
+                                       "sha256":  "508fa1f582e5d1bf16df2a005a5b2d5e76f7f114e7dae9291499786efad72841",
+                                       "createdAt":  "2026-12-15T12:53:07.5042992Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\9bd1db73-5840-4cf4-b542-4b44fcb145ee.blob",
+                                       "bytes":  1,
+                                       "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                       "createdAt":  "2026-12-15T12:52:53.8515440Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\9e744034-2af9-41d7-b4d9-193d0169ea7b.blob",
+                                       "bytes":  25,
+                                       "sha256":  "ae005b3037252e609b49314e9ee8848e4ad4088d5f3a15c564e3c0f5da34079a",
+                                       "createdAt":  "2026-12-15T12:54:18.3432482Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\9eb61946-c966-4144-a7da-0bba17c79160.blob",
+                                       "bytes":  25,
+                                       "sha256":  "ae005b3037252e609b49314e9ee8848e4ad4088d5f3a15c564e3c0f5da34079a",
+                                       "createdAt":  "2026-12-15T14:02:35.8021225Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\a493b362-1cff-4677-832a-fd1b625f4afd.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T12:52:55.8793504Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\a7352f3e-0c6c-49c3-b842-5e8badbc984e.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T12:53:18.1871783Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\a9d81860-e34f-4477-93bc-273981e51920.blob",
+                                       "bytes":  4,
+                                       "sha256":  "2501302c0464719ae433103d7f70c01350d8dceee909f52197fe284905e20a96",
+                                       "createdAt":  "2026-12-15T12:53:11.0705613Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\ab7da34a-4153-4490-a0a9-178fe539b766.blob",
+                                       "bytes":  1,
+                                       "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                       "createdAt":  "2026-12-15T12:52:53.6193282Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\af90d624-3753-428b-917b-9313d6447e47.blob",
+                                       "bytes":  10485760,
+                                       "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                       "createdAt":  "2026-12-15T12:53:15.0073233Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\c6ee7eaf-851b-4c93-b3ad-912b50d8a16d.blob",
+                                       "bytes":  24,
+                                       "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                       "createdAt":  "2026-12-15T09:56:12.9401504Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\c8666d15-7763-4c82-a8d3-813e828b58a0.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T12:53:08.5557548Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\cda1bb51-b888-4ac2-8bd2-37e1757bebbd.blob",
+                                       "bytes":  1,
+                                       "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                       "createdAt":  "2026-12-15T14:00:57.9022366Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\d66ef5df-0cc4-4321-9455-dbc18f3f3f00.blob",
+                                       "bytes":  22,
+                                       "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                       "createdAt":  "2026-12-15T14:01:15.0233781Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e0d29f0f-a423-4752-a685-88ef1fb9a282.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T14:01:00.1400497Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e1dfd2e5-dc34-4837-9cc0-043a93469a19.blob",
+                                       "bytes":  10485760,
+                                       "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                       "createdAt":  "2026-12-15T14:01:22.7038055Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e5bdd44b-dadc-4e14-87bb-42338b8505ed.blob",
+                                       "bytes":  9,
+                                       "sha256":  "275f1bcbbb585c71e3b2184304eccfa0e37de92022ca3b6f4e9c10df32318d85",
+                                       "createdAt":  "2026-12-15T12:53:11.0430267Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\ea58c194-197b-429b-b7ab-bc3a9e71a5d2.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T14:01:00.0744193Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\eb1d5265-4d00-4834-bc01-cd15e5d874e3.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T12:52:55.9170586Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\edb22602-7d53-45a6-8e5c-e5c5b67c1d95.blob",
+                                       "bytes":  1,
+                                       "sha256":  "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+                                       "createdAt":  "2026-12-15T12:53:14.8145980Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\efa66516-fe4d-46c5-af00-fde8325f6842.blob",
+                                       "bytes":  1,
+                                       "sha256":  "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+                                       "createdAt":  "2026-12-15T14:01:22.4930038Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\f0a591b7-d6c2-44d3-b85e-c5c89fb50f68.blob",
+                                       "bytes":  1,
+                                       "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                       "createdAt":  "2026-12-15T12:53:11.2429332Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\f946d650-d651-442a-98df-3ac170421030.blob",
+                                       "bytes":  20,
+                                       "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                       "createdAt":  "2026-12-15T14:01:00.6563872Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\fcb26f11-a4aa-43d3-b624-5467f392a2b5.blob",
+                                       "bytes":  10485760,
+                                       "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                       "createdAt":  "2026-12-15T14:01:18.3702831Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\fd73b8af-d2fc-40a4-b52c-b04553951de8.blob",
+                                       "bytes":  1,
+                                       "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                       "createdAt":  "2026-12-15T14:02:33.8274563Z",
+                                       "origin":  "Isolated synthetic IntegrationSupport storage; never configured from developer datasource",
+                                       "reason":  "Tests completed; content/DB evidence preserved in final reports",
+                                       "recreate":  "Run PostgreSQL integration suites using IntegrationSupport"
+                                   }
+                               ],
+                     "count":  50,
+                     "bytes":  41943754,
+                     "writerCheck":  "No related Java/Node process",
+                     "root":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments",
+                     "preserved":  "All source, tests, migrations, dependencies, raw reviews, failure evidence and curated screenshots",
+                     "historicalLimitation":  "Earlier external309blob cleanup remains unverified per-file; no reconstruction of missing SHA",
+                     "completedAt":  "2026-12-15T16:31:30.918183+00:00",
+                     "remainingFiles":  0,
+                     "bookkeepingCorrection":  "After successful50filedelete, PowerShell couldnotset previouslyundeclared completedAt property; correctedmetadata only, no seconddelete."
+                 },
+    "codexP6C":  {
+                     "phase":  "P6C",
+                     "status":  "completed",
+                     "startedAt":  "2026-12-16T00:35:10.5510718+07:00",
+                     "completedAt":  "2026-12-16T00:35:10.7637535+07:00",
+                     "directory":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments",
+                     "writersVerified":  0,
+                     "reparseChecked":  true,
+                     "entries":  [
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\03af6929-21f2-4fba-a835-ad77d0cee2d2.blob",
+                                         "bytes":  18,
+                                         "sha256":  "9ccc599289a4777202661728b1b56814831bc48b4acf57306d4163d603bb4691",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\168392be-6c6f-4f2c-9eb2-574865826bf9.blob",
+                                         "bytes":  24,
+                                         "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\25dca9fa-f79b-4dc1-9400-f7ede0f85b61.blob",
+                                         "bytes":  22,
+                                         "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\267ea470-8e9b-49bc-add0-e595f07a818b.blob",
+                                         "bytes":  1,
+                                         "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\329f62a2-07c2-4c13-89f8-1b9304f5f42b.blob",
+                                         "bytes":  9,
+                                         "sha256":  "275f1bcbbb585c71e3b2184304eccfa0e37de92022ca3b6f4e9c10df32318d85",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\3bb2bf3d-2771-4bbf-b104-d6372f1249f4.blob",
+                                         "bytes":  22,
+                                         "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\4a668629-974b-47be-9b89-729225adcb1a.blob",
+                                         "bytes":  1,
+                                         "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\67037e8f-369e-4503-a7e0-a8b653aa17d3.blob",
+                                         "bytes":  4,
+                                         "sha256":  "2501302c0464719ae433103d7f70c01350d8dceee909f52197fe284905e20a96",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\7e203ce7-b954-47ca-86bc-45742ff6acc0.blob",
+                                         "bytes":  10485760,
+                                         "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\9c3af39b-c084-4ad2-a027-e8b8fe08f6d3.blob",
+                                         "bytes":  20,
+                                         "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\a0a1df91-51f0-41f3-9f72-abe13446bc4d.blob",
+                                         "bytes":  18,
+                                         "sha256":  "508fa1f582e5d1bf16df2a005a5b2d5e76f7f114e7dae9291499786efad72841",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\a5b147e2-0810-42fc-9249-6639ff9dcdf2.blob",
+                                         "bytes":  25,
+                                         "sha256":  "ae005b3037252e609b49314e9ee8848e4ad4088d5f3a15c564e3c0f5da34079a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\aaf84979-f189-4cd9-b0ae-adfeb782b53e.blob",
+                                         "bytes":  22,
+                                         "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\acc39051-b4cc-48fe-a43a-098a4076762c.blob",
+                                         "bytes":  1,
+                                         "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\b10501e1-213a-4709-acf0-aaf8e58e9c66.blob",
+                                         "bytes":  22,
+                                         "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\b196dc78-d63c-494f-a838-a476ee756bea.blob",
+                                         "bytes":  20,
+                                         "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\b438baac-aabb-4d27-8d2d-e73599119e04.blob",
+                                         "bytes":  20,
+                                         "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\b5f6d789-6a53-43be-81d3-c015552749e4.blob",
+                                         "bytes":  1,
+                                         "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\b8b88bcc-8825-4f19-9c08-df9364be8ac3.blob",
+                                         "bytes":  10485760,
+                                         "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\c6d0ea6a-98e5-43dd-90c4-e23e1ef75aac.blob",
+                                         "bytes":  20,
+                                         "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\d83a3dca-4c6c-47a8-85b5-fa0c6676ff6c.blob",
+                                         "bytes":  24,
+                                         "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e8587570-376a-4133-b58b-354510a10493.blob",
+                                         "bytes":  20,
+                                         "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\f144570d-2c86-4ef6-9573-23058bb87337.blob",
+                                         "bytes":  1,
+                                         "sha256":  "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\f7912af9-cb80-415c-86bf-7b907a205074.blob",
+                                         "bytes":  20,
+                                         "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     },
+                                     {
+                                         "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\f8e0b55d-c762-4918-8c5e-95ae1178c6cd.blob",
+                                         "bytes":  22,
+                                         "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                         "origin":  "Synthetic IntegrationSupport attachment blobs generated during P6C selected/full PostgreSQL runs; prior P6B checkpoint had zero files here",
+                                         "reason":  "Disposable bytes; API evidence and tests retained",
+                                         "recreate":  "Offline Maven -Ppostgres-it verify on isolated fixture"
+                                     }
+                                 ],
+                     "deletedFiles":  25,
+                     "freedBytes":  20971877,
+                     "remainingFiles":  0,
+                     "kept":  "Code/tests/migration/dependencies/review history/current and failed test evidence retained"
+                 },
+    "codexP6DF":  {
+                      "phase":  "P6D-F",
+                      "status":  "complete",
+                      "startedAt":  "2026-12-16T02:14:27.1368960Z",
+                      "directory":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments",
+                      "writersVerified":  true,
+                      "reparseChecked":  true,
+                      "entries":  [
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\06f24d04-4da3-453c-8017-38d804525cd1.blob",
+                                          "bytes":  25,
+                                          "sha256":  "ae005b3037252e609b49314e9ee8848e4ad4088d5f3a15c564e3c0f5da34079a",
+                                          "createdAt":  "2026-12-16T02:06:03.8440137Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\1821b216-0201-4c9a-a7fc-772b44014176.blob",
+                                          "bytes":  20,
+                                          "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                          "createdAt":  "2026-12-16T02:04:35.4558345Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\1dab5973-8ea7-4db8-adad-08a27db55807.blob",
+                                          "bytes":  10485760,
+                                          "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                          "createdAt":  "2026-12-16T02:04:51.6769004Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\277d69d8-de42-422b-bc09-67d4d84f9182.blob",
+                                          "bytes":  20,
+                                          "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                          "createdAt":  "2026-12-16T02:04:35.8619024Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\338a7b56-b2ec-4b5d-87be-7bed955d4629.blob",
+                                          "bytes":  18,
+                                          "sha256":  "9ccc599289a4777202661728b1b56814831bc48b4acf57306d4163d603bb4691",
+                                          "createdAt":  "2026-12-16T02:04:51.4894660Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\3cc49e57-e8a0-462c-84ba-91ef9f9b1e3b.blob",
+                                          "bytes":  1,
+                                          "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                          "createdAt":  "2026-12-16T02:04:51.7245161Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\4ee59b77-7049-4e31-bc70-82d60e10df30.blob",
+                                          "bytes":  10485760,
+                                          "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                          "createdAt":  "2026-12-16T02:04:55.3168826Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\50120aa1-ebb1-4e9f-908e-5cb15c4b7fe0.blob",
+                                          "bytes":  20,
+                                          "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                          "createdAt":  "2026-12-16T02:04:35.9035336Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\65f01017-b2cf-44cf-9719-5b94ca77bbab.blob",
+                                          "bytes":  1,
+                                          "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                          "createdAt":  "2026-12-16T02:04:33.3769070Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\6851b513-6257-4315-b19d-c86d7093ffa0.blob",
+                                          "bytes":  20,
+                                          "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                          "createdAt":  "2026-12-16T02:04:35.6696375Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\86545584-57de-4788-bfbd-e9e9e5872c96.blob",
+                                          "bytes":  22,
+                                          "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                          "createdAt":  "2026-12-16T02:04:58.9891024Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\896a15b9-f543-4556-b2ff-2785282d649d.blob",
+                                          "bytes":  24,
+                                          "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                          "createdAt":  "2026-12-16T02:00:37.8639564Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\8f5cc711-155f-4d98-aa99-e767dcdd6bf0.blob",
+                                          "bytes":  1,
+                                          "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                          "createdAt":  "2026-12-16T02:04:33.6432970Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\9eb61742-fa22-4819-bdf6-8628ff1f1e44.blob",
+                                          "bytes":  24,
+                                          "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                          "createdAt":  "2026-12-15T17:56:15.1164730Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\a08115ac-9e33-416d-bb95-dff4af516789.blob",
+                                          "bytes":  18,
+                                          "sha256":  "508fa1f582e5d1bf16df2a005a5b2d5e76f7f114e7dae9291499786efad72841",
+                                          "createdAt":  "2026-12-16T02:04:47.6329247Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\ad5a9106-3fd5-4afb-ad50-e4ce9c7d8ee9.blob",
+                                          "bytes":  22,
+                                          "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                          "createdAt":  "2026-12-16T02:05:58.5310491Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\be80c1ef-7b1e-439b-95d7-e71931d9ad70.blob",
+                                          "bytes":  20,
+                                          "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                          "createdAt":  "2026-12-16T02:04:35.8840297Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\bec6c9d9-ba45-4832-8642-b54c0e556141.blob",
+                                          "bytes":  9,
+                                          "sha256":  "275f1bcbbb585c71e3b2184304eccfa0e37de92022ca3b6f4e9c10df32318d85",
+                                          "createdAt":  "2026-12-16T02:04:51.5177527Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\c302ec48-8e1e-4940-8f24-f140455bf07b.blob",
+                                          "bytes":  1,
+                                          "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                          "createdAt":  "2026-12-16T02:06:02.6075230Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\cf26f65e-e693-495d-bca4-ccc1ef47b92f.blob",
+                                          "bytes":  4,
+                                          "sha256":  "2501302c0464719ae433103d7f70c01350d8dceee909f52197fe284905e20a96",
+                                          "createdAt":  "2026-12-16T02:04:51.5017471Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\dd1b917c-c67e-4f89-b500-4f6caaf0ca42.blob",
+                                          "bytes":  22,
+                                          "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                          "createdAt":  "2026-12-16T02:04:48.7442609Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e143f531-9e66-4fc7-8d5a-3c1828f20426.blob",
+                                          "bytes":  1,
+                                          "sha256":  "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+                                          "createdAt":  "2026-12-16T02:04:55.1305336Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e418aa82-aebc-4237-b3f7-5073bf5c8729.blob",
+                                          "bytes":  20,
+                                          "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                          "createdAt":  "2026-12-16T02:04:35.5032045Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e492a446-98a7-407c-a912-1c72ae9b516c.blob",
+                                          "bytes":  22,
+                                          "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                          "createdAt":  "2026-12-16T02:05:58.6002013Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\fa053e52-d387-4e5f-8cac-095589732fed.blob",
+                                          "bytes":  24,
+                                          "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                          "createdAt":  "2026-12-16T02:08:19.2584033Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      },
+                                      {
+                                          "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\faa8b0c7-6072-4a32-9a6c-421e43260faa.blob",
+                                          "bytes":  22,
+                                          "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                          "createdAt":  "2026-12-16T02:04:35.6086877Z",
+                                          "status":  "deleted",
+                                          "origin":  "Synthetic P6D selected Stage56 + final full206IT, directory was empty after P6C cleanup",
+                                          "recreate":  "mvn -o -Ppostgres-it verify"
+                                      }
+                                  ],
+                      "deletedFiles":  26,
+                      "freedBytes":  20971901,
+                      "remainingFiles":  0,
+                      "kept":  [
+                                   "source/tests/migrations/dependencies",
+                                   "full206IT XML archive and raw logs",
+                                   "clean10 browser JSON and raw artifacts",
+                                   "four curated PNGs with SHA",
+                                   "existing review history and all previous cleanup records"
+                               ],
+                      "completedAt":  "2026-12-16T02:14:27.3412002Z"
+                  },
+    "codexP6Final20261216":  {
+                                 "status":  "deleted-verified-generated-files",
+                                 "directory":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments",
+                                 "origin":  "Synthetic IntegrationSupport filesystem attachments; prior zero checkpoint02:14UTC; current13+214PGIT generated files, source medora.storage.path target/test-attachments",
+                                 "writers":  0,
+                                 "checkpoint":  "HANDOFF.md and verification-p6.finalIntegratedRun saved before cleanup",
+                                 "files":  [
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\4417b9e1-3e3b-4e81-882c-51d51c2da8db.blob",
+                                                   "bytes":  20,
+                                                   "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                                   "createdAt":  "2026-12-16T07:37:25.4665399Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\44af0b99-0397-4e99-b9f3-992d1a20de7d.blob",
+                                                   "bytes":  25,
+                                                   "sha256":  "ae005b3037252e609b49314e9ee8848e4ad4088d5f3a15c564e3c0f5da34079a",
+                                                   "createdAt":  "2026-12-16T07:38:54.8530171Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\4966fb73-e50b-4358-a102-e36b685b6aa4.blob",
+                                                   "bytes":  4,
+                                                   "sha256":  "2501302c0464719ae433103d7f70c01350d8dceee909f52197fe284905e20a96",
+                                                   "createdAt":  "2026-12-16T07:37:40.5812337Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\50162fcb-e910-4ac9-9cf1-c82155921f0c.blob",
+                                                   "bytes":  1,
+                                                   "sha256":  "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+                                                   "createdAt":  "2026-12-16T07:37:44.0274885Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\6eb18757-cb7d-4a04-b8b3-55285058b9eb.blob",
+                                                   "bytes":  20,
+                                                   "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                                   "createdAt":  "2026-12-16T07:37:25.7431346Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\7ce7e16c-1bcf-457a-a43f-2cb8525ca3b4.blob",
+                                                   "bytes":  22,
+                                                   "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                                   "createdAt":  "2026-12-16T07:37:47.3381544Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\7d5090ab-9a8a-4375-99cf-04dc57555021.blob",
+                                                   "bytes":  22,
+                                                   "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                                   "createdAt":  "2026-12-16T07:37:25.5360236Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\7fa2df8d-4aa2-41c9-8691-8290332e8755.blob",
+                                                   "bytes":  9,
+                                                   "sha256":  "275f1bcbbb585c71e3b2184304eccfa0e37de92022ca3b6f4e9c10df32318d85",
+                                                   "createdAt":  "2026-12-16T07:37:40.5686315Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\96e354f0-df35-428b-a3ca-3a08a177d1af.blob",
+                                                   "bytes":  10485760,
+                                                   "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                                   "createdAt":  "2026-12-16T07:37:40.7381849Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\9d478c9d-d1a3-4137-abe4-892e2a48ae46.blob",
+                                                   "bytes":  22,
+                                                   "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                                   "createdAt":  "2026-12-16T07:38:45.5490052Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\a72c197c-540d-4538-bee9-524400841596.blob",
+                                                   "bytes":  20,
+                                                   "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                                   "createdAt":  "2026-12-16T07:37:25.7634114Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\a8377b41-495e-4df8-bc20-5c41712b00b0.blob",
+                                                   "bytes":  10485760,
+                                                   "sha256":  "b5eec3f68ef64d15e82dad91ff908582c5f081e61a62e22427af9bec2cd35f8d",
+                                                   "createdAt":  "2026-12-16T07:37:44.1745038Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\b6c94542-0e2b-46a5-8aab-aca586678bfd.blob",
+                                                   "bytes":  1,
+                                                   "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                                   "createdAt":  "2026-12-16T07:38:52.1798997Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\b96b08b6-e378-4f87-be8c-3165e48f1b17.blob",
+                                                   "bytes":  22,
+                                                   "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                                   "createdAt":  "2026-12-16T07:38:45.6508432Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\b9b8a6e8-9d59-4354-b917-6ad336900334.blob",
+                                                   "bytes":  18,
+                                                   "sha256":  "9ccc599289a4777202661728b1b56814831bc48b4acf57306d4163d603bb4691",
+                                                   "createdAt":  "2026-12-16T07:37:40.6034144Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\c65c63b1-537e-4da4-ae82-80faea99cacc.blob",
+                                                   "bytes":  22,
+                                                   "sha256":  "38c84e523c7b65f9e39b3a1d36145ae2a8dd89488ba5f295e863b96b10b6cf0a",
+                                                   "createdAt":  "2026-12-16T07:37:38.1394617Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\c65dd9d3-342b-4d66-9cdd-ab471f91ab3c.blob",
+                                                   "bytes":  20,
+                                                   "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                                   "createdAt":  "2026-12-16T07:37:25.7814842Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\c9c9ea1e-8ecb-4f9c-974e-078e8adb7b26.blob",
+                                                   "bytes":  20,
+                                                   "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                                   "createdAt":  "2026-12-16T07:37:25.4312558Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\d32d02e8-dfb7-4ac9-8b06-c67a48642bd6.blob",
+                                                   "bytes":  18,
+                                                   "sha256":  "508fa1f582e5d1bf16df2a005a5b2d5e76f7f114e7dae9291499786efad72841",
+                                                   "createdAt":  "2026-12-16T07:37:37.1289490Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e3a86c83-d606-4e88-8d03-ecd26ac9ab95.blob",
+                                                   "bytes":  20,
+                                                   "sha256":  "12b6374d77ce5915ee2b5c07effacd8ee0d02a240e16bdc79bda1e43dc538f2a",
+                                                   "createdAt":  "2026-12-16T07:37:25.5935718Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\e4d86dc3-1cb9-4e38-8c88-74738fcdc8e0.blob",
+                                                   "bytes":  1,
+                                                   "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                                   "createdAt":  "2026-12-16T07:37:23.5752903Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\ea590b78-a94a-47e7-b2ac-2a6cd2872e9f.blob",
+                                                   "bytes":  1,
+                                                   "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                                   "createdAt":  "2026-12-16T07:37:23.8396308Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\ee87740d-2fab-471d-9667-2d00caae4a02.blob",
+                                                   "bytes":  24,
+                                                   "sha256":  "9c647398cb5c34157cb6e87b98772cdc557985da207e4b13542d388a61d46960",
+                                                   "createdAt":  "2026-12-16T07:41:49.9711420Z",
+                                                   "status":  "deleted"
+                                               },
+                                               {
+                                                   "path":  "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\test-attachments\\f2361514-b532-4c83-a562-839f408e0dff.blob",
+                                                   "bytes":  1,
+                                                   "sha256":  "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+                                                   "createdAt":  "2026-12-16T07:37:40.7693800Z",
+                                                   "status":  "deleted"
+                                               }
+                                           ],
+                                 "deletedFiles":  24,
+                                 "freedBytes":  20971853,
+                                 "remainingFiles":  0,
+                                 "kept":  [
+                                              "source/tests/migrations/lockfiles/dependencies/reprotools",
+                                              "full214 and final11PG XML archives/logs",
+                                              "all actual browser JSON/raw failures and artifacts",
+                                              "curated PNGs+SHA",
+                                              "all review/counter/history and prior cleanup caveats"
+                                          ],
+                                 "completedAt":  "2026-12-16T09:11:50.7141195Z"
+                             },
+  "prePublishDevCache20261216": {
+    "status":  "deleted-verified-cache",
+  "completedAt": "2026-12-16T09:39:50.248948+00:00",
+  "preflightCorrection": "First deletion preflight stopped before mutation because Windows PowerShell wrapped a parsed JSON array as one pipeline item. Direct ConvertFrom-Json assignment confirmed all201files/91823548bytes unchanged; reverified hashes before deletion.",
+    "target":  "src/frontend/.next/dev",
+    "reason":  "Verified Next generated development state/incremental cache; installed Next building guide and CLI docs. No lock, no task writer, no reparse points, exclusive file checks passed. Saved browser proof and checkpoint before cleanup.",
+    "files":  201,
+    "bytes":  91823548,
+    "manifest":  "src/backend/target/prepublish-dev-cache-cleanup-manifest-20261216.json",
+    "manifestSha256":  "0411f3e8f40650542470c574be743281e1ed2f93c86ea8dbf71cd40d8465d3a2",
+    "kept":  "Production .next build; backend target runnable jar/logs/XML archives/browser proof; source/tests/migrations/lockfiles/dependencies/review history; unknown or protected files.",
+    "writerCount":  0
+}
+}

@@ -142,7 +142,8 @@ class ImmutableReferenceIT extends IntegrationSupport {
             Map<String,String> before=new LinkedHashMap<>();
             for (var reference:REFERENCES) before.put(reference.table(),legacy.queryForObject(
                 "select row_to_json(e)::text from medora."+reference.table()+" e where id=?",String.class,ids.get(reference.table())));
-            Flyway.configure().dataSource(url,"postgres","").load().migrate();
+            // Isolate V11's reference-only backfill from later additive root columns.
+            Flyway.configure().dataSource(url,"postgres","").target("11").load().migrate();
             for (var reference:REFERENCES) {
                 assertThat(legacy.queryForObject("select row_to_json(e)::text from medora."+reference.table()+" e where id=?",
                     String.class,ids.get(reference.table()))).isEqualTo(before.get(reference.table()));
@@ -166,6 +167,14 @@ class ImmutableReferenceIT extends IntegrationSupport {
                 next,ids.get("facility"),ids.get("encounter"));
             assertThat(legacy.queryForObject("select code from medora.prescription_reference where prescription_id=?",String.class,next)).isEqualTo("DT-REFUP-2025-000002");
             Flyway.configure().dataSource(url,"postgres","").load().migrate();
+            assertThat(legacy.queryForObject("select safety_evidence is null from medora.prescription where id=?",
+                Boolean.class,ids.get("prescription"))).isTrue();
+            for (var reference:REFERENCES) {
+                String projection=reference.table().equals("prescription") ? "to_jsonb(e)-'safety_evidence'" : "to_jsonb(e)";
+                String after=legacy.queryForObject("select ("+projection+")::text from medora."+reference.table()+" e where id=?",
+                    String.class,ids.get(reference.table()));
+                assertThat(json.readTree(after)).isEqualTo(json.readTree(before.get(reference.table())));
+            }
             assertThat(legacy.queryForObject("select code from medora.prescription_reference where prescription_id=?",String.class,next)).isEqualTo("DT-REFUP-2025-000002");
         } finally {jdbc.execute("drop database "+database);}
     }

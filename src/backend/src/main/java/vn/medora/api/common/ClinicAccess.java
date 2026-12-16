@@ -16,6 +16,22 @@ public class ClinicAccess {
     }
     public UUID require(UUID facility, String permission) { return guard.require(facility, permission).getId(); }
     public UUID actor() { return guard.currentActor().getId(); }
+    /** Re-authorize after a database lock wait without trusting Hibernate's cached actor row. */
+    public UUID requireFresh(UUID facility, String permission) {
+        freshActor();
+        return require(facility, permission);
+    }
+    public UUID freshActor() {
+        UUID actor = actor();
+        var principal = (AccountPrincipal) org.springframework.security.core.context.SecurityContextHolder
+            .getContext().getAuthentication().getPrincipal();
+        if (!store.exists("select exists(select 1 from medora.user_account where id=? and status='ACTIVE' and auth_version=?)",
+            actor, principal.getAuthVersion())) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED");
+        }
+        return actor;
+    }
     public boolean permits(UUID facility, String permission) { return guard.permissions(facility).contains(permission); }
     public void lock(UUID facility) { facilities.lock(facility).orElseThrow(ApiSupport::missing); }
     public Map<String, Object> encounter(UUID facility, UUID id, String permission, boolean lock) {

@@ -27,8 +27,29 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ResponseStatusException.class)
     ResponseEntity<Map<String, Object>> status(ResponseStatusException exception, HttpServletRequest request) {
         String code = exception.getReason() == null ? "REQUEST_REJECTED" : exception.getReason();
+        Map<String,String> fields = switch (code) {
+            case "EMAIL_ALREADY_EXISTS" -> Map.of("email", code);
+            case "ACCOUNT_ALREADY_EXISTS" -> Map.of("username", code);
+            case "PASSWORD_MUST_HAVE_12_CHARACTERS_AND_AT_MOST_72_UTF8_BYTES" -> Map.of("password", code);
+            case "DIAGNOSIS_CODE_ALREADY_EXISTS", "DIAGNOSIS_CODE_UNAVAILABLE" -> Map.of("code", code);
+            case "INVALID_DIAGNOSIS_NAME" -> Map.of("name", code);
+            case "INVALID_ACCOUNT_DISPLAY_NAME" -> Map.of("displayName", code);
+            case "DIAGNOSIS_IN_USE_ACKNOWLEDGEMENT_REQUIRED" -> Map.of("acknowledgeInUse", code);
+            case "INVALID_PRICE_PERIOD", "PRICE_PERIOD_OVERLAP" -> Map.of("effectiveFrom", code, "effectiveTo", code);
+            case "PRICE_CAN_ONLY_END_IN_FUTURE" -> Map.of("effectiveTo", code);
+            case "INVALID_DATE_RANGE" -> Map.of("from", code, "to", code);
+            case "INVALID_AUDIT_ACTION" -> Map.of("action", code);
+            case "NOTIFICATION_TEMPLATE_CODE_ALREADY_EXISTS" -> Map.of("code", code);
+            case "INVALID_NOTIFICATION_BODY", "UNSUPPORTED_TEMPLATE_PLACEHOLDER", "NOTIFICATION_TOO_LONG" -> Map.of("body", code);
+            case "RECIPIENT_NOT_IN_FACILITY" -> Map.of("recipientId", code);
+            case "DISCOUNT_EXCEEDS_TOTAL", "PAYMENT_EXCEEDS_BALANCE", "REFUND_EXCEEDS_AVAILABLE_PAYMENT" -> Map.of("amount", code);
+            case "INVALID_FINANCIAL_REASON", "INVALID_GOVERNANCE_REASON" -> Map.of("reason", code);
+            case "CANNOT_MERGE_SAME_PATIENT" -> Map.of("targetId", code);
+            case "IDENTITY_VERIFICATION_REQUIRED" -> Map.of("identityVerified", code);
+            default -> Map.of();
+        };
         return problem(exception.getStatusCode().value(), code,
-            code.equals("EMAIL_ALREADY_EXISTS") ? Map.of("email", code) : Map.of(), request);
+            fields, request);
     }
 
     @ExceptionHandler(AccessDeniedException.class)
@@ -53,7 +74,8 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler({org.springframework.http.converter.HttpMessageNotReadableException.class,
         org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class,
-        org.springframework.web.bind.ServletRequestBindingException.class})
+        org.springframework.web.bind.ServletRequestBindingException.class,
+        org.springframework.web.multipart.support.MissingServletRequestPartException.class})
     ResponseEntity<Map<String, Object>> malformed(HttpServletRequest request) {
         return problem(400, "INVALID_INPUT", Map.of(), request);
     }
@@ -90,6 +112,10 @@ public class ApiExceptionHandler {
             if (cause instanceof org.hibernate.exception.ConstraintViolationException violation
                 && "uq_user_account_email".equals(violation.getConstraintName())) {
                 return problem(409, "EMAIL_ALREADY_EXISTS", Map.of("email", "EMAIL_ALREADY_EXISTS"), request);
+            }
+            if (cause instanceof org.hibernate.exception.ConstraintViolationException violation
+                && "user_account_username_key".equals(violation.getConstraintName())) {
+                return problem(409, "ACCOUNT_ALREADY_EXISTS", Map.of("username", "ACCOUNT_ALREADY_EXISTS"), request);
             }
         }
         return problem(409, "DATA_CONFLICT", Map.of(), request);

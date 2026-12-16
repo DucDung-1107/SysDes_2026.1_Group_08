@@ -100,9 +100,9 @@ class P4WorkflowsIT extends IntegrationSupport {
         ok(request(nurseSession, post(url("/encounters/" + encounter + "/prescriptions")), rxInput), 403);
         UUID prescription = id(ok(request(doctorSession, post(url("/encounters/" + encounter + "/prescriptions")), rxInput), 200));
         ok(request(nurseSession, post(url("/prescriptions/" + prescription + "/issue")).header("Idempotency-Key", "overgrant"),
-            Map.of("version", 0, "pharmacistId", nurse, "acknowledgedWarnings", List.of())), 403);
+            Map.of("version", 0, "pharmacistId", nurse, "acknowledgedWarnings", List.of(), "safetyRevision", "0".repeat(64))), 403);
         ok(request(nurseSession, put(url("/encounters/" + encounter + "/consultation-service")), Map.of("serviceId", resources.service(), "version", 1)), 403);
-        ok(request(nurseSession, post(url("/encounters/" + encounter + "/orders")), Map.of("serviceId", resources.service(),
+        ok(request(nurseSession, post(url("/encounters/" + encounter + "/orders")).header("Idempotency-Key","legacy-procedure-1"), Map.of("serviceId", resources.service(),
             "reason", "Synthetic", "priority", "ROUTINE", "preparation", "Synthetic", "required", true, "kind", "PROCEDURE")), 403);
         ok(request(nurseSession, post(url("/encounters/" + encounter + "/discharge-requests")), Map.of("reason", "Synthetic")), 403);
         ok(request(nurseSession, post(url("/encounters/" + encounter + "/complete")), Map.of("version", 1,
@@ -131,7 +131,7 @@ class P4WorkflowsIT extends IntegrationSupport {
         ok(request(managerSession, put(url("/medication-policy")), Map.of("source", "Synthetic reviewed teaching rules", "dataVersion", "p4-test", "enabled", true)), 200);
         ok(request(nurseSession, put(url("/encounters/" + encounter + "/medication-profile")), profile()), 200);
         ok(request(doctorSession, post(url("/prescriptions/" + rx + "/issue")).header("Idempotency-Key", "p4-resolve-draft"),
-            Map.of("version", 0, "pharmacistId", pharmacist, "acknowledgedWarnings", List.of())), 200);
+            Map.of("version", 0, "pharmacistId", pharmacist, "acknowledgedWarnings", List.of(), "safetyRevision", ok(request(doctorSession, get(url("/prescriptions/" + rx + "/safety")), null), 200).get("safetyRevision").asText())), 200);
         assertCode(submit(encounter), 409, "DISCHARGE_APPROVAL_REQUIRED");
         UUID approval = id(ok(request(doctorSession, post(url("/encounters/" + encounter + "/discharge-requests")), Map.of("reason", "Synthetic request")), 200));
         ok(request(managerSession, post(url("/discharge-requests/" + approval + "/decision")), Map.of("version", 0, "action", "APPROVE", "reason", "Independent synthetic approval")), 200);
@@ -341,15 +341,15 @@ class P4WorkflowsIT extends IntegrationSupport {
     @Test void closureRejectsOutstandingAndCanceledButUnreviewedProcedureEvidence() throws Exception {
         UUID encounter = walkIn(patient("Procedure closure evidence " + suffix)); start(encounter); readyClinical(encounter, doctorSession);
         var resources = resources();
-        UUID order = id(ok(request(doctorSession, post(url("/encounters/" + encounter + "/orders")), Map.of("serviceId", resources.service(),
+        UUID order = id(ok(request(doctorSession, post(url("/encounters/" + encounter + "/orders")).header("Idempotency-Key","legacy-procedure-2"), Map.of("serviceId", resources.service(),
             "reason", "Synthetic", "priority", "ROUTINE", "preparation", "Synthetic", "required", true, "kind", "LAB")), 200));
         assertThat(item(checklist(encounter), "PROCEDURES_REVIEWED").get("satisfied").asBoolean()).isFalse();
         assertThat(checklist(encounter).get("canSubmit").asBoolean()).isFalse();
         assertCode(submit(encounter), 409, "INVALID_ENCOUNTER_STATE");
-        ok(request(doctorSession, post(url("/orders/" + order + "/actions")), Map.of("version", 0, "action", "CANCEL", "reason", "Synthetic cancellation")), 200);
+        ok(request(doctorSession, post(url("/orders/" + order + "/actions")).header("Idempotency-Key","legacy-procedure-3"), Map.of("version", 0, "action", "CANCEL", "reason", "Synthetic cancellation")), 200);
         assertThat(item(checklist(encounter), "PROCEDURES_REVIEWED").get("satisfied").asBoolean()).isFalse();
         assertCode(submit(encounter), 409, "INVALID_ENCOUNTER_STATE");
-        ok(request(doctorSession, post(url("/orders/" + order + "/review")), Map.of("version", 1, "reason", "Synthetic resolution reviewed")), 200);
+        ok(request(doctorSession, post(url("/orders/" + order + "/review")).header("Idempotency-Key","legacy-procedure-4"), Map.of("version", 1, "reason", "Synthetic resolution reviewed")), 200);
         assertThat(item(checklist(encounter), "PROCEDURES_REVIEWED").get("satisfied").asBoolean()).isTrue();
         ok(submit(encounter), 200); close(encounter, doctorSession);
     }

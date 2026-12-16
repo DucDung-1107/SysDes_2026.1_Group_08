@@ -63,6 +63,14 @@ it('operational cells use supplied authorized references while raw record values
   assert.equal(format(['HIGH','ACTIVE'],'list','en'),'HIGH, ACTIVE');
 });
 
+it('finance money strings preserve digits beyond the JavaScript integer boundary in both locales', () => {
+  assert.match(format('9007199254740993','money','en'),/9,007,199,254,740,993/);
+  assert.match(format('9007199254740993','money','vi'),/9\.007\.199\.254\.740\.993/);
+  assert.match(format('-9007199254740993','money','en'),/9,007,199,254,740,993/);
+  assert.equal(format('25000','money','en'),format(25000,'money','en'));
+  assert.doesNotThrow(()=>format('not-an-integer','money','en'));
+});
+
 it('date-only parsing rejects calendar normalization and requires explicit 24-hour wall times', () => {
   for (const invalid of ['2026-02-29','2026-04-31','0000-01-01','2026-13-01']) assert.equal(validDateOnly(invalid),false);
   assert.equal(validDateOnly('2024-02-29'),true);

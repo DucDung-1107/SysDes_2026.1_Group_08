@@ -20,10 +20,17 @@ public class MedicationCatalogService {
         if (!access.permits(facility,"clinical.read") && !access.permits(facility,"catalog.manage")
             && !access.permits(facility,"prescription.read")) { throw new AccessDeniedException("FORBIDDEN"); }
     }
-    public List<Map<String,Object>> medicines(UUID facility, String q, int page, int size) {
-        reader(facility); page(page,size,"id"); if(q.length()>160) { throw bad("SEARCH_TOO_LONG"); }
-        return db.list("select * from medora.medication where facility_id=? and (lower(name) like ? escape '!' or lower(code) like ? escape '!') order by code limit ? offset ?",
-            facility,like(q),like(q),size,(long)page*size);
+    public List<Map<String,Object>> medicines(UUID facility, String q, int page, int size, Boolean enabled) {
+        reader(facility);
+        page(page,size,"id");
+        String search = "%" + SearchTerms.prepare(q,160).toLowerCase(Locale.ROOT)
+            .replace("!","!!").replace("%","!%").replace("_","!_") + "%";
+        return db.list("""
+            select * from medora.medication where facility_id=?
+            and (?::boolean is null or enabled=?)
+            and (lower(normalize(name,NFC)) like ? escape '!' or lower(code) like ? escape '!')
+            order by code,id limit ? offset ?
+            """, facility,enabled,enabled,search,search,size,(long)page*size);
     }
     public Map<String,Object> medicine(UUID facility, UUID id, MedicationInput r) {
         UUID actor=access.require(facility,"catalog.manage"); access.lock(facility);
@@ -38,23 +45,54 @@ public class MedicationCatalogService {
         audit.record(actor,facility,"MEDICATION_CATALOG_SAVED","MEDICATION",id);
         return db.one("select * from medora.medication where id=?",id);
     }
-    public List<Map<String,Object>> rules(UUID facility) {
-        access.require(facility,"catalog.manage"); return db.list("select * from medora.medication_rule where facility_id=? order by id limit 100",facility);
+    public List<Map<String,Object>> rules(UUID facility, int page, int size) {
+        access.require(facility,"catalog.manage");
+        page(page,size,"id");
+        return db.list("""
+            select r.*,m.name as medication_name,m.code as medication_code,
+                o.name as other_medication_name,o.code as other_medication_code
+            from medora.medication_rule r
+            join medora.medication m on m.id=r.medication_id and m.facility_id=r.facility_id
+            left join medora.medication o on o.id=r.other_medication_id and o.facility_id=r.facility_id
+            where r.facility_id=? order by r.id limit ? offset ?
+            """,facility,size,(long)page*size);
     }
     public Map<String,Object> rule(UUID facility, UUID id, RuleInput r) {
         UUID actor=access.require(facility,"catalog.manage"); access.lock(facility);
+        if (id != null) {
+            expected(db.one("select * from medora.medication_rule where id=? and facility_id=?",id,facility),r.version());
+        }
         db.one("select id from medora.medication where id=? and facility_id=?",r.medicationId(),facility);
         if(r.kind().equals("INTERACTION")) {
             if(r.otherMedicationId()==null || r.otherMedicationId().equals(r.medicationId())) { throw bad("INVALID_INTERACTION"); }
+            if (optional(r.conditionCode()) != null) { throw bad("INVALID_RULE_FIELDS"); }
             db.one("select id from medora.medication where id=? and facility_id=?",r.otherMedicationId(),facility);
-        } else if(optional(r.conditionCode())==null) { throw bad("CONDITION_CODE_REQUIRED"); }
+        } else {
+            if(optional(r.conditionCode())==null) { throw bad("CONDITION_CODE_REQUIRED"); }
+            if(r.otherMedicationId()!=null) { throw bad("INVALID_RULE_FIELDS"); }
+        }
+        // The facility lock serializes competing writes, including reversed interaction pairs.
+        if (Boolean.TRUE.equals(r.enabled())) {
+            var matches = db.list("""
+                select severity,overridable from medora.medication_rule
+                where facility_id=? and enabled and (?::uuid is null or id<>?) and kind=?
+                and ((kind='INTERACTION' and
+                    ((medication_id=? and other_medication_id=?) or (medication_id=? and other_medication_id=?)))
+                    or (kind='CONTRAINDICATION' and medication_id=? and condition_code=?))
+                """,facility,id,id,r.kind(),r.medicationId(),r.otherMedicationId(),
+                r.otherMedicationId(),r.medicationId(),r.medicationId(),r.conditionCode());
+            if (!matches.isEmpty()) {
+                boolean contradiction = matches.stream().anyMatch(row -> !r.severity().equals(row.get("severity"))
+                    || !r.overridable().equals(row.get("overridable")));
+                throw conflict(contradiction ? "CONFLICTING_MEDICATION_RULE" : "DUPLICATE_MEDICATION_RULE");
+            }
+        }
         if(id==null) {
             id=UUID.randomUUID(); db.update("""
                 insert into medora.medication_rule(id,facility_id,medication_id,other_medication_id,kind,condition_code,severity,overridable,message,source,enabled)
                 values(?,?,?,?,?,?,?,?,?,?,?)
                 """,id,facility,r.medicationId(),r.otherMedicationId(),r.kind(),r.conditionCode(),r.severity(),r.overridable(),r.message(),r.source(),r.enabled());
         } else {
-            expected(db.one("select * from medora.medication_rule where id=? and facility_id=?",id,facility),r.version());
             db.update("""
                 update medora.medication_rule set medication_id=?,other_medication_id=?,kind=?,condition_code=?,severity=?,overridable=?,message=?,source=?,enabled=?,version=version+1 where id=?
                 """,r.medicationId(),r.otherMedicationId(),r.kind(),r.conditionCode(),r.severity(),r.overridable(),r.message(),r.source(),r.enabled(),id);
@@ -66,6 +104,7 @@ public class MedicationCatalogService {
         UUID actor=access.require(facility,"catalog.manage"); access.lock(facility);
         var previous=db.optional("select * from medora.medication_policy where facility_id=?",facility);
         if(previous.isPresent()) { expected(previous.get(),r.version()); }
+        else if(r.version()!=null) { throw conflict("STALE_VERSION"); }
         db.update("""
             insert into medora.medication_policy(facility_id,source,data_version,enabled,approved_by) values(?,?,?,?,?)
             on conflict(facility_id) do update set source=excluded.source,data_version=excluded.data_version,enabled=excluded.enabled,
@@ -80,6 +119,7 @@ public class MedicationCatalogService {
     public Map<String,Object> profile(UUID facility, UUID encounter, ProfileInput r) {
         access.require(facility,"history.write"); access.lock(facility);
         var visit=access.encounter(facility,encounter,"history.write",true); access.open(visit);
+        access.activePatient(facility,uuid(visit,"patientId"));
         if(r.allergyStatus().equals("KNOWN_NONE") && !r.allergyCodes().isEmpty()
             || r.allergyStatus().equals("RECORDED") && r.allergyCodes().isEmpty()) { throw bad("ALLERGY_STATUS_MISMATCH"); }
         for(UUID medicine:r.currentMedicationIds()) { db.one("select id from medora.medication where id=? and facility_id=?",medicine,facility); }

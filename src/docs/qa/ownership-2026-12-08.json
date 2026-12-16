@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-08",
+  "head": "6333b4097aa5cf2d6d30a9ffbd34f9820f33ee98",
+  "trackedModifiedBeforeRestore": 62,
+  "code": "Remote content history: code modifications belong to NguyenKhacHoangPhuc (Drax).",
+  "docs": [
+    {
+      "path": "src/docs/API.md",
+      "currentLineAuthors": [
+        "NguyenKhacHoangPhuc"
+      ],
+      "provenance": "introduced as new content by Drax merge51d677d; both-parent diff and full line blame verified; not inferred solely from merge author"
+    },
+    {
+      "path": "src/docs/ARCHITECTURE.md",
+      "currentLineAuthors": [
+        "NguyenKhacHoangPhuc"
+      ],
+      "provenance": "introduced as new content by Drax merge51d677d; both-parent diff and full line blame verified; not inferred solely from merge author"
+    },
+    {
+      "path": "src/docs/DESIGN.md",
+      "currentLineAuthors": [
+        "NguyenKhacHoangPhuc"
+      ],
+      "provenance": "introduced as new content by Drax merge51d677d; both-parent diff and full line blame verified; not inferred solely from merge author"
+    },
+    {
+      "path": "src/docs/TESTING.md",
+      "currentLineAuthors": [
+        "NguyenKhacHoangPhuc"
+      ],
+      "provenance": "introduced as new content by Drax merge51d677d; both-parent diff and full line blame verified; not inferred solely from merge author"
+    },
+    {
+      "path": "src/docs/USER_GUIDE.md",
+      "currentLineAuthors": [
+        "NguyenKhacHoangPhuc"
+      ],
+      "provenance": "introduced as new content by Drax merge51d677d; both-parent diff and full line blame verified; not inferred solely from merge author"
+    }
+  ],
+  "restored": {
+    "path": "src/README.md",
+    "reason": "Conservative owner protection for mixed Drax/DungND1107 README history. Current non-Drax attribution is only one blank line; no teammate prose had been changed. Restore exact remote nonetheless and keep QA updates in dedicated web docs.",
+    "beforeSha256": "dcc80dc1f4ef8f888c6b3d923f13fdd2bd2cdcba8ef7727a1342f247fb474d3c",
+    "afterSha256": "59aaa3ff0728483adcd1b9855a8f972cd3604247ced0bb8ec47e7f480214642b",
+    "publishedBlob": "4583be42c064cf9efa1c14b711d109aff977d73a",
+    "changesRemoved": "Only verified agent QA status paragraph and Flyway V1–V11 annotation; no unknown local change.",
+    "retainedInformation": "P1-P2.md and existing migration/QA docs already retain status and V11 notes.",
+    "privateBackup": "AgentBridge/plans/medora-p3-p4-20261207/src-readme-before-protected-restore-20261208.md"
+  },
+  "sharedOutsideSrc": "No diff against origin/main; no commit/push.",
+  "currentHousekeepingAudit": {
+    "date": "2026-12-09",
+    "cachedOriginMain": "6333b4097aa5cf2d6d30a9ffbd34f9820f33ee98",
+    "liveRemoteVerified": false,
+    "limitation": "Direct GitHub HTTPS handshake timeout; web tool content unavailable except cached repository page; no browser available",
+    "trackedSrcFiles": 204,
+    "allCurrentLinesDraxOnlyFiles": 203,
+    "mixedProtected": [
+      {
+        "path": "src/README.md",
+        "lineAuthors": {
+          "NguyenKhacHoangPhuc": 112,
+          "DungND1107": 1
+        },
+        "allNonBlankLinesAuthor": "NguyenKhacHoangPhuc",
+        "decision": "Preserve exact local bytes; mixed ownership is protected even when foreign contribution is blank"
+      }
+    ],
+    "mergeCheck": "src/docs/API.md, ARCHITECTURE.md, DESIGN.md, TESTING.md and USER_GUIDE.md are absent in both parents of 51d677d and all current lines blame to Drax; no src diff between 51d677d and cached origin/main",
+    "identityMapping": "drax1706 = NguyenKhacHoangPhuc was verified against official metadata in the saved 07/12 checkpoint; no fresh online identity verification in this session",
+    "scopeRule": "No directory-wide ownership assumption; preserve mixed/unknown files and all shared group material; current cleanup edits only Codex-created src/docs/qa and verified ignored artifacts",
+    "sourceEditsThisSession": "Only one redundant test case removed from Drax-owned frontend/tests/modules.test.ts; application code unchanged",
+    "commitPushResetStash": false
+  }
+}

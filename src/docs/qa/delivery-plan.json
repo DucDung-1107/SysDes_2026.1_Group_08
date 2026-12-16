@@ -1,0 +1,604 @@
+{
+  "kind": "implementation-plan",
+  "mode": "Deep",
+  "productIntent": "An outpatient-clinic staff workstation organized around a patient encounter and role-specific work queues. Operators see who/what, state, assignee and safe next action; rich internal correctness remains enforced on the server.",
+  "architecture": "Retain and incrementally improve the existing modular monolith, Next.js client, Spring Boot authorization/transaction boundary and PostgreSQL. Share UI primitives but implement specialized encounter, pharmacy, technician and finance surfaces where generic CRUD obscures real workflow. No new microservices, framework rewrite or external integration without scope evidence.",
+  "modelRequested": "Claude Opus 5.5 (High)",
+  "source": {
+    "repository": "https://github.com/DucDung-1107/SysDes_2026.1_Group_08",
+    "qaUrl": "https://github.com/DucDung-1107/SysDes_2026.1_Group_08/blob/fa071c5810f34351b0e831540799e8644a4279d8/doc/asset/QA/Recommendation.xlsx",
+    "githubCommit": "fa071c5810f34351b0e831540799e8644a4279d8",
+    "localCommit": "51d677d3a9f39b4d281b0d171678e89f303f1483",
+    "blobSha": "1d5fc972e7f5528a347dcad0b0d7451359c20354",
+    "rowCount": 51,
+    "uniqueCount": 49,
+    "duplicates": [
+      [
+        38,
+        40
+      ],
+      [
+        39,
+        41
+      ]
+    ]
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Baseline, decisions and acceptance contracts",
+      "qa": [
+        50
+      ],
+      "deliverables": [
+        "Pin GitHub main fa071c5810f34351b0e831540799e8644a4279d8 and local 51d677d3a9f39b4d281b0d171678e89f303f1483. Remote is 8 commits ahead; API comparison of 206 changed files shows no src/ or AGENT.md changes. Do not pull or edit the team tree for planning.",
+        "Keep all 51 original IDs and cell ranges; deduplicate delivery work only for QA-38/40 and QA-39/41. Rewrite each into screen, trigger, observable expected result, recovery, owner, API/UI contract and concrete tests.",
+        "Classify every subcase as confirmed behavior, requested change, contradiction or conditional. User approved a separate real payment-gateway sandbox phase P7. Resolve the remaining domain/acceptance decisions explicitly before their implementation gate; do not silently mark unsupported tests passed."
+      ],
+      "gate": "All 51 rows mapped; every subcase has acceptance/test IDs or a named unresolved decision. No fabricated implemented/verified claim."
+    },
+    {
+      "id": "P1",
+      "name": "First end-to-end pilot plus business-reference foundation",
+      "qa": [
+        2,
+        39,
+        41
+      ],
+      "deliverables": [
+        "Pilot one patient-search/select/create -> eligible staff/service/room -> booking journey end-to-end, with VI/EN, duplicate and SLOT_UNAVAILABLE recovery, real API+DB tests. Expand only after this demonstrates the shared contracts.",
+        "Keep UUID primary/foreign keys. Existing catalog codes remain authoritative human codes; do not add competing drug/service/room/diagnosis identifiers. New patient/appointment/encounter/prescription/order/invoice/payment/refund display references use a documented internal format and facility scope. Staff gets a non-login disambiguator if needed, not an invented department field.",
+        "Choose minimum schema change from verified guards. Actual merged-patient guard is in PatientService, not a discovered database trigger. Prefer additive metadata columns where safe. Use typed one-to-one reference metadata with real FK only where immutable encounter, issued prescription/invoice, payment, completed refund or terminal-order guards prevent backfill. Do not create sidecar tables universally. Never disable or weaken historical-evidence guards.",
+        "One explicit code-allocation helper and fixed counter-row table keyed kind/facility/year handles concurrency; no runtime sequence DDL or generic polymorphic registry without FK. Committed codes are stable, never reassigned; gaps are allowed. These are internal references, not statutory invoice numbers. New entity+reference commits atomically; deferred completeness checks only where necessary. Legacy backfill has deterministic order, safe restart, uniqueness and counter checks. Preserve PT-UUID aliases and canonical-patient resolution.",
+        "Purpose-scoped searchable/paginated reference DTOs return authorized name+human code+status. Reuse existing endpoints where sufficient; add narrow missing staff/refund/discharge/facility reads only when a workflow needs them. SQL scope and mutation guards still enforce facility, assignment, state, version and permissions. No global ID-name cache or broad admin endpoint.",
+        "Use fictional coherent demo stories, seeded only in a separate test/demo profile with stable manifest. Do not reset current DB, users, financial/clinical evidence or credentials."
+      ],
+      "gate": "Concurrent code allocation/backfill/legacy routes pass PostgreSQL tests; lookup IDOR/facility/role/assignment tests pass; every UUID input has a safe reference contract or a tracked blocker.",
+      "pilot": "Patient search/select/create -> eligible staff/service/room -> booking; VI/EN labels, semantic-validation failure, duplicate patient and racing slot failure, real API+DB assertions. Expand code mappings by module after pilot.",
+      "referenceDecision": "Use the simplest proven schema option per entity: safe additive metadata where allowed, typed reference rows only for immutable history. Existing catalog codes reused; one explicit allocator; no unnecessary universal mapping framework."
+    },
+    {
+      "id": "P2",
+      "name": "Shared UI, localization and failure recovery",
+      "qa": [
+        1,
+        31,
+        32,
+        37,
+        47,
+        49
+      ],
+      "deliverables": [
+        "Typed VI/EN message catalogs for shell, all 36 modules, form labels/placeholders, validation, statuses, dialogs, notifications and API errors. Fixed accessible language switch; persist locale only (cookie/preference), keep current record, in-memory form content and facility timezone. CI key parity, forced missing-key fallback test and screenshots in both languages. Do not translate patient-entered clinical text.",
+        "Accessible name/code reference selector; selected value is an internal UUID but users never type it. Debounce/cancel stale queries, keyboard/focus, loading/empty/forbidden/retry and scope invalidation. Required text fields get real placeholders and persistent labels. Date fields have explicit dd/MM/yyyy,24-hour examples and strict calendar parsing; file/checkbox controls get appropriate adjacent instructions.",
+        "Collapsed Filter with Apply/Reset, pending values separate from applied results and clear validation. Optional advanced filters remain optional. All user-facing technical copy moves from ModuleSpec.help/workspace-help and generic form-intro into concise contextual help. Retain clinically important warnings at the decision point; do not hide safety or destructive-action confirmations.",
+        "Add compatible structured error fields to current {error:code}: safe fieldErrors, trace/reference and allowed recovery intent. Distinguish client validation (no HTTP), 400 malformed transport, 422 semantic field validation, 401 session expiry, 403 forbidden/CSRF, privacy-safe 404, 409 stale/conflict/slot, 413 upload and 5xx/network. Stage 400-to-422 contract migration across API/security/frontend tests. Unknown codes produce safe localized message, never raw code/stack or UUID.",
+        "No auto retry of mutation or early success. Read retry is safe; uncertain payment/booking result uses same intent/idempotency key and server reconciliation. STALE_VERSION requires explicit fresh-state comparison; no silent overwrite. Keep safe draft in component memory while session/identity remains valid; clear protected data on logout, identity/facility switch or lost access. Reauth returning as another user never restores old clinical data. Do not persist PHI in local/session storage."
+      ],
+      "gate": "Shared primitive tests cover every error class/recovery, locale fallback, field binding, unknown code sanitization, keyboard/focus/reflow and no premature success. A single reception vertical slice must prove backend+UI+evidence before rollout.",
+      "securityAdditional": [
+        "Server rejects mutation when expected actor/context does not match authenticated session; broadcast identity changes only advisory. Owned scripts/API clients updated in contract rollout.",
+        "On401 remove PHI from rendering/cache; memory-only draft quarantine max5min, same identity+facility+permission+fresh version required to restore, reconcile uncertain original intent first. Different user/logout/access loss clears. Browser pagehide/pageshow/BFCache/back tests; no claim that OS print dialogs can be purged.",
+        "Date-only, facility-timezone instant and time-of-day are separate contracts; dd/MM/yyyy+24h in VI/EN. Prefer a clear standard field and strict tested parser. Add a date library only if calendar/keyboard/accessibility needs justify it; no decorative date widget.",
+        "No PHI search terms in UI history, referer, request/access/audit logs; purpose-specific query policy and bounded/rate-controlled results; detailed patient opens audited without raw terms."
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Reception, scheduling and resource workflows",
+      "qa": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        33,
+        34,
+        35,
+        36
+      ],
+      "deliverables": [
+        "Patient search/detail/create/update, duplicate verification, immutable merged-source guard, safe identity-aware links. Today shows 3-5 active encounters plus count/See all; dedicated Active encounters has filters, pagination, walk-in and nurse assignment, explicitly includes waiting/in-progress/service states. Never link a receptor into unauthorized clinical content.",
+        "Appointment filter closed/open/Apply/Reset; >31 days shows short field error and leaves applied result unchanged. Availability capped at one day, booking rechecks slot atomically; two users competing get exactly one success and a recoverable SLOT_UNAVAILABLE.",
+        "Exercise create/reschedule/confirm/cancel/no-show/check-in/events and every QA input/state/date/time/resource case. Rooms, services/equipment, work/absence schedules and provider capabilities require real search choices and meaningful validation, consistent with approved conflict rules."
+      ],
+      "gate": "QA-04..11 and 33..36 each have executed success plus every listed failure/recovery, with network/DB assertions, assigned/unassigned and cross-facility denial; Today/full-list evidence differs in scope."
+    },
+    {
+      "id": "P4",
+      "name": "Clinical encounter workbench and record integrity",
+      "qa": [
+        12,
+        13,
+        14,
+        38,
+        40
+      ],
+      "deliverables": [
+        "Dedicated patient+encounter context header: name, BN/LK code, state, assigned doctor/nurse/service and safe next action. Keep technical IDs in optional technical disclosure/copy only; no ambiguous generic record heading.",
+        "Encounter tabs follow real work: identity/context, history/allergies, verified vitals, diagnoses, SOAP draft/sign/amend/abandon and closure checklist. Signed records remain append-only; corrections preserve links/author/reason. Loading/error cannot mix one patient header with another patient content.",
+        "Previous encounter and medication profile search stay bound to current care relationship; every blocked clinical/assignment/state/version path has safe recovery. Closure checks signed SOAP+diagnosis+verified vitals+no unresolved draft/order+discharge approval when applicable. Completion is independent of invoice paid."
+      ],
+      "gate": "All QA-12..14 and QA-38/40 subcases pass with actor/assignment/history immutability tests; patient-context swaps and unsaved edits are exercised; no clinical diagnostic/compliance claims."
+    },
+    {
+      "id": "P5",
+      "name": "Prescriptions, pharmacy, procedures and private attachments",
+      "qa": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        42,
+        43,
+        44,
+        45
+      ],
+      "deliverables": [
+        "Enter prescription/order from the encounter context; standalone pages use authorized eligible encounter search with patient+code+state. Pharmacy and technical queues show only assigned work by default, business names/codes, filters, real recoverable exceptions and useful task detail/history.",
+        "Prescribe/save/check/issue/amend/cancel/export and dispense/administer as distinct accountable events. Preserve existing server medication policy/profile/version gates, hard contraindication blocks and explicit acknowledgement/override where allowed. Medication/rule/source catalogs support all requested validation and issued-evidence stability.",
+        "Order create/allocate/reschedule/start/delay/complete/not-performed/cancel/doctor review includes staff/room/equipment/capability/time conflicts and stale choices. Do not mark review complete until actual result review.",
+        "Private attachment upload/download/archive: client and real server 10 MiB checks, MIME/content/empty/SVG-HTML rejection, actor-specific order association, storage failure and integrity/audit. Never place clinical files in public URLs."
+      ],
+      "gate": "Every QA-15..21 and QA-42..45 success/failure has executed role-specific browser/API/storage evidence; idempotent repeated dispense/order mutations do not duplicate accountable events.",
+      "subgates": [
+        "P5A medication catalogs+policy+prescriptions",
+        "P5B assigned pharmacy",
+        "P5C orders+technical queue",
+        "P5D private attachments"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Finance, governance, administration and reporting",
+      "qa": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        46,
+        48
+      ],
+      "deliverables": [
+        "Cashier invoice workstation with patient/encounter labels, line/price snapshots, discount authorization, issue/partial payment/receipt/refund chain and clear remaining payable/refundable amount. Locked issued fields, safe error at amount field, exact integer VND arithmetic server-side, same-key uncertain-result reconciliation and concurrent overpay/over-refund tests.",
+        "Authorized refund/discharge lists with detail/approval/execution and source-event audit. Human requester cannot self-approve where required. Explicit policy-auto-approval is distinct from human approval and actual external settlement. Gateway error is in scope via P7; never mark it N/A or use manual finish to fake external completion.",
+        "Staff/accounts/roles/password/revocation preserve least privilege and last-admin safeguards as defined; no broad clinical access for admin. Price intervals/facility policies/merge/discharge/audit/diagnosis get searchable references, proper optional filters, read-only audit semantics and all QA limits/conflicts. Do not invent audit edit/delete UI just to trigger an error; show real API denial evidence with a provenance label.",
+        "Operations/revenue/CSV authorization/range/page/size/no-data/export failure, template-safe notification queue/outbox/inbox/idempotency and recipient facility scope. Do not add email/SMS delivery, patient portal or external clinical integration implicitly.",
+        "Resolve cumulative autoRefundLimit policy before positive auto-refunds: proposed safest sandbox default0 requires independent approval, with nonzero policy boundary/split-request tests only after owner confirms semantics. Preserve existing business behavior until changes are approved."
+      ],
+      "gate": "All QA-22..30,46,48 scenarios executed; ledger invariants/permission matrix/separation of duties/exports/template safety hold. Conditional nonexistent fields/integrations remain explicit unresolved decisions, never falsely passed.",
+      "subgates": [
+        "P6A invoices/manual payments/refunds",
+        "P6B merge/discharge",
+        "P6C accounts/roles/policies/catalog",
+        "P6D audit",
+        "P6E reports/CSV",
+        "P6F templates/notification/inbox"
+      ],
+      "executionConstraint": "Latest13Dec request resumes only existing documented internal-clinic goals afterP5; contradictory/unspecified case decisions remain held."
+    },
+    {
+      "id": "P7",
+      "name": "Real payment gateway sandbox",
+      "qa": [
+        24
+      ],
+      "subgates": [
+        "P7A adapter, attempts, ledger/security contract tests",
+        "P7B real VNPAY sandbox checkout,IPN,query/reconciliation",
+        "P7C approved full/partial refund, failure recovery and real provider evidence"
+      ],
+      "ownerAuthorization": "User explicitly chose a separate sandbox payment-gateway phase in this conversation.",
+      "providerRecommendation": "VNPAY sandbox; verify merchant checkout/query/refund availability before locking provider. No account authentication or credentials requested during planning.",
+      "officialSources": [
+        "https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html",
+        "https://sandbox.vnpayment.vn/apis/docs/truy-van-hoan-tien/querydr%26refund.html",
+        "https://sandbox.vnpayment.vn/apis/docs/faqs/"
+      ],
+      "deliverables": [
+        "PaymentGatewayPort separates manual collection from verified external settlement. Persistent payment/refund attempts and outbox/inbox; no provider IO inside held DB transaction.",
+        "Reserve invoice/refund amounts, prevent online/manual races, unique provider transaction and effect keys, callbacks replay-safe, late-success reconciliation obligation.",
+        "Validate canonical signature, merchant, reference, amount,currency,environment; reject duplicate params and malformed payloads; exact integer VND conversion; return redirect never proof of payment.",
+        "Gateway order metadata is opaque and carries no patient/clinical details; server-only sandbox secrets; dedicated callback-only HTTPS ingress requires later approval. No global CSRF bypass, broad API exposure, production keys or real money.",
+        "User-requested/approved/system-policy-approved is distinct from provider completed. Current direct finish path must not settle external refund before confirmed success. Unknown timeouts remain pending reconciliation and reserved.",
+        "Real provider evidence for success/cancel/decline/expiry/query/refund when enabled; separately labeled signed contract/fault tests for invalid signature,replay,out-of-order,wrong values,timeouts,crash and concurrent payment/refund.",
+        "Pending reservations do not become available merely because local cancel/expiry occurred. Require provider expiry/grace plus verified terminal nonpayment; unresolved status stays reserved/reconciliation. Late external success is recorded as an accountable unapplied receipt/exception if invoice cannot accept it, never ignored or silently overpaid.",
+        "Use a stop-new-checkouts switch; in-flight IPN/query/refund reconciliation must continue. Sandbox adapter/data-profile guards prevent cross-environment settlement. Provider+merchant+environment+transaction+effect keys are unique.",
+        "Refund request API acceptance alone is not completed refund; verify authenticated terminal outcome and correlation to the exact partial refund. Payment source determines refund channel. Support dual-control reconciliation when provider query cannot identify a particular refund; record portal evidence separately, never label it automatic API confirmation.",
+        "Anonymous return page shows only generic verification state and no clinic/invoice/patient details; staff return/status remains authorized. Only explicitly approved return/IPN paths can be public. Do not trust arbitrary proxy headers or publish the entire app.",
+        "Provider IPN acknowledgements and canonicalizers are verified against official API test vectors; acknowledge success only after durable processing commit. Mask signature/query strings in logs, cap input and use bounded rate handling. No invented provider IP allowlist.",
+        "Provider evidence missing means gateway phase blocked-external. A gateway-disabled core build is partial delivery and cannot satisfy the full user-requested plan unless the user explicitly agrees to defer it."
+      ],
+      "gate": "Live sandbox merchant credentials/capabilities, reachable approved callback and actual provider settlement/refund evidence required. Mock-only tests cannot close this phase. Shared/demo/real financial data untouched.",
+      "acceptanceChecks": [
+        {
+          "caseId": "TC-GATEWAY-01",
+          "expectation": "real sandbox success via IPN correlated to local ledger and actor/system audit",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-02",
+          "expectation": "real cancel",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-03",
+          "expectation": "real decline",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-04",
+          "expectation": "real expiry",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-05",
+          "expectation": "late success after local cancellation recorded safely",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-06",
+          "expectation": "lost IPN recovered through authenticated query",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-07",
+          "expectation": "full refund of a separate original payment",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-08",
+          "expectation": "partial refund then supported remaining-amount refund with correct provider semantics",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-09",
+          "expectation": "accepted but later rejected refund leaves netPaid unchanged",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-10",
+          "expectation": "invalid signature never settles",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-11",
+          "expectation": "duplicate/out-of-order/replay callback at most one local financial effect",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-12",
+          "expectation": "wrong amount/ref/merchant/environment rejected safely",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-13",
+          "expectation": "callback crash after commit before response recovers idempotently",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-14",
+          "expectation": "concurrent manual and online payment respects reservation",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-15",
+          "expectation": "concurrent partial refunds never exceed confirmed amount",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-16",
+          "expectation": "uncertain timeout does not create another external refund intent",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-17",
+          "expectation": "stop-new-checkouts still allows existing attempts to settle",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-18",
+          "expectation": "exact VND amount scaling and integer bounds",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-19",
+          "expectation": "callback/return routes expose no PHI or secrets",
+          "executionStatus": "not-run",
+          "evidence": null
+        },
+        {
+          "caseId": "TC-GATEWAY-20",
+          "expectation": "real-provider evidence distinguished from signed fake/fault tests",
+          "executionStatus": "not-run",
+          "evidence": null
+        }
+      ],
+      "executionStatus": "held-by-current-owner-model-boundary"
+    },
+    {
+      "id": "P8",
+      "name": "Integrated UAT, evidence, documentation and release",
+      "qa": [
+        3,
+        51
+      ],
+      "deliverables": [
+        "Start tests/evidence in each earlier phase; final phase reruns complete suite, not the first time testing occurs. Use isolated PostgreSQL and browser identities per role; deterministic fake data, no production/shared DB mutation or reset, no real-patient screenshots or credentials/auth traces in Git.",
+        "Playwright real API+DB business journeys and concurrency tests; separately labeled route-injected network/5xx/storage fault UX tests. Each failure records trigger/input, actual HTTP/status/code if any, VI/EN message, retained/cleared data, UI state and verified recovery outcome. Screenshot alone or a loaded list is not an acceptance test.",
+        "Organize selected application UAT evidence in existing authorized src/docs/evidence collections with phase verification manifests tied to QA/TC IDs, commit, test run, role/facility, provenance real/injected/manual, expected/actual and screenshot/trace. Original QA03 names protected doc/asset/screenshots; record the owner-constrained location variance explicitly and do not claim original-location acceptance passed. Include required before/after, filter, success/failure, authorization/version/network/upload/empty/loading, responsive/keyboard/focus evidence. Every actual QA failure subcase must be accounted for;51rows is not51screenshots.",
+        "CI lint/typecheck/unit/API-PostgreSQL/migrations/contract/i18n/browser gates and audit evidence. Update only verified Drax-owned application documentation in src when affected, preserving mixed/other ownership. Team report/UML/doc/ and shared README material remain READ-ONLY: record affected-contract/model gaps for the responsible team member to reconcile. Do not treat historical plan paths as edit permission or route coverage/plans as implementation proof, and do not claim production/clinical/regulatory readiness."
+      ],
+      "gate": "All 51 IDs trace to executed tests and evidence or a formally approved N/A/scope decision; zero unresolved release-blocking failures, no source mismatch, privacy checks and supported rollback rehearsal pass.",
+      "executionConstraint": "Test/evidence of authorized scope only; retain unresolved QA as open rather than changing the business scope to force full acceptance."
+    }
+  ],
+  "scopeDecisions": [
+    {
+      "id": "D-GATEWAY",
+      "status": "historically-approved-extension-held-by-current-owner-model-boundary",
+      "decision": "Add real provider sandbox as separateP7; provider recommendation VNPAY, actual merchant capabilities remain a prerequisite.",
+      "historicalApprovalStatus": "approved",
+      "executionConstraint": "Held13Dec: preserve earlier authorization history, but do not implement while current frozen UML/report explicitly excludes external gateway."
+    },
+    {
+      "id": "D-QA-EQUIVALENTS",
+      "status": "proposed",
+      "decision": "API-only malformed-ID and nonexistent audit-edit/delete tests use real400/404/405 as applicable; no fake UI buttons.401 proof pairs a locked screen with restored safe input after same-user reauthentication."
+    },
+    {
+      "id": "D-REFUND-POLICY",
+      "status": "resolve-before-P6",
+      "decision": "Independent approval by default in sandbox; confirm threshold, cumulative versus per-request rule, split-refund handling and system-policy audit before positive auto-refunds."
+    },
+    {
+      "id": "D-MEDICINE-INGREDIENT",
+      "status": "owner-approved-implement-in-P5",
+      "decision": "Drug code unique; shared ingredient allowed. Ingredient changes require draft safety recheck; issued records immutable."
+    },
+    {
+      "id": "D-ACCOUNT-EMAIL",
+      "status": "approved-and-checkpoint-verified",
+      "decision": "Optional globally unique normalized work email; username remains login. Explicit owner approval retained."
+    },
+    {
+      "id": "D-CONDITIONAL-RESOURCE",
+      "status": "proposed-for-P0",
+      "decision": "Define future-booked room disable, in-use requirements, last policy-source disable, diagnosis toggle and open-work merge guards; do not invent outcomes."
+    },
+    {
+      "id": "D-PRESCRIPTION-QUANTITY",
+      "status": "owner-approved-implementation-pending",
+      "date": "2026-12-13",
+      "decision": "Amendment replaces authorized total and deducts prior dispensing; separately created prescription adds its quantity. Example10 total/2 dispensed =>8 after amendment10; independent new10 =>18 combined remaining. Preserve immutable history."
+    }
+  ],
+  "quality": "No source edits, merges, DB writes, tests/builds that alter source, or screenshot claims in planning. All phases remain proposed. Antigravity plan+strict deny, no file/command/web/MCP tool access and source integrity checked each review. Max3 architecture requests for this task, max2 future implementation requests.",
+  "deliveryRules": [
+    "All required rows retained; priorities sequence delivery, never silently drop recommendations.",
+    "Only Codex edits primary source when user later authorizes implementation. No changes made to repo for this plan.",
+    "Every phase is end-to-end and has tests+evidence before exit; finalP8 integrates rather than postpones testing.",
+    "Evidence avoids unrequired full Cartesian multiplication: all subcases individually tracked; both-locale all-screen smoke/key/message tests and critical flows; responsive/keyboard on representative risky contexts.",
+    "Real API/DB/provider evidence and injected fault-UX evidence distinguished. No historical test result counted as current execution."
+  ],
+  "qaCoverage": {
+    "originalRows": 51,
+    "canonicalRecommendations": 49,
+    "executedCases": 0,
+    "caseSource": "Manual decomposition of all original workbook rows, source text preserved in qa-register; cases require detailed input/expected HTTP mapping in P0 before implementation.",
+    "plannedAcceptanceChecks": 471,
+    "note": "Draft acceptance checks, not a promised number of automated tests. Overlapping requirements share test execution/evidence through traceability. No QA acceptance test executed during planning."
+  },
+  "codingStyle": {
+    "ownerPreference": "Clear, scientifically organized, transparent and easy to learn, read and develop; avoid unnecessary complexity or decorative architecture.",
+    "principles": [
+      "Meaningful names and explicit business flow",
+      "Cohesive modules, conventional readable formatting, no dense one-liners",
+      "No extra abstraction, generic framework, interface, table or library without a concrete reason",
+      "Security and financial/clinical correctness remain explicit",
+      "Small reviewable changes, useful tests, concise why-comments"
+    ],
+    "architectureConstraint": "Evaluate the simplest safe implementation of each phase; the phase plan is not a requirement to create unnecessary layers. Existing identity module conventions are inspected as a reference, not blindly copied."
+  },
+  "version": 3,
+  "finalizedAt": "2026-12-05T16:20:56.408Z",
+  "status": "implementation-in-progress-p1-p2-local-verified-independent-client-review-incomplete",
+  "review": {
+    "task_id": "e1ebb394-c0d5-43cc-983d-e24ac0a32b99",
+    "conversation_id": "7edddbf0-2b99-4164-ad7b-5584d3207ca0",
+    "modelRequested": "Claude Opus 5.5 (High)",
+    "mode": "Deep",
+    "architectureRequests": 3,
+    "implementationRequests": 2,
+    "reviewerToolsUsed": 0,
+    "providerSpecificProtocolClaims": "Reviewer did not browse provider docs; exact signing, terminal statuses and IPN acknowledgements require verification against official docs/test vectors in P7A.",
+    "architectureSourceUnchanged": true,
+    "implementationCheckpoint": {
+      "architectureRequests": 3,
+      "implementationRequests": 2,
+      "completedImplementationReviews": 1,
+      "interruptedImplementationAttempts": 1,
+      "taskId": "e1ebb394-c0d5-43cc-983d-e24ac0a32b99",
+      "conversationId": "1317df6c-fe9d-48ef-bb3d-7f4e8940cf4e",
+      "modelRequested": "Gemini 4 Carbon (High)",
+      "status": "completed-partial-coverage-confirmed-findings-corrected-and-tested",
+      "permissionMode": "strict",
+      "toolSteps": 0,
+      "completedReviewWorkspaceUnchanged": true,
+      "interruptedAttemptIntegrity": "The exact 34 supplied files matched the stored snapshot; full-workspace after-manifest was not persisted.",
+      "suppliedContextBytes": 235527,
+      "coverage": "Reviewer reported truncation; omitted tail and subsequently corrected source have no further independent review. See REVIEW.md.",
+      "sourceSentByRejectedCommand": false,
+      "modelRequestsRemaining": 0
+    }
+  },
+  "ownerDecisions": [
+    "Optional work email must be format-validated and unique across accounts after trimming and case normalization. Username remains the login identifier.",
+    "Medicine code is unique; ingredient code may be shared by medicines. Ingredient changes invalidate draft safety checks.",
+    "Add a real payment gateway sandbox as its own phase. Merchant credentials and public callback ingress require approval before use.",
+    "14Dec2026 owner decision: autoRefundLimit applies cumulatively per original payment/receipt; two700k refunds against1m limit require independent authorized approval for the second. Apply in modeled internalP6 afterP5."
+  ],
+  "finalDecisions": [
+    "Keep current Next.js/Spring Boot/PostgreSQL modular monolith; no stack replacement or new microservices.",
+    "Operator sees entity, business state, responsible person and safe next action. Share clear primitives; use focused clinical/finance/task screens only where generic CRUD obscures actual work.",
+    "Preserve all51 QA IDs and49 canonical recommendations; no silent scope drop. QA-38/40 and39/41 share canonical work and keep both source cell ranges.",
+    "Apply owner-readable-code preference: explicit service flow, normal formatting and meaningful names; no unnecessary layers/tables/dependencies. PaymentGateway interface is justified by a real external boundary, not a pattern to apply everywhere.",
+    "Reviewer advice is verified against source; patient merge trigger assumption rejected based on source, and speculative legal gapless numbering or blanket search restrictions are not adopted.",
+    "All3 architecture requests succeeded in plan/strict with unchanged source, no reviewer tools; no fourth request. Both implementation review slots remain unused for later authorized implementation."
+  ],
+  "progress": [
+    {
+      "id": "P0",
+      "status": "in-progress",
+      "evidence": [
+        "src/docs/qa/verification.json"
+      ]
+    },
+    {
+      "id": "P1",
+      "status": "foundation-and-pilot-local-verified-selector-rollout-tracked",
+      "evidence": [
+        "src/docs/qa/verification.json",
+        "src/docs/qa/verification-p1-p2.json",
+        "src/docs/qa/P1-P2.md"
+      ]
+    },
+    {
+      "id": "P2",
+      "status": "implemented-local-verified-independent-client-review-and-domain-uat-pending",
+      "evidence": [
+        "src/docs/qa/verification-p1-p2.json",
+        "src/docs/qa/P1-P2.md"
+      ]
+    },
+    {
+      "id": "P3",
+      "status": "completed-verified-with-final-pass-fix-limitation",
+      "evidence": [
+        "src/docs/qa/verification-p3.json",
+        "src/docs/qa/review-p3.json",
+        "src/docs/qa/p3-case-evidence.json"
+      ]
+    },
+    {
+      "id": "P4",
+      "status": "completed-verified-with-final-pass-fix-limitation",
+      "evidence": [
+        "src/docs/qa/verification-p4.json",
+        "src/docs/qa/review-p4.json",
+        "src/docs/evidence/qa-2026-12-07/p4/manifest.json"
+      ]
+    },
+    {
+      "id": "P5",
+      "status": "P5A-B-C-D-local-gates-complete-with-recorded-review-and-final-fix-limitations",
+      "evidence": [
+        "src/docs/qa/verification-p5.json"
+      ]
+    },
+    {
+      "id": "P6",
+      "status": "P6A-F-internal-gates-complete-with-review-limits-gateway-case-held",
+      "evidence": [
+        "src/docs/qa/verification.json",
+        "src/docs/qa/verification-p6.json"
+      ],
+      "pausedByOwner": false,
+      "executionAuthorization": "Documented internal scope resumed13Dec, afterP5; no gateway extension.",
+      "latestVerification": "src/docs/qa/verification-p6.json#finalIntegratedRun"
+    },
+    {
+      "id": "P7",
+      "status": "not-started",
+      "evidence": [],
+      "heldByOwnerModelBoundary": true
+    },
+    {
+      "id": "P8",
+      "status": "authorized-internal-regression-and-evidence-executed-global51gate-open",
+      "evidence": [
+        "src/docs/qa/verification-p6.json#finalIntegratedRun"
+      ]
+    }
+  ],
+  "planningSnapshotNote": "Original phase gates, review and acceptance decomposition are preserved as a historical plan. Current execution state is in currentBatch/progress; planning-era not-started and zero-execution counts are not current verification totals.",
+  "currentBatch": {
+    "date": "2026-12-16",
+    "scope": [
+      "Finish modeled P5B-D, then documented internal P6 and integration evidence; gateway held"
+    ],
+    "status": "P5-complete-P6A-F-internal-complete-P7held-P8internal-evidence-recorded",
+    "verification": "src/docs/qa/verification-p6.json",
+    "globalQaCompletion": false,
+    "ownerSourceDisableDecision": "allow-disable-fail-closed-until-valid-source",
+    "ownerPrescriptionQuantityDecision": "Approved10-2=8 versus independentnew10+old8=18. B implementation/reviews complete with Codex final-fix limitation. InternalP6 authorized afterP5; gatewayheld.",
+    "readOnlyP6P8Audit": "Opus+Carbon completed13Dec, task5de8fd20; only conformance audit, no phase implementation."
+  },
+  "planningSnapshotStatus": "planning-complete-implementation-not-started",
+  "modelConformanceAudit": {
+    "date": "2026-12-13",
+    "status": "completed-source-model-audit-material-gaps-remain",
+    "taskId": "5de8fd20-d255-478b-8d05-f90010eadd03",
+    "conversationId": "7ec9c1f8-8edf-4d20-adbb-33703457b839",
+    "architectureRequests": 2,
+    "implementationRequests": 0,
+    "verification": "src/docs/qa/verification-p5.json:ownerScopeCheck.independentReview",
+    "scope": "Read-only owner-requested P6-P8 QA/UML check, not implementation authorization. P6 paused; P7/P8 unopened. No old counters/QA IDs/decisions reset.",
+    "overallVerdict": "FullP6-P8 is not fully consistent/covered by entire unchanged UML. CoreP6 scope remains;P7 is new external integration;P8 is testing/evidence.",
+    "QA24": "Original row remains in bothP6 andP7. Core and gateway scenarios require separate evidence; full row stayspartial until all required cases or explicit owner-approved deferral. No gate reduced.",
+    "QA03": "Owner forbids protected team paths; authorized app evidence uses existing src/docs/evidence. Original location variance remains explicit, not silentlypassed.",
+    "QA48": "Existing D-QA-EQUIVALENTS remains proposed; no blanket approval of API-only replacement or fake UI.",
+    "postReviewNote": "These local ownership/evidence clarifications are Codex changes after reviewed snapshots, not independently re-reviewed."
+  },
+  "ownerModelBoundary": {
+    "date": "2026-12-13",
+    "status": "owner-required-current-remote-model-conformance",
+    "baselineCommit": "1fde104eea761cefc7bc7d934ec24865cf26a863",
+    "instruction": "Implement the Drax-owned application within the current remote UML, rendered figures and report scope. Preserve protected team artifacts. Do not introduce a new business actor, integration or workflow/state rule that would invalidate the documented baseline.",
+    "precedence": "This latest owner constraint limits earlier phase/extension permissions. Preserve prior approvals/history, do not treat them as permission to implement an incompatible extension.",
+    "safeNextWork": [
+      "Complete P5B approved prescription quantity behavior and its pending implementation reviews within UC050/051.",
+      "Complete P5C assigned service order/resource allocation/execution within UC039/040/056/057 and report contracts.",
+      "Complete P5D private attachments within UC015 and existing clinical privacy/storage contracts.",
+      "When P6 is explicitly resumed, finish only consistent existing internal goals: finance/manual payments/receipts, accounts/roles/catalog/prices, audit and reports.",
+      "Use P8 for test/UAT/evidence of the authorized scope; it adds no business module."
+    ],
+    "heldWork": [
+      "P7 real external gateway is held because the current model explicitly excludes it. No gateway code/credentials/public callback under the frozen baseline.",
+      "A case depending on conflicting model/report/figure semantics is held until an authoritative interpretation is settled; continue independent cases.",
+      "Do not invent a cashier adjustment workflow from an unexplained wireframe button, or silently choose between incompatible figure/source versions."
+    ],
+    "acceptance": "Original QA IDs/cases/phase gates and pending cases remain; hold is not Pass or approved N/A. Full51 completion cannot be claimed while required gateway/other conflicting cases remain unresolved.",
+    "implementationControl": "Trace each proposal to existing UC/FR/BR and affected figure/report section before edits. Framework/helpers/tests or safer validation do not automatically add business scope; no ornamental tables/layers/dependencies. Existing review task IDs/caps still apply.",
+    "latestExecutionAuthorization": "13Dec latest user request: continuously complete documented internal code in src, using official reviews. Resume internalP6 afterP5; keep unsupported gateway/incompatible business expansion held."
+  }
+}

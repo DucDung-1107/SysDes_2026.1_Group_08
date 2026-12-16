@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-07",
+  "baselineCommit": "fa071c5810f34351b0e831540799e8644a4279d8",
+  "branch": "codex/qa-recommendations",
+  "scope": "P1 business-reference foundation and reception pilot; P2 shared localization, forms, context and failure recovery. Domain rollout P3-P8 remains pending.",
+  "backend": {
+    "unit": 13,
+    "integration": 64,
+    "reports": [
+      {
+        "kind": "unit",
+        "name": "vn.medora.api.common.RequestDeduplicationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "unit",
+        "name": "vn.medora.api.CsvExportSafetyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "unit",
+        "name": "vn.medora.api.identity.SecurityFlowTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "integration",
+        "name": "vn.medora.api.AccountAdministrationIT",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "integration",
+        "name": "vn.medora.api.AccountEmailIT",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "integration",
+        "name": "vn.medora.api.BusinessReferenceMigrationIT",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "integration",
+        "name": "vn.medora.api.ImmutableReferenceIT",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "integration",
+        "name": "vn.medora.api.P1P2ContractsIT",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "integration",
+        "name": "vn.medora.api.ReceptionReferencesIT",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "integration",
+        "name": "vn.medora.api.Stage4IT",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "kind": "integration",
+        "name": "vn.medora.api.Stage56IT",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "runHistory": "Full Maven verify after Opus corrections passed13 unit and64 integration. Earlier assertion-wrapper mismatch for a correctly denied synthetic role UPDATE is preserved in ignored run logs; current assertion checks SQLSTATE42501 and passes in the full run."
+  },
+  "frontend": {
+    "unit": 56,
+    "checks": {
+      "lint": true,
+      "typecheck": true,
+      "unit": true,
+      "build": true
+    },
+    "timezones": [
+      "UTC",
+      "America/Los_Angeles"
+    ],
+    "catalogs": "36 module definitions, 550 static strings; key/orphan/placeholder parity and safe unknown-code fallback tested. This is not all-screen browser translation UAT."
+  },
+  "browser": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 75555.52500000001,
+    "cases": [
+      {
+        "id": "P1P2-BROWSER-01",
+        "file": "email.spec.ts",
+        "title": "duplicate work email shows field feedback, retains inputs and succeeds after correction",
+        "status": "passed",
+        "durationMs": 6119,
+        "timezone": "UTC",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-02",
+        "file": "email.spec.ts",
+        "title": "invalid email is rejected in the browser without a mutation",
+        "status": "passed",
+        "durationMs": 2218,
+        "timezone": "UTC",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-03",
+        "file": "p1p2.spec.ts",
+        "title": "locale changes preserve a filled draft, strict dates and its current record context",
+        "status": "passed",
+        "durationMs": 3053,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-04",
+        "file": "p1p2.spec.ts",
+        "title": "English pilot creates a patient and booking with named references and fixed 24-hour time",
+        "status": "passed",
+        "durationMs": 5221,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-05",
+        "file": "p1p2.spec.ts",
+        "title": "filters retain pending invalid values and search terms never enter URL or request queries",
+        "status": "passed",
+        "durationMs": 2403,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-06",
+        "file": "p1p2.spec.ts",
+        "title": "uncertain booking read recovers the committed request without a new intent",
+        "status": "passed",
+        "durationMs": 4206,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Real API commit and PostgreSQL; injected dropped HTTP response"
+      },
+      {
+        "id": "P1P2-BROWSER-07",
+        "file": "p1p2.spec.ts",
+        "title": "uncertain booking resend recovers the committed request without a new intent",
+        "status": "passed",
+        "durationMs": 3703,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Real API commit and PostgreSQL; injected dropped HTTP response"
+      },
+      {
+        "id": "P1P2-BROWSER-08",
+        "file": "p1p2.spec.ts",
+        "title": "real session revocation restores a safe draft only after the same account signs in",
+        "status": "passed",
+        "durationMs": 3219,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-09",
+        "file": "p1p2.spec.ts",
+        "title": "a different account cannot restore the previous account draft after revocation",
+        "status": "passed",
+        "durationMs": 2914,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-10",
+        "file": "p1p2.spec.ts",
+        "title": "a real cookie identity change is rejected on the next protected read and clears old data",
+        "status": "passed",
+        "durationMs": 2370,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-11",
+        "file": "p1p2.spec.ts",
+        "title": "non-JSON upload-size failures remain localized and show no false success",
+        "status": "passed",
+        "durationMs": 2106,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Injected proxy error envelope; no server upload claim"
+      },
+      {
+        "id": "P1P2-BROWSER-12",
+        "file": "p1p2.spec.ts",
+        "title": "mobile keyboard interaction and reduced motion keep validation reachable",
+        "status": "passed",
+        "durationMs": 3604,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-13",
+        "file": "p1p2.spec.ts",
+        "title": "stale account edits explicitly compare and preserve a concurrent untouched email change",
+        "status": "passed",
+        "durationMs": 3372,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-14",
+        "file": "p1p2.spec.ts",
+        "title": "the quarantined draft expires after five minutes using an injected clock advance",
+        "status": "passed",
+        "durationMs": 3655,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Real session/API; injected clock or lifecycle event, not a native BFCache navigation claim"
+      },
+      {
+        "id": "P1P2-BROWSER-15",
+        "file": "p1p2.spec.ts",
+        "title": "injected BFCache lifecycle removes protected forms and never restores a hidden-page draft",
+        "status": "passed",
+        "durationMs": 2450,
+        "timezone": "America/Los_Angeles",
+        "provenance": "Real session/API; injected clock or lifecycle event, not a native BFCache navigation claim"
+      },
+      {
+        "id": "P1P2-BROWSER-16",
+        "file": "reception.spec.ts",
+        "title": "possible duplicate can be inspected inside the retained draft without automatic identity acknowledgement",
+        "status": "passed",
+        "durationMs": 3119,
+        "timezone": "UTC",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-17",
+        "file": "reception.spec.ts",
+        "title": "readable references support booking and a slot conflict retains the complete draft",
+        "status": "passed",
+        "durationMs": 5146,
+        "timezone": "UTC",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      },
+      {
+        "id": "P1P2-BROWSER-18",
+        "file": "reception.spec.ts",
+        "title": "booking the second available slot submits that exact slot and preserves its room",
+        "status": "passed",
+        "durationMs": 6067,
+        "timezone": "UTC",
+        "provenance": "Synthetic identities and records; real browser, API and isolated PostgreSQL"
+      }
+    ],
+    "runHistory": "An earlier run passed 11 cases then exceeded global time after a system interruption. The fresh full 18-case run passed. Earlier code-copy assertion and restored-modal issues were corrected before this run."
+  },
+  "evidenceManifest": "src/docs/evidence/qa-2026-12-07/p1-p2/manifest.json",
+  "references": "reference-rollout.json",
+  "review": {
+    "taskId": "874111db-91f6-46bb-92a0-e70dd16dd765",
+    "architectureAttempts": 3,
+    "implementationAttempts": 2,
+    "status": "opus-complete-fixes-tested-independent-carbon-client-review-incomplete",
+    "automaticReviewRejection": "The 28-file Opus source submission was blocked before execution because the previous approval explicitly covered the old 34-file Carbon payload. No model call or implementation round was consumed by the rejected command.",
+    "completedImplementationReviews": 1,
+    "interruptedImplementationAttempts": 1,
+    "ownerApprovedNewScopes": true,
+    "opus": {
+      "requestedModel": "Claude Opus 5.5 (High)",
+      "conversationId": "4f3213fc-91df-4bf9-b205-31ddc161e1c0",
+      "files": 28,
+      "bytes": 164483,
+      "permissionMode": "strict",
+      "toolSteps": 0,
+      "fullWorkspaceUnchanged": true,
+      "reportedTruncation": false,
+      "coverage": "Supplied backend/V11/security files only; omitted dependencies/reports not reviewed. Confirmed corrections received regression tests but no second independent backend pass."
+    },
+    "carbon": {
+      "requestedModel": "Gemini 4 Carbon (High)",
+      "files": 16,
+      "bytes": 135671,
+      "storedTurnStatus": "pending",
+      "outcome": "interrupted-owner-process-ended",
+      "feedbackAvailable": false,
+      "conversationIdPersisted": false,
+      "fullWorkspaceAfterIntegrityAvailable": false,
+      "suppliedRedactedSnapshotMatches": true,
+      "comparison": "carbon-interrupted-comparison.json",
+      "configuredPermissions": "plan + strict deny; final execution/permission/tool result unavailable",
+      "staleLocks": "Recovered only dead PID19548 task/workspace locks after exact snapshot comparison; no integrity incident existed or was cleared."
+    },
+    "localDiscussion": "%LOCALAPPDATA%/AgentBridge/plans/medora-p1-p2-20261206/conversation.html",
+    "decisions": "REVIEW.md",
+    "roundLimit": "3/3 architecture,2/2 implementation consumed; no reset or extra request"
+  },
+  "limitations": [
+    "The independent Carbon frontend security/testing pass did not complete; source has local tests and Codex inspection, not a completed independent client review.",
+    "No shared/demo DB migration, reset or Compose validation was performed in this batch. PostgreSQL fixtures are isolated under OS temporary directories.",
+    "36 selectors implemented, 2 record-derived fields, 30 named UUID-input rollout blockers; QA-02 is partial globally.",
+    "P7 real payment sandbox requires provider/merchant and callback-ingress decisions and credentials approval.",
+    "No claim of all 51 QA recommendations, clinical production readiness, native BFCache UAT, full browser matrix, or OS print/heap purge."
+  ],
+  "carbonRecovery20261208": "verification-carbon-recovery-2026-12-08.json",
+  "carbonRecoveryFinal": {
+    "date": "2026-12-08",
+    "status": "completed-with-post-review-change-limitation",
+    "scopeA": "b25c55cc-190d-4c59-85ca-eb58b2689bc4",
+    "scopeB": "05e086b0-9434-48da-af79-ec147f5e5bdb",
+    "coverage": "Original16frontend files covered by successful A/B;11+10reasoned decisions recorded. Confirmed findings resolved by Codex.",
+    "verification": "verification-read-scope-2026-12-08.json",
+    "optionalFinalCheck": {
+      "taskId": "1509e65b-bfc1-41f4-b360-3fdda62877cf",
+      "conversationId": "9afb8804-9e45-403d-aa19-627e2dbe25d6",
+      "status": "failed",
+      "errorCode": "TIMEOUT",
+      "timeoutMs": 540000,
+      "integrity": {
+        "unchanged": true,
+        "changed": []
+      },
+      "decisionRecorded": true
+    },
+    "limitations": "Post-review Codex fixes tested locally; no final-current-source Carbon approval. Recovery is not a P3/P4 pass."
+  }
+}

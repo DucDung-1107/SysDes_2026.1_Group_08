@@ -6,17 +6,70 @@ import type { FieldSpec } from "../src/lib/schema.ts";
 process.env.NEXT_PUBLIC_FACILITY_ZONE = "Asia/Ho_Chi_Minh";
 const {
   allowed, facilityPath, fieldDefaults, getValue, localDateTime, marker,
-  queryPath, resolvePath, rows, serializeFields, validateFields, zonedInstant,
+  queryPath, resolvePath, rows, serializeFields, validateFields, zonedInstant, preparePrivateUpload,
 } = await import("../src/lib/contracts.ts");
 
 const facility = "b1f3859e-7409-4de4-bd12-849c03e6b54f";
 const medicationId = "740df50d-b96f-47a7-8dd3-d983deff709c";
+
+test('audit defaults cover seven clinic calendar days and optional filters stay absent', () => {
+  const from=String(marker('$lastSevenDaysStart')),to=String(marker('$todayEnd'));
+  assert.equal((Date.parse(to)-Date.parse(from))/86400000,7);
+  assert.equal(localDateTime(from).slice(11),'00:00');
+  const fields:FieldSpec[]=[{name:'actor',label:'Actor',type:'uuid'},{name:'action',label:'Action'}];
+  const body=serializeFields(fields,fieldDefaults(fields));
+  assert.equal(body.actor,null);
+  assert.equal(body.action,'');
+  assert.deepEqual(validateFields(fields,fieldDefaults(fields)),{});
+});
+
+test('private upload MIME hints preserve bytes and filenames for extensionless files', async () => {
+  for (const [content, expected] of [
+    ['%PDF-1.7\nSynthetic', 'application/pdf'],
+    [new Uint8Array([137,80,78,71,13,10,26,10]), 'image/png'],
+    [new Uint8Array([255,216,255,1]), 'image/jpeg'],
+    ['Synthetic UTF-8 text', 'text/plain'],
+  ] as const) {
+    const original = new File([content], 'Kết quả', {lastModified:1234});
+    const prepared = await preparePrivateUpload(original);
+    assert.ok(prepared);
+    assert.equal(prepared.name, original.name);
+    assert.equal(prepared.lastModified, original.lastModified);
+    assert.equal(prepared.type, expected);
+    assert.deepEqual(await prepared.arrayBuffer(), await original.arrayBuffer());
+  }
+  assert.equal((await preparePrivateUpload(new File(['Synthetic'], 'note.txt', {type:'text/plain; charset=UTF-8'})))?.type, 'text/plain');
+  assert.equal(await preparePrivateUpload(new File(['<svg/>'], 'evil.svg', {type:'image/svg+xml'})), null);
+});
+
+test("medicine event time retains seconds in the facility zone without changing minute-precision fields", () => {
+  const precise:FieldSpec = {name:"performedAt",label:"Time",type:"datetime",timePrecision:"second",required:true};
+  const timestamp = "2026-12-11T08:10:35.000Z";
+  const values = fieldDefaults([precise],{performedAt:timestamp});
+  assert.equal(values.performedAt,"2026-12-11T15:10:35");
+  assert.equal(serializeFields([precise],values).performedAt,timestamp);
+  assert.equal(localDateTime(timestamp),"2026-12-11T15:10");
+  assert.equal(localDateTime(timestamp,true),"2026-12-11T15:10:35");
+  assert.deepEqual(validateFields([precise],values),{});
+});
 
 test("permissions require explicit grants; an administrator title does not confer clinical access", () => {
   assert.equal(allowed(["schedule.manage"], "clinical.read"), false);
   assert.equal(allowed(["clinical.read"], "clinical.read"), true);
   assert.equal(allowed([], undefined), true);
   assert.equal(allowed([], []), false);
+});
+
+test("accountable event defaults preserve fractional seconds without rounding a pre-issue time", () => {
+  const field:FieldSpec = {name:'performedAt',label:'Time',type:'datetime',timePrecision:'second'};
+  const instant = '2026-12-13T08:10:35.456Z';
+  const values = fieldDefaults([field],{performedAt:instant});
+  assert.equal(values.performedAt,'2026-12-13T15:10:35.456');
+  assert.equal(serializeFields([field],values).performedAt,instant);
+  assert.deepEqual(validateFields([field],values),{});
+  assert.equal(zonedInstant('2026-12-13T15:10:35.4'),'2026-12-13T08:10:35.400Z');
+  assert.equal(zonedInstant('2026-12-13T15:10:35.000'),'2026-12-13T08:10:35.000Z');
+  assert.equal(localDateTime(instant),'2026-12-13T15:10');
 });
 
 test("alternative grants and all-required grants compose without broadening access", () => {

@@ -7,7 +7,16 @@ import java.util.UUID;
 
 public final class FinanceDtos {
     private FinanceDtos() { }
+    public record InvoiceSearch(@Size(max=640) String q, @Size(max=20) String status,
+        @PositiveOrZero Integer page, @Min(1) @Max(100) Integer size) { }
+    public record PaymentSearch(@Size(max=640) String q, @Size(max=20) String method,
+        @PositiveOrZero Integer page, @Min(1) @Max(100) Integer size) { }
+    public record RefundSearch(@Size(max=640) String q, @Size(max=24) String status,
+        @PositiveOrZero Integer page, @Min(1) @Max(100) Integer size) { }
+    public record InvoiceContextSearch(@Size(max=640) String q,
+        @PositiveOrZero Integer page, @Min(1) @Max(100) Integer size) { }
     public record PriceEnd(@NotNull Instant effectiveTo) { }
+    public record PriceSearch(UUID serviceId,@PositiveOrZero Integer page,@Min(1) @Max(100) Integer size) { }
     public record PriceInput(@NotNull UUID serviceId,
         @NotNull @DecimalMin("1") @Digits(integer=15,fraction=0) BigDecimal amount,
         @NotNull @Pattern(regexp="VND") String currency,@NotNull Instant effectiveFrom,Instant effectiveTo) { }

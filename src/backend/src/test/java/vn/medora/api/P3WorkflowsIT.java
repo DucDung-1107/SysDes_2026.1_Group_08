@@ -405,12 +405,12 @@ class P3WorkflowsIT extends IntegrationSupport {
     @Test void ongoingProcedureProtectsRoomEvenAfterItsReservationExpires() throws Exception {
         var scenario = procedureScenario();
         var allocation = allocation(scenario, scenario.at());
-        ok(request(doctorSession, put(url("/orders/" + scenario.order() + "/allocation")), allocation), 200);
+        ok(request(doctorSession, put(url("/orders/" + scenario.order() + "/allocation")).header("Idempotency-Key","p3workflowsit-procedure-1"), allocation), 200);
         var input = roomInput("R1", true, 0); input.put("roomType", "SURGERY");
         ok(request(adminSession, put(url("/rooms/" + scenario.resources().room())), input), 409);
         ok(request(adminSession, put(url("/services/" + scenario.resources().service() + "/requirements")),
             Map.of("requiredRoomType", "CONSULTATION", "requiredEquipment", "", "version", 0)), 409);
-        ok(request(scenario.staff(), post(url("/orders/" + scenario.order() + "/actions")), Map.of("action", "START", "version", 1)), 200);
+        ok(request(scenario.staff(), post(url("/orders/" + scenario.order() + "/actions")).header("Idempotency-Key","p3workflowsit-procedure-2"), Map.of("action", "START", "version", 1)), 200);
         // Arrange a real overrun: active clinical work continues beyond both reserved end times.
         jdbc.update("update medora.resource_booking set starts_at=current_timestamp-interval '1 hour',ends_at=current_timestamp-interval '1 minute' where procedure_order_id=?", scenario.order());
         jdbc.update("update medora.procedure_order set starts_at=current_timestamp-interval '1 hour',ends_at=current_timestamp-interval '2 minutes',reserved_until=current_timestamp-interval '1 minute' where id=?", scenario.order());
@@ -421,7 +421,8 @@ class P3WorkflowsIT extends IntegrationSupport {
         input.put("code", "R1"); input.put("name", "Renamed while busy");
         ok(request(adminSession, put(url("/rooms/" + scenario.resources().room())), input), 200);
         input.put("version", 1); input.put("enabled", false);
-        ok(request(doctorSession, post(url("/orders/" + scenario.order() + "/actions")), Map.of("action", "CANCEL", "version", 2, "reason", "Synthetic safe resolution")), 200);
+        // The modeled performer resolves started work; doctor cancellation is only pre-execution.
+        ok(request(scenario.staff(), post(url("/orders/" + scenario.order() + "/actions")).header("Idempotency-Key","p3workflowsit-procedure-3"), Map.of("action", "NOT_PERFORMED", "version", 2, "reason", "Synthetic safe resolution")), 200);
         assertThat(ok(request(adminSession, put(url("/rooms/" + scenario.resources().room())), input), 200).get("enabled").asBoolean()).isFalse();
     }
 
@@ -453,7 +454,7 @@ class P3WorkflowsIT extends IntegrationSupport {
         Instant at = scenario.resources().at();
         var absence = shift("ABSENCE", at, at.plusSeconds(3600)); absence.put("providerId", scenario.technician());
         var statuses = race(
-            () -> request(doctorSession, put(url("/orders/" + scenario.order() + "/allocation")), allocation(scenario, at)).status(),
+            () -> request(doctorSession, put(url("/orders/" + scenario.order() + "/allocation")).header("Idempotency-Key","p3workflowsit-procedure-4"), allocation(scenario, at)).status(),
             () -> request(secondSession, post("/api/facilities/" + otherFacility + "/staff-schedules"), absence).status());
         assertThat(statuses).contains(409);
         assertThat(statuses).anyMatch(status -> status == 200 || status == 201);
@@ -500,8 +501,8 @@ class P3WorkflowsIT extends IntegrationSupport {
             booking(patient("Adjacent shift patient " + suffix), r.room(), r.service(), at)), 201));
         ok(request(receptionistSession, post(url("/appointments/" + booking + "/transitions")),
             Map.of("action", "CANCEL", "version", 0, "reason", "Release synthetic slot")), 200);
-        ok(request(doctorSession, put(url("/orders/" + scenario.order() + "/allocation")), allocation(scenario, at)), 200);
-        ok(request(doctorSession, post(url("/orders/" + scenario.order() + "/actions")),
+        ok(request(doctorSession, put(url("/orders/" + scenario.order() + "/allocation")).header("Idempotency-Key","p3workflowsit-procedure-5"), allocation(scenario, at)), 200);
+        ok(request(doctorSession, post(url("/orders/" + scenario.order() + "/actions")).header("Idempotency-Key","p3workflowsit-procedure-6"),
             Map.of("action", "CANCEL", "version", 1, "reason", "Release synthetic slot")), 200);
         jdbc.update("update medora.staff_schedule set starts_at=starts_at+interval '1 minute' where facility_id=? and provider_id=? and starts_at=?",
             facility, doctor, java.sql.Timestamp.from(at.plusSeconds(600)));
@@ -536,7 +537,7 @@ class P3WorkflowsIT extends IntegrationSupport {
         var scenario = procedureScenario(); var r = scenario.resources(); UUID person = patient("Room race " + suffix);
         var statuses = race(
             () -> request(receptionistSession, post(url("/appointments")).header("Idempotency-Key", "p3-room-race"), booking(person, r.room(), r.service(), r.at())).status(),
-            () -> request(doctorSession, put(url("/orders/" + scenario.order() + "/allocation")), allocation(scenario, r.at())).status());
+            () -> request(doctorSession, put(url("/orders/" + scenario.order() + "/allocation")).header("Idempotency-Key","p3workflowsit-procedure-7"), allocation(scenario, r.at())).status());
         assertThat(statuses).contains(409).anyMatch(status -> status == 200 || status == 201);
         assertThat(jdbc.queryForObject("select count(*) from medora.resource_booking where resource_id=? and active", Integer.class, r.room())).isEqualTo(1);
     }
@@ -555,7 +556,7 @@ class P3WorkflowsIT extends IntegrationSupport {
         ok(request(adminSession, post(url("/provider-services")), Map.of("providerId", technician, "serviceId", resources.service())), 204);
         var work = shift("WORK", Instant.now().minusSeconds(3600), resources.at().plusSeconds(28800)); work.put("providerId", technician);
         ok(request(adminSession, post(url("/staff-schedules")), work), 201);
-        UUID order = id(ok(request(doctorSession, post(url("/encounters/" + encounter + "/orders")), Map.of(
+        UUID order = id(ok(request(doctorSession, post(url("/encounters/" + encounter + "/orders")).header("Idempotency-Key","p3workflowsit-procedure-8"), Map.of(
             "serviceId", resources.service(), "reason", "Synthetic procedure", "priority", "ROUTINE", "preparation", "", "required", true, "kind", "PROCEDURE")), 200));
         return new ProcedureScenario(order, technician, staff, resources, Instant.now().minusSeconds(1));
     }

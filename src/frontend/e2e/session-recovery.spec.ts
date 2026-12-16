@@ -327,6 +327,11 @@ test('reference dependencies block unscoped reads and keyboard search preserves 
   try {
     const search=dialog.getByRole('searchbox',{name:/Bác sĩ phụ trách/});
     await search.fill('No matching synthetic staff');
+    await expect(doctor).toBeDisabled();
+    await expect(doctor).toHaveValue(fixture.actors.doctor);
+    release();
+    await expect(doctor).toBeEnabled();
+    await search.focus();
     await search.press('Tab');
     await expect(doctor).toBeFocused();
     await expect(doctor).toHaveValue(fixture.actors.doctor);

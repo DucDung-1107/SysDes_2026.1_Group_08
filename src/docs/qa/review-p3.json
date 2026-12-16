@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-07",
+  "phase": "P3",
+  "stage": "architecture-1",
+  "status": "completed-verified-with-final-pass-fix-limitation",
+  "model": "claude-opus-5-5-high",
+  "files": [
+    {
+      "path": "src/docs/qa/P3.md",
+      "sha256": "acfd6d374283101c88617d79c8e4e3db7d0be6ae9eb355c8ab13b45c018306f3",
+      "bytes": 6998
+    }
+  ],
+  "scope": "Proposal and verified source facts; no env, credentials or real patient data",
+  "taskId": "9b186c27-12af-41dc-9326-335567180774",
+  "architectureAttempts": 3,
+  "implementationAttempts": 2,
+  "failedPreModelAttempt": {
+    "stage": "architecture-1",
+    "code": "MCP_INPUT_VALIDATION",
+    "cause": "PowerShell serialized Get-Content string with provider note properties into an object. Tool schema rejected proposed_solution before Bridge.consult; no task/model/source egress.",
+    "countedInOwnerLimit": true,
+    "modelCalled": false,
+    "taskCreated": false
+  },
+  "remainingArchitectureAfterThisAttempt": 0,
+  "conversationId": "b77c8acc-912b-490c-a8d3-b7995cc51f83",
+  "opusArchitecture": {
+    "logicalAttempt": 2,
+    "bridgeAttempt": 1,
+    "complete": true,
+    "integrityUnchanged": true,
+    "permissions": "strict",
+    "toolSteps": 0,
+    "privateResult": "p3-architecture-2.run.json"
+  },
+  "carbonArchitecture": {
+    "logicalAttempt": 3,
+    "model": "gemini-4-carbon-high",
+    "files": [
+      {
+        "path": "src/docs/qa/P3.md",
+        "bytes": 7905,
+        "sha256": "0e0b0e0acf06e2f0c7f32f61bd4bcd66c592cc39e380bc05cd135cc88ae9ebdb"
+      }
+    ],
+    "materialBytes": 12070,
+    "materialSha256": "28cf1dfb42e66cb12af7b75672b82054406999eb3931a1765663e8be9a0c1921",
+    "scope": "Revised P3 proposal plus source-verified Codex decisions, exact existing architecture conversation; no source secrets/PHI",
+    "complete": true,
+    "integrityUnchanged": true,
+    "privateResult": "p3-architecture-3.run.json",
+    "permissions": "strict",
+    "toolSteps": 0
+  },
+  "implementation1": {
+    "manifest": "p3-implementation-1.json",
+    "model": "claude-opus-5-5-high",
+    "logicalAttempt": 1,
+    "status": "complete",
+    "conversationId": "6510284a-9547-4741-a4d9-f1d633ef0336",
+    "integrity": {
+      "unchanged": true,
+      "changed": []
+    },
+    "permissions": "strict",
+    "toolSteps": 0,
+    "feedback": "# Independent review: P3 implementation, first pass\n\n**Verdict:** I found no confirmed blocker in the code you supplied. Two Medium issues need a decision or evidence first: appointment-list scope and lock identity.\n\n## Findings\n\n**1. Medium (privacy): the appointment list still uses a permission check, unlike the queue.**\n- **Where:** `SchedulingService.list` sets full scope with `guard.permissions(facility).contains(\"appointment.write\")`.\n- **Problem:** the queue changes switched to an actual `RECEPTIONIST` role check. The over-granted clinician modelled in `appointmentPermissionAloneDoesNotGrantFullQueue…` gets zero queue rows. That same user still gets every appointment in the facility from `GET /appointments`, including `patientName` and `patientCode`.\n- **Trigger:** the synthetic `P3_` role holder calls `/appointments?from&to`.\n- **Action:** either align it with `hasRole(facility,\"RECEPTIONIST\")` or record that the difference is intentional. Add the matching test.\n\n**2. Medium (transactions, depends on missing code): it's unproven that the requirements check and room edits share one lock.**\n- **Where:** `ProcedureService.requirements` locks with `access.lock(facility)`. `SchedulingService.room` and `book` lock with `lockClinic` (`facilities.lock`).\n- **Problem:** `ClinicAccess.lock` isn't supplied. If it doesn't lock the same facility row, two races open up:\n  - A requirements save checks \"at least one enabled matching room\" while a room is disabled at the same moment. The result is a service no room can satisfy.\n  - A requirements change commits while a booking is in flight.\n- **Action:** confirm in source, or add a concurrent test.\n\n**3. Low–Medium (assumption): later room edits can break the \"one satisfying room\" guarantee.**\n- The rule is only checked when requirements are saved. `SchedulingService.room` blocks changes only while a booking is unexpired.\n- **Trigger:** disable or re-equip the last ECG room once no booking is active. The service then has no satisfying room and can't be booked or allocated, with no warning.\n- Decide whether this is accepted.\n\n**4. Low: unresolved bookings block configuration indefinitely.**\n- `requirements` blocks on any `BOOKED/CONFIRMED` appointment, however old.\n- `hasUnexpiredBooking` lets you reconfigure a room once its booking has expired, even while a procedure on it is still `IN_PROGRESS`.\n\n**5. Low: room equipment isn't normalised on save.**\n- `saveRoom` stores `r.equipment()` raw. There's no 40-character token cap and no dedupe, unlike requirements.\n- Matching still normalises both sides, so this is only inconsistent storage and display.\n\n**6. Low (frontend): the queue detail's patient link does nothing and isn't gated.**\n- `reception.ts` queue `detailFields` sets `patientId … module:\"patients\"` with no `patient.admin.read` gate.\n- It's harmless today only because `RecordDetails` ignores `module` and shows UUIDs as plain technical text. A future renderer change would expose an ungated link.\n- Separately, Home shows a raw `patientId` as the link text unless `displayValue` maps it to a name (`displayValue` isn't supplied).\n\n**7. Low: paging edges in the queue UI.**\n- When a nurse is assigned, `refreshRecord` looks the row up in the current filtered page. If the row has dropped out, it falls back to `{}`, so `version` is undefined.\n- If encounters complete while you're on a later page, the page index isn't clamped. You see the \"no active encounters\" message instead of the previous page.\n\n## Missing tests\n- Room toggle or re-type blocked by an unexpired **procedure** room booking. Today only appointment bookings and the enabled/equipment changes are tested; there's no `roomType`-change case.\n- Requirements change blocked by an open `CHECKED_IN` encounter and by an unresolved procedure order. Only `BOOKED` is tested.\n- Equipment token over 40 characters → 422. The requirements DTO and column width aren't supplied.\n- Absence vs. booking race **across facilities**. The existing race runs in one facility, so the clinic lock serialises it and the shared user lock is never exercised.\n- Shift creation vs. `Procedure.allocate` race on the same staff user.\n- Legacy `/queue` returning the full list for a receptionist and a filtered list for a nurse. Only \"other doctor gets 0\" is checked.\n- A configuration change once a booking has expired (the `ends_at` boundary).\n- Appointment-list scope for the over-granted clinician (finding 1).\n\n## Assumptions and open disagreements\n- A global `queue_number` identity that never resets is shown in the UI as \"Số thứ tự\" (queue number), which suggests daily numbering. The product owner needs to accept this explicitly.\n- `findPermissionCodes` filtering out disabled facilities is claimed, but its query isn't supplied.\n- The global booking-collision query and global same-kind shift conflicts across facilities are intended. That should be documented as policy.\n- Browser evidence is a union of separate runs (24), not one green command. The P1/P2 Carbon recovery timeout prerequisite remains unpassed.\n\n## Missing context\n`ClinicAccess` (`lock`, `staff`, `doctor`), `UserRoleAssignmentRepository.findPermissionCodes`, `accounts.findForUpdate`, `RequirementsInput`, the `encounter_display` view, `displayValue`, the truncated module specs, the translation catalogs, and the Playwright specs.\n"
+  },
+  "implementation2": {
+    "manifest": "p3-implementation-2.json",
+    "model": "gemini-4-carbon-high",
+    "conversationId": "cea5387c-6af6-4c6b-a4c4-f33485553247",
+    "integrity": {
+      "unchanged": true,
+      "changed": []
+    },
+    "status": "completed-findings-verified-fixed-tested",
+    "verification": "verification-p3.json"
+  }
+}

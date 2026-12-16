@@ -1,0 +1,881 @@
+{
+  "date": "2026-12-09",
+  "phase": "P4",
+  "status": "completed-verified-with-final-pass-fix-limitation",
+  "taskId": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+  "architecture": {
+    "completedModels": [
+      "claude-opus-5-5-high",
+      "gemini-4-carbon-high"
+    ],
+    "attemptsUsed": 2,
+    "maximum": 3,
+    "conversationId": "85f48198-185d-4ae4-a31e-466a1e69d9ac",
+    "integrityUnchanged": true
+  },
+  "implementationReview": {
+    "attemptsUsed": 2,
+    "maximum": 2,
+    "completedModels": [
+      "claude-opus-5-5-high",
+      "gemini-4-carbon-high"
+    ],
+    "opusConversationId": "d0fe3875-ce1b-4259-b485-b0647995fefa",
+    "carbonConversationId": "9db21b73-2ea7-4137-8a94-945669366d49",
+    "integrityUnchanged": true,
+    "toolSteps": 0,
+    "status": "Both completed; final small Codex UI fixes/new tests locally verified after Carbon, not independently re-reviewed"
+  },
+  "backend": {
+    "unit": 13,
+    "integration": 100,
+    "P4": 12,
+    "execution": "One full Maven verify passed13unit+100IT, zero failure/error/skip",
+    "report": "src/backend/target/qa-p4-carbon-final-backend.log",
+    "sha256": "2c46b6a4cbbaab5c45838ab4e1642e5066f91f7abe622d5b42cc0ba3c0c6c7ed",
+    "reportEncoding": "UTF-16LE PowerShell redirection"
+  },
+  "frontend": {
+    "unit": 67,
+    "lint": "passed",
+    "typecheck": "passed",
+    "build": "passed production build after final UI changes",
+    "browser": {
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "execution": "One full command after final UI changes, no retries",
+      "report": "src/backend/target/qa-p4-carbon-final-browser.log",
+      "reportSha256": "953b99107d10201d19455bf5c7d917c004df75bd7025000b63bab57f8e2c5443",
+      "rawResultsSha256": "08491a7d60b79a24b44baedc4dde1e2ddbb79df748357b421f708aaba6c5bd7d",
+      "cases": [
+        {
+          "file": "email.spec.ts",
+          "title": "duplicate work email shows field feedback, retains inputs and succeeds after correction",
+          "passed": true
+        },
+        {
+          "file": "email.spec.ts",
+          "title": "invalid email is rejected in the browser without a mutation",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "locale changes preserve a filled draft, strict dates and its current record context",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "English pilot creates a patient and booking with named references and fixed 24-hour time",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "filters retain pending invalid values and search terms never enter URL or request queries",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "uncertain booking read recovers the committed request without a new intent",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "uncertain booking resend recovers the committed request without a new intent",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "real session revocation restores a safe draft only after the same account signs in",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "a different account cannot restore the previous account draft after revocation",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "a real cookie identity change is rejected on the next protected read and clears old data",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "non-JSON upload-size failures remain localized and show no false success",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "mobile keyboard interaction and reduced motion keep validation reachable",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "stale account edits explicitly compare and preserve a concurrent untouched email change",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "the quarantined draft expires after five minutes using an injected clock advance",
+          "passed": true
+        },
+        {
+          "file": "p1p2.spec.ts",
+          "title": "injected BFCache lifecycle removes protected forms and never restores a hidden-page draft",
+          "passed": true
+        },
+        {
+          "file": "p3-resources.spec.ts",
+          "title": "room, service, requirements, shift and capability forms use real API and retain rejected drafts",
+          "passed": true
+        },
+        {
+          "file": "p3.spec.ts",
+          "title": "Today shows five of seven with authorized patient links and a distinct full queue",
+          "passed": true
+        },
+        {
+          "file": "p3.spec.ts",
+          "title": "queue nurse assignment uses real references and assigned-only nurse scope",
+          "passed": true
+        },
+        {
+          "file": "p3.spec.ts",
+          "title": "pending overlong date filter does not fetch or replace applied data and Reset recovers",
+          "passed": true
+        },
+        {
+          "file": "p3.spec.ts",
+          "title": "load failure is labeled injected and Retry returns to the real scoped API",
+          "passed": true
+        },
+        {
+          "file": "p3.spec.ts",
+          "title": "full queue pages beyond twenty and walk-in requires explicit identity verification",
+          "passed": true
+        },
+        {
+          "file": "p4.spec.ts",
+          "title": "assigned doctor completes the real clinical workbench, signed amendment history and closure lifecycle",
+          "passed": true
+        },
+        {
+          "file": "p4.spec.ts",
+          "title": "nurse profile compares a concurrent creation without losing medications, with mobile VI and EN keyboard tabs",
+          "passed": true
+        },
+        {
+          "file": "p4.spec.ts",
+          "title": "held real SOAP response for patient A never appears under patient B after selection changes",
+          "passed": true
+        },
+        {
+          "file": "reception.spec.ts",
+          "title": "possible duplicate can be inspected inside the retained draft without automatic identity acknowledgement",
+          "passed": true
+        },
+        {
+          "file": "reception.spec.ts",
+          "title": "readable references support booking and a slot conflict retains the complete draft",
+          "passed": true
+        },
+        {
+          "file": "reception.spec.ts",
+          "title": "booking the second available slot submits that exact slot and preserves its room",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "logout hides PHI immediately and a delayed real revocation survives pagehide and focus events",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "same-identity focus validation preserves a transmitted mutation and its draft",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "a late focus validation cannot reveal a tab that became hidden while awaiting permissions",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "an injected permission change unmounts local forms even when the current module stays allowed",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "a real changed cookie identity is rejected before installing its scoped request context",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "an injected transient read failure preserves a quarantined edit for explicit retry",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "access invalidation during a delayed restore cannot resurrect the previous draft",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "disabled facility metadata never starts a scoped permissions request",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "real navigation away and Back clears the previous page draft",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "a committed patient with a truncated response stays uncertain and can be explicitly dismissed without resend",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "Escape, X and footer cancel each ask once when closing a dirty form",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "reference dependencies block unscoped reads and keyboard search preserves the selected identity",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "a prefilled submission rejected401 is quarantined even when no field was edited",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "a real nurse assignment withdrawal clears cached detail after focus revalidation",
+          "passed": true
+        },
+        {
+          "file": "session-recovery.spec.ts",
+          "title": "a real nurse assignment withdrawal clears a pristine clinical form after focus revalidation",
+          "passed": true
+        }
+      ]
+    },
+    "logs": [
+      {
+        "kind": "unit",
+        "path": "src/backend/target/qa-p4-frontend-carbon-final-unit.log",
+        "sha256": "98ebd2493373218a09d701b19eba74899706046d2ff2d78ccac262d2d76fedd0",
+        "movedFrom": "src/frontend/qa-p4-carbon-final-unit.log"
+      },
+      {
+        "kind": "lint",
+        "path": "src/backend/target/qa-p4-frontend-carbon-final-lint.log",
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7",
+        "movedFrom": "src/frontend/qa-p4-carbon-final-lint.log"
+      },
+      {
+        "kind": "typecheck",
+        "path": "src/backend/target/qa-p4-frontend-carbon-final-typecheck.log",
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85",
+        "movedFrom": "src/frontend/qa-p4-carbon-final-typecheck.log"
+      },
+      {
+        "kind": "build",
+        "path": "src/backend/target/qa-p4-frontend-carbon-final-build.log",
+        "sha256": "f4d31d0b851c579b3ba37553326a3b07e09a9a2b15e029bc75d1cfaa76d0a64f",
+        "movedFrom": "src/frontend/qa-p4-carbon-final-build.log"
+      }
+    ]
+  },
+  "testCorrections": [
+    "Prescription draft cannot use issued-only cancel; fixture now resolves it through actual approved-policy/profile/pharmacist issue flow, preserving production state guard.",
+    "Vitals UI belongs to nurse; main browser flow switches nurse/doctor rather than overgranting doctor.",
+    "Fixed test displayDateInput datetime flag and existing EN labels; no production validation weakened."
+  ],
+  "scope": "QA12/13/14/38,40alias; one workbench, shared ActionDialog/View; no new dependency/schema or P5–P8 expansion",
+  "limitations": [
+    "Final small UI/test changes after Carbon are Codex verified, not independently re-reviewed at2/2 exhausted cap.",
+    "Row rebase beyond displayed20-row page safely returns404, retains draft/manual reload.",
+    "Comparison names come from authorized record metadata; newly selected references without labels use neutral technical disclosure.",
+    "Synthetic isolated DB only; no real-clinic UAT/diagnostic/compliance claim or completion of remaining QA phases."
+  ],
+  "realUiFix": "Browser exposed diagnosis catalog fetched but implicit field type rendered textbox; Field now defaults nonUUID lookup to select. Full workflow passed after fix.",
+  "evidence": {
+    "manifest": "src/docs/evidence/qa-2026-12-07/p4/manifest.json",
+    "images": 6
+  },
+  "postOpus": {
+    "confirmedFixes": [
+      "Facility-before-encounter lock for submit/complete policy/discharge consistency",
+      "Signed-only historical notes",
+      "Distinct unresolved UUID technical disclosures in conflict comparison",
+      "Explicit diagnosis select without global field behavior change",
+      "Contextual entry selection for longitudinal/profile using one workbench"
+    ],
+    "tests": [
+      "Policy transaction deterministic pg_blocking_pids wait for both submit and complete",
+      "First medication profile creation racing encounter completion",
+      "Valid over-granted nurse requests denied across clinical and care writes",
+      "SQL-injected legacy unsigned past note excluded",
+      "Real stale409 compares two valid medications with labels removed only by explicit fault injection, preserves newest untouched medicine"
+    ],
+    "fixtureCorrections": [
+      "Select assigned table after actual visible rows, not initial pre-fetch absence",
+      "Use existing condition-code label and valid PROCEDURE enum; no production guard weakened",
+      "Audit assertion uses actual MEDICATION_PROFILE_RECORDED event"
+    ]
+  },
+  "completedAt": "2026-12-08T19:14:35.226Z",
+  "caseEvidence": [
+    {
+      "caseId": "TC-QA12-S01",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4WorkflowsIT / real browser lifecycle: assigned doctor start"
+    },
+    {
+      "caseId": "TC-QA12-S02",
+      "executionStatus": "passed",
+      "actualHttpStatus": 201,
+      "proof": "P4 browser history/allergy and MVC correction tests"
+    },
+    {
+      "caseId": "TC-QA12-S03",
+      "executionStatus": "passed",
+      "actualHttpStatus": 201,
+      "proof": "P4 verified nurse vitals; closure rechecks latest entry"
+    },
+    {
+      "caseId": "TC-QA12-S04",
+      "executionStatus": "passed",
+      "actualHttpStatus": 201,
+      "proof": "P4 diagnosis catalog selection and SOAP signing"
+    },
+    {
+      "caseId": "TC-QA12-S05",
+      "executionStatus": "passed",
+      "actualHttpStatus": 201,
+      "proof": "P4 SOAP create/save/sign workflow"
+    },
+    {
+      "caseId": "TC-QA12-S06",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 submit after actual checklist predicates"
+    },
+    {
+      "caseId": "TC-QA12-S07",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 return-for-correction then resubmit"
+    },
+    {
+      "caseId": "TC-QA12-S08",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 complete before invoice exists; unpaid invoice only afterward"
+    },
+    {
+      "caseId": "TC-QA12-F01",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 start invalid encounter state"
+    },
+    {
+      "caseId": "TC-QA12-F02",
+      "executionStatus": "passed",
+      "actualHttpStatus": 422,
+      "proof": "P4 empty vital measurement rejected"
+    },
+    {
+      "caseId": "TC-QA12-F03",
+      "executionStatus": "passed",
+      "actualHttpStatus": 422,
+      "proof": "P4 systolic <= diastolic rejected"
+    },
+    {
+      "caseId": "TC-QA12-F04",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 SOAP sign without diagnosis; initial closure incomplete"
+    },
+    {
+      "caseId": "TC-QA12-F05",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 later unverified vitals invalidates previous ready GET"
+    },
+    {
+      "caseId": "TC-QA12-F06",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 initial closure incomplete without signed SOAP; combined missing-core negative, not isolated predicate test"
+    },
+    {
+      "caseId": "TC-QA12-F07",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 valid draft prescription remains unresolved after clinical core ready"
+    },
+    {
+      "caseId": "TC-QA12-F08",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 real order create/cancel: checklist false and submission rejects AWAITING_SERVICE; after independent review submit200. State error precedes work predicate."
+    },
+    {
+      "caseId": "TC-QA12-F09",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 required discharge approval and deterministic policy transaction race on submit/complete"
+    },
+    {
+      "caseId": "TC-QA12-F10",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 stale encounter version before state; Stage4 signed/closure regression"
+    },
+    {
+      "caseId": "TC-QA13-S01",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 real browser SOAP draft save plus MVC partial draft updates"
+    },
+    {
+      "caseId": "TC-QA13-S02",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 full SOAP+diagnosis signed"
+    },
+    {
+      "caseId": "TC-QA13-S03",
+      "executionStatus": "passed",
+      "actualHttpStatus": 201,
+      "proof": "P4 concurrent amendment one201/one409 preserves signed predecessor"
+    },
+    {
+      "caseId": "TC-QA13-S04",
+      "executionStatus": "passed",
+      "actualHttpStatus": 204,
+      "proof": "P4 abandon only amendment draft; original signed SOAP retained"
+    },
+    {
+      "caseId": "TC-QA13-S05",
+      "executionStatus": "passed",
+      "actualHttpStatus": 201,
+      "proof": "Stage4 screeningCorrectionsKeepOriginalMeasurementAndHistory + P4 correction evidence"
+    },
+    {
+      "caseId": "TC-QA13-F01",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 each of four missing SOAP sections rejects sign"
+    },
+    {
+      "caseId": "TC-QA13-F02",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 sign without diagnosis"
+    },
+    {
+      "caseId": "TC-QA13-F03",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 API signed update denied; SQL immutable guard raises expected database exception"
+    },
+    {
+      "caseId": "TC-QA13-F04",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 abandon original signed note rejected"
+    },
+    {
+      "caseId": "TC-QA13-F05",
+      "executionStatus": "passed",
+      "actualHttpStatus": 422,
+      "proof": "P4 history/vitals correction without reason rejected"
+    },
+    {
+      "caseId": "TC-QA13-F06",
+      "executionStatus": "passed",
+      "actualHttpStatus": 409,
+      "proof": "P4 repeated/superseded correction denied; immutable predecessor preserved"
+    },
+    {
+      "caseId": "TC-QA14-S01",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 current assigned doctor/nurse reads completed same-patient visit of another clinician; signed-only historical notes/context+visit audit"
+    },
+    {
+      "caseId": "TC-QA14-S02",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 profile create/update/dedup, concurrent first creation, closure race and actual browser409 rebase preserve lists"
+    },
+    {
+      "caseId": "TC-QA14-F01",
+      "executionStatus": "passed",
+      "actualHttpStatus": 404,
+      "proof": "P4 unknown historical encounter target is404 within authorized current context"
+    },
+    {
+      "caseId": "TC-QA14-F02",
+      "executionStatus": "passed",
+      "actualHttpStatus": 403,
+      "proof": "P4 unassigned doctor/admin/reception scope; over-granted nurse cannot doctor-write"
+    },
+    {
+      "caseId": "TC-QA14-F03",
+      "executionStatus": "passed",
+      "actualHttpStatus": 404,
+      "proof": "P4 unrelated patient's historical visit rejected"
+    },
+    {
+      "caseId": "TC-QA14-F04",
+      "executionStatus": "passed",
+      "actualHttpStatus": 422,
+      "proof": "P4 missing allergy status and recorded-without-codes rejected"
+    },
+    {
+      "caseId": "TC-QA14-F05",
+      "executionStatus": "passed",
+      "actualHttpStatus": 422,
+      "proof": "P4 profile code-list limits enforced"
+    },
+    {
+      "caseId": "TC-QA38-S01",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 actual encounter GET + header screenshot/browser patient name and BN code"
+    },
+    {
+      "caseId": "TC-QA38-S02",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 actual GET+browser LK code"
+    },
+    {
+      "caseId": "TC-QA38-S03",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 header separate state before/after completion"
+    },
+    {
+      "caseId": "TC-QA38-S04",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 same-facility doctor/nurse/service names incl disabled booked/walk-in services"
+    },
+    {
+      "caseId": "TC-QA38-S05",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 browser actual patient business link opens authorized patient detail200; service link visible in selected header screenshot"
+    },
+    {
+      "caseId": "TC-QA38-S06",
+      "executionStatus": "passed",
+      "actualHttpStatus": null,
+      "proof": "P4 real clipboard grant/copy exact encounter UUID from optional technical disclosure"
+    },
+    {
+      "caseId": "TC-QA38-F01",
+      "executionStatus": "passed",
+      "actualHttpStatus": 200,
+      "proof": "P4 null service DTO and selected mobile screenshot show neutral reference fallback; no invented assignment"
+    },
+    {
+      "caseId": "TC-QA38-F02",
+      "executionStatus": "passed",
+      "actualHttpStatus": null,
+      "proof": "P4 held real SOAP A response released after selecting B; no A body under B; profile context mismatch unit guard"
+    },
+    {
+      "caseId": "TC-QA38-F03",
+      "executionStatus": "passed",
+      "actualHttpStatus": null,
+      "proof": "P4 browser header innerText excludes UUID; technical disclosure remains closed in main header screenshots"
+    }
+  ],
+  "acceptanceSummary": {
+    "unique": 45,
+    "aliasCases": 9,
+    "alias": "QA40 retains same QA38 case IDs, not double-counted",
+    "status": "45locally verified, actual API/browser and explicit screenshot/source evidence",
+    "qualification": "Combined missing-core negative explicitly identified; not every core predicate had isolated one-condition test."
+  },
+  "postCarbon": {
+    "decisions": "src/docs/qa/review-p4.json#carbonImplementationDecisions",
+    "productionChanges": [
+      "View rebase rejects newly COMPLETED parent",
+      "Rx clinical-write UI matches encounter states; reviewed orders cannot re-review",
+      "Completed checklist clearly describes current policy"
+    ],
+    "testExtensions": [
+      "Actual JPA lock/FK compatibility and concurrent clinic-writer serialization",
+      "Duplicate UUID JSON binds to Set, one stored value",
+      "Real unresolved/canceled-unreviewed procedure blocks closure until review",
+      "Actual patient header link opens authorized patient200"
+    ],
+    "fixtureStabilization": "Initial lock-test early-profile assertion failed once; focused rerun passed. Warmed session CSRF before concurrent first nurse requests; full100IT then passed. Initial early response not captured; never claimed40P01."
+  },
+  "postReviewSourceHashes": [
+    {
+      "file": "src/frontend/src/components/workspace.tsx",
+      "sha256": "fcd6e2074c3a5e752bf222cec73c2e2642a72faaffcfe8f8d5a5cc21fb786f46"
+    },
+    {
+      "file": "src/frontend/src/components/encounter-workbench.tsx",
+      "sha256": "5c7a4901ffcb897c36660c158eb66202cf39a5e2f6eeb0c7e212fd269831fe65"
+    },
+    {
+      "file": "src/frontend/src/lib/messages.ts",
+      "sha256": "56a53f628966a9e737e7c7ea930919a8656db64c0863d38168c902292a47bf10"
+    },
+    {
+      "file": "src/frontend/e2e/p4.spec.ts",
+      "sha256": "2b968c6442373950577fb2541be6456bb1650b31c990a9ac6cf462e393c76112"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+      "sha256": "ac052538518cb82eedc810ef6140d622f79266348d8faefdb22717056ee95a96"
+    }
+  ],
+  "cleanup": {
+    "status": "complete",
+    "record": "src/docs/qa/cleanup-2026-12-07.json",
+    "deletedFiles": 61,
+    "deletedBytes": 35174280,
+    "movedFrontendLogs": 14,
+    "qaOriginalsArchivedFiles": 5,
+    "qaOriginalsArchivedBytes": 349741,
+    "history": "Exact private originals+SHA; current QA source files are small indexes; review/counters retained; production build except cache retained"
+  },
+  "handoffArchive": {
+    "original": "src/docs/qa/HANDOFF.md",
+    "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-HANDOFF.md",
+    "bytes": 44695,
+    "sha256": "c0b414a07562b85407e1bdc223d600a4c98eb6b75600162bdeabfb2d8af821cb"
+  },
+  "growthAudit": {
+    "baseline": "Current uncommitted working tree versus HEAD6333b409; includes preceding QA/foundation/email work, not exact phase-planning-time delta",
+    "lines": {
+      "application": {
+        "added": 4235,
+        "removed": 476,
+        "net": 3759
+      },
+      "other": {
+        "added": 606,
+        "removed": 20,
+        "net": 586
+      },
+      "tests": {
+        "added": 3944,
+        "removed": 26,
+        "net": 3918
+      },
+      "evidence": {
+        "added": 192,
+        "removed": 0,
+        "net": 192
+      },
+      "qa": {
+        "added": 14156,
+        "removed": 0,
+        "net": 14156
+      }
+    },
+    "qaFiles": 38,
+    "qaBytes": 706839,
+    "preCompactionOriginalsArchivedBytes": 349741,
+    "causes": "Application behavior/VI-EN/contracts and actual tests grew; redundant source review copies/repeated handoff/verbose artifact inventories made QA documentation disproportionately large. Raw history retained privately with SHA, summaries/indexes kept in repo."
+  },
+  "releaseVerification": {
+    "date": "2026-12-09T14:08:32+07:00",
+    "scope": "107 Drax application/migration/test/tool files; local QA/AGENTS, docs edits, screenshots and generated outputs excluded",
+    "baseMain": "6333b4097aa5cf2d6d30a9ffbd34f9820f33ee98",
+    "featureCommit": "edc1be59718ec86d8a68e5a3dfddf702a9afce01",
+    "mainMergeCommit": "1fde104eea761cefc7bc7d934ec24865cf26a863",
+    "commitMessage": "p3-p4",
+    "remoteVerified": true,
+    "remoteBranches": [
+      "chapter4",
+      "feature",
+      "main"
+    ],
+    "mergeConflicts": false,
+    "otherContributorTreesUnchangedFromBase": true,
+    "excludedLocalFilesPreserved": 81,
+    "backend": {
+      "unit": 13,
+      "postgresIntegration": 100,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "frontend": {
+      "unit": 66,
+      "lint": "passed",
+      "typecheck": "passed",
+      "build": "passed"
+    },
+    "browser": {
+      "fullRun": {
+        "passed": 41,
+        "failed": 1,
+        "skipped": 0
+      },
+      "failure": "Chrome ERR_NO_BUFFER_SPACE fetching Next dev HMR bundle before hydration/sign-in; no auth API requests in failed trace",
+      "focusedRerun": {
+        "case": "real navigation away and Back clears the previous page draft",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "caseSeconds": 4.9
+      },
+      "limitation": "All42 cases observed passing across full+focused runs; not a clean42/42 single run."
+    },
+    "environmentFailure": "Initial sandbox PostgreSQL run failed restricted-token startup (Windows error87); same Maven command passed outside sandbox with isolated test DB.",
+    "sourceChangesDuringRelease": "None; committed the pre-existing audited diff, including earlier duplicate-test removal.",
+    "reviewLimitation": "No new independent review; original task IDs/counters and post-Carbon limitations unchanged.",
+    "reports": {
+      "src/backend/target/commit-p3-p4-backend.log": {
+        "bytes": 330654,
+        "sha256": "e6b8a051f6ca91946294d881b08f20f6a05942b97be89e8694dace64a24fd16d"
+      },
+      "src/backend/target/commit-p3-p4-backend-host.log": {
+        "bytes": 258412,
+        "sha256": "9ca8c0493d0e91708d9887cf2a519c03b7665afb0abee3eb732141a46c4dd1a5"
+      },
+      "src/backend/target/commit-p3-p4-frontend-test.log": {
+        "bytes": 13316,
+        "sha256": "c85dcba378558d82d4bfe274aadd2ac2afcf195823bed2abebbf92d6726cbeb2"
+      },
+      "src/backend/target/commit-p3-p4-frontend-lint.log": {
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+      },
+      "src/backend/target/commit-p3-p4-frontend-typecheck.log": {
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+      },
+      "src/backend/target/commit-p3-p4-frontend-build.log": {
+        "bytes": 1544,
+        "sha256": "6af3cc2750cafdcc0dcff3abba276baf283389fc75f142e44cf0658cc0a189f5"
+      },
+      "src/backend/target/commit-p3-p4-browser.log": {
+        "bytes": 35918,
+        "sha256": "5a81a8248311d9ea23f3e63b17af8285f2dd247ffe9451711309597549de5f0b"
+      },
+      "src/backend/target/commit-p3-p4-browser-focused.log": {
+        "bytes": 2866,
+        "sha256": "c65992669c44d93bc67357e5e82cd84b13a00b2ac4803d2a394329f6082f0db5"
+      },
+      "src/backend/target/commit-p3-p4-browser-initial-results.json": {
+        "bytes": 56312,
+        "sha256": "46ff6ba92eb071d7774f834f3f3c01e49803090a14ebe930288c2e3e207a31c3"
+      },
+      "src/backend/target/commit-p3-p4-browser-focused-results.json": {
+        "bytes": 3756,
+        "sha256": "ef84d4248ea22eb6386803c12a25b928ff7c6545a0c35dd71bd084f361b3cc1c"
+      },
+      "src/.test-results/browser/artifacts/session-recovery-real-navi-d0e83-ars-the-previous-page-draft/trace.zip": {
+        "bytes": 432588,
+        "sha256": "94c3559cab537f954057cb67d12f4071c55e0b4d2da8e0faa6ea4cb736e107a1"
+      }
+    }
+  },
+  "prePublishContextCorrection20261216": {
+    "status": "implemented-and-verified",
+    "trigger": "Latest owner asks finish remaining code within UML/report before Git handoff; static full module/view inventory found active history/vitals correction supersedesId source:id plain editable UUID fields.",
+    "scope": "Existing history/vitals correction in UC clinical workflow only; no new actor/state/schema/API/dependency.",
+    "proposal": [
+      "Remove supersedesId from both action form fields; bind body.supersedesId to selected record.id after spreading entered values.",
+      "Actual browser creates and corrects history/vitals, asserts no supersedesId input and actual request targets the selected original; assert original record survives.",
+      "Refresh existing reference-rollout audit from actual36modules including nestedviews; do not claim full51QA."
+    ],
+    "reviewRule": "Original P4 task/caps unchanged architecture2/3 implementation2/2; focused post-review Codex correction, not independently re-reviewed, no new task/model call.",
+    "taskId": "ffab370b-cf47-4718-8d5f-046e7f64ea5f",
+    "decisions": "Original task decision_only record; no review round/model call/counter reset. Post-review Codex fix only.",
+    "frontend": {
+      "unit": 91,
+      "lint": "PASSED",
+      "typecheck": "PASSED",
+      "build": "PASSED",
+      "nativeExit": 0
+    },
+    "browser": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 53287.164,
+      "nativeExit": 0,
+      "assertions": "Actual history/vitals POST binds supersedesId to selected original; no UUID form input; old records remain unchanged. Existing lifecycle, mobile/EN and cross-patient stale response cases pass."
+    },
+    "backend": "No Java/API/schema changes; backend full suite not rerun for this frontend-only correction. Existing PostgreSQL evidence retains its original scope.",
+    "files": [
+      {
+        "file": "src/frontend/src/modules/clinical.ts",
+        "bytes": 51901,
+        "sha256": "d1d0881b5f5df143baf8d12e91671103ffd5c93b4300a6663e56a7e893bdce98"
+      },
+      {
+        "file": "src/frontend/src/lib/module-messages.ts",
+        "bytes": 38410,
+        "sha256": "53068fd848c0f47685af7459c1fe150704b7dc3c037c03cb9482d1c394268e9f"
+      },
+      {
+        "file": "src/frontend/tests/modules.test.ts",
+        "bytes": 12301,
+        "sha256": "4410711ecf9910fbc29ce95c84948d9866414f602696cdbff7af424332fddaa6"
+      },
+      {
+        "file": "src/frontend/e2e/p4.spec.ts",
+        "bytes": 23156,
+        "sha256": "7e05f8898931996e7383807467386ec0a840e021ffcee91fbf5b79de5b7802c6"
+      }
+    ],
+    "artifacts": [
+      {
+        "file": "src/backend/target/prepublish-context-unit-20261216.log",
+        "bytes": 46262,
+        "sha256": "9aa388656101fa7760ec26004b83b9d9454610ebec25058bb230af230b6aa09f"
+      },
+      {
+        "file": "src/backend/target/prepublish-context-unit2-20261216.log",
+        "bytes": 18648,
+        "sha256": "e45b801d6d59584dd83e285e23b24012b56eb584c3e91804a10b19f38ea4de2d"
+      },
+      {
+        "file": "src/backend/target/prepublish-context-lint-20261216.log",
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+      },
+      {
+        "file": "src/backend/target/prepublish-context-typecheck-20261216.log",
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+      },
+      {
+        "file": "src/backend/target/prepublish-context-build-20261216.log",
+        "bytes": 1548,
+        "sha256": "f8b0889d74032aae040ea3fd0202f555e44bdd80428115af40ee340376a00eed"
+      },
+      {
+        "file": "src/backend/target/prepublish-context-browser-20261216.log",
+        "bytes": 5748,
+        "sha256": "5358f5910458fba84b86bd6a425be5bec805915ac18fb49927acf9f7e73038e2"
+      },
+      {
+        "file": "src/backend/target/prepublish-context-browser-results-20261216.json",
+        "bytes": 5668,
+        "sha256": "92757e264e1665c5f7a2797b1e147b0f3b5fa666a1b9855782231b4642fe575c"
+      }
+    ],
+    "initialFailure": "First unit run detected two orphan translations after removing the inputs; removed only those keys. Retained failed log;91unit passed on corrected source."
+  }
+}

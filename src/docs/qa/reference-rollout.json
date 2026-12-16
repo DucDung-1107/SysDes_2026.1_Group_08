@@ -1,0 +1,1500 @@
+{
+  "date": "2026-12-07",
+  "scope": "Current static inventory of all36module definitions including nested views; historical entries retained. Runtime context routing is checked separately. Not a claim of full51QA/browser coverage.",
+  "entries": [
+    {
+      "module": "appointments",
+      "group": "reception",
+      "location": "action:book.patientId",
+      "field": "patientId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/patients",
+        "valueKey": "id",
+        "labelKey": "fullName",
+        "permission": "patient.admin.read",
+        "search": true
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "appointments",
+      "group": "reception",
+      "location": "action:book.providerId",
+      "field": "providerId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "DOCTOR"
+        }
+      },
+      "source": "providerId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "appointments",
+      "group": "reception",
+      "location": "action:book.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/services",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "dependsOn": {
+          "providerId": "providerId"
+        }
+      },
+      "source": "serviceId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "appointments",
+      "group": "reception",
+      "location": "action:book.roomId",
+      "field": "roomId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/rooms",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "dependsOn": {
+          "serviceId": "serviceId"
+        }
+      },
+      "source": "roomId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "appointments",
+      "group": "reception",
+      "location": "action:reschedule.providerId",
+      "field": "providerId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "DOCTOR"
+        }
+      },
+      "source": "providerId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "appointments",
+      "group": "reception",
+      "location": "action:reschedule.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/services",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "dependsOn": {
+          "providerId": "providerId"
+        }
+      },
+      "source": "serviceId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "appointments",
+      "group": "reception",
+      "location": "action:reschedule.roomId",
+      "field": "roomId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/rooms",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "dependsOn": {
+          "serviceId": "serviceId"
+        }
+      },
+      "source": "roomId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "appointments",
+      "group": "reception",
+      "location": "action:check-in.nurseId",
+      "field": "nurseId",
+      "type": "uuid",
+      "required": false,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "NURSE"
+        }
+      },
+      "source": "nurseId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "queue",
+      "group": "reception",
+      "location": "action:walk-in.patientId",
+      "field": "patientId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/patients",
+        "valueKey": "id",
+        "labelKey": "fullName",
+        "permission": "patient.admin.read",
+        "search": true
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "queue",
+      "group": "reception",
+      "location": "action:walk-in.doctorId",
+      "field": "doctorId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "DOCTOR"
+        }
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "queue",
+      "group": "reception",
+      "location": "action:walk-in.nurseId",
+      "field": "nurseId",
+      "type": "uuid",
+      "required": false,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "NURSE"
+        }
+      },
+      "source": "nurseId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "queue",
+      "group": "reception",
+      "location": "action:assign-nurse.nurseId",
+      "field": "nurseId",
+      "type": "uuid",
+      "required": false,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "NURSE"
+        }
+      },
+      "source": "nurseId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "availability",
+      "group": "reception",
+      "location": "filters.providerId",
+      "field": "providerId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "DOCTOR"
+        }
+      },
+      "source": "providerId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "availability",
+      "group": "reception",
+      "location": "filters.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/services",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "dependsOn": {
+          "providerId": "providerId"
+        }
+      },
+      "source": "serviceId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "availability",
+      "group": "reception",
+      "location": "filters.roomId",
+      "field": "roomId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/rooms",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "dependsOn": {
+          "serviceId": "serviceId"
+        }
+      },
+      "source": "roomId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "availability",
+      "group": "reception",
+      "location": "action:book-slot.patientId",
+      "field": "patientId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/patients",
+        "valueKey": "id",
+        "labelKey": "fullName",
+        "permission": "patient.admin.read",
+        "search": true
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "availability",
+      "group": "reception",
+      "location": "action:book-slot.providerId",
+      "field": "providerId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "DOCTOR"
+        }
+      },
+      "source": "providerId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "availability",
+      "group": "reception",
+      "location": "action:book-slot.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/services",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "dependsOn": {
+          "providerId": "providerId"
+        }
+      },
+      "source": "serviceId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "availability",
+      "group": "reception",
+      "location": "action:book-slot.roomId",
+      "field": "roomId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/rooms",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "dependsOn": {
+          "serviceId": "serviceId"
+        }
+      },
+      "source": "roomId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "staff-schedules",
+      "group": "reception",
+      "location": "action:add-schedule.providerId",
+      "field": "providerId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "SERVICE_STAFF"
+        }
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "provider-services",
+      "group": "reception",
+      "location": "action:add-capability.providerId",
+      "field": "providerId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "labelKey": "name",
+        "permission": "schedule.read",
+        "search": true,
+        "query": {
+          "role": "SERVICE_STAFF"
+        }
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "provider-services",
+      "group": "reception",
+      "location": "action:add-capability.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/services",
+        "labelKey": "name",
+        "permission": "schedule.read"
+      },
+      "source": "serviceId",
+      "owner": "Codex",
+      "phase": "P3",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "encounters",
+      "group": "clinical",
+      "location": "action:consultation-service.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/services",
+        "valueKey": "id",
+        "labelKey": "name",
+        "permission": "schedule.read"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P4",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "encounters",
+      "group": "clinical",
+      "location": "view:encounter-history/action:history-correct.supersedesId",
+      "field": "supersedesId",
+      "type": "uuid",
+      "required": true,
+      "status": "selected-record-payload-bound",
+      "lookup": null,
+      "source": "id",
+      "owner": "Codex",
+      "phase": "P4",
+      "blockerId": null,
+      "requiredContract": "Use only the selected authorized record and revalidate its current version.",
+      "previousStatus": "record-derived-review-contract",
+      "resolution": "No supersedesId form input; body overrides any entered/stale value with selected record.id. Current unit and actual HTTP/browser correction proof in verification-p4."
+    },
+    {
+      "module": "encounters",
+      "group": "clinical",
+      "location": "view:encounter-vitals/action:vitals-correct.supersedesId",
+      "field": "supersedesId",
+      "type": "uuid",
+      "required": true,
+      "status": "selected-record-payload-bound",
+      "lookup": null,
+      "source": "id",
+      "owner": "Codex",
+      "phase": "P4",
+      "blockerId": null,
+      "requiredContract": "Use only the selected authorized record and revalidate its current version.",
+      "previousStatus": "record-derived-review-contract",
+      "resolution": "No supersedesId form input; body overrides any entered/stale value with selected record.id. Current unit and actual HTTP/browser correction proof in verification-p4."
+    },
+    {
+      "module": "longitudinal",
+      "group": "clinical",
+      "location": "filters.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "replaced-by-authorized-encounter-context",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P4",
+      "blockerId": "REF-longitudinal-filters.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "currentEntry": "/workspace/longitudinal -> assigned encounter selection -> prior tab",
+      "verification": "src/frontend/e2e/p4.spec.ts: real assigned queue selection by patient name, no typed encounter UUID; profile medication array uses same-facility lookup",
+      "metadataNote": "Original module metadata retained for API/action compatibility; legacy generic UUID filter/form is no longer rendered."
+    },
+    {
+      "module": "longitudinal",
+      "group": "clinical",
+      "location": "filters.visitId",
+      "field": "visitId",
+      "type": "uuid",
+      "required": true,
+      "status": "replaced-by-authorized-encounter-context",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P4",
+      "blockerId": "REF-longitudinal-filters.visitId",
+      "requiredContract": "Historical encounter choices limited to the authorized canonical patient and longitudinal-read scope; show LK, date and clinician.",
+      "currentEntry": "/workspace/longitudinal -> assigned encounter selection -> prior tab",
+      "verification": "src/frontend/e2e/p4.spec.ts: real assigned queue selection by patient name, no typed encounter UUID; profile medication array uses same-facility lookup",
+      "metadataNote": "Original module metadata retained for API/action compatibility; legacy generic UUID filter/form is no longer rendered."
+    },
+    {
+      "module": "medication-profile",
+      "group": "clinical",
+      "location": "filters.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "replaced-by-authorized-encounter-context",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-medication-profile-filters.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "currentEntry": "/workspace/medication-profile -> assigned encounter selection -> profile tab",
+      "verification": "src/frontend/e2e/p4.spec.ts: real assigned queue selection by patient name, no typed encounter UUID; profile medication array uses same-facility lookup",
+      "metadataNote": "Original module metadata retained for API/action compatibility; legacy generic UUID filter/form is no longer rendered."
+    },
+    {
+      "module": "medication-profile",
+      "group": "clinical",
+      "location": "action:profile-save.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "replaced-by-authorized-encounter-context",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-medication-profile-action:profile-save.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "currentEntry": "/workspace/medication-profile -> assigned encounter selection -> profile tab",
+      "verification": "src/frontend/e2e/p4.spec.ts: real assigned queue selection by patient name, no typed encounter UUID; profile medication array uses same-facility lookup",
+      "metadataNote": "Original module metadata retained for API/action compatibility; legacy generic UUID filter/form is no longer rendered."
+    },
+    {
+      "module": "medication-profile",
+      "group": "clinical",
+      "location": "action:profile-save.currentMedicationIds",
+      "field": "currentMedicationIds",
+      "type": "string-list",
+      "required": false,
+      "status": "replaced-by-authorized-encounter-context",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-medication-profile-action:profile-save.currentMedicationIds",
+      "requiredContract": "Active medication catalog choices in this facility; show drug code/name/ingredient, retain shared ingredient semantics.",
+      "currentEntry": "/workspace/medication-profile -> assigned encounter selection -> profile tab",
+      "verification": "src/frontend/e2e/p4.spec.ts: real assigned queue selection by patient name, no typed encounter UUID; profile medication array uses same-facility lookup",
+      "metadataNote": "Original module metadata retained for API/action compatibility; legacy generic UUID filter/form is no longer rendered."
+    },
+    {
+      "module": "prescriptions",
+      "group": "clinical",
+      "location": "filters.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-prescriptions-filters.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Named patient/prescription search replaces the old encounter UUID filter."
+    },
+    {
+      "module": "prescriptions",
+      "group": "clinical",
+      "location": "action:rx-create.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/prescription-contexts/search",
+        "method": "POST",
+        "search": true,
+        "maxSearchLength": 160,
+        "labelKeys": [
+          "code",
+          "patientName",
+          "serviceName",
+          "status"
+        ],
+        "permission": "clinical.write",
+        "query": {
+          "page": "0",
+          "size": "20"
+        }
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-prescriptions-action:rx-create.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "prescriptions/actions:rx-create/fields:encounterId"
+    },
+    {
+      "module": "prescriptions",
+      "group": "clinical",
+      "location": "action:rx-create.items[].medicationId",
+      "field": "medicationId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/medications",
+        "valueKey": "id",
+        "labelKey": "name"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "prescriptions",
+      "group": "clinical",
+      "location": "action:rx-save.items[].medicationId",
+      "field": "medicationId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/medications",
+        "valueKey": "id",
+        "labelKey": "name"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "prescriptions",
+      "group": "clinical",
+      "location": "action:rx-issue.pharmacistId",
+      "field": "pharmacistId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "search": true,
+        "query": {
+          "role": "PHARMACIST"
+        },
+        "permission": "schedule.read"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-prescriptions-action:rx-issue.pharmacistId",
+      "requiredContract": "Eligible active pharmacist choices for this facility and prescription assignment; no general account directory.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "prescriptions/actions:rx-issue/fields:pharmacistId"
+    },
+    {
+      "module": "prescriptions",
+      "group": "clinical",
+      "location": "action:medicine-event.itemId",
+      "field": "itemId",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-prescriptions-action:medicine-event.itemId",
+      "requiredContract": "Items belonging to the currently authorized issued prescription only; show medication name/code and remaining quantity.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Selected prescription item actions replace the old free itemId entry."
+    },
+    {
+      "module": "pharmacy",
+      "group": "clinical",
+      "location": "action:rx-save.items[].medicationId",
+      "field": "medicationId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/medications",
+        "valueKey": "id",
+        "labelKey": "name"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "pharmacy",
+      "group": "clinical",
+      "location": "action:rx-issue.pharmacistId",
+      "field": "pharmacistId",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-pharmacy-action:rx-issue.pharmacistId",
+      "requiredContract": "Eligible active pharmacist choices for this facility and prescription assignment; no general account directory.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Doctor issue action is not exposed by the assigned pharmacy queue."
+    },
+    {
+      "module": "pharmacy",
+      "group": "clinical",
+      "location": "action:medicine-event.itemId",
+      "field": "itemId",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-pharmacy-action:medicine-event.itemId",
+      "requiredContract": "Items belonging to the currently authorized issued prescription only; show medication name/code and remaining quantity.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Assigned prescription/item context replaces the old free itemId entry."
+    },
+    {
+      "module": "procedures",
+      "group": "clinical",
+      "location": "filters.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-procedures-filters.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Named order search replaces the old encounter UUID filter."
+    },
+    {
+      "module": "procedures",
+      "group": "clinical",
+      "location": "action:order-create.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/order-contexts/search",
+        "method": "POST",
+        "search": true,
+        "maxSearchLength": 160,
+        "labelKeys": [
+          "code",
+          "patientName",
+          "patientCode",
+          "status"
+        ],
+        "permission": "clinical.write"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-procedures-action:order-create.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "procedures/actions:order-create/fields:encounterId"
+    },
+    {
+      "module": "procedures",
+      "group": "clinical",
+      "location": "action:order-create.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/services",
+        "valueKey": "id",
+        "labelKey": "name",
+        "permission": "schedule.read"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "procedures",
+      "group": "clinical",
+      "location": "action:order-allocate.staffId",
+      "field": "staffId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/scheduling-references/staff",
+        "search": true,
+        "query": {
+          "role": "TECHNICIAN"
+        },
+        "dependsOn": {
+          "serviceId": "serviceId"
+        },
+        "permission": "schedule.read"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-procedures-action:order-allocate.staffId",
+      "requiredContract": "Active eligible procedure staff for the selected service/time/facility; recheck resource conflicts on allocate.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "procedures/actions:order-allocate/fields:staffId"
+    },
+    {
+      "module": "procedures",
+      "group": "clinical",
+      "location": "action:order-allocate.roomId",
+      "field": "roomId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/rooms",
+        "valueKey": "id",
+        "labelKey": "name",
+        "permission": "schedule.read"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "procedure-queue",
+      "group": "clinical",
+      "location": "action:order-allocate.staffId",
+      "field": "staffId",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-procedure-queue-action:order-allocate.staffId",
+      "requiredContract": "Active eligible procedure staff for the selected service/time/facility; recheck resource conflicts on allocate.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Doctor allocation action is not exposed by the assigned technical queue."
+    },
+    {
+      "module": "procedure-queue",
+      "group": "clinical",
+      "location": "action:order-allocate.roomId",
+      "field": "roomId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/rooms",
+        "valueKey": "id",
+        "labelKey": "name",
+        "permission": "schedule.read"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "attachments",
+      "group": "clinical",
+      "location": "filters.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/attachment-contexts/search",
+        "method": "POST",
+        "search": true,
+        "maxSearchLength": 160,
+        "labelKeys": [
+          "code",
+          "patientName",
+          "patientCode",
+          "status"
+        ],
+        "query": {
+          "page": "0",
+          "size": "20"
+        }
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-attachments-filters.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "attachments/queryFields:encounterId"
+    },
+    {
+      "module": "attachments",
+      "group": "clinical",
+      "location": "action:attachment-upload.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/attachment-contexts/search",
+        "method": "POST",
+        "search": true,
+        "maxSearchLength": 160,
+        "labelKeys": [
+          "code",
+          "patientName",
+          "patientCode",
+          "status"
+        ],
+        "query": {
+          "page": "0",
+          "size": "20",
+          "openOnly": "true"
+        }
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-attachments-action:attachment-upload.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "attachments/actions:attachment-upload/fields:encounterId"
+    },
+    {
+      "module": "attachments",
+      "group": "clinical",
+      "location": "action:attachment-upload.orderId",
+      "field": "orderId",
+      "type": "uuid",
+      "required": false,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": "REF-attachments-action:attachment-upload.orderId",
+      "requiredContract": "Procedure choices from the selected authorized encounter only; show CD code/service/state and attachment eligibility.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Technical upload binds orderId to the selected order; encounter upload has no editable orderId."
+    },
+    {
+      "module": "medication-rules",
+      "group": "clinical",
+      "location": "action:rule-create.medicationId",
+      "field": "medicationId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/medications",
+        "valueKey": "id",
+        "labelKey": "name"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "medication-rules",
+      "group": "clinical",
+      "location": "action:rule-create.otherMedicationId",
+      "field": "otherMedicationId",
+      "type": "uuid",
+      "required": false,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/medications",
+        "valueKey": "id",
+        "labelKey": "name"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "medication-rules",
+      "group": "clinical",
+      "location": "action:rule-save.medicationId",
+      "field": "medicationId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/medications",
+        "valueKey": "id",
+        "labelKey": "name"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "medication-rules",
+      "group": "clinical",
+      "location": "action:rule-save.otherMedicationId",
+      "field": "otherMedicationId",
+      "type": "uuid",
+      "required": false,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/medications",
+        "valueKey": "id",
+        "labelKey": "name"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P5",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "invoices",
+      "group": "administration",
+      "location": "action:create-invoice.encounterId",
+      "field": "encounterId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/invoice-contexts/search",
+        "method": "POST",
+        "permission": "invoice.write",
+        "search": true,
+        "maxSearchLength": 160,
+        "labelKeys": [
+          "code",
+          "patientName",
+          "patientCode",
+          "status"
+        ]
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-invoices-action:create-invoice.encounterId",
+      "requiredContract": "Assigned/authorized encounter choices: LK code, patient code/name, state; scope by facility and current clinical or billing permission.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "invoices/actions:create-invoice/fields:encounterId"
+    },
+    {
+      "module": "invoices",
+      "group": "administration",
+      "location": "action:request-refund.paymentId",
+      "field": "paymentId",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-invoices-action:request-refund.paymentId",
+      "requiredContract": "Payments of the selected authorized invoice only; show TT code, amount and refundable remainder; recheck on mutation.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Refund lives on the selected payment in receipts; body binds paymentId to the row."
+    },
+    {
+      "module": "receipts",
+      "group": "administration",
+      "location": "filters.id",
+      "field": "id",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-receipts-filters.id",
+      "requiredContract": "receipts: purpose-scoped existing receipt/refund/discharge request choices with business code/status; enforce current read permission, facility and eligible write state. No global identity directory.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Named payment search replaces the old raw id filter."
+    },
+    {
+      "module": "refunds",
+      "group": "administration",
+      "location": "filters.id",
+      "field": "id",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-refunds-filters.id",
+      "requiredContract": "refunds: purpose-scoped existing receipt/refund/discharge request choices with business code/status; enforce current read permission, facility and eligible write state. No global identity directory.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Named refund search replaces the old raw id filter."
+    },
+    {
+      "module": "prices",
+      "group": "administration",
+      "location": "filters.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/services",
+        "labelKey": "name",
+        "permission": "schedule.read"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "prices",
+      "group": "administration",
+      "location": "action:create-price.serviceId",
+      "field": "serviceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/services",
+        "labelKey": "name",
+        "permission": "schedule.read"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "merges",
+      "group": "administration",
+      "location": "action:request-merge.sourceId",
+      "field": "sourceId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/patients",
+        "labelKey": "fullName",
+        "permission": "patient.admin.read",
+        "search": true
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-merges-action:request-merge.sourceId",
+      "requiredContract": "Registrar-authorized source patient choices in the same facility, including merge state and explicit comparison.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "merges/actions:request-merge/fields:sourceId"
+    },
+    {
+      "module": "merges",
+      "group": "administration",
+      "location": "action:request-merge.targetId",
+      "field": "targetId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/patients",
+        "labelKey": "fullName",
+        "permission": "patient.admin.read",
+        "search": true
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-merges-action:request-merge.targetId",
+      "requiredContract": "Registrar-authorized canonical target patient choices; exclude source, enforce merge constraints on write.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "merges/actions:request-merge/fields:targetId"
+    },
+    {
+      "module": "discharge-approvals",
+      "group": "administration",
+      "location": "action:decide-discharge.id",
+      "field": "id",
+      "type": "uuid",
+      "required": true,
+      "status": "legacy-uuid-input-replaced",
+      "lookup": null,
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-discharge-approvals-action:decide-discharge.id",
+      "requiredContract": "discharge-approvals: purpose-scoped existing receipt/refund/discharge request choices with business code/status; enforce current read permission, facility and eligible write state. No global identity directory.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "resolution": "Decision acts on the selected request row, without an id form input."
+    },
+    {
+      "module": "audit",
+      "group": "administration",
+      "location": "filters.actor",
+      "field": "actor",
+      "type": "uuid",
+      "required": false,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/audit-references/actors/search",
+        "method": "POST",
+        "search": true,
+        "permission": "audit.read",
+        "maxSearchLength": 160
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-audit-filters.actor",
+      "requiredContract": "Audit-authorized actor metadata choices within this facility; no account-admin privilege expansion.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "audit/queryFields:actor"
+    },
+    {
+      "module": "audit",
+      "group": "administration",
+      "location": "filters.target",
+      "field": "target",
+      "type": "uuid",
+      "required": false,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/audit-references/targets/search",
+        "method": "POST",
+        "search": true,
+        "permission": "audit.read",
+        "labelKeys": [
+          "name",
+          "code",
+          "targetType"
+        ],
+        "maxSearchLength": 160
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-audit-filters.target",
+      "requiredContract": "Audit target filter needs a target-type-specific contract without expanding clinical access; keep technical-only until decided.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "audit/queryFields:target"
+    },
+    {
+      "module": "patient-audit",
+      "group": "administration",
+      "location": "filters.patientId",
+      "field": "patientId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/audit-references/patients/search",
+        "method": "POST",
+        "search": true,
+        "permission": "audit.read",
+        "maxSearchLength": 160
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-patient-audit-filters.patientId",
+      "requiredContract": "Purpose-scoped patient choices under this module permission, facility and canonical-merge rules; no new global directory.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "patient-audit/queryFields:patientId"
+    },
+    {
+      "module": "notifications",
+      "group": "administration",
+      "location": "action:queue-notification.templateId",
+      "field": "templateId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/notification-templates",
+        "labelKey": "code",
+        "permission": "notification.send"
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": null,
+      "requiredContract": "Revalidate permission, facility and eligibility on save."
+    },
+    {
+      "module": "notifications",
+      "group": "administration",
+      "location": "action:queue-notification.appointmentId",
+      "field": "appointmentId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/notification-references/appointments/search",
+        "method": "POST",
+        "search": true,
+        "labelKeys": [
+          "code",
+          "name"
+        ],
+        "permission": "notification.send",
+        "maxSearchLength": 160
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-notifications-action:queue-notification.appointmentId",
+      "requiredContract": "Notification-authorized appointment choices in the current facility; show LH, time and eligible status.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "notifications/actions:queue-notification/fields:appointmentId"
+    },
+    {
+      "module": "notifications",
+      "group": "administration",
+      "location": "action:queue-notification.recipientId",
+      "field": "recipientId",
+      "type": "uuid",
+      "required": true,
+      "status": "scoped-selector-implemented",
+      "lookup": {
+        "path": "/notification-references/recipients/search",
+        "method": "POST",
+        "search": true,
+        "labelKeys": [
+          "name",
+          "code"
+        ],
+        "permission": "notification.send",
+        "maxSearchLength": 160
+      },
+      "source": null,
+      "owner": "Codex",
+      "phase": "P6",
+      "blockerId": "REF-notifications-action:queue-notification.recipientId",
+      "requiredContract": "Notification recipient choices eligible for this appointment/facility; do not expose a global personnel directory.",
+      "previousStatus": "tracked-rollout-blocker",
+      "resolvedAt": "2026-12-16",
+      "currentLocation": "notifications/actions:queue-notification/fields:recipientId"
+    }
+  ],
+  "p4ContextRouting": {
+    "date": "2026-12-09",
+    "scope": "These two entries only; no global selector rollout or P5 completion claim"
+  },
+  "currentAudit20261216": {
+    "modules": 36,
+    "uuidMetadataFields": 58,
+    "withScopedLookup": 54,
+    "routedLegacyMetadataFields": 4,
+    "activeManualUuidInputsFound": 0,
+    "runtimeEvidence": [
+      "src/frontend/src/components/workspace.tsx: longitudinal and medication-profile route through assigned encounter workbench",
+      "src/frontend/src/lib/encounter.ts: profile action removes encounterId and renders medication references as scoped selectors"
+    ],
+    "inventory": {
+      "file": "src/backend/target/prepublish-reference-inventory-20261216.json",
+      "bytes": 21408,
+      "sha256": "2ca697ec82876d25b2eb7128fddd81cdc31490b4c3c5ea6a3df2408239bc21c1"
+    },
+    "limits": "Static metadata/routing audit plus focused P4 browser; not a new exhaustive all36screen browser run. Historical blocker IDs and original P1/P2 evidence remain preserved."
+  }
+}

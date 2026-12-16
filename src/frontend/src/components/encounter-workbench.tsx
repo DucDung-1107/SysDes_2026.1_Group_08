@@ -20,7 +20,7 @@ export type EncounterViewOptions = {
   allowAction:(action:ActionSpec,row:DataRecord) => boolean;
 };
 const tabActions:Record<string,string> = {
-  history:'history-add', vitals:'vitals-add', diagnoses:'diagnosis-add', notes:'note-create',
+  history:'history-add', vitals:'vitals-add', diagnoses:'diagnosis-add', notes:'note-create', rx:'rx-create', orders:'order-create', attachments:'attachment-upload',
 };
 const checklistLabels:Record<string,MessageKey> = {
   NO_NOTE_DRAFT:'encounter.noDraft', SIGNED_NOTE:'encounter.signedNote', DIAGNOSIS:'encounter.diagnosis',
@@ -45,14 +45,16 @@ export function EncounterWorkbench({encounterId,record,spec,revision,loading,err
     {id:'history', label:text('Tiền sử / dị ứng')}, {id:'vitals', label:text('Sinh hiệu')},
     {id:'diagnoses', label:text('Chẩn đoán')}, {id:'notes', label:text('Ghi chú SOAP')},
     {id:'profile', label:text('Hồ sơ an toàn thuốc')}, {id:'prior', label:t('encounter.prior')},
-    {id:'rx', label:text('Đơn thuốc')}, {id:'orders', label:text('Chỉ định')}, {id:'closure', label:t('encounter.checklist')},
+    {id:'rx', label:text('Đơn thuốc')}, {id:'orders', label:text('Chỉ định')}, {id:'attachments',label:text('Tệp đính kèm')}, {id:'closure', label:t('encounter.checklist')},
   ];
   function canAct(action:ActionSpec,row:DataRecord = current ?? {}):boolean {
-    if (!current || !open || !allowed(permissions,action.permission,action.allPermissions)) return false;
+    if (!current || !allowed(permissions,action.permission,action.allPermissions)) return false;
+    if (!open && !(action.id==='attachment-download' && action.method==='DOWNLOAD')) return false;
     if (action.when && !action.when.values.includes(getValue(row,action.when.field))) return false;
     if (action.permission === 'clinical.write' && !doctor) return false;
     if (action.permission === 'clinical.write' && action.id.startsWith('rx-')
       && !['IN_CONSULTATION','AWAITING_SERVICE'].includes(String(current.status))) return false;
+    if (action.id.startsWith('order-') && !['IN_CONSULTATION','AWAITING_SERVICE'].includes(String(current.status))) return false;
     if (action.id === 'order-review' && row.reviewedAt) return false;
     if (/^(note-|diagnosis-)/.test(action.id) && current.status !== 'IN_CONSULTATION') return false;
     if (action.id === 'note-create' && (current.hasNoteDraft || current.latestSignedNoteId)) return false;

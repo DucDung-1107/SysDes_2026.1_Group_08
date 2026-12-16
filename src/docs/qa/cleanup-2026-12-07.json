@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-09",
+  "status": "p3-p4-cleanup-complete-history-preserved",
+  "authorization": "Owner requested reading handoff, cleaning verified agent artifacts and limiting work to application code under src; no phase implementation in this session",
+  "baseline": {
+    "branch": "codex/qa-recommendations",
+    "existingDirtyApplicationWork": "preserved",
+    "head": "fa071c5810f34351b0e831540799e8644a4279d8",
+    "sourceSnapshotFiles": 661
+  },
+  "historicalArchive": {
+    "original": "src/docs/qa/cleanup-2026-12-07.json",
+    "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-cleanup-2026-12-07.json",
+    "bytes": 109145,
+    "sha256": "b07169cbf30ca51dc5e9074632a175652df20f799f1af5ad8c467c102c4c9bde"
+  },
+  "historicalSummary": {
+    "date": "2026-12-07",
+    "phase": "handoff-housekeeping-only",
+    "status": "complete",
+    "verification": {
+      "sharedGroupDiff": "empty",
+      "sourceIntegrity": {
+        "baselineFiles": 661,
+        "unchangedOriginalFiles": 656,
+        "changedOriginalFiles": [
+          "AGENTS.md",
+          "src/docs/qa/COLLABORATION.md",
+          "src/docs/qa/HANDOFF.md",
+          "src/docs/qa/NEXT-SESSION-PROMPT.md",
+          "src/docs/TESTING.md"
+        ],
+        "removedOriginalFiles": 0,
+        "newFiles": "4 preserved synthetic browser screenshots and this cleanup record",
+        "applicationCodeTestsMigrationsLockfiles": "SHA256 unchanged from pre-cleanup snapshot"
+      },
+      "gitCleanResetRestoreCommitPush": "none",
+      "evidenceIntegrity": "all 8 existing manifest hashes matched; all 12 browser screenshots retained with matching SHA256",
+      "reviewCounters": "unchanged; no reviewer request",
+      "finalChecks": {
+        "deletedPathsAbsent": 9,
+        "retainedImageHashesMatched": 12,
+        "retainedBackendReportHashesMatched": 11,
+        "retainedPrivateConfigAndDemoPresent": true,
+        "retainedDependencyArchivePresent": true,
+        "sharedGroupGitDiff": "empty",
+        "gitDiffCheck": "passed",
+        "buildTestsRunThisSession": "none; documentation and housekeeping only"
+      }
+    },
+    "ownership": {
+      "identity": {
+        "backendCommit": "68e56d66fe96e8fba9708266748b74823364456d",
+        "gitAuthor": "NguyenKhacHoangPhuc",
+        "githubLogin": "drax1706",
+        "frontendCommit": "dd12a311307be1d2d1b541e0f0026be5914adc7f"
+      },
+      "protectedGroupDiffAgainstRemote": "empty",
+      "foreignContributorModifications": 0,
+      "details": "Exact original ownership/restore/file audit retained in historicalArchive; current root AGENTS.md absent, src/AGENTS.md applies."
+    }
+  },
+  "p3FinalCleanup": {
+    "date": "2026-12-09",
+    "phase": "P3",
+    "status": "complete",
+    "deleted": [
+      {
+        "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\.next",
+        "files": 435,
+        "bytes": 119360559,
+        "reason": "Verified generated Next cache; browser writer stopped; evidence saved",
+        "recreate": "npm run dev or npm run build in src/frontend"
+      }
+    ],
+    "kept": "All source/tests/migrations/lockfiles/dependencies/backend compiled classpath/reports/review history/QA/screenshots/private config and shared data"
+  },
+  "p4FinalCleanup": {
+    "status": "complete",
+    "evidence": "src/docs/qa/verification-p4.json; full13unit+100IT/67frontendunit/42browser/build and6selected images saved first",
+    "noLiveWritersVerified": true,
+    "archives": [
+      {
+        "original": "src/docs/qa/p4-review-material.md",
+        "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-p4-review-material.md",
+        "bytes": 76156,
+        "sha256": "8fb46d803334e46cad1b7c5866aeedce6654663e02cadf81c3703a35634a616b"
+      },
+      {
+        "original": "src/docs/qa/p3-carbon-material.md",
+        "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-p3-carbon-material.md",
+        "bytes": 68402,
+        "sha256": "a9e9917275c9411b6d0f94dc9b9b10317c733f272e4256db55402d9fedefb242"
+      },
+      {
+        "original": "src/docs/qa/carbon-auth-current-source.md",
+        "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-carbon-auth-current-source.md",
+        "bytes": 51343,
+        "sha256": "dd766856ce6ddcf3871ecfd4f7aa16d36bacf492ec18523d3a63bdb4936a7e61"
+      },
+      {
+        "original": "src/docs/qa/HANDOFF.md",
+        "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-HANDOFF.md",
+        "bytes": 44695,
+        "sha256": "c0b414a07562b85407e1bdc223d600a4c98eb6b75600162bdeabfb2d8af821cb"
+      },
+      {
+        "original": "src/docs/qa/cleanup-2026-12-07.json",
+        "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-cleanup-2026-12-07.json",
+        "bytes": 109145,
+        "sha256": "b07169cbf30ca51dc5e9074632a175652df20f799f1af5ad8c467c102c4c9bde"
+      }
+    ],
+    "kept": [
+      "All application code/tests/migrations/config/lockfiles/dependencies",
+      "Full review JSON/counters/tasks/conversations/decisions and exact private source snapshots",
+      "Selected evidence images/SHA and acceptance case results",
+      "Backend target classes/jar/test reports and final logs",
+      "Production .next server/static output; only regenerable cache is disposable",
+      "Shared .env/data/other-contributor/root files untouched"
+    ],
+    "deletionTargets": [
+      {
+        "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\.next\\cache",
+        "source": "Final P4 Next build cache",
+        "reason": "Regenerable compiler cache; production server/static output retained",
+        "recreate": "npm run build",
+        "files": 26,
+        "bytes": 31331771,
+        "resolvedPath": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\.next\\cache",
+        "status": "deleted-verified"
+      },
+      {
+        "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\.test-results\\browser",
+        "source": "Final P4 browser runner output",
+        "reason": "All42case metadata/SHA and6selected screenshots saved; raw duplicate artifacts/fixtures disposable",
+        "recreate": "node ../scripts/browser-tests.mjs from src/backend",
+        "files": 35,
+        "bytes": 3842509,
+        "resolvedPath": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\.test-results\\browser",
+        "status": "deleted-verified"
+      }
+    ],
+    "frontendLogs": {
+      "operation": "Move known14P4 logs from frontend root into existing backend/target; preserve bytes/SHA",
+      "reason": "Generated logs belong with build/test artifacts, not loose frontend-root files",
+      "moved": [
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-build.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-build.log",
+          "sha256": "f77f7025c4341adbb4d051deaf31b4425cf238d20eba5779b64b9ed0f91a66f1"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-unit.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-unit.log",
+          "sha256": "7d4c0c8080190884518a3f06af1e1dca6cedd1d82be087343f5946a8652a7219"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-lint.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-lint.log",
+          "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-typecheck.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-typecheck.log",
+          "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-opus-lint.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-opus-lint.log",
+          "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-opus-typecheck.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-opus-typecheck.log",
+          "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-final-unit.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-final-unit.log",
+          "sha256": "1f93bfa12365899be82150b665ddafddf9e13de3c4a4c0d05ef045567beaec91"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-final-lint.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-final-lint.log",
+          "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-final-typecheck.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-final-typecheck.log",
+          "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-final-build.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-final-build.log",
+          "sha256": "35f51a855eaeb0ae3432885baee093520424a9108d4e8cce65597a22581a37c3"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-carbon-final-unit.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-carbon-final-unit.log",
+          "sha256": "98ebd2493373218a09d701b19eba74899706046d2ff2d78ccac262d2d76fedd0"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-carbon-final-lint.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-carbon-final-lint.log",
+          "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-carbon-final-typecheck.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-carbon-final-typecheck.log",
+          "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+        },
+        {
+          "from": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\frontend\\qa-p4-carbon-final-build.log",
+          "to": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\qa-p4-frontend-carbon-final-build.log",
+          "sha256": "f4d31d0b851c579b3ba37553326a3b07e09a9a2b15e029bc75d1cfaa76d0a64f"
+        }
+      ]
+    },
+    "inventory": {
+      "path": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-p4-runtime-cleanup-inventory.json",
+      "sha256": "b764a16833ab8167dee4886bb67f0f003d1e6aa75e3bd95200a8fb40ebbdd1a5",
+      "files": 61
+    }
+  },
+  "currentHousekeeping": {
+    "date": "2026-12-09",
+    "status": "complete-except-final-temporary-manifest-removal",
+    "authorization": "Owner requested cleaning Codex files and limiting changes to Drax-owned web application; no phase implementation",
+    "privateArchive": {
+      "directory": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p3-p4-20261207/housekeeping-20261209",
+      "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p3-p4-20261207/housekeeping-20261209/manifest.json",
+      "manifestSha256": "72e65982d3b672945961aae532434b8cb993891995808d1c2f32cc4f00abc6ec",
+      "originalFiles": 16,
+      "originalBytes": 144668,
+      "baseline": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p3-p4-20261207/housekeeping-20261209/cleanup-baseline.json",
+      "completion": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p3-p4-20261207/housekeeping-20261209/completion.json",
+      "completionSha256": "72ae67a1134cb20855830c4e6eedb0e87126b57b2ab87036e33a892e8744eee0",
+      "completionScope": "The private completion snapshot covers artifact cleanup before the subsequent test-only deduplication; latest unit result and remaining block are recorded here"
+    },
+    "archivedAndRemoved": [
+      {
+        "path": "src/docs/qa/carbon-recovery-focused.json",
+        "bytes": 9699,
+        "sha256": "8bf4d34542aaf6a9ea25ff7b16fc65523866d85a7aceb1bb3f5d6f4df28f04a1"
+      },
+      {
+        "path": "src/docs/qa/carbon-recovery-scope-a-2.json",
+        "bytes": 13923,
+        "sha256": "57be24c7daaba49f7b5f6cfe25f5677ab918b6b015b85161d86b078a74ef52df"
+      },
+      {
+        "path": "src/docs/qa/carbon-recovery-scopes.json",
+        "bytes": 5660,
+        "sha256": "631b10d03a70d63d2150c1581be7fe2b47ddd3e3591d25685de919f1c14244d9"
+      },
+      {
+        "path": "src/docs/qa/carbon-recovery-timeout-followup.json",
+        "bytes": 3916,
+        "sha256": "e781f2407602e86abebf0cb9d4782daa1a8983a718bb56b97c7fc7acf454fb81"
+      },
+      {
+        "path": "src/docs/qa/carbon-recovery.json",
+        "bytes": 5127,
+        "sha256": "c3bd3407a14bb559782173d6676786a609c08ffd610f3bae22a2e30acee658ef"
+      },
+      {
+        "path": "src/docs/qa/cli-validation-2026-12-08.json",
+        "bytes": 732,
+        "sha256": "38691d5ff2ef5522f829999dd696f9d55af739d17fbe48c6d63e52033d91dd8a"
+      }
+    ],
+    "movedFrontendLogs": [
+      {
+        "path": "src/frontend/qa-p3-build.log",
+        "bytes": 1544,
+        "sha256": "c718e9af024178efd578194d01d98837d7043eb15acfab7e16352217abeeba4c",
+        "destination": "src/backend/target/qa-p3-frontend-build.log"
+      },
+      {
+        "path": "src/frontend/qa-p3-lint.log",
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7",
+        "destination": "src/backend/target/qa-p3-frontend-lint.log"
+      },
+      {
+        "path": "src/frontend/qa-p3-typecheck.log",
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85",
+        "destination": "src/backend/target/qa-p3-frontend-typecheck.log"
+      },
+      {
+        "path": "src/frontend/qa-p3-unit.log",
+        "bytes": 11100,
+        "sha256": "b3114fe0c66432de23637b6f52a923e67a2db1af42bd5a36fbf5de3afd34d06f",
+        "destination": "src/backend/target/qa-p3-frontend-unit.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-b-build.log",
+        "bytes": 1544,
+        "sha256": "6d78adc6c902b12ab8fa56b5108919afa60df018767c2a4279f09443f60c9dd7",
+        "destination": "src/backend/target/qa-recovery-b-frontend-build.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-b-lint.log",
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7",
+        "destination": "src/backend/target/qa-recovery-b-frontend-lint.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-b-typecheck.log",
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85",
+        "destination": "src/backend/target/qa-recovery-b-frontend-typecheck.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-b-unit.log",
+        "bytes": 12260,
+        "sha256": "322dabbe5e7fec5858c6a32015a29ac49fbf93ab7d9046937c09f9053305aaae",
+        "destination": "src/backend/target/qa-recovery-b-frontend-unit.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-build.log",
+        "bytes": 1546,
+        "sha256": "566b0a020f7d0dce274b68e28a20d1c3d0689400e9732bb2225ad6ff6274e218",
+        "destination": "src/backend/target/qa-recovery-frontend-build.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-focused-build.log",
+        "bytes": 1544,
+        "sha256": "6b4c6761048ce3eee307c25207f6728db6e998ccee5fa37ebd2ad530426e6ca3",
+        "destination": "src/backend/target/qa-recovery-focused-frontend-build.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-focused-lint.log",
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7",
+        "destination": "src/backend/target/qa-recovery-focused-frontend-lint.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-focused-typecheck.log",
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85",
+        "destination": "src/backend/target/qa-recovery-focused-frontend-typecheck.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-focused-unit.log",
+        "bytes": 12464,
+        "sha256": "7a81a0843072c0ce63d8c367a63a5b5a67d375d76bf97999aa43c77b23f55a83",
+        "destination": "src/backend/target/qa-recovery-focused-frontend-unit.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-lint.log",
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7",
+        "destination": "src/backend/target/qa-recovery-frontend-lint.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-read-lint.log",
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7",
+        "destination": "src/backend/target/qa-recovery-read-frontend-lint.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-read-typecheck.log",
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85",
+        "destination": "src/backend/target/qa-recovery-read-frontend-typecheck.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-read-unit.log",
+        "bytes": 12472,
+        "sha256": "c92e7568578a225017a12dcab273c45d98b33e74c837e52da4559e5344c4c715",
+        "destination": "src/backend/target/qa-recovery-read-frontend-unit.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-typecheck.log",
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85",
+        "destination": "src/backend/target/qa-recovery-frontend-typecheck.log"
+      },
+      {
+        "path": "src/frontend/qa-recovery-unit.log",
+        "bytes": 11108,
+        "sha256": "feebebb4a34a5ddb3cdfd33d239f201c6bca8a2b6a6cd629b376c233fbdbe906",
+        "destination": "src/backend/target/qa-recovery-frontend-unit.log"
+      }
+    ],
+    "deletedRuntimeGroups": [
+      {
+        "path": "src/frontend/.next/dev",
+        "files": 190,
+        "bytes": 77093589,
+        "reason": "Stopped synthetic browser Next development output; production build retained",
+        "recreate": "node ../scripts/browser-tests.mjs or npm run dev"
+      },
+      {
+        "path": "src/backend/target/browser-fixture-*",
+        "files": 144,
+        "bytes": 1008375,
+        "reason": "48 synthetic fixture cohorts; kind/stop-token match, all48 local API ports closed; no Medora test/reviewer worker; exclusive-handle and SHA checks before deletion",
+        "recreate": "node ../scripts/browser-tests.mjs from src/backend",
+        "runtimeCredentialsArchived": false
+      }
+    ],
+    "kept": [
+      "Application code/tests/migrations/config/lockfiles",
+      "Selected screenshots and manifests",
+      "Review IDs/counters/decisions and archived originals",
+      "Dependencies, production build, backend compiled classes/jar/reports",
+      "Other contributor content, root/shared docs, .env and demo/DB data"
+    ],
+    "remoteAudit": {
+      "date": "2026-12-09",
+      "cachedOriginMain": "6333b4097aa5cf2d6d30a9ffbd34f9820f33ee98",
+      "liveRemoteVerified": false,
+      "limitation": "Direct GitHub HTTPS handshake timeout; web tool content unavailable except cached repository page; no browser available",
+      "trackedSrcFiles": 204,
+      "allCurrentLinesDraxOnlyFiles": 203,
+      "mixedProtected": [
+        {
+          "path": "src/README.md",
+          "lineAuthors": {
+            "NguyenKhacHoangPhuc": 112,
+            "DungND1107": 1
+          },
+          "allNonBlankLinesAuthor": "NguyenKhacHoangPhuc",
+          "decision": "Preserve exact local bytes; mixed ownership is protected even when foreign contribution is blank"
+        }
+      ],
+      "mergeCheck": "src/docs/API.md, ARCHITECTURE.md, DESIGN.md, TESTING.md and USER_GUIDE.md are absent in both parents of 51d677d and all current lines blame to Drax; no src diff between 51d677d and cached origin/main",
+      "identityMapping": "drax1706 = NguyenKhacHoangPhuc was verified against official metadata in the saved 07/12 checkpoint; no fresh online identity verification in this session",
+      "scopeRule": "No directory-wide ownership assumption; preserve mixed/unknown files and all shared group material; current cleanup edits only Codex-created src/docs/qa and verified ignored artifacts",
+      "sourceEditsThisSession": false,
+      "commitPushResetStash": false
+    },
+    "docsCompacted": [
+      "README.md",
+      "NEXT-SESSION-PROMPT.md",
+      "REVIEW.md",
+      "HANDOFF.md"
+    ],
+    "artifactReferenceUpdates": [
+      "verification-carbon-recovery-2026-12-08.json",
+      "verification-carbon-recovery-b-2026-12-08.json",
+      "verification-p3.json",
+      "verification-read-scope-2026-12-08.json"
+    ],
+    "testsThisSession": "Frontend npm.cmd test:66 passed,0 failure/skip after removing one duplicate route case; backend/browser/build historical evidence not rerun",
+    "reviewRequestsThisSession": 0,
+    "counterChanges": false,
+    "verification": {
+      "status": "passed",
+      "unchangedProtectedFiles": 714,
+      "unexpectedChanges": 0,
+      "archivedOriginalsShaVerified": 16,
+      "movedLogsShaVerified": 19,
+      "recordedResultsUnchangedExceptArtifactPaths": [
+        "verification-carbon-recovery-2026-12-08.json",
+        "verification-carbon-recovery-b-2026-12-08.json",
+        "verification-p3.json",
+        "verification-read-scope-2026-12-08.json"
+      ],
+      "qaJsonParsed": 20,
+      "brokenMarkdownLinks": 0,
+      "privateLinksVerified": 8,
+      "sharedGroupDiff": "empty",
+      "mixedReadmeShaUnchanged": true,
+      "codeBuildTestsMigrationsDependenciesAndEvidence": "Application code/build/migrations/dependencies/evidence preserved; one redundant frontend test case removed",
+      "testsRunThisSession": true,
+      "reviewRequests": 0,
+      "headUnchanged": true,
+      "liveRemoteVerified": false,
+      "removedWorkspaceFiles": 340,
+      "removedWorkspaceBytes": 78141021,
+      "applicationCodeUnchanged": true,
+      "intentionalTestOnlyChange": "src/frontend/tests/modules.test.ts",
+      "frontendUnitResult": {
+        "command": "npm.cmd test",
+        "passed": 66,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "testCleanup": {
+      "file": "src/frontend/tests/modules.test.ts",
+      "removedCases": 1,
+      "reason": "The existing all-workspace route check covers the clinical subset using complete facility-scoped paths and every controller; remove the narrower duplicate while retaining all data serialization and safety assertions",
+      "retainedCase": "all workspace reads and actions map to real backend HTTP routes",
+      "ownership": "Cached origin/main blame identifies all current tracked lines as NguyenKhacHoangPhuc (Drax)",
+      "command": "npm.cmd test",
+      "result": {
+        "tests": 66,
+        "passed": 66,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "newFilesCreated": 0,
+      "review": "Routine test deduplication; no new reviewer request and no claim of renewed P3/P4 reviewer approval"
+    },
+    "pending": {
+      "path": "src/backend/target/cleanup-session-20261209.json",
+      "reason": "Automatic approval review could not complete due to usage limit. The final archive verification/scratch removal command was not executed; this was not an unsafe-action determination. Do not bypass the approval check.",
+      "otherCleanupActions": "Completed and verified"
+    }
+  }
+}

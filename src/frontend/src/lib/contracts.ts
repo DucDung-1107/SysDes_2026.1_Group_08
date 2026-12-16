@@ -17,17 +17,17 @@ export function validDateOnly(value:string):boolean {
 }
 export function displayDateInput(value:unknown, withTime = false):string {
   const text = String(value ?? '');
-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?$/.exec(text);
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?))?$/.exec(text);
   if (!match) return text;
   return `${match[3]}/${match[2]}/${match[1]}${withTime ? ` ${match[4] ?? ''}` : ''}`;
 }
 export function parseDateInput(value:string, withTime = false):string {
-  const pattern = withTime ? /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})$/ : /^(\d{2})\/(\d{2})\/(\d{4})$/;
+  const pattern = withTime ? /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})(?::(\d{2})(\.\d{1,3})?)?$/ : /^(\d{2})\/(\d{2})\/(\d{4})$/;
   const match = pattern.exec(value);
   if (!match) return value;
   const day = `${match[3]}-${match[2]}-${match[1]}`;
-  if (!validDateOnly(day) || withTime && (Number(match[4]) > 23 || Number(match[5]) > 59)) return value;
-  return withTime ? `${day}T${match[4]}:${match[5]}` : day;
+  if (!validDateOnly(day) || withTime && (Number(match[4]) > 23 || Number(match[5]) > 59 || Number(match[6] ?? 0)>59)) return value;
+  return withTime ? `${day}T${match[4]}:${match[5]}${match[6] ? `:${match[6]}${match[7] ?? ''}` : ''}` : day;
 }
 export function allowed(permissions:string[], permission?:PermissionSpec, all?:string[]) {
   return (!permission || (Array.isArray(permission) ? permission.some(p=>permissions.includes(p)) : permissions.includes(permission))) && (!all || all.every(p=>permissions.includes(p)));
@@ -60,38 +60,57 @@ export function queryPath(path:string,values:DataRecord,context:DataRecord={}) {
   }
   return resolved+(query.size?`?${query}`:'');
 }
-export function localDateTime(value:unknown) {
+export async function preparePrivateUpload(file:File):Promise<File|null> {
+  let type=file.type.split(';',1)[0].trim().toLowerCase();
+  if (!type) {
+    // Extensionless files may have no browser MIME. This is a hint; the server validates the bytes.
+    const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());
+    if ([37,80,68,70,45].every((value,index)=>bytes[index]===value)) type='application/pdf';
+    else if ([137,80,78,71,13,10,26,10].every((value,index)=>bytes[index]===value)) type='image/png';
+    else if (bytes[0]===255 && bytes[1]===216 && bytes[2]===255) type='image/jpeg';
+    else type='text/plain';
+  }
+  if (!['application/pdf','image/png','image/jpeg','text/plain'].includes(type)) return null;
+  return type===file.type ? file : new File([file],file.name,{type,lastModified:file.lastModified});
+}
+export function localDateTime(value:unknown, seconds = false) {
   if(!value) return '';
   const date=new Date(String(value)); if(Number.isNaN(date.getTime())) return '';
-  const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
-  return parts.replace(' ','T');
+  const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',...(seconds ? {second:'2-digit' as const} : {}),hourCycle:'h23'}).format(date);
+  // Preserve the captured instant for accountable events; minute fields retain their existing format.
+  const fraction = seconds && date.getUTCMilliseconds() ? `.${String(date.getUTCMilliseconds()).padStart(3,'0')}` : '';
+  return parts.replace(' ','T')+fraction;
 }
 export function zonedInstant(value:string) {
   if(!value) return null;
   // Convert wall time in the configured facility zone without relying on the device zone.
   const wall=Date.parse(value+'Z'); if(Number.isNaN(wall)) throw new Error('Ngày giờ không hợp lệ.');
   let instant=wall;
+  const seconds = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?$/.test(value);
+  const normalized = value.includes('.') ? value.padEnd(23,'0') : value;
   for(let i=0;i<3;i++) {
-    const formatted=localDateTime(new Date(instant).toISOString());
+    const formatted=localDateTime(new Date(instant).toISOString(),seconds);
     const offset=Date.parse(formatted+'Z')-instant;
     instant=wall-offset;
   }
-  if(localDateTime(new Date(instant).toISOString())!==value.slice(0,16)) throw new Error('Thời điểm không tồn tại trong múi giờ cơ sở.');
+  if(localDateTime(new Date(instant).toISOString(),seconds)!==normalized.replace(/\.000$/,'')) throw new Error('Thời điểm không tồn tại trong múi giờ cơ sở.');
   return new Date(instant).toISOString();
 }
 export function marker(value:unknown) {
   if(value==='$now') return new Date().toISOString();
-  if(value==='$todayStart' || value==='$todayEnd') {
+  if(value==='$todayStart' || value==='$todayEnd' || value==='$lastSevenDaysStart') {
     const day=localDateTime(new Date().toISOString()).slice(0,10);
     const next=new Date(day+'T00:00:00Z'); if(value==='$todayEnd') next.setUTCDate(next.getUTCDate()+1);
+    if(value==='$lastSevenDaysStart') next.setUTCDate(next.getUTCDate()-6);
     return zonedInstant(next.toISOString().slice(0,10)+'T00:00');
   }
   return value;
 }
 export function fieldDefaults(fields:FieldSpec[],record:DataRecord={}):DataRecord {
   return Object.fromEntries(fields.map(f=>{
+    if (f.type === 'prescription-safety') return [f.name,{revision:'',acknowledgedWarnings:[]}];
     let v=getValue(record,f.source||f.name) ?? marker(f.defaultValue);
-    if(f.type==='datetime') v=localDateTime(v);
+    if(f.type==='datetime') v=localDateTime(v,f.timePrecision==='second');
     if(f.type==='array') v=Array.isArray(v)?v:[];
     if(f.type==='checkbox') v=Boolean(v);
     if(f.type==='string-list') v=Array.isArray(v)?v.join(', '):v??'';
@@ -101,7 +120,8 @@ export function fieldDefaults(fields:FieldSpec[],record:DataRecord={}):DataRecor
 export function serializeFields(fields:FieldSpec[],values:DataRecord):DataRecord {
   return Object.fromEntries(fields.map(f=>{
     let value=values[f.name];
-    if(f.type==='array') value=(Array.isArray(value)?value:[]).map(v=>serializeFields(f.fields||[],asRecord(v)));
+    if(f.type==='prescription-safety') value=safeSafetyReview(value);
+    else if(f.type==='array') value=(Array.isArray(value)?value:[]).map(v=>serializeFields(f.fields||[],asRecord(v)));
     else if(f.type==='string-list') value=Array.isArray(value)?value:String(value||'').split(/[\n,]/).map(v=>v.trim()).filter(Boolean);
     else if(f.type==='datetime') value=value?zonedInstant(String(value)):null;
     else if(f.type==='number') value=value==='' || value===undefined?null:Number(value);
@@ -123,6 +143,7 @@ export function rebaseDraft(fields:FieldSpec[], baseline:DataRecord, values:Data
   const previous = fieldDefaults(fields,baseline);
   const fresh = fieldDefaults(fields,latest);
   return Object.fromEntries(fields.map(field => {
+    if (field.type === 'prescription-safety') return [field.name,{revision:'',acknowledgedWarnings:[]}];
     const edited = JSON.stringify(values[field.name]) !== JSON.stringify(previous[field.name]);
     return [field.name,field.name === 'version' || !edited ? fresh[field.name] : values[field.name]];
   }));
@@ -163,7 +184,13 @@ export function validateFields(fields:FieldSpec[], values:DataRecord, locale:Loc
   for (const field of fields) {
     const value = values[field.name];
     const text = String(value ?? '').trim();
-    if (field.required && (value === false || !text || Array.isArray(value) && !value.length)) {
+    if (field.type === 'prescription-safety') {
+      const review = asRecord(value);
+      const ids = review.acknowledgedWarnings;
+      if (!/^[a-f0-9]{64}$/.test(String(review.revision ?? '')) || !Array.isArray(ids) || ids.length > 100
+        || ids.some(id => typeof id !== 'string' || !/^[A-Za-z0-9._:-]{1,100}$/.test(id))
+        || new Set(ids).size !== ids.length) errors[field.name] = fail('error.safetyReview');
+    } else if (field.required && (value === false || !text || Array.isArray(value) && !value.length)) {
       errors[field.name] = fail('validation.required');
     } else if (field.type === 'uuid' && text && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(text)) {
       errors[field.name] = fail('validation.identifier');
@@ -175,10 +202,12 @@ export function validateFields(fields:FieldSpec[], values:DataRecord, locale:Loc
       errors[field.name] = fail('validation.futureBirth');
     } else if (field.type === 'datetime' && text) {
       try {
-        if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(text)) throw new Error();
+        const pattern = field.timePrecision === 'second'
+          ? /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?$/ : /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+        if (!pattern.test(text)) throw new Error();
         zonedInstant(text);
       } catch { errors[field.name] = fail('validation.datetime'); }
-    } else if (field.name === 'q' && text && [...text.normalize('NFC')].length < 2) {
+    } else if (field.name === 'q' && text && [...text.normalize('NFC')].length < (field.minSearchLength ?? 2)) {
       errors[field.name] = fail('common.searchMinimum');
     } else if (field.pattern && text && !new RegExp(`^(?:${field.pattern})$`).test(text)) {
       errors[field.name] = fail('validation.format');
@@ -208,6 +237,17 @@ export function validateFields(fields:FieldSpec[], values:DataRecord, locale:Loc
     }
   }
   return errors;
+}
+
+/** Only the reviewed revision and warning identities belong in the retained form draft. */
+export function safeSafetyReview(value:unknown):{revision:string;acknowledgedWarnings:string[]} {
+  const review = asRecord(value);
+  const ids = Array.isArray(review.acknowledgedWarnings) ? review.acknowledgedWarnings : [];
+  return {
+    revision:/^[a-f0-9]{64}$/.test(String(review.revision ?? '')) ? String(review.revision) : '',
+    acknowledgedWarnings:[...new Set(ids.slice(0,100).filter((id):id is string =>
+      typeof id === 'string' && /^[A-Za-z0-9._:-]{1,100}$/.test(id)))].sort(),
+  };
 }
 
 export function validateFilterPeriod(values:DataRecord, days:number, locale:Locale = 'vi', fields:FieldSpec[] = []):Record<string,string> {

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "phase": "P4",
+  "batchFolderDate": "2026-12-07",
+  "status": "final-full-suite-selected",
+  "images": [
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p4/p4-closure-ready.png",
+      "bytes": 317188,
+      "sha256": "6ac3d88225c28a1effcea693d5cc67c5b5e87cbc3a659ad7ebd4fecd477a0d91",
+      "source": "src/.test-results/browser/artifacts/p4-assigned-doctor-complet-40eed-story-and-closure-lifecycle/p4-closure-ready.png",
+      "provenance": "Final full42-case Playwright run; isolated synthetic data; label-removal injection separate from selected images."
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p4/p4-completed.png",
+      "bytes": 317985,
+      "sha256": "7c896b0714c30f2082edf498c1d14e77d7ea72ab4d1a3c6a0f844823e3aad413",
+      "source": "src/.test-results/browser/artifacts/p4-assigned-doctor-complet-40eed-story-and-closure-lifecycle/p4-completed.png",
+      "provenance": "Final full42-case Playwright run; isolated synthetic data; label-removal injection separate from selected images."
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p4/p4-encounter-header.png",
+      "bytes": 300490,
+      "sha256": "6a43fdb2102437d7431135f1ece436a5e3341cb91c62609b71456e2c7408e83f",
+      "source": "src/.test-results/browser/artifacts/p4-assigned-doctor-complet-40eed-story-and-closure-lifecycle/p4-encounter-header.png",
+      "provenance": "Final full42-case Playwright run; isolated synthetic data; label-removal injection separate from selected images."
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p4/p4-prior-read-only.png",
+      "bytes": 214248,
+      "sha256": "da153a40b8cd1ecf4511e7c8f95ea59359c25b0a6a764610fcbe534ac1685907",
+      "source": "src/.test-results/browser/artifacts/p4-assigned-doctor-complet-40eed-story-and-closure-lifecycle/p4-prior-read-only.png",
+      "provenance": "Final full42-case Playwright run; isolated synthetic data; label-removal injection separate from selected images."
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p4/p4-signed-soap.png",
+      "bytes": 311994,
+      "sha256": "a6ad9e490bde1d5549e9d57ed5df2b97c1ce87a361c6d60f76129c9c55480970",
+      "source": "src/.test-results/browser/artifacts/p4-assigned-doctor-complet-40eed-story-and-closure-lifecycle/p4-signed-soap.png",
+      "provenance": "Final full42-case Playwright run; isolated synthetic data; label-removal injection separate from selected images."
+    },
+    {
+      "path": "src/docs/evidence/qa-2026-12-07/p4/p4-profile-mobile-en.png",
+      "bytes": 112947,
+      "sha256": "0d369b41ace3e4af7a3eb9be0b6be2780879d062a6be9c1cf64ca16ba13eed40",
+      "source": "src/.test-results/browser/artifacts/p4-nurse-profile-compares--bef9e-ile-VI-and-EN-keyboard-tabs/p4-profile-mobile-en.png",
+      "provenance": "Final full42-case Playwright run; isolated synthetic data; label-removal injection separate from selected images."
+    }
+  ]
+}
