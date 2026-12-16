@@ -1,0 +1,333 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MEDORA · Bộ ảnh UAT theo luồng</title><style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8fc;color:#183c60;font:16px/1.6 'Segoe UI',Arial,sans-serif}
+    main{max-width:1640px;margin:auto;padding:40px 28px}header{border-bottom:1px solid #c7d8e8;padding-bottom:24px}h1{font-size:32px;margin:0 0 12px}h2{font-size:20px;margin:0 0 6px}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}nav a{padding:8px 14px;border:1px solid #bdcfe0;border-radius:6px;background:white;color:#174d84;text-decoration:none}
+    ol{padding:0;list-style:none}li{background:white;border:1px solid #c7d8e8;border-radius:10px;padding:20px;margin:26px 0;scroll-margin-top:20px}
+    .meta{color:#52677e;font-size:14px;overflow-wrap:anywhere;margin:0 0 16px}img{display:block;width:100%;height:auto;border:1px solid #dce6ef}
+    details{margin-top:40px}summary{cursor:pointer;font-size:23px;font-weight:600}a:focus-visible,summary:focus-visible{outline:3px solid #2576bf;outline-offset:3px}
+    @media(max-width:700px){main{padding:24px 12px}li{padding:12px}h1{font-size:26px}}@media print{nav{display:none}li{break-inside:avoid}}
+    </style><main><header><h1>MEDORA · UAT theo luồng nghiệp vụ</h1>
+    <p>Hồ sơ xuyên suốt: <strong>UAT Vũ Thanh Hà</strong>. Tiếp nhận → khám → kê/cấp thuốc → kỹ thuật → kết thúc → thu/hoàn tiền → báo cáo, kiểm toán.</p>
+    <p>64 ảnh theo thứ tự thao tác và 42 ảnh tổng quan. PNG 3840×2160, tiếng Việt, cùng môi trường UAT với dữ liệu giả.</p>
+    <p>Nhấp ảnh để mở bản 4K. Các bước xác nhận chỉ được chụp sau phản hồi thật từ máy chủ; ảnh lỗi ghi đúng trạng thái bị chặn.</p></header>
+    <nav aria-label="Đi đến bước trong luồng UAT"><a href="#flow-1">Hồ sơ</a><a href="#flow-5">Lịch hẹn &amp; tiếp nhận</a><a href="#flow-11">Khám &amp; hồ sơ</a><a href="#flow-16">Kê đơn</a><a href="#flow-28">Cấp thuốc</a><a href="#flow-30">Kỹ thuật</a><a href="#flow-36">Tệp riêng tư</a><a href="#flow-46">Thu tiền &amp; biên nhận</a><a href="#flow-54">Hoàn tiền</a><a href="#flow-63">Báo cáo</a><a href="#flow-64">Kiểm toán</a></nav><ol><li id="flow-1">
+    <h2>01 · Thiếu thông tin bắt buộc: hiện lỗi tại trường, chưa gửi POST.</h2>
+    <p class="meta">Lễ tân · patients/FLOW-01-required-validation.png</p>
+    <a href="../../../doc/asset/screenshots/patients/FLOW-01-required-validation.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/patients/FLOW-01-required-validation.png" width="3840" height="2160" loading="lazy" alt="Thiếu thông tin bắt buộc: hiện lỗi tại trường, chưa gửi POST."></a></li><li id="flow-2">
+    <h2>02 · Tạo hồ sơ bệnh nhân: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Lễ tân · patients/FLOW-02-create-patient-input.png</p>
+    <a href="../../../doc/asset/screenshots/patients/FLOW-02-create-patient-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/patients/FLOW-02-create-patient-input.png" width="3840" height="2160" loading="lazy" alt="Tạo hồ sơ bệnh nhân: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-3">
+    <h2>03 · Tạo hồ sơ bệnh nhân: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.</h2>
+    <p class="meta">Lễ tân · HTTP 201 · patients/FLOW-03-create-patient-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/patients/FLOW-03-create-patient-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/patients/FLOW-03-create-patient-confirmed.png" width="3840" height="2160" loading="lazy" alt="Tạo hồ sơ bệnh nhân: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201."></a></li><li id="flow-4">
+    <h2>04 · Mở hồ sơ vừa tạo, đối chiếu tên, mã bệnh nhân và ngày sinh trước khi đặt lịch.</h2>
+    <p class="meta">Lễ tân · patients/FLOW-04-created-in-list.png</p>
+    <a href="../../../doc/asset/screenshots/patients/FLOW-04-created-in-list.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/patients/FLOW-04-created-in-list.png" width="3840" height="2160" loading="lazy" alt="Mở hồ sơ vừa tạo, đối chiếu tên, mã bệnh nhân và ngày sinh trước khi đặt lịch."></a></li><li id="flow-5">
+    <h2>05 · Tạo lịch hẹn: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Lễ tân · appointments/FLOW-05-book-input.png</p>
+    <a href="../../../doc/asset/screenshots/appointments/FLOW-05-book-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/appointments/FLOW-05-book-input.png" width="3840" height="2160" loading="lazy" alt="Tạo lịch hẹn: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-6">
+    <h2>06 · Tạo lịch hẹn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.</h2>
+    <p class="meta">Lễ tân · HTTP 201 · appointments/FLOW-06-book-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/appointments/FLOW-06-book-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/appointments/FLOW-06-book-confirmed.png" width="3840" height="2160" loading="lazy" alt="Tạo lịch hẹn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201."></a></li><li id="flow-7">
+    <h2>07 · Xác nhận lịch: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Lễ tân · appointments/FLOW-07-confirm-input.png</p>
+    <a href="../../../doc/asset/screenshots/appointments/FLOW-07-confirm-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/appointments/FLOW-07-confirm-input.png" width="3840" height="2160" loading="lazy" alt="Xác nhận lịch: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-8">
+    <h2>08 · Xác nhận lịch: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Lễ tân · HTTP 200 · appointments/FLOW-08-confirm-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/appointments/FLOW-08-confirm-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/appointments/FLOW-08-confirm-confirmed.png" width="3840" height="2160" loading="lazy" alt="Xác nhận lịch: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-9">
+    <h2>09 · Xác minh và tiếp nhận: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Lễ tân · appointments/FLOW-09-check-in-input.png</p>
+    <a href="../../../doc/asset/screenshots/appointments/FLOW-09-check-in-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/appointments/FLOW-09-check-in-input.png" width="3840" height="2160" loading="lazy" alt="Xác minh và tiếp nhận: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-10">
+    <h2>10 · Xác minh và tiếp nhận: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.</h2>
+    <p class="meta">Lễ tân · HTTP 201 · appointments/FLOW-10-check-in-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/appointments/FLOW-10-check-in-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/appointments/FLOW-10-check-in-confirmed.png" width="3840" height="2160" loading="lazy" alt="Xác minh và tiếp nhận: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201."></a></li><li id="flow-11">
+    <h2>11 · Ghi sinh hiệu: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Điều dưỡng · encounters/FLOW-11-vitals-input.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-11-vitals-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-11-vitals-input.png" width="3840" height="2160" loading="lazy" alt="Ghi sinh hiệu: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-12">
+    <h2>12 · Ghi sinh hiệu: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.</h2>
+    <p class="meta">Điều dưỡng · HTTP 201 · encounters/FLOW-12-vitals-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-12-vitals-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-12-vitals-confirmed.png" width="3840" height="2160" loading="lazy" alt="Ghi sinh hiệu: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201."></a></li><li id="flow-13">
+    <h2>13 · Bắt đầu khám: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · encounters/FLOW-13-start-input.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-13-start-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-13-start-input.png" width="3840" height="2160" loading="lazy" alt="Bắt đầu khám: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-14">
+    <h2>14 · Bắt đầu khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · encounters/FLOW-14-start-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-14-start-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-14-start-confirmed.png" width="3840" height="2160" loading="lazy" alt="Bắt đầu khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-15">
+    <h2>15 · Thiếu chẩn đoán và SOAP đã ký: máy chủ chặn kết thúc, không hiện thành công.</h2>
+    <p class="meta">Bác sĩ · HTTP 409 · encounters/FLOW-15-closure-blocked-409.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-15-closure-blocked-409.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-15-closure-blocked-409.png" width="3840" height="2160" loading="lazy" alt="Thiếu chẩn đoán và SOAP đã ký: máy chủ chặn kết thúc, không hiện thành công."></a></li><li id="flow-16">
+    <h2>16 · Ghi hồ sơ an toàn thuốc: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · prescriptions/FLOW-16-safety-profile-input.png</p>
+    <a href="../../../doc/asset/screenshots/prescriptions/FLOW-16-safety-profile-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/prescriptions/FLOW-16-safety-profile-input.png" width="3840" height="2160" loading="lazy" alt="Ghi hồ sơ an toàn thuốc: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-17">
+    <h2>17 · Ghi hồ sơ an toàn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · prescriptions/FLOW-17-safety-profile-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/prescriptions/FLOW-17-safety-profile-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/prescriptions/FLOW-17-safety-profile-confirmed.png" width="3840" height="2160" loading="lazy" alt="Ghi hồ sơ an toàn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-18">
+    <h2>18 · Ghi chẩn đoán: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · encounters/FLOW-18-diagnosis-input.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-18-diagnosis-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-18-diagnosis-input.png" width="3840" height="2160" loading="lazy" alt="Ghi chẩn đoán: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-19">
+    <h2>19 · Ghi chẩn đoán: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.</h2>
+    <p class="meta">Bác sĩ · HTTP 201 · encounters/FLOW-19-diagnosis-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-19-diagnosis-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-19-diagnosis-confirmed.png" width="3840" height="2160" loading="lazy" alt="Ghi chẩn đoán: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201."></a></li><li id="flow-20">
+    <h2>20 · Tạo ghi chú SOAP: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · encounters/FLOW-20-soap-draft-input.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-20-soap-draft-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-20-soap-draft-input.png" width="3840" height="2160" loading="lazy" alt="Tạo ghi chú SOAP: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-21">
+    <h2>21 · Tạo ghi chú SOAP: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.</h2>
+    <p class="meta">Bác sĩ · HTTP 201 · encounters/FLOW-21-soap-draft-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-21-soap-draft-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-21-soap-draft-confirmed.png" width="3840" height="2160" loading="lazy" alt="Tạo ghi chú SOAP: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201."></a></li><li id="flow-22">
+    <h2>22 · Ký ghi chú: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · encounters/FLOW-22-soap-sign-input.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-22-soap-sign-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-22-soap-sign-input.png" width="3840" height="2160" loading="lazy" alt="Ký ghi chú: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-23">
+    <h2>23 · Ký ghi chú: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · encounters/FLOW-23-soap-sign-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-23-soap-sign-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-23-soap-sign-confirmed.png" width="3840" height="2160" loading="lazy" alt="Ký ghi chú: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-24">
+    <h2>24 · Tạo nháp đơn thuốc: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · prescriptions/FLOW-24-draft-input.png</p>
+    <a href="../../../doc/asset/screenshots/prescriptions/FLOW-24-draft-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/prescriptions/FLOW-24-draft-input.png" width="3840" height="2160" loading="lazy" alt="Tạo nháp đơn thuốc: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-25">
+    <h2>25 · Tạo nháp đơn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · prescriptions/FLOW-25-draft-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/prescriptions/FLOW-25-draft-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/prescriptions/FLOW-25-draft-confirmed.png" width="3840" height="2160" loading="lazy" alt="Tạo nháp đơn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-26">
+    <h2>26 · Phát hành đơn thuốc: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · prescriptions/FLOW-26-safety-and-issue-input.png</p>
+    <a href="../../../doc/asset/screenshots/prescriptions/FLOW-26-safety-and-issue-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/prescriptions/FLOW-26-safety-and-issue-input.png" width="3840" height="2160" loading="lazy" alt="Phát hành đơn thuốc: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-27">
+    <h2>27 · Phát hành đơn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · prescriptions/FLOW-27-safety-and-issue-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/prescriptions/FLOW-27-safety-and-issue-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/prescriptions/FLOW-27-safety-and-issue-confirmed.png" width="3840" height="2160" loading="lazy" alt="Phát hành đơn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-28">
+    <h2>28 · Ghi nhận cấp / dùng thuốc: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Dược sĩ · pharmacy/FLOW-28-dispense-ten-input.png</p>
+    <a href="../../../doc/asset/screenshots/pharmacy/FLOW-28-dispense-ten-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/pharmacy/FLOW-28-dispense-ten-input.png" width="3840" height="2160" loading="lazy" alt="Ghi nhận cấp / dùng thuốc: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-29">
+    <h2>29 · Ghi nhận cấp / dùng thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Dược sĩ · HTTP 200 · pharmacy/FLOW-29-dispense-ten-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/pharmacy/FLOW-29-dispense-ten-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/pharmacy/FLOW-29-dispense-ten-confirmed.png" width="3840" height="2160" loading="lazy" alt="Ghi nhận cấp / dùng thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-30">
+    <h2>30 · Tạo chỉ định: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · procedures/FLOW-30-order-input.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-30-order-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-30-order-input.png" width="3840" height="2160" loading="lazy" alt="Tạo chỉ định: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-31">
+    <h2>31 · Tạo chỉ định: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · procedures/FLOW-31-order-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-31-order-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-31-order-confirmed.png" width="3840" height="2160" loading="lazy" alt="Tạo chỉ định: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-32">
+    <h2>32 · Phân lịch / đổi lịch: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · procedures/FLOW-32-allocate-input.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-32-allocate-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-32-allocate-input.png" width="3840" height="2160" loading="lazy" alt="Phân lịch / đổi lịch: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-33">
+    <h2>33 · Phân lịch / đổi lịch: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · procedures/FLOW-33-allocate-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-33-allocate-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-33-allocate-confirmed.png" width="3840" height="2160" loading="lazy" alt="Phân lịch / đổi lịch: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-34">
+    <h2>34 · Bắt đầu thực hiện: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Kỹ thuật viên · procedures/FLOW-34-start-input.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-34-start-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-34-start-input.png" width="3840" height="2160" loading="lazy" alt="Bắt đầu thực hiện: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-35">
+    <h2>35 · Bắt đầu thực hiện: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Kỹ thuật viên · HTTP 200 · procedures/FLOW-35-start-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-35-start-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-35-start-confirmed.png" width="3840" height="2160" loading="lazy" alt="Bắt đầu thực hiện: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-36">
+    <h2>36 · Tải tệp cho chỉ định: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Kỹ thuật viên · attachments/FLOW-36-private-result-input.png</p>
+    <a href="../../../doc/asset/screenshots/attachments/FLOW-36-private-result-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/attachments/FLOW-36-private-result-input.png" width="3840" height="2160" loading="lazy" alt="Tải tệp cho chỉ định: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-37">
+    <h2>37 · Tải tệp cho chỉ định: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Kỹ thuật viên · HTTP 200 · attachments/FLOW-37-private-result-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/attachments/FLOW-37-private-result-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/attachments/FLOW-37-private-result-confirmed.png" width="3840" height="2160" loading="lazy" alt="Tải tệp cho chỉ định: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-38">
+    <h2>38 · Ghi kết quả và hoàn tất: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Kỹ thuật viên · procedures/FLOW-38-complete-input.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-38-complete-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-38-complete-input.png" width="3840" height="2160" loading="lazy" alt="Ghi kết quả và hoàn tất: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-39">
+    <h2>39 · Ghi kết quả và hoàn tất: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Kỹ thuật viên · HTTP 200 · procedures/FLOW-39-complete-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-39-complete-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-39-complete-confirmed.png" width="3840" height="2160" loading="lazy" alt="Ghi kết quả và hoàn tất: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-40">
+    <h2>40 · Xác nhận đã xem kết quả: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · procedures/FLOW-40-doctor-review-input.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-40-doctor-review-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-40-doctor-review-input.png" width="3840" height="2160" loading="lazy" alt="Xác nhận đã xem kết quả: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-41">
+    <h2>41 · Xác nhận đã xem kết quả: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · procedures/FLOW-41-doctor-review-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/procedures/FLOW-41-doctor-review-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/procedures/FLOW-41-doctor-review-confirmed.png" width="3840" height="2160" loading="lazy" alt="Xác nhận đã xem kết quả: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-42">
+    <h2>42 · Gửi kiểm tra kết thúc: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · encounters/FLOW-42-closure-ready-input.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-42-closure-ready-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-42-closure-ready-input.png" width="3840" height="2160" loading="lazy" alt="Gửi kiểm tra kết thúc: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-43">
+    <h2>43 · Gửi kiểm tra kết thúc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · encounters/FLOW-43-closure-ready-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-43-closure-ready-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-43-closure-ready-confirmed.png" width="3840" height="2160" loading="lazy" alt="Gửi kiểm tra kết thúc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-44">
+    <h2>44 · Kết thúc lượt khám: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Bác sĩ · encounters/FLOW-44-completed-input.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-44-completed-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-44-completed-input.png" width="3840" height="2160" loading="lazy" alt="Kết thúc lượt khám: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-45">
+    <h2>45 · Kết thúc lượt khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Bác sĩ · HTTP 200 · encounters/FLOW-45-completed-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/encounters/FLOW-45-completed-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/encounters/FLOW-45-completed-confirmed.png" width="3840" height="2160" loading="lazy" alt="Kết thúc lượt khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-46">
+    <h2>46 · Lập hóa đơn từ lượt khám: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Thu ngân · billing/FLOW-46-invoice-input.png</p>
+    <a href="../../../doc/asset/screenshots/billing/FLOW-46-invoice-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/billing/FLOW-46-invoice-input.png" width="3840" height="2160" loading="lazy" alt="Lập hóa đơn từ lượt khám: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-47">
+    <h2>47 · Lập hóa đơn từ lượt khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Thu ngân · HTTP 200 · billing/FLOW-47-invoice-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/billing/FLOW-47-invoice-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/billing/FLOW-47-invoice-confirmed.png" width="3840" height="2160" loading="lazy" alt="Lập hóa đơn từ lượt khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-48">
+    <h2>48 · Phát hành hóa đơn: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Thu ngân · billing/FLOW-48-issue-input.png</p>
+    <a href="../../../doc/asset/screenshots/billing/FLOW-48-issue-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/billing/FLOW-48-issue-input.png" width="3840" height="2160" loading="lazy" alt="Phát hành hóa đơn: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-49">
+    <h2>49 · Phát hành hóa đơn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Thu ngân · HTTP 200 · billing/FLOW-49-issue-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/billing/FLOW-49-issue-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/billing/FLOW-49-issue-confirmed.png" width="3840" height="2160" loading="lazy" alt="Phát hành hóa đơn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-50">
+    <h2>50 · Ghi nhận thanh toán: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Thu ngân · billing/FLOW-50-payment-input.png</p>
+    <a href="../../../doc/asset/screenshots/billing/FLOW-50-payment-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/billing/FLOW-50-payment-input.png" width="3840" height="2160" loading="lazy" alt="Ghi nhận thanh toán: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-51">
+    <h2>51 · Ghi nhận thanh toán: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Thu ngân · HTTP 200 · billing/FLOW-51-payment-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/billing/FLOW-51-payment-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/billing/FLOW-51-payment-confirmed.png" width="3840" height="2160" loading="lazy" alt="Ghi nhận thanh toán: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-52">
+    <h2>52 · Tải biên nhận: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Thu ngân · billing/FLOW-52-receipt-download-input.png</p>
+    <a href="../../../doc/asset/screenshots/billing/FLOW-52-receipt-download-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/billing/FLOW-52-receipt-download-input.png" width="3840" height="2160" loading="lazy" alt="Tải biên nhận: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-53">
+    <h2>53 · Tải biên nhận: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Thu ngân · HTTP 200 · billing/FLOW-53-receipt-download-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/billing/FLOW-53-receipt-download-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/billing/FLOW-53-receipt-download-confirmed.png" width="3840" height="2160" loading="lazy" alt="Tải biên nhận: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-54">
+    <h2>54 · Yêu cầu hoàn tiền: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Tài chính · refunds/FLOW-54-internal-refund-input.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-54-internal-refund-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-54-internal-refund-input.png" width="3840" height="2160" loading="lazy" alt="Yêu cầu hoàn tiền: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-55">
+    <h2>55 · Yêu cầu hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Tài chính · HTTP 200 · refunds/FLOW-55-internal-refund-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-55-internal-refund-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-55-internal-refund-confirmed.png" width="3840" height="2160" loading="lazy" alt="Yêu cầu hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-56">
+    <h2>56 · Kết quả hoàn và lịch sử gắn đúng khoản thu gốc.</h2>
+    <p class="meta">Tài chính · refunds/FLOW-56-completed-state.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-56-completed-state.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-56-completed-state.png" width="3840" height="2160" loading="lazy" alt="Kết quả hoàn và lịch sử gắn đúng khoản thu gốc."></a></li><li id="flow-57">
+    <h2>57 · Yêu cầu hoàn tiền: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Tài chính · refunds/FLOW-57-independent-approval-required-input.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-57-independent-approval-required-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-57-independent-approval-required-input.png" width="3840" height="2160" loading="lazy" alt="Yêu cầu hoàn tiền: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-58">
+    <h2>58 · Yêu cầu hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Tài chính · HTTP 200 · refunds/FLOW-58-independent-approval-required-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-58-independent-approval-required-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-58-independent-approval-required-confirmed.png" width="3840" height="2160" loading="lazy" alt="Yêu cầu hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-59">
+    <h2>59 · Duyệt yêu cầu hoàn: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Người duyệt độc lập · refunds/FLOW-59-independent-approval-input.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-59-independent-approval-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-59-independent-approval-input.png" width="3840" height="2160" loading="lazy" alt="Duyệt yêu cầu hoàn: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-60">
+    <h2>60 · Duyệt yêu cầu hoàn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Người duyệt độc lập · HTTP 200 · refunds/FLOW-60-independent-approval-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-60-independent-approval-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-60-independent-approval-confirmed.png" width="3840" height="2160" loading="lazy" alt="Duyệt yêu cầu hoàn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-61">
+    <h2>61 · Thực hiện hoàn tiền: dữ liệu đã nhập, trước khi gửi.</h2>
+    <p class="meta">Tài chính · refunds/FLOW-61-execute-approved-refund-input.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-61-execute-approved-refund-input.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-61-execute-approved-refund-input.png" width="3840" height="2160" loading="lazy" alt="Thực hiện hoàn tiền: dữ liệu đã nhập, trước khi gửi."></a></li><li id="flow-62">
+    <h2>62 · Thực hiện hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.</h2>
+    <p class="meta">Tài chính · HTTP 200 · refunds/FLOW-62-execute-approved-refund-confirmed.png</p>
+    <a href="../../../doc/asset/screenshots/refunds/FLOW-62-execute-approved-refund-confirmed.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/refunds/FLOW-62-execute-approved-refund-confirmed.png" width="3840" height="2160" loading="lazy" alt="Thực hiện hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200."></a></li><li id="flow-63">
+    <h2>63 · Báo cáo thu chi cập nhật từ các giao dịch UAT vừa thực hiện.</h2>
+    <p class="meta">Quản lý · reports/FLOW-63-cash-and-refund.png</p>
+    <a href="../../../doc/asset/screenshots/reports/FLOW-63-cash-and-refund.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/reports/FLOW-63-cash-and-refund.png" width="3840" height="2160" loading="lazy" alt="Báo cáo thu chi cập nhật từ các giao dịch UAT vừa thực hiện."></a></li><li id="flow-64">
+    <h2>64 · Nhật ký kiểm toán lưu các bước trong luồng UAT.</h2>
+    <p class="meta">Kiểm toán · audit/FLOW-64-immutable-history.png</p>
+    <a href="../../../doc/asset/screenshots/audit/FLOW-64-immutable-history.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/audit/FLOW-64-immutable-history.png" width="3840" height="2160" loading="lazy" alt="Nhật ký kiểm toán lưu các bước trong luồng UAT."></a></li></ol>
+    <details><summary>42 ảnh tổng quan màn hình và vai trò</summary><ol><li id="overview-1">
+    <h2>Đăng nhập, không hiển thị mật khẩu.</h2>
+    <p class="meta">Chưa đăng nhập · Login.png</p>
+    <a href="../../../doc/asset/screenshots/Login.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/Login.png" width="3840" height="2160" loading="lazy" alt="Đăng nhập, không hiển thị mật khẩu."></a></li><li id="overview-2">
+    <h2>Tổng quan tiếp nhận có lượt đang hoạt động.</h2>
+    <p class="meta">Lễ tân · UAT-01-Reception-Home.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-01-Reception-Home.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-01-Reception-Home.png" width="3840" height="2160" loading="lazy" alt="Tổng quan tiếp nhận có lượt đang hoạt động."></a></li><li id="overview-3">
+    <h2>Lịch hẹn cùng ngày có dữ liệu UAT.</h2>
+    <p class="meta">Lễ tân · UAT-02-Appointments.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-02-Appointments.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-02-Appointments.png" width="3840" height="2160" loading="lazy" alt="Lịch hẹn cùng ngày có dữ liệu UAT."></a></li><li id="overview-4">
+    <h2>Hàng đợi tiếp nhận, các trạng thái khác nhau.</h2>
+    <p class="meta">Lễ tân · UAT-03-Reception-Queue.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-03-Reception-Queue.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-03-Reception-Queue.png" width="3840" height="2160" loading="lazy" alt="Hàng đợi tiếp nhận, các trạng thái khác nhau."></a></li><li id="overview-5">
+    <h2>Danh sách hồ sơ hành chính UAT.</h2>
+    <p class="meta">Lễ tân · UAT-15-Patients.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-15-Patients.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-15-Patients.png" width="3840" height="2160" loading="lazy" alt="Danh sách hồ sơ hành chính UAT."></a></li><li id="overview-6">
+    <h2>Điều dưỡng xem đúng lượt được phân công.</h2>
+    <p class="meta">Điều dưỡng · UAT-04-Nurse-Encounters.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-04-Nurse-Encounters.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-04-Nurse-Encounters.png" width="3840" height="2160" loading="lazy" alt="Điều dưỡng xem đúng lượt được phân công."></a></li><li id="overview-7">
+    <h2>Sinh hiệu đã xác nhận từ API thật.</h2>
+    <p class="meta">Điều dưỡng · UAT-37-Vitals.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-37-Vitals.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-37-Vitals.png" width="3840" height="2160" loading="lazy" alt="Sinh hiệu đã xác nhận từ API thật."></a></li><li id="overview-8">
+    <h2>Bác sĩ và ngữ cảnh lượt khám.</h2>
+    <p class="meta">Bác sĩ · UAT-05-Doctor-Encounters.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-05-Doctor-Encounters.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-05-Doctor-Encounters.png" width="3840" height="2160" loading="lazy" alt="Bác sĩ và ngữ cảnh lượt khám."></a></li><li id="overview-9">
+    <h2>Ghi chú SOAP đã ký.</h2>
+    <p class="meta">Bác sĩ · UAT-38-Signed-SOAP.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-38-Signed-SOAP.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-38-Signed-SOAP.png" width="3840" height="2160" loading="lazy" alt="Ghi chú SOAP đã ký."></a></li><li id="overview-10">
+    <h2>Danh sách lượt khám thuộc bác sĩ.</h2>
+    <p class="meta">Bác sĩ · PatientList-doctor.png</p>
+    <a href="../../../doc/asset/screenshots/PatientList-doctor.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/PatientList-doctor.png" width="3840" height="2160" loading="lazy" alt="Danh sách lượt khám thuộc bác sĩ."></a></li><li id="overview-11">
+    <h2>Đường dẫn hồ sơ trước qua ngữ cảnh được phân công.</h2>
+    <p class="meta">Bác sĩ · UAT-16-Prior-Encounters.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-16-Prior-Encounters.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-16-Prior-Encounters.png" width="3840" height="2160" loading="lazy" alt="Đường dẫn hồ sơ trước qua ngữ cảnh được phân công."></a></li><li id="overview-12">
+    <h2>Hồ sơ an toàn thuốc đã cập nhật.</h2>
+    <p class="meta">Bác sĩ · UAT-17-Medication-Profile.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-17-Medication-Profile.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-17-Medication-Profile.png" width="3840" height="2160" loading="lazy" alt="Hồ sơ an toàn thuốc đã cập nhật."></a></li><li id="overview-13">
+    <h2>Đơn đã phát hành có tên người bệnh.</h2>
+    <p class="meta">Bác sĩ · UAT-06-Prescriptions.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-06-Prescriptions.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-06-Prescriptions.png" width="3840" height="2160" loading="lazy" alt="Đơn đã phát hành có tên người bệnh."></a></li><li id="overview-14">
+    <h2>Chỉ định đã được phân công kỹ thuật.</h2>
+    <p class="meta">Bác sĩ · UAT-07-Service-Orders.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-07-Service-Orders.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-07-Service-Orders.png" width="3840" height="2160" loading="lazy" alt="Chỉ định đã được phân công kỹ thuật."></a></li><li id="overview-15">
+    <h2>Tệp riêng tư trong phạm vi lượt khám.</h2>
+    <p class="meta">Bác sĩ · UAT-18-Private-Attachments.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-18-Private-Attachments.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-18-Private-Attachments.png" width="3840" height="2160" loading="lazy" alt="Tệp riêng tư trong phạm vi lượt khám."></a></li><li id="overview-16">
+    <h2>Thông báo nội bộ đã chuyển đúng người nhận.</h2>
+    <p class="meta">Bác sĩ · UAT-19-Inbox.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-19-Inbox.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-19-Inbox.png" width="3840" height="2160" loading="lazy" alt="Thông báo nội bộ đã chuyển đúng người nhận."></a></li><li id="overview-17">
+    <h2>Nhà thuốc được phân công, đã cấp một phần.</h2>
+    <p class="meta">Dược sĩ · UAT-08-Pharmacy-Queue.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-08-Pharmacy-Queue.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-08-Pharmacy-Queue.png" width="3840" height="2160" loading="lazy" alt="Nhà thuốc được phân công, đã cấp một phần."></a></li><li id="overview-18">
+    <h2>Kỹ thuật viên xem đúng chỉ định được phân công.</h2>
+    <p class="meta">Kỹ thuật viên · UAT-09-Technician-Queue.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-09-Technician-Queue.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-09-Technician-Queue.png" width="3840" height="2160" loading="lazy" alt="Kỹ thuật viên xem đúng chỉ định được phân công."></a></li><li id="overview-19">
+    <h2>Hóa đơn đã thanh toán của lượt hoàn tất.</h2>
+    <p class="meta">Thu ngân · UAT-10-Invoices.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-10-Invoices.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-10-Invoices.png" width="3840" height="2160" loading="lazy" alt="Hóa đơn đã thanh toán của lượt hoàn tất."></a></li><li id="overview-20">
+    <h2>Khoản thu và số còn có thể hoàn.</h2>
+    <p class="meta">Thu ngân · UAT-11-Receipts.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-11-Receipts.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-11-Receipts.png" width="3840" height="2160" loading="lazy" alt="Khoản thu và số còn có thể hoàn."></a></li><li id="overview-21">
+    <h2>Hoàn nội bộ theo chính sách, có lịch sử.</h2>
+    <p class="meta">Tài chính · UAT-20-Refunds.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-20-Refunds.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-20-Refunds.png" width="3840" height="2160" loading="lazy" alt="Hoàn nội bộ theo chính sách, có lịch sử."></a></li><li id="overview-22">
+    <h2>Báo cáo vận hành có dữ liệu từ luồng UAT.</h2>
+    <p class="meta">Quản lý · UAT-12-Operations-Report.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-12-Operations-Report.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-12-Operations-Report.png" width="3840" height="2160" loading="lazy" alt="Báo cáo vận hành có dữ liệu từ luồng UAT."></a></li><li id="overview-23">
+    <h2>Báo cáo thu chi có khoản thu và hoàn nội bộ.</h2>
+    <p class="meta">Quản lý · UAT-13-Revenue-Report.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-13-Revenue-Report.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-13-Revenue-Report.png" width="3840" height="2160" loading="lazy" alt="Báo cáo thu chi có khoản thu và hoàn nội bộ."></a></li><li id="overview-24">
+    <h2>Danh mục thuốc giả lập.</h2>
+    <p class="meta">Quản lý · UAT-21-Medications.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-21-Medications.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-21-Medications.png" width="3840" height="2160" loading="lazy" alt="Danh mục thuốc giả lập."></a></li><li id="overview-25">
+    <h2>Quy tắc an toàn giả lập.</h2>
+    <p class="meta">Quản lý · UAT-22-Medication-Rules.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-22-Medication-Rules.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-22-Medication-Rules.png" width="3840" height="2160" loading="lazy" alt="Quy tắc an toàn giả lập."></a></li><li id="overview-26">
+    <h2>Nguồn chính sách thuốc được bật.</h2>
+    <p class="meta">Quản lý · UAT-23-Medication-Policy.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-23-Medication-Policy.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-23-Medication-Policy.png" width="3840" height="2160" loading="lazy" alt="Nguồn chính sách thuốc được bật."></a></li><li id="overview-27">
+    <h2>Bảng giá dịch vụ và hiệu lực.</h2>
+    <p class="meta">Quản lý · UAT-24-Service-Prices.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-24-Service-Prices.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-24-Service-Prices.png" width="3840" height="2160" loading="lazy" alt="Bảng giá dịch vụ và hiệu lực."></a></li><li id="overview-28">
+    <h2>Chính sách hoàn nội bộ và duyệt ra về.</h2>
+    <p class="meta">Quản lý · UAT-25-Clinic-Policy.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-25-Clinic-Policy.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-25-Clinic-Policy.png" width="3840" height="2160" loading="lazy" alt="Chính sách hoàn nội bộ và duyệt ra về."></a></li><li id="overview-29">
+    <h2>Yêu cầu duyệt ra về chờ quyết định.</h2>
+    <p class="meta">Quản lý · UAT-26-Discharge-Approvals.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-26-Discharge-Approvals.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-26-Discharge-Approvals.png" width="3840" height="2160" loading="lazy" alt="Yêu cầu duyệt ra về chờ quyết định."></a></li><li id="overview-30">
+    <h2>Mẫu thông báo nội bộ.</h2>
+    <p class="meta">Quản lý · UAT-27-Notification-Templates.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-27-Notification-Templates.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-27-Notification-Templates.png" width="3840" height="2160" loading="lazy" alt="Mẫu thông báo nội bộ."></a></li><li id="overview-31">
+    <h2>Danh mục chẩn đoán minh họa.</h2>
+    <p class="meta">Quản lý · UAT-28-Diagnosis-Catalog.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-28-Diagnosis-Catalog.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-28-Diagnosis-Catalog.png" width="3840" height="2160" loading="lazy" alt="Danh mục chẩn đoán minh họa."></a></li><li id="overview-32">
+    <h2>Trạng thái thông báo đã gửi.</h2>
+    <p class="meta">Lễ tân · UAT-29-Sent-Notifications.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-29-Sent-Notifications.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-29-Sent-Notifications.png" width="3840" height="2160" loading="lazy" alt="Trạng thái thông báo đã gửi."></a></li><li id="overview-33">
+    <h2>Hồ sơ yêu cầu xác minh hợp nhất.</h2>
+    <p class="meta">Xác minh hồ sơ · UAT-30-Merge-Requests.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-30-Merge-Requests.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-30-Merge-Requests.png" width="3840" height="2160" loading="lazy" alt="Hồ sơ yêu cầu xác minh hợp nhất."></a></li><li id="overview-34">
+    <h2>Phòng khám và phòng kỹ thuật.</h2>
+    <p class="meta">Quản trị hệ thống · UAT-31-Rooms.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-31-Rooms.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-31-Rooms.png" width="3840" height="2160" loading="lazy" alt="Phòng khám và phòng kỹ thuật."></a></li><li id="overview-35">
+    <h2>Dịch vụ và thời lượng xếp lịch.</h2>
+    <p class="meta">Quản trị hệ thống · UAT-32-Services.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-32-Services.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-32-Services.png" width="3840" height="2160" loading="lazy" alt="Dịch vụ và thời lượng xếp lịch."></a></li><li id="overview-36">
+    <h2>Ca làm phục vụ nguồn lực trong ngày.</h2>
+    <p class="meta">Quản trị hệ thống · UAT-33-Staff-Schedules.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-33-Staff-Schedules.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-33-Staff-Schedules.png" width="3840" height="2160" loading="lazy" alt="Ca làm phục vụ nguồn lực trong ngày."></a></li><li id="overview-37">
+    <h2>Biểu mẫu quản lý năng lực dịch vụ.</h2>
+    <p class="meta">Quản trị hệ thống · UAT-34-Provider-Services.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-34-Provider-Services.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-34-Provider-Services.png" width="3840" height="2160" loading="lazy" alt="Biểu mẫu quản lý năng lực dịch vụ."></a></li><li id="overview-38">
+    <h2>Nhân sự UAT theo vai trò độc lập.</h2>
+    <p class="meta">Quản trị hệ thống · UAT-35-Staff-Accounts.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-35-Staff-Accounts.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-35-Staff-Accounts.png" width="3840" height="2160" loading="lazy" alt="Nhân sự UAT theo vai trò độc lập."></a></li><li id="overview-39">
+    <h2>Danh mục vai trò và phân quyền.</h2>
+    <p class="meta">Quản trị hệ thống · UAT-36-Roles.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-36-Roles.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-36-Roles.png" width="3840" height="2160" loading="lazy" alt="Danh mục vai trò và phân quyền."></a></li><li id="overview-40">
+    <h2>Audit ghi nhận các thao tác UAT thật, không narrative lâm sàng.</h2>
+    <p class="meta">Kiểm toán · UAT-14-Audit-Log.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-14-Audit-Log.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-14-Audit-Log.png" width="3840" height="2160" loading="lazy" alt="Audit ghi nhận các thao tác UAT thật, không narrative lâm sàng."></a></li><li id="overview-41">
+    <h2>Lịch sử kiểm toán hồ sơ được chọn bằng tên.</h2>
+    <p class="meta">Kiểm toán · UAT-39-Patient-Audit.png</p>
+    <a href="../../../doc/asset/screenshots/UAT-39-Patient-Audit.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/UAT-39-Patient-Audit.png" width="3840" height="2160" loading="lazy" alt="Lịch sử kiểm toán hồ sơ được chọn bằng tên."></a></li><li id="overview-42">
+    <h2>Khung trống đã tra qua tên bác sĩ/dịch vụ/phòng.</h2>
+    <p class="meta">Bác sĩ · Khung giờ trống - doctor.png</p>
+    <a href="../../../doc/asset/screenshots/Khung%20gi%E1%BB%9D%20tr%E1%BB%91ng%20-%20doctor.png" target="_blank" rel="noopener"><img src="../../../doc/asset/screenshots/Khung%20gi%E1%BB%9D%20tr%E1%BB%91ng%20-%20doctor.png" width="3840" height="2160" loading="lazy" alt="Khung trống đã tra qua tên bác sĩ/dịch vụ/phòng."></a></li></ol></details></main></html>

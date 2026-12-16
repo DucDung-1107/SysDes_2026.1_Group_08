@@ -1147,5 +1147,25 @@
     "manifestSha256":  "0411f3e8f40650542470c574be743281e1ed2f93c86ea8dbf71cd40d8465d3a2",
     "kept":  "Production .next build; backend target runnable jar/logs/XML archives/browser proof; source/tests/migrations/lockfiles/dependencies/review history; unknown or protected files.",
     "writerCount":  0
-}
+},
+    "uatScreenshotRefresh20261216": {
+        "status": "deleted-verified-task-duplicates",
+        "reason": "Canonical106PNG and gallery/manifest published and SHA verified; remove only duplicate task staging and derived contact sheets after saved evidence/checkpoint.",
+        "targets": [
+            "src/backend/target/uat-screenshots-new",
+            "src/backend/target/uat-final-contact-1.png through uat-final-contact-9.png",
+            "src/backend/target/uat-screenshots-contact-1.png through uat-screenshots-contact-4.png if present"
+        ],
+        "writerCount": 0,
+        "writerCheck": "Read-only elevated CIM query returned no matching node/java/postgres/browser capture workers; normal sandbox query denied and no deletion occurred on that failed preflight.",
+        "kept": "Canonical106PNG, gallery/manifest, original17-image ZIP+manifest, reusable spec/config, successful/failed logs/results and meaningful traces, build/dependencies and review history.",
+        "recreate": "Opt-in command in src/docs/evidence/uat-screenshots.json; contact sheets derive only from canonical PNG.",
+        "completedAt": "2026-12-16T13:04:18.221124+00:00",
+        "deletedFiles": 121,
+        "deletedBytes": 36026793,
+        "manifest": "src/backend/target/uat-screenshot-cleanup-manifest-20261216.json",
+        "manifestSha256": "6394ec887fd70c5f57020fa29e73b8f2c06eb79cabb3c0b970343f179828506e",
+        "verification": "106 canonical PNG checksums reverified immediately before deletion;108 stage files and13 derived contact sheets only, no reparse points, each target exclusively readable, saved per-file SHA inventory and checkpoint before deletion; all121targets absent afterward.",
+        "remainingCanonicalImages": 106
+    }
 }

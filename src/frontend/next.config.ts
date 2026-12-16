@@ -4,6 +4,7 @@ if (!/^https?:\/\/[^/]+$/.test(backend)) throw new Error('MEDORA_API_ORIGIN must
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  devIndicators: process.env.MEDORA_UAT_CAPTURE === 'true' ? false : undefined,
   logging: {incomingRequests: false},
   output: process.env.MEDORA_STANDALONE === 'true' ? 'standalone' : undefined,
   async rewrites() {

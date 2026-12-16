@@ -10,6 +10,7 @@ if (fixture.kind!=='isolated-synthetic-browser-fixture' || !/^http:\/\/127\.0\.0
 
 export default defineConfig({
   testDir:'./e2e',
+  testIgnore:process.env.MEDORA_UAT_CAPTURE === 'true' ? undefined : '**/uat-screenshots.spec.ts',
   fullyParallel:false,
   workers:1,
   retries:0,

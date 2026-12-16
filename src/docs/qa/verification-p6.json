@@ -4785,7 +4785,7 @@
     },
     "supersededBy": "finalIntegratedRun; this record remains prior206IT/87frontend/10browser milestone, not the newest source verification"
   },
-  "nextStep": "No additional confirmed in-scope module gap after selected-original correction. P7 excluded. Global51/UAT remains partial; teach Git commands on request without executing commit/push/merge. Cleanup only confirmed generated artifacts after saved proof.",
+  "nextStep": "Owner authorized publishing the completed UAT screenshot set to origin/main. Check actual Git history/remote for result; preserve six protected local document edits and existing review/global-gate limits. No further business scope authorized.",
   "finalUiMarkerCorrection": {
     "requirement": "QA48 required red asterisk and required text; optional filters unmarked",
     "files": [
@@ -5098,6 +5098,107 @@
       "target": "src/frontend/.next/dev",
       "productionBuildKept": true,
       "noOtherDeletion": "Source/tests/migrations/dependencies/evidence/review history and protected docs kept."
+    }
+  },
+  "uatScreenshotRefresh20261216": {
+    "status": "published-and-verified-cleanup-complete",
+    "authorization": "Owner explicitly requested a complete new coherent doc/asset/screenshots set showing full UAT flows. Exception applies only to screenshots outside src; other group docs/UML/report remain protected.",
+    "sourceCommit": "f24fa8bc6088adb46912451f8d611a00c0a46ca2",
+    "branch": "main",
+    "soleEditor": "Codex",
+    "gitMutation": "Capture task made no Git mutations. Owner subsequently explicitly authorized scoped commit/push to origin/main with message Ảnh flow UAT Medora; actual resulting commit is recorded by Git history.",
+    "images": 106,
+    "workflowImages": 64,
+    "overviewImages": 42,
+    "moduleRoutes": 36,
+    "pixels": {
+      "width": 3840,
+      "height": 2160
+    },
+    "imageBytes": 30617063,
+    "evidence": {
+      "manifest": "src/docs/evidence/uat-screenshots.json",
+      "manifestSha256": "18cca7cd38b206c657596e541143a7689397f9573578421e2f8a909f2dc3a072",
+      "gallery": "src/docs/evidence/uat-screenshots.html",
+      "gallerySha256": "6720c1d4b0dad7d409d891f3c5b723c027965a7ca30cf1c092a0a808d7e1de09",
+      "canonicalDirectory": "doc/asset/screenshots"
+    },
+    "workflow": "Same synthetic patient UAT Vũ Thanh Hà: registration, booking, check-in, vitals, consultation, diagnosis, signed SOAP, prescription/safety/issue, assigned dispensing, technical order/allocation/private upload/result/review, closure, invoice, collection, receipt download, automatic and independent-approval refunds, revenue/audit.",
+    "negativeStates": [
+      "Client required-field validation; zero patient POSTs before correction.",
+      "Premature encounter closure returns actual HTTP409; input retained and later completion succeeds."
+    ],
+    "confirmation": "Action photos follow actual HTTP acknowledgement, success-message assertion and UI refresh; downloaded receipt content verified against actual payment ID/amount.",
+    "verification": {
+      "browser": {
+        "stats": {
+          "startTime": "2026-12-16T12:49:34.697Z",
+          "duration": 189548.379,
+          "expected": 1,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "scenarioCount": 1,
+        "processExitCode": 0,
+        "artifacts": "src/backend/target/uat-complete-state-browser-artifacts",
+        "evidence": [
+          {
+            "file": "src/backend/target/uat-complete-state-browser.log",
+            "sha256": "5d31fa99773192fd3b0f9154a8cd9da8734bcff60439a20a78b212afafdffe01"
+          },
+          {
+            "file": "src/backend/target/uat-complete-state-browser-results.json",
+            "sha256": "395f92ecf44db781a51dda011671c64bdea28af99b2f2c311260d1e5bf81c80f"
+          },
+          {
+            "file": "src/backend/target/uat-state-final-lint.log",
+            "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+          },
+          {
+            "file": "src/backend/target/uat-state-final-typecheck.log",
+            "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+          },
+          {
+            "file": "src/backend/target/uat-final-build.log",
+            "sha256": "25c12541ac753e7eadb7f8461beffffe9acb2522cc28155be2edb04e34c261fe"
+          }
+        ]
+      },
+      "lint": "passed, native exit0; uat-state-final-lint.log",
+      "typecheck": "passed, native exit0; uat-state-final-typecheck.log",
+      "build": "passed, native exit0; uat-final-build.log; app/config unchanged since build, subsequent refinements only capture spec",
+      "visualInspection": "Final nine contact sheets plus representative native-size frames and actual gallery preview inspected; consistent sharp 4K, no dev indicator or unfinished loading frame.",
+      "gallery": "Actual headless Chromium file open: title verified, 106 image paths exist, 11 workflow sections, first image native3840px.",
+      "backendOrUnitRerun": false,
+      "galleryPreview": {
+        "file": "src/backend/target/uat-gallery-preview.png",
+        "sha256": "878c0b8ecad797cc9c0f1ad48a76a79243d8454218d60bd70a0817f8109625f9"
+      }
+    },
+    "originals": {
+      "archive": "src/backend/target/uat-screenshots-originals-20261216.zip",
+      "archiveSha256": "6c6a8e8c45866c119bf409c79961bf68766dcfc5dc8820a334da0449200b1975",
+      "manifest": "src/backend/target/uat-screenshots-originals-manifest-20261216.json",
+      "oldNamesPreserved": 17,
+      "allOriginalHashesVerifiedBeforeReplacement": true,
+      "allNewCanonicalHashesVerified": true
+    },
+    "failuresPreserved": "Earlier actual failures (event timestamp, production rewrite origin, route-announcer error guard, validation shot, ambiguous allocation selector, native-download body) diagnosed and corrected in capture tooling/data only. Logs/results and meaningful failure traces remain in backend/target; final authoritative run is uat-complete-state-browser-results.json, 1 scenario pass, not106tests.",
+    "review": "Artifact/capture tooling task; no new model review, task ID or counter reset. Historical model coverage and Codex-only final fixes unchanged.",
+    "protectedFilesVerifiedUnchanged": true,
+    "limitations": [
+      "Desktop 1920x1080 CSS viewport at DPR2; not a new mobile/accessibility/global error matrix.",
+      "One full synthetic core scenario and module overviews do not close all51 QA recommendations or every per-function failure requirement.",
+      "Private attachment uses isolated test storage; no live S3 claim.",
+      "No new independent model review; historical task IDs/counters and P7 hold unchanged."
+    ],
+    "cleanup": "cleanup-P6.json#uatScreenshotRefresh20261216:121 verified duplicate/derived files,36,026,793bytes removed. Canonical106PNG, original17ZIP, logs/results/failure history and tooling kept.",
+    "gitPublicationAuthorization": {
+      "message": "Ảnh flow UAT Medora",
+      "target": "origin/main",
+      "baseCommit": "f24fa8bc6088adb46912451f8d611a00c0a46ca2",
+      "scope": "106 canonical PNG, gallery/manifest, opt-in capture tooling/config and related QA records; six preexisting protected document edits excluded."
     }
   }
 }

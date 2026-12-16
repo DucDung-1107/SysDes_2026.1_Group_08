@@ -192,9 +192,13 @@
           "caseId": "TC-QA03-S01",
           "kind": "S",
           "expectation": "function folders and descriptive case filenames",
-          "executionStatus": "not-run",
+          "executionStatus": "passed",
           "actualHttpStatus": null,
-          "evidence": null
+          "evidence": {
+            "manifest": "src/docs/evidence/uat-screenshots.json",
+            "verification": "src/docs/qa/verification-p6.json#uatScreenshotRefresh20261216",
+            "actual": "11 function folders and64 descriptive ordered FLOW filenames verified in canonical directory; old17 names preserved."
+          }
         },
         {
           "caseId": "TC-QA03-S02",
@@ -229,8 +233,11 @@
         "ACCESSIBILITY"
       ],
       "checkpointEvidence": {
-        "verification": "src/docs/qa/verification-p6.json#finalIntegratedRun",
-        "limitation": "Actual internal regression and selected per-case screenshots; original QA03 protected doc/asset/screenshots location variance retained. All51/globalUAT not closed; P7 gateway held; do not blanket-pass existing not-run cases."
+        "verification": "src/docs/qa/verification-p6.json#uatScreenshotRefresh20261216",
+        "limitation": "Owner-authorized refresh resolved only the QA03 canonical screenshot path variance. 106 new4K images:64 real full-flow steps,42 overviews/36module routes, client validation and actual closure409. Per-function failure/recovery, responsive/keyboard and all51 global evidence remain incomplete; do not blanket-pass not-run cases.",
+        "previousLimitation": "Actual internal regression and selected per-case screenshots; original QA03 protected doc/asset/screenshots location variance retained. All51/globalUAT not closed; P7 gateway held; do not blanket-pass existing not-run cases.",
+        "manifest": "src/docs/evidence/uat-screenshots.json",
+        "gallery": "src/docs/evidence/uat-screenshots.html"
       }
     },
     {
@@ -6690,8 +6697,11 @@
         "ACCESSIBILITY"
       ],
       "checkpointEvidence": {
-        "verification": "src/docs/qa/verification-p6.json#finalIntegratedRun",
-        "limitation": "Actual internal regression and selected per-case screenshots; original QA03 protected doc/asset/screenshots location variance retained. All51/globalUAT not closed; P7 gateway held; do not blanket-pass existing not-run cases."
+        "verification": "src/docs/qa/verification-p6.json#uatScreenshotRefresh20261216",
+        "limitation": "Owner-authorized refresh resolved only the QA03 canonical screenshot path variance. 106 new4K images:64 real full-flow steps,42 overviews/36module routes, client validation and actual closure409. Per-function failure/recovery, responsive/keyboard and all51 global evidence remain incomplete; do not blanket-pass not-run cases.",
+        "previousLimitation": "Actual internal regression and selected per-case screenshots; original QA03 protected doc/asset/screenshots location variance retained. All51/globalUAT not closed; P7 gateway held; do not blanket-pass existing not-run cases.",
+        "manifest": "src/docs/evidence/uat-screenshots.json",
+        "gallery": "src/docs/evidence/uat-screenshots.html"
       }
     }
   ]
