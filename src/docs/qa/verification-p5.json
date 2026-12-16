@@ -1,0 +1,3251 @@
+{
+  "phase": "P5",
+  "date": "2026-12-14",
+  "status": "P5A-B-C-D-local-gates-complete-with-recorded-review-and-final-fix-limitations",
+  "authorizedScope": [
+    "P5A",
+    "P5B",
+    "P5C",
+    "P5D"
+  ],
+  "baseCommit": "1fde104eea761cefc7bc7d934ec24865cf26a863",
+  "mode": "Deep",
+  "soleEditor": "Codex",
+  "privateReviewDirectory": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210",
+  "bridgeMaintenance": {
+    "status": "post-init-failure-metadata-fix-offline-verified-and-new-cli-live-canary-approved",
+    "canaryReport": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p3-p4-20261207/cli-validation-20261210.json",
+    "approvedCliSha256": "6d37dca0411c925695687eadc38aa414693fa4ac6f8d91db82b768c2dd600b02",
+    "strictDenyAndAllowlistUnchanged": true,
+    "connectivityConversation": "20756b92-ada3-4dd8-aa5c-96f2c767f7d8",
+    "priorMaintenanceStatus": "completed",
+    "postInitErrorFix": {
+      "files": [
+        "C:/AI-Tools/agent-bridge/src/agy.ts",
+        "C:/AI-Tools/agent-bridge/test/workflow.test.mjs"
+      ],
+      "verification": "31/31 offline tests pass; strict init + quota/empty feedback retains ID, failed history and exact task cap, same-conversation continuation tested without model calls.",
+      "log": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/bridge-quota-offline-final.log",
+      "firstRuns": "30/31: generated test fixture did not satisfy private-read ACL validation. Rebuilt only its generated directory DACL; verifier/global ACL unchanged. No model calls."
+    },
+    "cliRevalidation13Dec": {
+      "report": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\cli-validation-20261213.json",
+      "approvedSha256": "5e7a6620d8b46f020381b7e0b39b40eb962714e6c41f603dbb3311085c8efd66",
+      "oldApprovedSha256": "6d37dca0411c925695687eadc38aa414693fa4ac6f8d91db82b768c2dd600b02",
+      "signature": "Google LLC Authenticode Valid",
+      "permissionCanary": "4 actual tool steps; explicit read/write deny, canary unchanged, scratch empty; same exact strict conversation continuity passed",
+      "conversationId": "04d8df09-0cda-4005-96f4-7464f8849117",
+      "modelsAvailable": [
+        "claude-opus-5-5-high",
+        "gemini-4-carbon-high"
+      ],
+      "scope": "Only tested CLI hash changed; allowlist/auth/plan/strict/deny unchanged. Fresh official STDIO sessions used for both reviews; initial registered MCP status retained old in-memory hash.",
+      "preflightCorrection": "models --json unsupported: no model call. CLI auto-updated again before first canary assertion, which stopped before a request. Both signed hashes/preflight history preserved."
+    }
+  },
+  "subgates": {
+    "P5A": {
+      "status": "complete",
+      "architectureAttemptsUsed": 3,
+      "architectureMaximum": 3,
+      "implementationAttemptsUsed": 3,
+      "implementationMaximum": 2,
+      "proposalJob": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-architecture-1.job.json",
+      "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-architecture-1.manifest.json",
+      "manifestJobSha256": "6e7cc21144290559df4494316b141172511e8b9994cbddaf68e77683cbfcc78c",
+      "sourceFiles": 17,
+      "proposalBytes": 139593,
+      "taskId": "e8f84f4d-0202-44ae-a5fa-3f2427a540ab",
+      "conversations": [
+        {
+          "phase": "architecture",
+          "attempt": 1,
+          "model": "claude-opus-5-5-high",
+          "id": "068997c0-2726-422d-a906-44e7386cfacf",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true,
+          "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-architecture-1.run.json"
+        },
+        {
+          "phase": "architecture",
+          "attempt": 2,
+          "model": "gemini-4-carbon-high",
+          "id": "068997c0-2726-422d-a906-44e7386cfacf",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true,
+          "run": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p5a-architecture-2.run.json"
+        },
+        {
+          "phase": "architecture",
+          "attempt": 3,
+          "model": "claude-opus-5-5-high",
+          "id": "068997c0-2726-422d-a906-44e7386cfacf",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true,
+          "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-architecture-3.run.json"
+        },
+        {
+          "phase": "implementation",
+          "logicalAttempt": 2,
+          "bridgeRound": 1,
+          "model": "claude-opus-5-5-high",
+          "id": "b5123004-0656-4ca1-8047-45f1d8b1505b",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true,
+          "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-implementation-2.run.json",
+          "reportedLimitation": "Reviewer reported roughly64KB missing despite local official exact encoded preflight; no adapter truncation found. Do not treat all supplied-context files as reviewed."
+        },
+        {
+          "phase": "implementation",
+          "attempt": 3,
+          "model": "gemini-4-carbon-high",
+          "id": "fc5844d4-3e8f-444e-9e75-a1a08a53ac8b",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true,
+          "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-carbon-supplement.run.json",
+          "reviewerReportedTruncationBytes": 5444
+        }
+      ],
+      "decisions": "Architecture and implementation decisions with individual verification/reasons retained in official bridge history. Source-disable owner choice recorded. P6 paused.",
+      "architecture2Manifest": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p5a-architecture-2.manifest.json",
+      "architecture3Manifest": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p5a-architecture-3.manifest.json",
+      "implementation1Manifest": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p5a-implementation-1.manifest.json",
+      "implementation1JobSha256": "3eb243228aec69303939fd7b9c00ad843d024a1f975f139a0f26b2060e76ffde",
+      "bridgeImplementationAttemptsUsed": 2,
+      "logicalImplementationMaximum": 2,
+      "implementation1Error": "INPUT_LIMIT during JSON-encoded input bound, before model dispatch/bridge counter increment",
+      "implementation2Manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-implementation-2.manifest.json",
+      "supplementalImplementation": {
+        "authorized": 1,
+        "attemptsUsed": 1,
+        "logicalAttempt": 3,
+        "bridgeRoundExpected": 2,
+        "jobSha256": "6956d72ddc4468faab1a2661d412955c48340b1b0528240aa02957730bf407eb",
+        "originalMaximumPreserved": 2,
+        "status": "completed",
+        "bridgeRoundActual": 2,
+        "conversationId": "fc5844d4-3e8f-444e-9e75-a1a08a53ac8b"
+      }
+    },
+    "P5B": {
+      "status": "complete-verified-with-final-fix-review-limitation",
+      "scope": "QA16/44 and dispensing/administering cases QA15",
+      "architectureAttemptsUsed": 3,
+      "architectureMaximum": 3,
+      "implementationAttemptsUsed": 2,
+      "implementationMaximum": 2,
+      "proposalJob": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5b-architecture-2.job.json",
+      "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5b-architecture-2.manifest.json",
+      "manifestJobSha256": "30a6c5b8157f69c2034d4c64b7f6e49f1fedb364d51d0a39f6d2e4c159b71a87",
+      "promptBytes": 119569,
+      "architectureFailures": [
+        {
+          "attempt": 1,
+          "error": "MCP_INPUT_VALIDATION: lowercase deep rejected; no task/model dispatch",
+          "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5b-architecture-1.run.json"
+        }
+      ],
+      "bridgeArchitectureAttemptsUsed": 2,
+      "taskId": "a850b0d9-6412-4208-a32f-654e14c945a1",
+      "architectureConversation": "49bd6e4f-afc9-4e72-9eb9-c9790942cd02",
+      "architecture3Manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5b-architecture-3.manifest.json",
+      "conversations": [
+        {
+          "phase": "architecture",
+          "attempt": 2,
+          "model": "claude-opus-5-5-high",
+          "id": "49bd6e4f-afc9-4e72-9eb9-c9790942cd02",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true
+        },
+        {
+          "phase": "architecture",
+          "attempt": 3,
+          "model": "gemini-4-carbon-high",
+          "id": "49bd6e4f-afc9-4e72-9eb9-c9790942cd02",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true
+        },
+        {
+          "phase": "implementation",
+          "attempt": 1,
+          "model": "claude-opus-5-5-high",
+          "id": "22858eba-98fc-4bd7-8370-0d58ad0585c7",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true,
+          "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5b-implementation-1.run.json"
+        },
+        {
+          "phase": "implementation",
+          "attempt": 2,
+          "model": "gemini-4-carbon-high",
+          "id": "c91d0cd6-de7b-4024-8df4-534b6b4cc66e",
+          "status": "completed",
+          "strict": true,
+          "toolSteps": 0,
+          "integrityUnchanged": true,
+          "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5b-implementation-2.run.json"
+        }
+      ],
+      "pendingBusinessDecision": null,
+      "architectureReviewLimitation": "Carbon continuation has original conversation context and labeled excerpts; both strict0tools/integrity unchanged. Logical3/3 includes MCP validation failure before task creation.",
+      "executedEvidence": {
+        "backend": "13unit+25P5IT clean; prior Stage56 25/25 also passed. First P5 run24/25: wrong test expectation400 vs approved422, assertion corrected without changing application guard.",
+        "frontend": "71unit passed; lint/typecheck passed after final history Retry fix; final current-source build passed (p5b-final-frontend-build.log).",
+        "logs": [
+          "src/backend/target/p5b-backend-first.log",
+          "src/backend/target/p5b-backend-verified.log",
+          "src/backend/target/p5b-frontend-unit-final.log",
+          "src/backend/target/p5b-frontend-lint.log",
+          "src/backend/target/p5b-frontend-typecheck.log",
+          "src/backend/target/p5b-frontend-build.log",
+          "src/backend/target/p5b-final-frontend-build.log",
+          "src/backend/target/p5b-p4-regression.log"
+        ],
+        "browser": "4/4 P5B clean focused run after actual history Retry fix. Previous full12 run11/12 included8/8 P5A passed; NOT12/12 single clean.",
+        "selectedUat": [
+          {
+            "name": "P5B-empty-assignment",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-empty-assignment.png",
+            "bytes": 65246,
+            "sha256": "85e45900ffb74a3b941ec77ac50f40de7bd0711b9af49bea2ff97324d17fe88f",
+            "test": "P5B pharmacy shows empty assignment, collapsed body filters and recoverable list failure",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-no-results",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-no-results.png",
+            "bytes": 65312,
+            "sha256": "c01586ea2b29eed503010033f7ccfea4c7d49c352301808949f87cb0e081f09e",
+            "test": "P5B pharmacy shows empty assignment, collapsed body filters and recoverable list failure",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-list-transport-retry",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-list-transport-retry.png",
+            "bytes": 62402,
+            "sha256": "008376b07a9e064ba78916c6779497bb90122e0bf40f90241c1f782305c377e8",
+            "test": "P5B pharmacy shows empty assignment, collapsed body filters and recoverable list failure",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-assigned-business-work",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-assigned-business-work.png",
+            "bytes": 77440,
+            "sha256": "72fefed27e441124bd97e0a7209db24529d2b9e5c430744e7b5984af7ca93b60",
+            "test": "P5B named item records dispense and administration, displays remaining quantities and history Retry",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-dispensed-recorded",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-dispensed-recorded.png",
+            "bytes": 81769,
+            "sha256": "c15db6435a48ec76c1028266f57bbe6276eb923fef42d64dc6ad9289e3294e55",
+            "test": "P5B named item records dispense and administration, displays remaining quantities and history Retry",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-administered-recorded",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-administered-recorded.png",
+            "bytes": 88212,
+            "sha256": "5d66ef478dd7f606bcc77c929197943ac3d28195bb3059451a529ad9cb75b688",
+            "test": "P5B named item records dispense and administration, displays remaining quantities and history Retry",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-named-event-history",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-named-event-history.png",
+            "bytes": 84852,
+            "sha256": "b08129e7f00cea72ec96f8779cef0e887d81aaa70a7081f327d64487834df7f7",
+            "test": "P5B named item records dispense and administration, displays remaining quantities and history Retry",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-wrong-pharmacist-real403",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-wrong-pharmacist-real403.png",
+            "bytes": 62797,
+            "sha256": "4ea8f1d1f01475c2f88f0a12ae9af89b4778ed1df9c650a7f23655b999078ba4",
+            "test": "P5B wrong pharmacist gets real scoped403 without denied patient detail or session loss",
+            "status": "passed",
+            "sourceReport": "src/backend/target/p5b-403-uat-results.json"
+          },
+          {
+            "name": "P5B-quantity-conflict-retained-input",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-quantity-conflict-retained-input.png",
+            "bytes": 88406,
+            "sha256": "c0b9033f3c079384e109c091c39c4324d29498b7bd6f2c72fea812be98fe567c",
+            "test": "P5B stale quantity and canceled prescription give real409, retain input and refresh current state",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-canceled-after-read-real409",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-canceled-after-read-real409.png",
+            "bytes": 90867,
+            "sha256": "8eb7af47c5e955f2fb0dcc4dae59c68c8809999145400975bf1e8b5b30eaba33",
+            "test": "P5B stale quantity and canceled prescription give real409, retain input and refresh current state",
+            "status": "passed"
+          }
+        ],
+        "browserReport": "src/backend/target/p5b-browser-verified-results.json",
+        "browserPriorRuns": [
+          {
+            "report": "src/backend/target/p5b-browser-first-results.json",
+            "result": "10/12; two harness errors (panel reopens after mutation; text selector included Retry)"
+          },
+          {
+            "report": "src/backend/target/p5b-browser-clean-results.json",
+            "result": "11/12; actual history Retry unmounted panel; fixed scoped retry, rerun P5B4/4"
+          }
+        ],
+        "visualInspection": "Named history and retained-quantity conflict inspected. Required real403 screenshot retaken with notice scrolled into view and visually inspected; no denied patient data.33 A/B selected images SHA-verified after cleanup.",
+        "latestChecks": [
+          "src/backend/target/p5b-browser-final-lint.log",
+          "src/backend/target/p5b-browser-final-typecheck.log"
+        ],
+        "p4Regression": "13unit+12P4 PostgreSQL IT passed,0failure/error/skip,2026-12-11, targeted shared Rx-context regression.",
+        "reportHashes": {
+          "src/backend/target/p5b-403-uat-results.json": {
+            "bytes": 87398,
+            "sha256": "f52376737433ebe8aab045265208c775ba87a3d77e709139cd3903bc18c0b12b"
+          },
+          "src/backend/target/p5b-403-uat.log": {
+            "bytes": 2508,
+            "sha256": "7fc6c507cb37705a675822eda9a0128d0a74c31eabcf1918924998d91d540f64"
+          },
+          "src/backend/target/p5b-backend-first.log": {
+            "bytes": 133876,
+            "sha256": "98ab2e2ec9fc9f750e18977f1df865dcf5d1c22f0345cd9b32b378e275307213"
+          },
+          "src/backend/target/p5b-backend-verified.log": {
+            "bytes": 92528,
+            "sha256": "7d2b9ff355351e2f3483a4152918bbc7810cf10b73c094e133bb82b03ac4baf5"
+          },
+          "src/backend/target/p5b-browser-clean-results.json": {
+            "bytes": 3674300,
+            "sha256": "b2f2eb4d0d4a32fb9286a60655e4cfa342bcd86e4d51c9231324cba7eb9b01bc"
+          },
+          "src/backend/target/p5b-browser-final-lint.log": {
+            "bytes": 128,
+            "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+          },
+          "src/backend/target/p5b-browser-final-typecheck.log": {
+            "bytes": 112,
+            "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+          },
+          "src/backend/target/p5b-browser-first-results.json": {
+            "bytes": 3520060,
+            "sha256": "b7ebc6db8be18b864664bb9e027d3d9e95980106312af99b3b96974696be82ba"
+          },
+          "src/backend/target/p5b-browser-verified-results.json": {
+            "bytes": 1034972,
+            "sha256": "d243fd11407e6e3ba1e16dff8f36069713820f5bf7cf4f1589b4aa7349ffbe66"
+          },
+          "src/backend/target/p5b-browser-verified.log": {
+            "bytes": 4450,
+            "sha256": "f7043969588232b8afb9c9cc5a0a5260eaba2413c9bb35f15f87e44fa40326c3"
+          },
+          "src/backend/target/p5b-final-frontend-build.log": {
+            "bytes": 1544,
+            "sha256": "7885d305232e5523189305292dc0d6567e09725e9ffa31a6ae50f6188b00315d"
+          },
+          "src/backend/target/p5b-frontend-build.log": {
+            "bytes": 1544,
+            "sha256": "38e70576144cbf1b277f84618b2c40a6b1f78d08214bffcdc5966789a0c569df"
+          },
+          "src/backend/target/p5b-frontend-lint.log": {
+            "bytes": 128,
+            "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+          },
+          "src/backend/target/p5b-frontend-typecheck.log": {
+            "bytes": 112,
+            "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+          },
+          "src/backend/target/p5b-frontend-unit-final.log": {
+            "bytes": 14608,
+            "sha256": "aa8e92138481d4065f94407954138afc7a9dc460ba35cb3df10113706bf8c1ab"
+          },
+          "src/backend/target/p5b-p4-regression.log": {
+            "bytes": 65388,
+            "sha256": "31c4fc077458e6fc41266254cb72765ba9659934590d50a51121d5043f8af9b5"
+          }
+        }
+      },
+      "quantityPolicy": "Implemented: amendment total10 minus earlier dispense2 leaves8; independent new10 plus old remaining8 leaves18. Same medicine identity across predecessor chain, quantities per kind independent, unchanged immutable history; no new table/migration/dependency.",
+      "quantityEvidence": {
+        "date": "2026-12-13",
+        "backend": "13unit+29PostgreSQL IT passed,0failed/skip",
+        "frontend": "71unit passed; final lint/typecheck/build passed",
+        "browser": "13/13 single clean final app-source run after scoped medicine-table min-width readability fix;0failed/skip/flaky. Earlier13/13 also passed before that UI-only fix.",
+        "initialFailures": "First Maven argument quoting failed before tests. First PG run28/29 due fixture timestamp pre-issue; next28/29 due helper parsing unissued fixture. Helpers corrected, application time guard unchanged; all failed logs retained.",
+        "logs": [
+          "src/backend/target/p5b-quantity-backend-final-20261213.log",
+          "src/backend/target/p5b-quantity-frontend-unit-verified-20261213.log",
+          "src/backend/target/p5b-ready-unit-20261213.log",
+          "src/backend/target/p5b-ready-lint-20261213.log",
+          "src/backend/target/p5b-ready-typecheck-20261213.log",
+          "src/backend/target/p5b-ready-build-20261213.log",
+          "src/backend/target/p5b-quantity-browser-final-20261213.log"
+        ],
+        "browserReport": "src/backend/target/p5b-quantity-browser-final-20261213-results.json",
+        "selectedUat": [
+          {
+            "name": "P5B-amendment-total-ten-supplied-two-remaining-eight",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-amendment-quantity-eight.png",
+            "bytes": 183697,
+            "sha256": "f9eaf1e5b2ecc729619aa37bf4a35733c80ad719642c1b54ff14de790ab532f3",
+            "sourceReport": "src/backend/target/p5b-post-carbon-browser-20261213-results.json",
+            "stage": "post-Carbon final Codex verification, not independently re-reviewed",
+            "visualInspection": "Codex viewed current full quantity row/context; screenshot values10/2/8 or10/0/10 readable."
+          },
+          {
+            "name": "P5B-independent-new-prescription-ten",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-independent-quantity-ten.png",
+            "bytes": 184802,
+            "sha256": "5328c49b9d3ac349cfe0d8eab08b1079dc3408487370e8919f39bec8f6b2897c",
+            "sourceReport": "src/backend/target/p5b-post-carbon-browser-20261213-results.json",
+            "stage": "post-Carbon final Codex verification, not independently re-reviewed",
+            "visualInspection": "Codex viewed current full quantity row/context; screenshot values10/2/8 or10/0/10 readable."
+          }
+        ],
+        "reviewStatus": "Neither implementation request dispatched yet. No additional P5A approval implied.",
+        "supersededUat": {
+          "reason": "Original passed images clipped the table; source report retains original bytes before replacing selected image files.",
+          "sourceReport": "src/backend/target/p5b-quantity-browser-clean-20261213-results.json",
+          "sourceReportSha256": "6ba9acc31d66f6a7f9829093f5db2c67ae31f2ca12d9f5323da8f70fd9e2846b",
+          "images": [
+            {
+              "name": "P5B-amendment-total-ten-supplied-two-remaining-eight",
+              "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-amendment-quantity-eight.png",
+              "bytes": 79507,
+              "sha256": "21b635ca21ccfca6283be29793122d9e989b6e32939d8913035196ab209c46fe",
+              "sourceReport": "src/backend/target/p5b-quantity-browser-clean-20261213-results.json",
+              "status": "passed"
+            },
+            {
+              "name": "P5B-independent-new-prescription-ten",
+              "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-independent-quantity-ten.png",
+              "bytes": 75366,
+              "sha256": "1d38125e8f3d97e9ea46d8a29102e2848673d51917d76f884da5872bea904345",
+              "sourceReport": "src/backend/target/p5b-quantity-browser-clean-20261213-results.json",
+              "status": "passed"
+            }
+          ]
+        },
+        "visualInspection": "Codex inspected final full-row screenshots: replacement shows prescribed10/dispensed2/remaining8, independent new shows prescribed10/dispensed0/remaining10. Full row and selected prescription context visible; previous clipped images remain recoverable from original report.",
+        "logHashes": [
+          {
+            "file": "src/backend/target/p5b-quantity-backend-final-20261213.log",
+            "bytes": 96306,
+            "sha256": "ebd445afd6597f747443c2cbf2bddf70421ae16493f20dc8830b148b69f30d61"
+          },
+          {
+            "file": "src/backend/target/p5b-quantity-frontend-unit-verified-20261213.log",
+            "bytes": 14628,
+            "sha256": "7601f3add613cb4a3484ceefb8274fbb964ee44eb0277a74e6f36b99bbba7047"
+          },
+          {
+            "file": "src/backend/target/p5b-ready-unit-20261213.log",
+            "bytes": 14628,
+            "sha256": "d9bcaca5c98bb576dca1075cdacfabaef0c2e3dcb9f6b61d8378253544ad6ceb"
+          },
+          {
+            "file": "src/backend/target/p5b-ready-lint-20261213.log",
+            "bytes": 128,
+            "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+          },
+          {
+            "file": "src/backend/target/p5b-ready-typecheck-20261213.log",
+            "bytes": 112,
+            "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+          },
+          {
+            "file": "src/backend/target/p5b-ready-build-20261213.log",
+            "bytes": 1544,
+            "sha256": "f20c5f19225883f8c46a45199ac7da70518f9f725cf79eb784f611838a8a5cbe"
+          },
+          {
+            "file": "src/backend/target/p5b-quantity-browser-final-20261213.log",
+            "bytes": 11708,
+            "sha256": "2ee0ca4660e7e723b54215743bdade2621c82b9345ea301f8ce6641584f9ee46"
+          },
+          {
+            "file": "src/backend/target/p5b-quantity-browser-final-20261213-results.json",
+            "bytes": 4341579,
+            "sha256": "8aeab668a6d2e9a8fead6317c14f8422c9d8ab96837229e8c1090e6c68f341e4"
+          }
+        ],
+        "postOpusSupersededUat": [
+          {
+            "name": "P5B-amendment-total-ten-supplied-two-remaining-eight",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-amendment-quantity-eight.png",
+            "bytes": 186494,
+            "sha256": "502b01a1136d72830b8107fbeb779f37e4ab59422d4bfffdc483dbd507fdb08b",
+            "sourceReport": "src/backend/target/p5b-quantity-browser-final-20261213-results.json",
+            "status": "passed"
+          },
+          {
+            "name": "P5B-independent-new-prescription-ten",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-independent-quantity-ten.png",
+            "bytes": 186786,
+            "sha256": "048250d8fa16c0700714e8036c6dd6a013a5f36b93e736bed17ad074c0d6312f",
+            "sourceReport": "src/backend/target/p5b-quantity-browser-final-20261213-results.json",
+            "status": "passed"
+          },
+          {
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-amendment-quantity-eight.png",
+            "bytes": 183832,
+            "sha256": "0f941162f4f31ffb7c1f243e9de32487290585caa63ac98bda497e2cb9b4e58c",
+            "name": "P5B-amendment-total-ten-supplied-two-remaining-eight",
+            "sourceReport": "src/backend/target/p5b-post-opus-browser-final-20261213-results.json",
+            "stage": "post-Opus implementation; selected B quantity case passed in12/13 report, unrelated catalog interrupted by Fast Refresh",
+            "visualInspection": "Codex viewed current full row/context: amendment10/2/8 and independent10/0/10, visible predecessor link and unit-conflict flag. Reviewer did not inspect images."
+          },
+          {
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-independent-quantity-ten.png",
+            "bytes": 184405,
+            "sha256": "fd873c3756fcadd51d84cb12ccf4bf67f02d7cdd3c17f0c099d15805783584ba",
+            "name": "P5B-independent-new-prescription-ten",
+            "sourceReport": "src/backend/target/p5b-post-opus-browser-final-20261213-results.json",
+            "stage": "post-Opus implementation; selected B quantity case passed in12/13 report, unrelated catalog interrupted by Fast Refresh",
+            "visualInspection": "Codex viewed current full row/context: amendment10/2/8 and independent10/0/10, visible predecessor link and unit-conflict flag. Reviewer did not inspect images."
+          }
+        ],
+        "postOpusEvidence": {
+          "backend": "13unit+31PostgreSQL clean,0failure/skip, p5b-post-opus-backend-final-20261213.log",
+          "frontend": "72unit, lint/typecheck passed; build passed before redundant metadata removal, final build pending.",
+          "browser": "Earlier13/13 passed with duplicate predecessor key warning; after metadata fix12/13 passed, catalog case disrupted by a source-map Fast Refresh. Focused catalog rerun in progress, no test weakening.",
+          "logs": [
+            "src/backend/target/p5b-post-opus-backend-20261213.log",
+            "src/backend/target/p5b-post-opus-backend-clean-20261213.log",
+            "src/backend/target/p5b-post-opus-backend-final-20261213.log",
+            "src/backend/target/p5b-post-opus-browser-20261213.log",
+            "src/backend/target/p5b-post-opus-browser-final-20261213.log",
+            "src/backend/target/p5b-carbon-ready-unit-final-20261213.log"
+          ],
+          "failureNotes": [
+            "First new pre-issue assertion expected400; ApiSupport contract422, assertion corrected.",
+            "Second31case run30/31: now-based test input hit PastOrPresent. Success fixture now exact recorded issue instant, separate pre-issue/future negative tests retained. Clean31/31 followed.",
+            "Exact locale-key unit test caught obsolete ID/previous-prescription strings after removing redundant metadata; removed unused translations,72/72 passed.",
+            "One browser catalog case interrupted by Codex source edit causing Fast Refresh. Trace retained, source now frozen for focused rerun."
+          ],
+          "finalResult": {
+            "date": "2026-12-13",
+            "backend": "13 unit +31 PostgreSQL P5IT clean,0failed/skip; exact guards, deterministic and actual race cases.",
+            "frontend": "72 unit, lint/typecheck/build passed on current application source.",
+            "browser": "Initial13/13 passed with duplicate field-key warning; duplicate removed. Current12/13 passed plus stable-source focused catalog1/1. Do not claim13/13 singleclean. Five B cases passed including sub-second default POST and previous-history link.",
+            "logs": [
+              "src/backend/target/p5b-post-opus-backend-final-20261213.log",
+              "src/backend/target/p5b-carbon-ready-unit-final-20261213.log",
+              "src/backend/target/p5b-carbon-ready-lint-20261213.log",
+              "src/backend/target/p5b-carbon-ready-typecheck-20261213.log",
+              "src/backend/target/p5b-carbon-ready-build-20261213.log",
+              "src/backend/target/p5b-post-opus-browser-final-20261213.log",
+              "src/backend/target/p5b-post-opus-browser-catalog-20261213.log"
+            ],
+            "browserReports": [
+              "src/backend/target/p5b-post-opus-browser-final-20261213-results.json",
+              "src/backend/target/p5b-post-opus-browser-catalog-20261213-results.json"
+            ],
+            "sha256": {
+              "src/backend/target/p5b-post-opus-backend-final-20261213.log": "b43ac8c1a7a4fd711be49a61ee308ed3cf59b4c6868345400af4415be53e4144",
+              "src/backend/target/p5b-carbon-ready-unit-final-20261213.log": "5dd8fb4f477d05b6b5b0e12d431ada7042d339bbad31334a57fe044b1b274007",
+              "src/backend/target/p5b-carbon-ready-lint-20261213.log": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7",
+              "src/backend/target/p5b-carbon-ready-typecheck-20261213.log": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85",
+              "src/backend/target/p5b-carbon-ready-build-20261213.log": "4f6ff5567702bc4c95d4c3f0af9ba6b7f7ff307955dca16acba5be89b9fd6ab4",
+              "src/backend/target/p5b-post-opus-browser-final-20261213.log": "f01ae10fc6f0689c624aa358e36870a7dd4dd4a09292960a1a570a64722278c6",
+              "src/backend/target/p5b-post-opus-browser-catalog-20261213.log": "3fe04d80847ec319047dd0614694249c4cc3f38c866cee3dc324ad587fe1f4be",
+              "src/backend/target/p5b-post-opus-browser-final-20261213-results.json": "b490122e4d56e3f35c2bc636e87ddf10366fdfc9019e405f84387bdfdacf596d",
+              "src/backend/target/p5b-post-opus-browser-catalog-20261213-results.json": "7eb8b5a8bf47184af050a943676a818477f2859cf606e97165b59fbd0d14950d"
+            }
+          }
+        }
+      },
+      "implementationReviewPrepared": {
+        "attempt": 2,
+        "maximum": 2,
+        "model": "gemini-4-carbon-high",
+        "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5b-implementation-2.manifest.json",
+        "sourceFiles": 24,
+        "fullFiles": 9,
+        "exactExcerpts": 15,
+        "actualPromptBytes": 185687,
+        "actualPromptSha256": "d260ef3620d4046e3b4bad14ab768fa77ef16a54dd962534bae103014137d60f",
+        "status": "completed",
+        "coverage": "Fresh independent current B security/testing review, exact selected source with all B IT/browser cases. Missing A-only/other-domain coverage disclosed."
+      },
+      "postOpusDecisions": {
+        "accepted": [
+          "Server advisory flags require assigned doctor and editable encounter; pharmacy hides clinical writes.",
+          "Preserve captured fractional seconds in UI; exact backend issue-time guard unchanged.",
+          "Deterministic before/after supersession test plus exact concurrent rejection code and total bound.",
+          "Show unit conflict and link previous prescription with authorized business label."
+        ],
+        "challenged": [
+          "Do not truncate server issuedAt; that would accept actual earlier events.",
+          "Parent section/EncounterWorkbench already keyed by record identity; local View state remounts on record changes.",
+          "New pharmacy body search already has flat list/count. Preserve legacy endpoint/embedded shapes; their enrichment cost remains disclosed."
+        ],
+        "contextLimitations": "No full P5A/system approval. Unit conversion remains unsupported, direct independent prescriptions remain separate authorization, closed encounter edit rules retained."
+      },
+      "postOpusEvidence": {
+        "date": "2026-12-13",
+        "backend": "13 unit +31 PostgreSQL P5IT clean,0failed/skip; exact guards, deterministic and actual race cases.",
+        "frontend": "72 unit, lint/typecheck/build passed on current application source.",
+        "browser": "Initial13/13 passed with duplicate field-key warning; duplicate removed. Current12/13 passed plus stable-source focused catalog1/1. Do not claim13/13 singleclean. Five B cases passed including sub-second default POST and previous-history link.",
+        "logs": [
+          "src/backend/target/p5b-post-opus-backend-final-20261213.log",
+          "src/backend/target/p5b-carbon-ready-unit-final-20261213.log",
+          "src/backend/target/p5b-carbon-ready-lint-20261213.log",
+          "src/backend/target/p5b-carbon-ready-typecheck-20261213.log",
+          "src/backend/target/p5b-carbon-ready-build-20261213.log",
+          "src/backend/target/p5b-post-opus-browser-final-20261213.log",
+          "src/backend/target/p5b-post-opus-browser-catalog-20261213.log"
+        ],
+        "browserReports": [
+          "src/backend/target/p5b-post-opus-browser-final-20261213-results.json",
+          "src/backend/target/p5b-post-opus-browser-catalog-20261213-results.json"
+        ],
+        "sha256": {
+          "src/backend/target/p5b-post-opus-backend-final-20261213.log": "b43ac8c1a7a4fd711be49a61ee308ed3cf59b4c6868345400af4415be53e4144",
+          "src/backend/target/p5b-carbon-ready-unit-final-20261213.log": "5dd8fb4f477d05b6b5b0e12d431ada7042d339bbad31334a57fe044b1b274007",
+          "src/backend/target/p5b-carbon-ready-lint-20261213.log": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7",
+          "src/backend/target/p5b-carbon-ready-typecheck-20261213.log": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85",
+          "src/backend/target/p5b-carbon-ready-build-20261213.log": "4f6ff5567702bc4c95d4c3f0af9ba6b7f7ff307955dca16acba5be89b9fd6ab4",
+          "src/backend/target/p5b-post-opus-browser-final-20261213.log": "f01ae10fc6f0689c624aa358e36870a7dd4dd4a09292960a1a570a64722278c6",
+          "src/backend/target/p5b-post-opus-browser-catalog-20261213.log": "3fe04d80847ec319047dd0614694249c4cc3f38c866cee3dc324ad587fe1f4be",
+          "src/backend/target/p5b-post-opus-browser-final-20261213-results.json": "b490122e4d56e3f35c2bc636e87ddf10366fdfc9019e405f84387bdfdacf596d",
+          "src/backend/target/p5b-post-opus-browser-catalog-20261213-results.json": "7eb8b5a8bf47184af050a943676a818477f2859cf606e97165b59fbd0d14950d"
+        }
+      },
+      "postCarbonDecisions": {
+        "accepted": [
+          "Exclude legacy assigned DRAFT from GET queue and pharmacy-only detail/export/safety/history; audit/tie-breaker added. Assigned clinical OR read preserved.",
+          "Merged patient clears event capability; safe localized failure and reconciliation supported, backend guard/replay ordering preserved.",
+          "Actual quantity remains distinct from prescribed total; explicit3decimal validation plus scoped server-field alias.",
+          "Browser clicks predecessor link and checks reassignment403/session preservation; disabled confirmation/submit after reconciliation verified."
+        ],
+        "challenged": [
+          "Removing medicine in amendment stops future authorization, does not delete old evidence; reintroduction still deducts historical totals.",
+          "New pharmacist does not inherit another prescription detailed history access; cumulative quantity is permitted context, predecessor API retains independent assignment check.",
+          "Existing form footer already disables medicineUnavailable; strengthened browser test, no redundant implementation."
+        ],
+        "limitation": "Both implementation requests exhausted. These confirmed final fixes are Codex-tested, not independently re-reviewed."
+      },
+      "finalEvidence": {
+        "date": "2026-12-13",
+        "backend": "13unit+31PostgreSQL IT clean,0failure/skip",
+        "frontend": "73unit,lint/typecheck/build passed",
+        "browser": "14/14 single clean frozen-source run,0failure/skip/flaky:6B+8Aregression",
+        "logs": [
+          {
+            "file": "src/backend/target/p5b-post-carbon-backend-20261213.log",
+            "bytes": 98588,
+            "sha256": "8d52265b7526571d3434146ca5e44f13b83e5acd4c73828ba9de168c2501829f"
+          },
+          {
+            "file": "src/backend/target/p5b-post-carbon-unit-final-20261213.log",
+            "bytes": 14990,
+            "sha256": "1d9224f14e5a07d302f6258c942cc1e6b8a0be9cb501b13352f1bbab530d8b0e"
+          },
+          {
+            "file": "src/backend/target/p5b-post-carbon-lint-final-20261213.log",
+            "bytes": 128,
+            "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+          },
+          {
+            "file": "src/backend/target/p5b-post-carbon-typecheck-final-20261213.log",
+            "bytes": 112,
+            "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+          },
+          {
+            "file": "src/backend/target/p5b-post-carbon-build-final-20261213.log",
+            "bytes": 1546,
+            "sha256": "b884d404212c708f67c5946fa87d2504b1f92cc59d33db73bcace2eaa5d7cdfa"
+          },
+          {
+            "file": "src/backend/target/p5b-post-carbon-browser-20261213.log",
+            "bytes": 12348,
+            "sha256": "2f8a4d7465acdc50b11d0dfa7b92392650bf5ce78bad4063de30135043985800"
+          },
+          {
+            "file": "src/backend/target/p5b-post-carbon-browser-20261213-results.json",
+            "bytes": 4472087,
+            "sha256": "fd4d55a21a7192868b4906d47d310a2e778400fc9189f063007d0a8bebe7068d"
+          },
+          {
+            "file": "src/backend/target/p5b-post-carbon-browser-photo-20261213.log",
+            "bytes": 2914,
+            "sha256": "52336e65fae5e5974d4bb7e71d768b0a7f68ebe93f9a0090e96943e029c79f0a"
+          },
+          {
+            "file": "src/backend/target/p5b-post-carbon-browser-photo-20261213-results.json",
+            "bytes": 110973,
+            "sha256": "ad9de72596e885fbae22fe75ad1dbb74f8fbed6370e76593be9d523cf9cc35c1"
+          }
+        ],
+        "selectedUat": [
+          {
+            "name": "P5B-amendment-total-ten-supplied-two-remaining-eight",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-amendment-quantity-eight.png",
+            "bytes": 183697,
+            "sha256": "f9eaf1e5b2ecc729619aa37bf4a35733c80ad719642c1b54ff14de790ab532f3",
+            "sourceReport": "src/backend/target/p5b-post-carbon-browser-20261213-results.json",
+            "stage": "post-Carbon final Codex verification, not independently re-reviewed",
+            "visualInspection": "Codex viewed actual current image: complete10/2/8 or10/0/10 row, or explicit scoped403 with active otherpharm session; not reviewer image inspection."
+          },
+          {
+            "name": "P5B-independent-new-prescription-ten",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-independent-quantity-ten.png",
+            "bytes": 184802,
+            "sha256": "5328c49b9d3ac349cfe0d8eab08b1079dc3408487370e8919f39bec8f6b2897c",
+            "sourceReport": "src/backend/target/p5b-post-carbon-browser-20261213-results.json",
+            "stage": "post-Carbon final Codex verification, not independently re-reviewed",
+            "visualInspection": "Codex viewed actual current image: complete10/2/8 or10/0/10 row, or explicit scoped403 with active otherpharm session; not reviewer image inspection."
+          },
+          {
+            "name": "P5B-reassigned-predecessor-real403",
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5B-reassigned-predecessor-real403.png",
+            "bytes": 80419,
+            "sha256": "4586ab7aba3e32a708e7e2481196422fd5939fdc25aa8f592112774ef11857b1",
+            "sourceReport": "src/backend/target/p5b-post-carbon-browser-photo-20261213-results.json",
+            "stage": "post-Carbon final Codex verification, not independently re-reviewed",
+            "visualInspection": "Codex viewed actual current image: complete10/2/8 or10/0/10 row, or explicit scoped403 with active otherpharm session; not reviewer image inspection.",
+            "previousCapture": {
+              "sha256": "6a3b835645bc80857ba33c0fb0c8a31f53bb9148aa75e177ff0da647593469c1",
+              "sourceReport": "src/backend/target/p5b-post-carbon-browser-20261213-results.json",
+              "limitation": "Viewport did not include below-fold403 notice, so not accepted as failure photo."
+            }
+          }
+        ],
+        "reviewLimitation": "Final confirmed Carbon fixes tested by Codex, not independently re-reviewed.",
+        "photoCorrection": "Focused reassigned-history1/1 passed after screenshot scroll-only test correction; application source unchanged from14/14 singleclean."
+      },
+      "cleanup": "cleanup-P5.phaseB20261213:4known pass-marker/empty-subfolder directories deleted,180bytes; source/final evidence/failure traces/dependencies kept."
+    },
+    "P5C": {
+      "status": "completed-local-gate-with-review-coverage-and-final-fix-limitations",
+      "scope": "QA17/18/43/45 orders and technical queue",
+      "architectureAttemptsUsed": 3,
+      "architectureMaximum": 3,
+      "implementationAttemptsUsed": 2,
+      "implementationMaximum": 2,
+      "proposalJob": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-architecture-1.job.json",
+      "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-architecture-1.manifest.json",
+      "manifestJobSha256": "77c75d1897cd60398a72b23d0c84feff1e95486c1055e5f51f260f1924b1da81",
+      "promptBytes": 133119,
+      "taskId": "2aa46642-ec4b-4c13-bd00-6d45beb0a002",
+      "bridgeArchitectureAttemptsUsed": 3,
+      "architectureConversation": "33e76175-1e86-4141-9b2c-25e8fe61e2e6",
+      "architectureRoundRemaining": 0,
+      "failedAttempts": [
+        {
+          "attempt": 1,
+          "model": "claude-opus-5-5-high",
+          "error": "QUOTA_EXCEEDED",
+          "feedbackAvailable": false,
+          "integrityUnchanged": true,
+          "observedStrictInit": true,
+          "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-architecture-1.run.json"
+        }
+      ],
+      "metadataRecovery": {
+        "record": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-failed-conversation-recovery.json",
+        "originalTaskBackup": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-architecture-1.task-before-conversation-recovery.json",
+        "status": "actual init ID restored, original failed/error/request/round1 unchanged; NOT a review"
+      },
+      "next": "C done; no further C reviewer calls. P5D original predeclared QA19 subgate: prepared architecture proposal+actual source manifest; Opus then Carbon sameconversation before code. Then modeled internalP6, P7held.",
+      "architecture2Prepared": {
+        "status": "completed-strict0tools-integrity-unchanged",
+        "attempt": 2,
+        "maximum": 3,
+        "taskId": "2aa46642-ec4b-4c13-bd00-6d45beb0a002",
+        "conversationId": "33e76175-1e86-4141-9b2c-25e8fe61e2e6",
+        "model": "claude-opus-5-5-high",
+        "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-architecture-2.manifest.json",
+        "sourceFiles": 28,
+        "parts": 33,
+        "promptBytes": 144920,
+        "promptSha256": "3c3b542518b6440b52a39c01863c97469d73ecf07b3a20b548f045b2e141b799",
+        "coverage": "Actual C app code +4UML text sources/report excerpts. Two PNGs Codex-viewed, binary not sent to text reviewer."
+      },
+      "modelConformanceProposal": {
+        "newOrder": "V5 already defaults PENDING_ALLOCATION. Preserve correct create behavior and migration checksum; test normal create. CREATED legacy-only.",
+        "cancel": "OnlyCREATED/PENDING_ALLOCATION/SCHEDULED/DELAYED per state machine; no cancellation fromIN_PROGRESS.",
+        "notPerformed": "OnlyIN_PROGRESS afterstart; explicit reason/resource release.",
+        "protectedModelFiles": "Read only. Codex visually verified current state/usecase PNG semantic matches source; no UML/report edits."
+      },
+      "architecture2Result": {
+        "run": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p5c-architecture-2.run.json",
+        "conversationId": "33e76175-1e86-4141-9b2c-25e8fe61e2e6",
+        "strict": true,
+        "toolSteps": 0,
+        "integrityUnchanged": true,
+        "decisions": "Recorded decision_only same conversation; V5 already defaults pending, no migration. Model limits CANCEL preexecution/NOT_PERFORMED after start. Split auth/replay/editability; global staff lock verified; local explicit403; current advisory flags; negative/concurrency tests."
+      },
+      "architecture3Prepared": {
+        "manifest": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p5c-architecture-3.manifest.json",
+        "status": "completed-strict0tools-integrity-unchanged",
+        "model": "gemini-4-carbon-high",
+        "sourceFiles": 31,
+        "parts": 37,
+        "promptBytes": 164605,
+        "promptSha256": "8d4609259a51c9aa11e131e0729d064230dcf3df05841024d883eef8a533e66f"
+      },
+      "architecture3Result": {
+        "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-architecture-3.run.json",
+        "strict": true,
+        "toolSteps": 0,
+        "integrityUnchanged": true,
+        "decisions": "Official same-conversation decision recorded for all Carbon findings; no takeover/newtable/dependency, actual create already correct default."
+      },
+      "implementationProgress": {
+        "date": "2026-12-14",
+        "status": "complete-scoped41case-gate-with-recorded-review-limits",
+        "changes": "Existing tables only: private named searches/contexts/history; role+assignment before dedup replay, live capabilities without stored canX; model CANCEL preexecution/NOT_PERFORMED afterstart; named operational lookups with folded Vietnamese search, contextual create, local assignment403 recovery, fresh action reasons and canceled-action reconciliation. No new app file/table/dependency.",
+        "verification": "Full P5 suite38/38 passed in full138IT run with7 legacy test failures; focused affected47IT+13unit now pass without weakening guards. Latest frontend75unit/lint/typecheck/build pass. Full20 browser passed before final visual changes; latest6C browser passed after visual changes.",
+        "failuresPreserved": [
+          "p5c-compile-first-20261214.log: sandbox Maven cache access, no tests",
+          "p5c-backend-first-20261214.log:3test syntax errors, no tests",
+          "p5c-backend-second-20261214.log:SQL missing separator in history search; fresh actor CSRF initialization race in fixture",
+          "p5c-browser-first-20261214.log:1pass/3fail: missing order-code link and wrong prefilled action reason confirmed UI bugs; wrong Retry label test selector. Source frozen during run."
+        ],
+        "scope": "41QA17/18/43/45 cases; not complete, no implementation review claimed"
+      },
+      "interruption20261214": {
+        "applicationEditsStopped": true,
+        "reviewRunning": false,
+        "implementationReviewsUsed": 0,
+        "architectureReviewsUsed": 3,
+        "fullBackend": {
+          "unit": 13,
+          "integration": 138,
+          "failures": 7,
+          "errors": 0,
+          "skipped": 0,
+          "log": "src/backend/target/p5c-backend-full-20261214.log",
+          "suiteResults": [
+            {
+              "suite": "vn.medora.api.AccountAdministrationIT",
+              "tests": 3,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "problems": []
+            },
+            {
+              "suite": "vn.medora.api.AccountEmailIT",
+              "tests": 5,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "problems": []
+            },
+            {
+              "suite": "vn.medora.api.BusinessReferenceMigrationIT",
+              "tests": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "problems": []
+            },
+            {
+              "suite": "vn.medora.api.ImmutableReferenceIT",
+              "tests": 6,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 0,
+              "problems": [
+                {
+                  "test": "migrationBackfillsSixImmutableRootsWithoutChangingEvidenceOrOldGuards",
+                  "message": "\nexpected: \"{\"id\":\"024e95a1-7cb6-43a9-a0f5-7f014907fc41\",\"facility_id\":\"8dee8af5-cc3b-46c8-ad5f-ead240c1fb3d\",\"encounter_id\":\"95137810-3f56-4e8c-9cd3-8e7669fc622f\",\"status\":\"ISSUED\",\"predecessor_id\":null,\"reason\":null,\"pharmacist_id\":null,\"issued_by\":\"afe28fe2-2c9c-4de1-9cd7-5df0d1969ed3\",\"issued_at\":\"2026-12-14T09:46:14.884148+08:00\",\"canceled_by\":null,\"canceled_at\":null,\"safety_source\":null,\"safety_version\":null,\"version\":0,\"created_at\":\"2025-04-02T01:00:00+08:00\",\"cancel_reason\":null}\"\n but was: \"{\"id\":\"024e95a1-7cb6-43a9-a0f5-7f014907fc41\","
+                }
+              ]
+            },
+            {
+              "suite": "vn.medora.api.P1P2ContractsIT",
+              "tests": 7,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "problems": []
+            },
+            {
+              "suite": "vn.medora.api.P3WorkflowsIT",
+              "tests": 24,
+              "failures": 4,
+              "errors": 0,
+              "skipped": 0,
+              "problems": [
+                {
+                  "test": "absenceInAnotherFacilityRacesWithProcedureAllocationOnTheSameStaffLock",
+                  "message": "[{\"error\":\"IDEMPOTENCY_KEY_REQUIRED\",\"traceId\":\"0e0b5c1f-c616-4412-9e88-de70b8783f9d\",\"recovery\":\"EDIT\"}] \nexpected: 200\n but was: 422"
+                },
+                {
+                  "test": "ongoingProcedureProtectsRoomEvenAfterItsReservationExpires",
+                  "message": "[{\"error\":\"IDEMPOTENCY_KEY_REQUIRED\",\"traceId\":\"ac3126ab-38c6-4ad9-b40f-acb655cc74ea\",\"recovery\":\"EDIT\"}] \nexpected: 200\n but was: 422"
+                },
+                {
+                  "test": "adjacentWorkIntervalsCoverBookingAndAllocationButAGapOrAbsenceDoesNot",
+                  "message": "[{\"error\":\"IDEMPOTENCY_KEY_REQUIRED\",\"traceId\":\"72004332-a76a-477c-a39c-b54daf6654eb\",\"recovery\":\"EDIT\"}] \nexpected: 200\n but was: 422"
+                },
+                {
+                  "test": "appointmentAndProcedureCannotReserveTheSameRoomConcurrently",
+                  "message": "[{\"error\":\"IDEMPOTENCY_KEY_REQUIRED\",\"traceId\":\"5276f741-869b-4b8c-a059-f2857b74fcce\",\"recovery\":\"EDIT\"}] \nexpected: 200\n but was: 422"
+                }
+              ]
+            },
+            {
+              "suite": "vn.medora.api.P4WorkflowsIT",
+              "tests": 12,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "problems": []
+            },
+            {
+              "suite": "vn.medora.api.P5WorkflowsIT",
+              "tests": 38,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "problems": []
+            },
+            {
+              "suite": "vn.medora.api.ReceptionReferencesIT",
+              "tests": 7,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 0,
+              "problems": [
+                {
+                  "test": "aProcedureRoomReservationRemovesAvailabilityAndRejectsAppointmentBooking",
+                  "message": "[{\"error\":\"IDEMPOTENCY_KEY_REQUIRED\",\"traceId\":\"2df6fc0e-6f5c-4fde-af8f-6d4425e76e31\",\"recovery\":\"EDIT\"}] \nexpected: 200\n but was: 422"
+                }
+              ]
+            },
+            {
+              "suite": "vn.medora.api.Stage4IT",
+              "tests": 10,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 0,
+              "problems": [
+                {
+                  "test": "migrationsHibernateAndDatabaseGuardsAreReal",
+                  "message": "\nexpected: 11\n but was: 12"
+                }
+              ]
+            },
+            {
+              "suite": "vn.medora.api.Stage56IT",
+              "tests": 25,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "problems": []
+            }
+          ]
+        },
+        "frontend": "75unit/lint/typecheck/build passed p5c-frontend-full-20261214.log; afterward only generic completed-encounter message and C e2e cases changed, typecheck-browser passed. Do not claim latest exact-source full build.",
+        "browser": "First C run1pass/3fail, log/results/artifacts p5c-browser-first-20261214. Confirmed missinglink/prefilledreason fixed; Retry selector fixed. Added two C cases and canceled-action reconciliation, NOT browser-run yet. No active browser runner.",
+        "next": "Check ownership then update existing P3WorkflowsIT/ReceptionReferencesIT callers with explicit procedure idempotency keys; resolve old IN_PROGRESS doctor CANCEL test against modeled technician NOT_PERFORMED without weakening guards. Fix migration tests accounting for V12 added nullable safety_evidence and old hardcoded11 count. Keep true unchanged-old-evidence assertions, never remove checks to pass. Run focused failures, then corrected six C browser cases and remaining acceptance photos. Prepare exact manifest and Opus implementation1 then independent Carbon2 on same C task. Finish D then authorized modeled internalP6; gatewayheld."
+      },
+      "currentEvidence": {
+        "backend": "13unit and144PostgreSQL integration completed across two runs on unchanged code:119completed incl44P5 before externalPostgres/process interruption; remainingStage56IT25 passed newfixture. NOT one clean144run. All13C API tests passed, no assertion removed.",
+        "frontend": "Latest75unit/lint/typecheck passed p5c-final-frontend-20261214.log; productionbuild passed p5c-post-carbon-frontend before removing one unused error mapping. Browser exercises final actual source.",
+        "browser": "Latest20/20A-C,0failure/skip/retry, one frozen-source run p5c-final-browser-20261214-results.json; includes6C workflows.",
+        "acceptance": "41original QA17/18/43/45 cases verified via mapped API/browser evidence.19distinct preOpus photos +4final photos withSHA; final4 visually reviewed. Fieldrequired UI may stopclientside,422 is separately API-tested. Injectedtransport retry/DBfault labeled.",
+        "review": "Opus1 actualpartialcoverage explicit; independentCarbon2 read full core. Both strict0tools/integrityunchanged; all findings evaluated with reasons, no reset/extra review. Final Carbon fixes/tests/CSRFfixture initialization Codex-verified only, NOT re-reviewed.",
+        "model": "Existing PENDING_ALLOCATION default; doctorcancel onlypreexecution, techNOT_PERFORMED onlyafterstart, separateallocation/review, no newstate/actor/table/dependency or C appfile. Preserve original task/counters and protected UML/report."
+      },
+      "evidenceManifest": {
+        "files": [
+          {
+            "path": "src/backend/target/p5c-backend-full-20261214.log",
+            "bytes": 330406,
+            "sha256": "7aa08697db88214f6e74c872fa8e54e7fd926de1071fe60b40937d6e130f7674"
+          },
+          {
+            "path": "src/backend/target/p5c-legacy-regression-20261214.log",
+            "bytes": 150488,
+            "sha256": "ba5b511221ffe4fb0191b9dc27c572c152f8656819bf42eed1f4e948ef6c4583"
+          },
+          {
+            "path": "src/backend/target/p5c-visual-frontend-20261214.log",
+            "bytes": 17260,
+            "sha256": "f3e878538ee9f0ad36902eea0d1dbee1aa11dd97b01628b74ff5d468ea34b1ed"
+          },
+          {
+            "path": "src/backend/target/p5c-browser-full-20261214-results.json",
+            "bytes": 8273137,
+            "sha256": "b2ad398a92167731b1dd7a479a3b18a9f0cf626b2cb1ad73abfee52550e95d90"
+          },
+          {
+            "path": "src/backend/target/p5c-browser-visual-20261214.log",
+            "bytes": 9302,
+            "sha256": "2ee0c90b77274bd43dd44e4845a74c0b5be05bb4c88d8e51c1c1af7cec77e16f"
+          },
+          {
+            "path": "src/backend/target/p5c-browser-visual-20261214-results.json",
+            "bytes": 3944317,
+            "sha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283"
+          }
+        ],
+        "photos": [
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-named-allocation.png",
+            "bytes": 167860,
+            "sha256": "02bd7c16ca1c5117606be454aeb3a8c3985f80a73cedb244759a3a6bf1709d1d"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-not-performed.png",
+            "bytes": 155963,
+            "sha256": "cddef6c000a47d01ed585e58f1222b1c48e04e1c3d8bafc4401301ce8e8e11ff"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-completed-history.png",
+            "bytes": 180153,
+            "sha256": "b94e3f3e1c71c2da6e810c80bf873f9e734f5e8b631b338c3fc73f0622698fa3"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-doctor-reviewed.png",
+            "bytes": 215747,
+            "sha256": "290de20fb58b48012bc74ad2b9ae2c057b591e912c6d27c24d731da0d3c3cddb"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-real-unassigned403.png",
+            "bytes": 62984,
+            "sha256": "b323aa979c020301676e283a5d314cacc0cba29018c78233ce07bc9b1274a989"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-real-outside-slot409.png",
+            "bytes": 80833,
+            "sha256": "076e5c9caba0b22a1af6e5ae948d01b60efc105ef5b5a0a5c4a7c2befb741b15"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-real-stale409.png",
+            "bytes": 83247,
+            "sha256": "5d6af870e68eb72a3c87509370d8d88978f9423dbf44efc096554228595e8898"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-empty-assignment.png",
+            "bytes": 61844,
+            "sha256": "4aa1cfc81bf625fe6c997bfe03928ca2eedbea2ca4092c9f68902e61b1dfdd90"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-no-search-results.png",
+            "bytes": 63959,
+            "sha256": "a402b4c77fb81aefdcf0628a48db9db0193aa608e3ae4d4aedd948b3f45fd264"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-list-retry.png",
+            "bytes": 59904,
+            "sha256": "d772538ea806e368333afebe031a3e4897af3bd6922b019894bdc03577c08101"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-context-dropdown-retry.png",
+            "bytes": 117522,
+            "sha256": "a22c350e379273702744212dbda3b0c7e4b1ba824fa7012381d0bcaefeb1b195"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-context-no-results.png",
+            "bytes": 92372,
+            "sha256": "f229554b4fefb4b35d267b8dfacdfa434be135d2fbab9b8eef0e19233ce4628d"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-real-allocation-collision409.png",
+            "bytes": 144908,
+            "sha256": "acc2354a1977d656f7d636ec80c15f7dfbb01aabbfa060a6925f7e4e258716c5"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-canceled-order.png",
+            "bytes": 271484,
+            "sha256": "20e080bfc8cd231c0be9c9f25d7e573dc00c9f5e1ee0c1d203fa2ab51f31b977"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-real-closed-encounter409.png",
+            "bytes": 89679,
+            "sha256": "29a09af2bb4d5ad62143e0fadefad0ff90ce100bad855c7471591ade9c559a5e"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-real-disabled-service404.png",
+            "bytes": 90796,
+            "sha256": "1ebaca9bb24f2d11d08f28acbb1e3345bf10db680130ca5354815617f0d32453"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-delay-reason-required.png",
+            "bytes": 122440,
+            "sha256": "826b892b8ee8ef9be2b59c0b2edf7d7f9bce3539de8d08a706bf681b38bbdd4e"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-cancel-reason-required.png",
+            "bytes": 134428,
+            "sha256": "5119d615aa4ba583f05ccaad0a528da6b061cabb022f0edee1528ce6a2eb813a"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-complete-result-required.png",
+            "bytes": 130343,
+            "sha256": "1fcd23c8e2496d7c70232de86bd36b4f880ead39b10dc905625e0790eebf3279"
+          }
+        ],
+        "visualLimit": "Latest named table/403/history visually inspected; other selected photos correspond to successful assertions; reviewer receives text source, not PNGs.",
+        "rejectedPhoto": "Earlier p5c-browser-full real-unassigned403 identical SHA to empty-assignment; retained raw run but not durable accepted403 evidence."
+      },
+      "legacyRegressionCorrections": {
+        "tests": [
+          "P3WorkflowsIT",
+          "ReceptionReferencesIT",
+          "ImmutableReferenceIT",
+          "Stage4IT"
+        ],
+        "ownership": "Verified latest remote Drax edc1be5 for each existing test before edits.",
+        "reason": "Explicit per-intent idempotency keys; in-progress room guard resolved by assigned technician NOT_PERFORMED per UML; old V11 evidence checked before final V12 nullable column addition, original root evidence unchanged; current migration count12. No application/schema guard weakened.",
+        "result": "13unit+47PG IT pass,0failure/error/skip."
+      },
+      "implementation1": {
+        "model": "claude-opus-5-5-high",
+        "conversationId": "0c985ca3-8f5d-458e-9f76-4f84c14a3f54",
+        "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-implementation-1.run.json",
+        "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-implementation-1.manifest.json",
+        "promptBytes": 251359,
+        "promptSha256": "090e0cf438e774852c75d72fc17d563b3c6d765f35d0b9752f5cdbc6fe23ec4c",
+        "strict": true,
+        "toolSteps": 0,
+        "integrityUnchanged": true,
+        "coverageLimit": "Reviewer reported final64KB/corebackend unavailable despite intact full source in local manifest; bridge source bounds/rejects oversized input and passes redactedprompt via stdin, no local slicing found. Cause not proven. Treat actual Opus coverage as partial, no full approval; preserve request/counter, no retry. Compact independent Carbon core-first planned.",
+        "decisions": "All16 numbered findings and missing-test groups verified and accepted/challenged with reason in official decision_only same conversation."
+      },
+      "postOpusEvidence": {
+        "files": [
+          {
+            "path": "src/backend/target/p5c-post-opus-backend-20261214.log",
+            "bytes": 324444,
+            "sha256": "47bd385e8a17ed2bd87ffd334e84a16a4097527ec224cd0665341c411a7e0495"
+          },
+          {
+            "path": "src/backend/target/p5c-post-opus-frontend-20261214.log",
+            "bytes": 17254,
+            "sha256": "56602d34ddc43d6c628248296a933a841892639639f08daf214494a6464d51d3"
+          },
+          {
+            "path": "src/backend/target/p5c-post-opus-browser-20261214.log",
+            "bytes": 19774,
+            "sha256": "2f2e4ea1a6350ac195027ea69093a232fa82f11eba9ab6e46c1738070c42978e"
+          },
+          {
+            "path": "src/backend/target/p5c-post-opus-browser-20261214-results.json",
+            "bytes": 8295171,
+            "sha256": "7ba7b269fda98c3fc606e30a007893e17eda5b1f6dbcf5287b883aa484fe4243"
+          }
+        ],
+        "confirmedFixes": [
+          "staffaccentsearch",
+          "local403 search route exclusion",
+          "currentStatus alongside historical status",
+          "namedreviewer/no duplicateroom",
+          "orderINVALID_STATE/DATA_CONFLICT reconcile",
+          "explicit resultColumns omit unrelatedarrays"
+        ],
+        "limitation": "Opus actual coverage partial; new fixes not yet independently reviewed; prior full138failedrun preserved, superseded by clean141run."
+      },
+      "implementation2": {
+        "model": "gemini-4-carbon-high",
+        "conversationId": "8f1f7368-4073-47d8-bc77-f234dc39fd06",
+        "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-implementation-2.run.json",
+        "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5c-implementation-2.manifest.json",
+        "promptBytes": 170556,
+        "promptSha256": "19af8b4506a6272077a3a5f1018797d0f526d84a963324af3a6a1eaf8f59bda5",
+        "strict": true,
+        "toolSteps": 0,
+        "integrityUnchanged": true,
+        "coverage": "Full backend core and10C API tests at review, compact related UI/model excerpts. Omitted browser and unchangedhelpers explicit. No missing core reported. Final13C API tests plus fixes added after lastpass, NOT re-reviewed.",
+        "decisions": "All5findinggroups/missingtests/modelassumptions accepted or challenged with reasons via official decision_only. Correction to finding2 preserved: min5min API+DB makes proposed1-4minservice invalid, previous Codex acceptance withdrawn; no constraint weakened/no extraenderrorcode."
+      },
+      "finalVerificationPending": {
+        "backend": "PostCarbon144IT first failed exactly1 invalid1minfixture (existingAPI/DBmin5), corrected without guard changes. Nextfull144IT failed exactly1 flaky freshpharmacySession concurrentCSRF403; all13C tests passed. IntegrationSupport.login (remote edc1be5 Drax) now initializes rotatedpostlogin CSRF before concurrent fixture calls, like frontend singleflight; preserves all concurrency/quantity assertions. Current fullrun p5c-verified-backend-20261214.log pending. Oldfailedlogs p5c-post-carbon-backend andp5c-final-backend preserved.",
+        "frontend": "Latest75unit/lint/typecheck passed p5c-final-frontend-20261214.log. Productionbuild passed p5c-post-carbon-frontend before removal of one unused error-code mapping; no false latestbuild claim. Finalbrowser remains pending afterMaven.",
+        "browser": "Full20 passed postOpus before Carbonfinalfixes; finalbrowser pending afterMaven stops.",
+        "limitation": "Final Carbon fixes Codex-tested only, no additionalreview2/2exhausted. Opusactualcoveragepartial, Carbonfullcore coverage explicit.",
+        "interruptedFullRun": {
+          "log": "src/backend/target/p5c-verified-backend-20261214.log",
+          "unitCompleted": 13,
+          "integrationCompleted": 119,
+          "p5Completed": 44,
+          "failuresBeforeInterruption": 0,
+          "remainingSuite": "Stage56IT25",
+          "evidence": "Completed suite summaries and P5 XML44/44; original process/session vanished, Postgresserver0x40010004 thenstartup0xC000026B, no full Mavencompletion. Not a clean144run.",
+          "next": "Run only remainingStage56IT25 with newfixture, then final20browser; no need repeat119 completedtests on unchangedsource."
+        },
+        "status": "resolved-with-executed-evidence-and-explicit-multi-run-limitation"
+      },
+      "finalEvidence": {
+        "backend": {
+          "unit": 13,
+          "integration": 144,
+          "integrationCompletedFirstRun": 119,
+          "integrationCompletedRemainingRun": 25,
+          "p5Tests": 44,
+          "cTests": 13,
+          "failuresInCompletedSuites": 0,
+          "errorsInCompletedSuites": 0,
+          "skipped": 0,
+          "oneCleanFullRun": false,
+          "interruption": "Postgresprocess terminated0x40010004/startup0xC000026B, execsession disappeared; no fullMaven completion.44P5+other119suite summaries completed before interruption.",
+          "logs": [
+            "src/backend/target/p5c-verified-backend-20261214.log",
+            "src/backend/target/p5c-resumed-stage56-20261214.log"
+          ]
+        },
+        "frontend": {
+          "unit": 75,
+          "lint": true,
+          "typecheck": true,
+          "build": "Passed postCarbon before single unused error-code mapping removal; final unit/lint/typecheck afterremoval pass.",
+          "logs": [
+            "src/backend/target/p5c-post-carbon-frontend-20261214.log",
+            "src/backend/target/p5c-final-frontend-20261214.log"
+          ]
+        },
+        "browser": {
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "report": "src/backend/target/p5c-final-browser-20261214-results.json",
+          "log": "src/backend/target/p5c-final-browser-20261214.log"
+        },
+        "files": [
+          {
+            "path": "src/backend/target/p5c-verified-backend-20261214.log",
+            "bytes": 460624,
+            "sha256": "0f79f2fdf4600d7d688a2a73b6039fdc5d1f7ad6a71c904e3fdd5cdaea386444"
+          },
+          {
+            "path": "src/backend/target/p5c-resumed-stage56-20261214.log",
+            "bytes": 84568,
+            "sha256": "79cdf8af02086cd9438791a6e179bc4737aedbb15df4df26042754650f541f53"
+          },
+          {
+            "path": "src/backend/target/p5c-post-carbon-frontend-20261214.log",
+            "bytes": 17260,
+            "sha256": "07c52a50fc755d8280ab9ec3bce8fe1037642ada0d20d568ba004bdba5d3d0e3"
+          },
+          {
+            "path": "src/backend/target/p5c-final-frontend-20261214.log",
+            "bytes": 15724,
+            "sha256": "be9484946027d28ec95dca9bf4283604db3589b8a4d6848c33f1d2dbcc565930"
+          },
+          {
+            "path": "src/backend/target/p5c-final-browser-20261214.log",
+            "bytes": 19772,
+            "sha256": "29f4a2b2054c3ecb5f08643b216e6d42765a6b45dd25df5979032c4754b1b2dd"
+          },
+          {
+            "path": "src/backend/target/p5c-final-browser-20261214-results.json",
+            "bytes": 8344168,
+            "sha256": "ae0b1b1600f94265debf32a0caf442fb32adfa9c7dede1bf37a765b0c8058a88"
+          }
+        ],
+        "photos": [
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-final-allocated-list.png",
+            "bytes": 170924,
+            "sha256": "24c48d788a993e5e561ae794edb48287c5b607357203eafbae4ccd3d468a2531"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-final-released-reservation.png",
+            "bytes": 161106,
+            "sha256": "17742a66dd396636a377e4a27634989211b05694ff13d233edc744a3d3f56214"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-final-reviewed-doctor.png",
+            "bytes": 220032,
+            "sha256": "8043e4e77416623ed1ff3ffde9f7bd93a06f2823c3b4be13c426e37005d1e30d"
+          },
+          {
+            "path": "src/docs/evidence/qa-2026-12-07/p5/P5C-final-scheduled-reschedule.png",
+            "bytes": 270454,
+            "sha256": "aa9d7c4b32a406f7bfd31a913c98fc6c095a5424fde1c5fb7ae4efd04aa3edf2"
+          }
+        ],
+        "reviewLimitations": [
+          "Opusactualsourcecoverage partial despite intactlocal manifest, no whole-coreapproval claimed.",
+          "Final Carbon corrections and fixture CSRFlogin initialization tested by Codex, no thirdreview2/2 exhausted.",
+          "External S3 and real clinic UAT outside C; C gate is not full51QA completion."
+        ],
+        "rejectedFinding": "Carbon service duration<=4 premise invalid: existing API@Min5 and V4DBcheck5..240. Initial Codexacceptance corrected in samehistory; no constraint weakened; no added expiredslotcode retained.",
+        "confirmedFinalFixes": [
+          "GET encounter/orders scoped local403 after rolecheck",
+          "legacyGETqueue active filter aligned",
+          "actual reservationActive metadata and lastallocation labels",
+          "mergedpatient blocks consultation selection",
+          "repeatable get/list",
+          "Vietnamese uppercase/?/NFD/repeatedspace search",
+          "disable lookup whileloading",
+          "hide invalidorder rebase comparison",
+          "existing allPermissions schedule.read for lookups",
+          "rotatedCSRF fixture login initialized before concurrency"
+        ]
+      },
+      "finalSourceManifest": {
+        "scope": "Existing C application and required caller/fixture adaptations only; adjacent A/B changes within sharedfiles retain previous reviewhistory. No protected docs or newappfiles. Finalfixes afterCarbon notrereviewed.",
+        "files": [
+          {
+            "path": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+            "bytes": 25520,
+            "sha256": "e67b4a536c55db63bf0b77a2045f814ffb3b9339a2101e58662488a8bdd90bdb"
+          },
+          {
+            "path": "src/backend/src/main/java/vn/medora/api/care/ProcedureController.java",
+            "bytes": 3617,
+            "sha256": "8d0300e528de4694d33d3434c0eaf5d64bde96015eaae20d6541147fd694821f"
+          },
+          {
+            "path": "src/backend/src/main/java/vn/medora/api/care/CareDtos.java",
+            "bytes": 4563,
+            "sha256": "125774bcfd8b8bfde740fe72bc20bbc5573ffc05f4e952727791a47d4c4f207c"
+          },
+          {
+            "path": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+            "bytes": 22328,
+            "sha256": "0855f88ba5707fbabfd9ae6ddaf9d43eb57a64ef3746f56cce4256d6ac61c2d3"
+          },
+          {
+            "path": "src/backend/src/main/java/vn/medora/api/common/SearchTerms.java",
+            "bytes": 1213,
+            "sha256": "cca672d25349dc7d1c72aa882c2997cf3fcb6bcd30f1497b70d9ec66dc9784bc"
+          },
+          {
+            "path": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingReferenceController.java",
+            "bytes": 6283,
+            "sha256": "3d0c28240a5333fac1cd30aaf3c436ee8f1c951fe22878274fdde5d8faa52177"
+          },
+          {
+            "path": "src/frontend/src/modules/clinical.ts",
+            "bytes": 49732,
+            "sha256": "9b85151c297a1cee69282fe7a2ab0e9f7e5833025fcc467d844c221a0d0f8feb"
+          },
+          {
+            "path": "src/frontend/src/components/workspace.tsx",
+            "bytes": 23972,
+            "sha256": "bb356172fbd29bf101f36fa73cc7c6bf806927c95b4111def7a6e61453f06adb"
+          },
+          {
+            "path": "src/frontend/src/components/forms.tsx",
+            "bytes": 25309,
+            "sha256": "420c01addf6c086705b68758dbbfcedf561f171ed5c9b38a0fecbc86d718e8f8"
+          },
+          {
+            "path": "src/frontend/src/components/reference-field.tsx",
+            "bytes": 4794,
+            "sha256": "6afcef4ebab724839bbb5b8682fd876242cd9957965767ba4b938e2fd0a26d96"
+          },
+          {
+            "path": "src/frontend/src/components/encounter-workbench.tsx",
+            "bytes": 16319,
+            "sha256": "b830cad743b22f61c9e2a7011996de5a35cef1d4be4dc53eb38f70c665e956f5"
+          },
+          {
+            "path": "src/frontend/src/components/ui.tsx",
+            "bytes": 12193,
+            "sha256": "d46dd4053db6c4eaad91257e46202967bf65db8643218bc8adea8104afd67634"
+          },
+          {
+            "path": "src/frontend/src/lib/api.ts",
+            "bytes": 11175,
+            "sha256": "2d4c5825c636b4452ceac4bc24a0197b8b653111d1d0591ae96a9bad2c469c30"
+          },
+          {
+            "path": "src/frontend/src/lib/display.ts",
+            "bytes": 6269,
+            "sha256": "1bbcb5c1ea92ba801a42b2700f7b6765f39424cc09a1662b0c430906e7059e61"
+          },
+          {
+            "path": "src/frontend/src/lib/messages.ts",
+            "bytes": 29456,
+            "sha256": "f0610d98b1cfffd392d0c875b2e53d68334aa54c3bece160fa4e035c873618e2"
+          },
+          {
+            "path": "src/frontend/src/lib/module-messages.ts",
+            "bytes": 36828,
+            "sha256": "75cab487f36004c82ff40a36d345add3ac85e226be1ecbece7efdf13d2f333f9"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/P5WorkflowsIT.java",
+            "bytes": 98699,
+            "sha256": "3cb186398633acc5bf363520722816d897d15025ff78f66c4a7f5c60c61dfbfd"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/IntegrationSupport.java",
+            "bytes": 10362,
+            "sha256": "00e9e2a72404f739b392413a4251bd5319c9cbb3f7b7dc38f1ecdd746ff0f118"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/BrowserFixtureServer.java",
+            "bytes": 6071,
+            "sha256": "5af176857bf8b74250f67e3cda6592b9e7b2fe4e078e17397157e5a2eadb1dca"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+            "bytes": 49348,
+            "sha256": "ce86c4ad5dd9cb9dabae8d472ec4bb0b62343a7b2ceb7832926593d7b556127b"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+            "bytes": 35751,
+            "sha256": "102c5c4f65322c0cac9526ec5b7142f00cf8310ffed601656b9b04507346dc7d"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/ReceptionReferencesIT.java",
+            "bytes": 14312,
+            "sha256": "8ad52f44e4db2da9296371b1a477e663bfc95f645be7a68ca057defac3bded55"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/ImmutableReferenceIT.java",
+            "bytes": 17212,
+            "sha256": "06514401767df65414f2f113bd614e660fcb0d1b7d45b763e0c67db15cc5153b"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/Stage4IT.java",
+            "bytes": 19557,
+            "sha256": "eb1911279ff6a16813afe7a2287a5fb98dee1839d99671e5cd9b6fff7b35da0f"
+          },
+          {
+            "path": "src/backend/src/test/java/vn/medora/api/Stage56IT.java",
+            "bytes": 53969,
+            "sha256": "2f6dfb37564d5c2f6f8451f10c327335d91a7abbd6e6d93ced8eba611933d803"
+          },
+          {
+            "path": "src/frontend/e2e/p5.spec.ts",
+            "bytes": 68162,
+            "sha256": "e9873b82da356728359558c2a8bc74df4da010a70e3d895a2ba124f934c7d94d"
+          },
+          {
+            "path": "src/frontend/tests/api.test.ts",
+            "bytes": 11097,
+            "sha256": "6fab1a7a147b459756469c4a36129e0abab037f5df3a277c97f36e64494e7059"
+          },
+          {
+            "path": "src/frontend/tests/modules.test.ts",
+            "bytes": 7516,
+            "sha256": "012c080e955ff62c9c7b3608aa04acddf2863920dd7ac8aaa1f4aa14ad6d44d2"
+          },
+          {
+            "path": "src/scripts/seed_demo.py",
+            "bytes": 27599,
+            "sha256": "e0a5e9d8f22163997cbd335d29bb2f4199825b787b941dd2be67682b1b1bd0d0"
+          },
+          {
+            "path": "src/scripts/test_api_workflows.py",
+            "bytes": 16401,
+            "sha256": "71c549f7c3bf8c901d1659f1eaeda916b0eba491403640ce07ed37ac6cb951bb"
+          }
+        ]
+      },
+      "cleanup": {
+        "record": "src/docs/qa/cleanup-P5.json#P5C20261214",
+        "deletedDuplicatePng": 33,
+        "deletedBytes": 4543841,
+        "durablePhotosVerified": 23,
+        "preserved": "Source/tests/migrations/dependencies/jar/classes, rawreports/logs/failuretraces and all reviewhistory; no recursivecleanup or unknown deletion."
+      }
+    },
+    "P5D": {
+      "status": "completed-local-gate-with-review-coverage-and-final-fix-limitations",
+      "scope": "QA19 private attachments",
+      "architectureAttemptsUsed": 2,
+      "architectureMaximum": 3,
+      "implementationAttemptsUsed": 2,
+      "implementationMaximum": 2,
+      "proposalJob": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-architecture-1.job.json",
+      "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-architecture-1.manifest.json",
+      "manifestJobSha256": "dced4f7516c3a303b6dc864a274d6a4fdb22c05c8d476c1aefff5a04f9205e19",
+      "promptBytes": 141109,
+      "proposedNewApplicationFiles": [
+        "src/backend/src/main/resources/db/migration/V13__private_attachment_evidence.sql ? accepted by both architecture reviewers; created, upgrade tested"
+      ],
+      "promptSha256": "9c3c462abaa4b254fd386a5956a70fa4f7b642c7ccf1b44f2c7af2918be57b29",
+      "sourceFiles": 26,
+      "coverage": "Actual source26files incl protected UC015/report text, renderedPNG Codex-viewed only. No secret/env/realPHI. Original14QA19 cases, no D source implementation yet.",
+      "scopeBoundary": "Existing assigned clinician/technician privatefiles within UC015/FR018/029/BR011. Only possible V13 immutablemetadata trigger justified; no newtable/dependency/publicURL/AV/PACS/gateway.",
+      "taskId": "be400c06-020d-486c-bfb1-7bc2e3c6fc0c",
+      "architectureConversation": "49fc576b-f538-4427-bfb7-bf5d84f45fce",
+      "architecture1": {
+        "model": "claude-opus-5-5-high",
+        "strict": true,
+        "toolSteps": 0,
+        "integrityUnchanged": true,
+        "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-architecture-1.run.json",
+        "findings": "14points verified; decisions/reasons recorded officialsameconversation. No missingcore/truncation reported; refinement beforeCarbon includes realHTTPsize/collision/dualrole/known503/MIMEfallback/archiveconditionalV13."
+      },
+      "storageAuthority": {
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html",
+        "verified": "14Dec2026 primaryAWSdocs and installedSDK2.32.30 javapifNoneMatch(String)",
+        "limit": "AWS conditionalcreate documented; thirdpartyprovider/liveS3 nottested, no credentials or bucketpolicy changed."
+      },
+      "architecture2": {
+        "model": "gemini-4-carbon-high",
+        "conversationId": "49fc576b-f538-4427-bfb7-bf5d84f45fce",
+        "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-architecture-2.run.json",
+        "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-architecture-2.manifest.json",
+        "promptBytes": 150365,
+        "promptSha256": "456ce6087ecdaa153e0b8c729783abf2e0930d2489acf50420ac54fe5d5d42a5",
+        "strict": true,
+        "toolSteps": 0,
+        "integrityUnchanged": true,
+        "decisions": "All7groups/missingtests accepted/qualified withreason via officialdecision_only, botharchitecturereviewers agreeV13+conditionalarchive, no unresolvedpolicy needingthirdcall."
+      },
+      "transactionCleanupAuthority": {
+        "url": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/support/TransactionSynchronization.html",
+        "decision": "OnlyknownROLLBACK deletesownednewblob; UNKNOWNretainsbytesforreconciliation."
+      },
+      "currentEvidence": {
+        "backend": "FINAL15Dec p5d-carbon-verified-full-backend-20261215.log:13unit+155PostgreSQLIT in onecleanrun,0fail/error/skip;55P5 including11D. All final production/test edits included.",
+        "frontend": "Saved prior79unit/lint/typecheck/build pass, frontend product source unchanged during Carbon corrections; not rerun in final backend/browser session.",
+        "browser": "FINAL15Dec p5d-carbon-final-full-browser-20261215.log/results:26/26P5A-D in one frozen-source run,0skip/retry/unexpected/flaky;2.5min.",
+        "limits": "Final post-Carbon corrections Codex-tested only, not independently re-reviewed. Live S3/provider policy/encryption/conditional-put support unverified; realSDK loopback tests are not live provider evidence. SDK timers not absolute real-time guarantees. Lock-held storage IO/per-request bounded-memory multipart tradeoffs retained.",
+        "postOpus": "Currentproductioncode:13unit+154PGIT onecleanrun,79frontendunit/lint/typecheck/build,26/26P5browser onefrozensourcerun0skip/retry allpassed. Subsequenttest-only cleanupownership and forcedfilesystemisolation guards eachfocused1/1passed; no productcodechange. Allrunnersstopped, Carbon2manifest next; no liveS3verification.",
+        "fullBackendLog": {
+          "file": "src/backend/target/p5d-carbon-verified-full-backend-20261215.log",
+          "bytes": 386802,
+          "sha256": "99a62681aaf154dc2a98804a60228f1f700e79beef42879bc74505b754f62157"
+        },
+        "photoOnlyRerun": "Aftervisualinspection2oldshotsdidnotshowclaimedstate andclosedshotcutfileactions; improvedactualelement/viewportcaptures. p5d-evidence-browser-20261215.log/results3/3pass. No productcodechange; prior26/26run remains valid. Sevenselectedphotos, oldexactbytesretainedinverifiedrawreport.",
+        "postCarbon": "Confirmed bugs fixed, lookup binding suspicion disproved, exact NUL500 assertion unproven; no new appfile/table/dependency/testfile in correction."
+      },
+      "failedRuns": [
+        "p5d-initial-typecheck-20261214.log:unknown action.body spread corrected with explicit object validation",
+        "p5d-focused-api-20261214.log:6D with 1 assertion mismatch +2 invalidfixture errors; fixed role column/complete metadata without weakening DB",
+        "p5d-first-frontend-unit-20261214.log:module translation inventory out of date; corrected",
+        "p5d-first-browser-20261214.log:3 ambiguous testlocators, retained report/traces",
+        "p5d-second-browser-20261214.log:5/6, expectedrequiredmessage mismatch",
+        "p5d-third-browser-20261214.log:5/6, Playwright supplied nonemptydefaultMIME; explicit realemptytypeFile fixture corrected",
+        "p5d-extensionless-browser-20261214.log:upload200 but rowlookup expected unescapedquote; browsermultipartpercentescape expected correctly; subsequent namedflow1/1passed",
+        "p5d-post-opus-api-20261215.log:9Dpass/1actual20MiBconnectionreset, boundeddrain21MBfix thenHTTP1/1pass",
+        "p5d-post-opus-full-browser-20261215.log:24/26, all6Dpass; Dfixture heldtechreservation, genericgate hidBcomparison; fixed, rerunpending",
+        {
+          "file": "src/backend/target/p5d-carbon-regressions-before-fix-20261215.log",
+          "bytes": 66614,
+          "sha256": "e88748e1c8187761e8dd904f10a22fd0cf2606f8a025664abd32383cbcc23c6d",
+          "reason": "Expected red regression:2/2 failed, unassigned archived404 and invisible archive200."
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-final-full-backend-20261215.log",
+          "bytes": 394192,
+          "sha256": "085eac9e8b06b1459624b569e4883b066eb0d4b403fed552ebd3dc4eeb1ae4f2",
+          "reason": "13unit passed; full155PGIT154passed/1failed, S3 slow body30.1627782s over30s. Kept failure; no clean-full success claim."
+        }
+      ],
+      "photos": [
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-named-private-list.png",
+          "bytes": 95497,
+          "sha256": "51cc15c6d3faa0c7a0b94463194e56808e3fc948506074de83f6b7548e9172b8",
+          "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+          "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+          "visualInspection": {
+            "status": "Codex visually inspected current capture 15Dec2026",
+            "proof": "Named private list and assigned clinical context readable; no raw UUID primary label.",
+            "reviewerInspection": false
+          }
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-archived-metadata.png",
+          "bytes": 31674,
+          "sha256": "a35087fd35227098e466539589a11dc72a8b93f63ac3d91f973c752643b3ec73",
+          "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+          "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+          "visualInspection": {
+            "status": "Codex visually inspected current capture 15Dec2026",
+            "proof": "Archived flag/reason visible in detail element; mutating/download actions absent.",
+            "reviewerInspection": false
+          }
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-content422.png",
+          "bytes": 85432,
+          "sha256": "eb355fab8bd38cd1a862eceacbe60198a92d3a5b45bed23af49d52d3456393df",
+          "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+          "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+          "visualInspection": {
+            "status": "Codex visually inspected current capture 15Dec2026",
+            "proof": "Actual 422 invalid content visible with retry file selection.",
+            "reviewerInspection": false
+          }
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-unassigned403.png",
+          "bytes": 61673,
+          "sha256": "7b76602d28fb7617bba52b1e07f283387bec31b7b26ce5fb08270e14c8b034d1",
+          "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+          "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+          "visualInspection": {
+            "status": "Codex visually inspected current capture 15Dec2026",
+            "proof": "Actual assignment denial scrolled into view; different technician cannot access private file.",
+            "reviewerInspection": false
+          }
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-stale-archive-blocked.png",
+          "bytes": 69272,
+          "sha256": "a6b04ad845f6ab9b3c59d68a79f55839557264ccf04e1b0b0b6c7f4c49e1abe1",
+          "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+          "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+          "visualInspection": {
+            "status": "Codex visually inspected current capture 15Dec2026",
+            "proof": "Stale archive state visibly blocks submission while preserving reason input.",
+            "reviewerInspection": false
+          }
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-closed-authorized-history.png",
+          "bytes": 71540,
+          "sha256": "1d4fede3424cdddc42aa482c8c77fcefe87aac6c48dd3afaa35f5a80983e99dd",
+          "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+          "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+          "visualInspection": {
+            "status": "Codex visually inspected current capture 15Dec2026",
+            "proof": "COMPLETED encounter and authorized historical download visible; no upload/archive action.",
+            "reviewerInspection": false
+          }
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-corrupt-storage503.png",
+          "bytes": 76372,
+          "sha256": "bfa6b7463cc169852cc8894fd2fe7c0d02ea081ea75480750f35264dab016f3a",
+          "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+          "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+          "visualInspection": {
+            "status": "Codex visually inspected current capture 15Dec2026",
+            "proof": "Actual storage corruption error visible and manual retry available.",
+            "reviewerInspection": false
+          }
+        }
+      ],
+      "reviewPreflight": "Official agent_status14Dec cli available/executableVerified/planMode strict+explicitdeny, connectivity not separatelyprobed; exactmodels previouslysuccessfulDarchitecture. Browser/build/test allstopped. Architecture2/3, implementation0/2 before dispatch; preserveoriginaltask.",
+      "implementation1": {
+        "model": "claude-opus-5-5-high",
+        "conversationId": "9d03ef13-9d56-49aa-8aa5-4d32e823be8d",
+        "taskId": "be400c06-020d-486c-bfb1-7bc2e3c6fc0c",
+        "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-implementation-1.run.json",
+        "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-implementation-1.manifest.json",
+        "promptBytes": 168943,
+        "promptSha256": "3cb85f638bfb8749e95b07244dcfd7ec5763ceaac0091964c896a9a613fb83f5",
+        "strict": true,
+        "toolSteps": 0,
+        "integrityUnchanged": true,
+        "actualCoverage": "Reviewer reports full attachmentbackend/storage/controller/guards/sharedDTOstore/API/V13, partialUI/testhelpers. No truncation/missingcore reported. Browser/unitbodies/securityfilter/expected/viewDDL notsupplied; exactcoverageinrawfeedback. No approval, evidencegaps pending.",
+        "decisions": "All8findings verified/qualified withreason via officialdecision_only. Legacykey/status/displayduplicates disproven bypublishedsource/DDL. Fixreadable-beforearchive, Unicodespace reason422/DBguard, forcefilesystemfilebytes; testsaddedunlinkedtech403/historydownload/longfilename/20MiBHTTP/localS3SDKprotocol+explicitUNKNOWNcallback. Throughput lockduringI/O retained knownarchitecturetradeoff. Newtests running, Carbonfresh2pending.",
+        "runArtifact": {
+          "file": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-implementation-1.run.json",
+          "bytes": 6628,
+          "sha256": "0b76761406cb779851235aafd8a63224f7f0cbaad05101817342d34e1a821e15"
+        },
+        "manifestArtifact": {
+          "file": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-implementation-1.manifest.json",
+          "bytes": 17271,
+          "sha256": "d41775833e4b1978c2c8029f707fa9a11dc213a102100405dd90a9284948af88"
+        }
+      },
+      "tomcatAuthority": {
+        "urls": [
+          "https://tomcat.apache.org/tomcat-11.0-doc/config/http.html",
+          "https://docs.spring.io/spring-boot/appendix/application-properties/"
+        ],
+        "decision": "Bounded21MBswallow handlesverified20MiBreject plusmultipartenvelope; acceptedfile10/request11MBunchanged. Beyondbound mayterminate; no unlimiteddrain."
+      },
+      "activeRuns": [],
+      "evidenceArtifacts": [
+        {
+          "file": "src/backend/target/p5d-post-opus-full-backend-20261215.log",
+          "bytes": 377614,
+          "sha256": "6651b9a5f7dc2f96f16517c521038aabdf2944790bda32f0320f29f208ba3feb"
+        },
+        {
+          "file": "src/backend/target/p5d-post-opus-full-P5WorkflowsIT-20261215.xml",
+          "bytes": 115825,
+          "sha256": "2082eaf39708c0f16083a39f95924980053d682f85648f7ef8756b81512a6cca"
+        },
+        {
+          "file": "src/backend/target/p5d-post-opus-full-api-route-coverage-20261215.tsv",
+          "bytes": 13146,
+          "sha256": "e25f38fc1584a4ac8e742d4727345a82f76a44ca2594b9f1d90711868ddaf062"
+        },
+        {
+          "file": "src/backend/target/p5d-owned-fixture-cleanup-api-20261215.log",
+          "bytes": 56598,
+          "sha256": "8a31eee405a9be76554c233d9dc2ac7145a9d87b53de01e0587e029163b7aed2"
+        },
+        {
+          "file": "src/backend/target/p5d-test-storage-isolation-api-20261215.log",
+          "bytes": 56442,
+          "sha256": "a843c9f182e56e11ec23a716c66a8ff425c9ff88df72633c3747e63b99a9d02f"
+        },
+        {
+          "file": "src/backend/target/p5d-pre-carbon-full-browser-20261215.log",
+          "bytes": 24146,
+          "sha256": "16a977b9451bec55f763c6faaa0a171e860b0aa09b3f9b64a82c3a66132441d6"
+        },
+        {
+          "file": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+          "bytes": 9370328,
+          "sha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-verified-full-backend-20261215.log",
+          "bytes": 386802,
+          "sha256": "99a62681aaf154dc2a98804a60228f1f700e79beef42879bc74505b754f62157"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "bytes": 121485,
+          "sha256": "e149de63cc7ae3969f3995b6be320f6286aae4f8262bc6c6190459199111f7ad"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-verified-full-api-route-coverage-20261215.tsv",
+          "bytes": 13139,
+          "sha256": "d6b5a82476484e5bdb640bda02c25fb3b4c81a92be5eed963a2dcd1c06aac868"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-final-full-browser-20261215.log",
+          "bytes": 24126,
+          "sha256": "ef5483a8687bcb68d941401cd1059b0f804658e0478fb37d9f634b8936a1cfdd"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "bytes": 9206372,
+          "sha256": "327133d76eebe7315a72c8615802d6b43dea95a57a7f0c1573e016359dae74c9"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-fixes-focused-api-20261215.log",
+          "bytes": 101168,
+          "sha256": "e54710196662810686bb70c313eb754d30fa0e6a91f4f1e3dcb36353202fe96d"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-fixes-focused-api-20261215.xml",
+          "bytes": 90227,
+          "sha256": "cf16d3c622a9f584d6287b0764091389f9db0c5ab3aeda2924036c9fdee967c2"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-s3-time-budget-api-20261215.log",
+          "bytes": 54862,
+          "sha256": "cf188d32e5e5530ffd7220190a61d225e1e222cfa8a5bb21b55d7c2d8cfead11"
+        },
+        {
+          "file": "src/backend/target/p5d-carbon-s3-time-budget-api-20261215.xml",
+          "bytes": 65086,
+          "sha256": "a080a7a2bca1e56b7dc7a14f78852b13f495d58f37bedbcf8966f20238086ad4"
+        }
+      ],
+      "implementation2": {
+        "status": "failed-TIMEOUT-no-review-feedback",
+        "model": "gemini-4-carbon-high",
+        "freshConversation": true,
+        "taskId": "be400c06-020d-486c-bfb1-7bc2e3c6fc0c",
+        "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-implementation-2.manifest.json",
+        "promptBytes": 176452,
+        "promptSha256": "795fc829106fd858781ffc789454421df0fb97a4b732f7adee486ad5b554a5f2",
+        "sourceFiles": 35,
+        "coverage": "Full attachmentbackend/storage/controller/guards/V13 and all10DAPItests, exactUI/reconciliation/helper/model excerpts; DDL/status/version/fixtureisolationcontext supplemented. Browser/unitbodies and unchangedgenericReferenceField/UIrendering omitted, actualexecuted26/26+79 evidence supplied. No liveS3 claim.",
+        "countersBeforeDispatch": {
+          "architecture": 2,
+          "implementation": 1
+        },
+        "conversationId": "d70fff66-72bf-4cf4-910b-8416725abe8a",
+        "run": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-implementation-2.run.json",
+        "integrityUnchanged": true,
+        "configuredTimeoutMs": 540000,
+        "feedbackReceived": false,
+        "diagnosis": "Officialjournalinitstrict only,noresultbefore540s. Originalhardcap2/2 includingtimeout. No CLI_CHANGED/permission/quota evidence; prompt/providerlatencyhypothesisunproven. Childterminated normally; no sourceincident. Noautomaticretry/counterreset/architectureborrowing."
+      },
+      "carbonRecoveryProposal": {
+        "status": "complete",
+        "parentTaskId": "be400c06-020d-486c-bfb1-7bc2e3c6fc0c",
+        "mode": "Deep",
+        "maximumAdditionalAttempts": 1,
+        "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-carbon-recovery-1.manifest.json",
+        "promptBytes": 122247,
+        "promptSha256": "29809796abdf710e867204cb655f12e080d8171dd60b57e14ab10d63d104d804",
+        "sourceFiles": 24,
+        "coverage": "Fullattachmentbackend/guards/V13,all10DAPItests,criticalUIexcerpts. OtherUI/model/browser/unit bodies/SearchTerms/bootstraphelpers omitted explicitly; no smallerbusinessgate. Actual13+154/79/26 evidence supplied.",
+        "authorizationRecord": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5d-carbon-recovery-authorization.json",
+        "authorization": {
+          "at": "2026-12-15T00:54:19.231Z",
+          "ownerReply": "cứ gọi thêm nhiều lượt đi",
+          "questionReference": "call_043ea7bc50fd4c02bbe5a8b5e05d3844",
+          "scope": "Additional Carbon implementation calls for P5D only; each bounded/diagnosed/linked. Does not expand P5A-C or P6 caps.",
+          "thisFollowupMaximum": 1,
+          "subsequentOwnerInstruction": "Start sending and finish; do not stop at preparation."
+        },
+        "newTaskCreated": true,
+        "followupTaskId": "2b388c82-6ee2-42ba-9a2e-e932399134d0",
+        "ownerAuthorizedAdditionalP5DCalls": true,
+        "maximumThisFollowupAttempts": 1,
+        "conversationId": "74c8190d-ef65-45d2-a93f-f0ab5ca2d3e4",
+        "reviewerPermissions": "strict",
+        "toolSteps": 0,
+        "integrity": {
+          "unchanged": true,
+          "changed": []
+        },
+        "startedAt": "2026-12-15T00:55:26.677Z",
+        "finishedAt": "2026-12-15T01:03:38.212Z",
+        "attemptsUsed": 1,
+        "rawRun": {
+          "file": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p5d-carbon-recovery-1.run.json",
+          "bytes": 5182,
+          "sha256": "05bd985f8a4bcb48e9481712e880b209470014690dee3a6e78d5fefbd8cc0ee1"
+        },
+        "limitations": "Full backend attachment core/guards/V13 and all10DAPI bodies reviewed; selected critical UI excerpts only. Omitted context explicitly declared. Final corrections now in progress, not independently re-reviewed."
+      },
+      "previousSelectedPhotos": [
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-named-private-list.png",
+          "bytes": 95480,
+          "sha256": "688ff50347c40235318f93cec0f4f2c96f8655efaaedaeab285603fe62cdbbaf",
+          "rawReport": "src/backend/target/p5d-download-browser-results-20261214.json",
+          "visualInspection": "Codex viewed namedlist: eight readablecolumns, filename/namedpatient/uploader/encounter, noUUID/storageKey visible.",
+          "originalRawReportSha256": "70a36a2a63034865c39d6026acc0e80de8c143e854ad0db6ff33019402b3f8f7",
+          "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-archived-metadata.png",
+          "bytes": 98256,
+          "sha256": "05d0ba1671964fd3c64b8a64cb40ad7018329d88c1ea23adde9a107eb37f9aef",
+          "rawReport": "src/backend/target/p5d-download-browser-results-20261214.json",
+          "visualInspection": "pending",
+          "originalRawReportSha256": "70a36a2a63034865c39d6026acc0e80de8c143e854ad0db6ff33019402b3f8f7",
+          "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-content422.png",
+          "bytes": 85204,
+          "sha256": "8a82b8cad9cbed3770126975d9a1470aba9789361d48aacac4490ae5a655ebc9",
+          "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+          "visualInspection": "pending",
+          "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+          "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-unassigned403.png",
+          "bytes": 58224,
+          "sha256": "8fc291139b8d11a2a62ede1db503aa78b08ecc0e62c565cc3a239c302d66bd78",
+          "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+          "visualInspection": "pending",
+          "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+          "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-stale-archive-blocked.png",
+          "bytes": 69275,
+          "sha256": "157c1dcbb67fd8642585ed918cd06c96eb519bc5af8c736f818a693ce9387315",
+          "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+          "visualInspection": "pending",
+          "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+          "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-closed-authorized-history.png",
+          "bytes": 90262,
+          "sha256": "fcfc6c558aa174263f930e5903ac4c3293991175a973037ece5f1579fe263e5a",
+          "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+          "visualInspection": "pending",
+          "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+          "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+        },
+        {
+          "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-corrupt-storage503.png",
+          "bytes": 76309,
+          "sha256": "01e511933c426c3cbe80d51cfa8839ab72cb9d272a396ea9ef53ac8177cf928f",
+          "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+          "visualInspection": "pending",
+          "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+          "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+        }
+      ],
+      "caseEvidence": [
+        {
+          "caseId": "TC-QA19-S01",
+          "executionStatus": "passed",
+          "actualHttpStatus": 200,
+          "method": "privateAttachmentSearchDownloadAndArchiveKeepNamedImmutableEvidence",
+          "provenance": "realPG/API and browsernamedupload",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-S02",
+          "executionStatus": "passed",
+          "actualHttpStatus": 200,
+          "method": "privateAttachmentSearchDownloadAndArchiveKeepNamedImmutableEvidence",
+          "provenance": "realbytes/headers; browserdownload +closedhistory; legacyimportbyteassertion",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-S03",
+          "executionStatus": "passed",
+          "actualHttpStatus": 200,
+          "method": "privateAttachmentSearchDownloadAndArchiveKeepNamedImmutableEvidence",
+          "provenance": "realPGversion/reason/immutablemetadata; browserarchive",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F01",
+          "executionStatus": "passed",
+          "actualHttpStatus": 400,
+          "method": "attachmentContentAndBoundedActualStreamRejectUnsafeInput",
+          "provenance": "realmissingpartHTTP400; browserrequiredvalidation sendsnothing",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F02",
+          "executionStatus": "passed",
+          "actualHttpStatus": 413,
+          "method": "attachmentRealHttpMultipartLimitAndMissingPartUseActualServletParser",
+          "provenance": "realservlet10MiB+1 and20MiB; boundeddrain; browserlocal413noHTTP",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F03",
+          "executionStatus": "passed",
+          "actualHttpStatus": 422,
+          "method": "attachmentContentAndBoundedActualStreamRejectUnsafeInput",
+          "provenance": "APIunsupportedMIME; browserlocalunsupportedMIME sendsnothing",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F04",
+          "executionStatus": "passed",
+          "actualHttpStatus": 422,
+          "method": "attachmentContentAndBoundedActualStreamRejectUnsafeInput",
+          "provenance": "realSVG/BOM+FORMAT+controlleadingmarkup; no AV/polyglotclaim",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F05",
+          "executionStatus": "passed",
+          "actualHttpStatus": 422,
+          "method": "attachmentContentAndBoundedActualStreamRejectUnsafeInput",
+          "provenance": "realAPIdeclaredPDFmagicmismatch, browseractual422",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F06",
+          "executionStatus": "passed",
+          "actualHttpStatus": 422,
+          "method": "attachmentContentAndBoundedActualStreamRejectUnsafeInput",
+          "provenance": "zeroactualbytesAPI422/browserclientvalidationnoHTTP",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F07",
+          "executionStatus": "passed",
+          "actualHttpStatus": 403,
+          "method": "attachmentRolesUseClinicalOrTechnicalAssignmentWithCurrentPermissions",
+          "provenance": "realtechmissingorder403 +unlinkedfile403/hybridOR/scope/revocation",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F08",
+          "executionStatus": "passed",
+          "actualHttpStatus": 503,
+          "method": "storageFaultsAndActualCorruptionNeverProduceSuccessMetadataOrAudit",
+          "provenance": "injectedputIO503 distinguishedfromactualownFSobjectmissing503; localS3protocolstub412=>503 notliveprovider",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F09",
+          "executionStatus": "passed",
+          "actualHttpStatus": 422,
+          "method": "privateAttachmentSearchDownloadAndArchiveKeepNamedImmutableEvidence",
+          "provenance": "realPG/API422 for blank/Unicode-invisible-only/NUL reasons; direct immutable V13 trigger rejects invisible-only; named archive/browser remains pass",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F10",
+          "executionStatus": "passed",
+          "actualHttpStatus": 409,
+          "method": "attachmentConcurrentArchiveHasOneWinnerAndClosedVisitRetainsReadOnlyHistory",
+          "provenance": "closedvisitAPI409; repeatedarchive409; browserstalegetcanArchivefalseblocks",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        },
+        {
+          "caseId": "TC-QA19-F11",
+          "executionStatus": "passed",
+          "actualHttpStatus": 503,
+          "method": "storageFaultsAndActualCorruptionNeverProduceSuccessMetadataOrAudit",
+          "provenance": "real filesystem same-length changed bytes triggers SHA256 mismatch503; no success audit; real browser corruption503 separately executed",
+          "apiEvidence": "src/backend/target/p5d-carbon-verified-full-P5WorkflowsIT-20261215.xml",
+          "browserEvidence": "src/backend/target/p5d-carbon-final-full-browser-results-20261215.json",
+          "gate": "complete-local-P5D-with-final-fix-review-limitation"
+        }
+      ],
+      "acceptanceGate": {
+        "executed": 14,
+        "passedExecution": 14,
+        "reviewComplete": true,
+        "phaseComplete": true,
+        "reason": "Both required reviewers completed; confirmed Carbon fixes verified by Codex. All14 original QA19 cases mapped. Final fixes not independently re-reviewed; liveS3 not verified."
+      },
+      "photoRefreshHistory": {
+        "old4preservedInRawReports": [
+          {
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-named-private-list.png",
+            "bytes": 95480,
+            "sha256": "391c977762fd47d90229dec34b8f2fa1218334031b3ddf2c298178928ddae0b3",
+            "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+            "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+            "visualInspection": "pending-currentrefresh",
+            "retainedRawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+            "visualFinding": "refreshpairedupload/archivefromsametest"
+          },
+          {
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-archived-metadata.png",
+            "bytes": 98223,
+            "sha256": "d0acecdaedc6e15cd1d0aa619f9383334ba0625f7a9895cda3711ab9a49bf2d1",
+            "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+            "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+            "visualInspection": "pending-currentrefresh",
+            "retainedRawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+            "visualFinding": "old403imageomitsdenial; archive/closedscreenscutcriticalfields; rawAPI/browser assertions stillvalid"
+          },
+          {
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-unassigned403.png",
+            "bytes": 58224,
+            "sha256": "8fc291139b8d11a2a62ede1db503aa78b08ecc0e62c565cc3a239c302d66bd78",
+            "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+            "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+            "visualInspection": "pending-currentrefresh",
+            "retainedRawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+            "visualFinding": "old403imageomitsdenial; archive/closedscreenscutcriticalfields; rawAPI/browser assertions stillvalid"
+          },
+          {
+            "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-closed-authorized-history.png",
+            "bytes": 90432,
+            "sha256": "3d32f64eaad7805fe272b1b2e8d758f18eaffd23f1b8512418238214de32fc3d",
+            "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+            "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+            "visualInspection": "pending-currentrefresh",
+            "retainedRawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+            "visualFinding": "old403imageomitsdenial; archive/closedscreenscutcriticalfields; rawAPI/browser assertions stillvalid"
+          }
+        ],
+        "newRun": "p5d-evidence-browser-20261215.log:3/3pass; onlyscreenshotviewport/elementcapture changed, no productcodechange",
+        "reviewPayloadUnchanged": "Recovery24selectedfiles omitbrowserbody; prompt122247B/SHA29809796...104d804 unchanged, pendingowner"
+      },
+      "postCarbonFindings": {
+        "confirmed": [
+          "Archived download assignment ordering reproduced404 instead403",
+          "Invisible-only archive reason reproduced200 instead422",
+          "S3 lacked overall/attempt/retry limits and accepted partial credential config",
+          "Default multipart spill and absent integrity warning",
+          "Same-length checksum test and missing list/merged/repeat assertions"
+        ],
+        "challenged": [
+          "POST lookup sends openOnly in JSON correctly",
+          "Exact NUL500 outcome not proven; generic JDBC integrity handler may return409"
+        ],
+        "verificationPending": false,
+        "newApplicationFiles": [],
+        "dependenciesAdded": [],
+        "s3TimeBudgetCorrection": "Firstfull155run had1 slow-read failure30.1627782s. Corrected total20s/attempt8s/connect3s/socket3s/max2 and bounded-body transformer; real loopback1byte/sec trickle focused passed, then clean full155 passed. Raw failure retained."
+      }
+    }
+  },
+  "pendingOwnerDecisions": [],
+  "currentSessionTests": [
+    {
+      "command": "npm.cmd test",
+      "result": "69 passed,0failed,0skipped",
+      "log": "src/backend/target/p5a-frontend-test.log"
+    },
+    {
+      "command": "npm.cmd run lint",
+      "result": "passed",
+      "log": "src/backend/target/p5a-frontend-lint.log"
+    },
+    {
+      "command": "npm.cmd run typecheck",
+      "result": "passed",
+      "log": "src/backend/target/p5a-frontend-typecheck.log"
+    },
+    {
+      "command": "Maven -Ppostgres-it -Dit.test=P5WorkflowsIT verify",
+      "result": "13 unit +15 P5 integration passed,0failure/error/skip",
+      "log": "src/backend/target/p5a-backend-final.log"
+    },
+    {
+      "command": "Maven -Ppostgres-it -Dit.test=P5WorkflowsIT,Stage56IT,P4WorkflowsIT verify (before search audit transaction fix)",
+      "result": "37 P4/Stage56 regressions passed; P5 had1 confirmed search500 fixed in later targeted run. Not a clean full pass.",
+      "log": "src/backend/target/p5a-backend-verified.log"
+    },
+    {
+      "command": "node ../scripts/browser-tests.mjs p5.spec.ts (pre-fix backend)",
+      "result": "2pass/2fail; both blocked on confirmed prescription search500. Raw log/results/trace preserved. Fresh run required.",
+      "log": "src/backend/target/p5a-browser-first.log"
+    }
+  ],
+  "reviewLimitation": "All P5 subgates have recorded Opus/Carbon reviews. Preserve actual partial coverage and exhausted original counters. Final confirmed corrections after last review are Codex-tested, not independently re-reviewed. P5D Carbon supplemental1 owner-authorized and successful; original timeout retained. No live S3 validation.",
+  "sourceChanges": [
+    "P5A existing care/controller/form/reference/session-draft seams",
+    "One V12 prescription evidence/valid cancellation/live-successor migration",
+    "One PrescriptionSafety field/view component",
+    "One cohesive P5WorkflowsIT and p5.spec.ts; existing contract tests/helpers/scripts updated for explicit safetyRevision",
+    "P5B: scoped body-search pharmacy list, detail-only per-kind totals, named immutable event history, row-based event actions, local assignment403 with role-revocation invalidation retained, actualQuantity conflict rebase and optional second-precision datetime. No new application file/table/dependency in B."
+  ],
+  "confirmedFixes": [
+    "Prescription list audit must use a writable REPEATABLE_READ transaction; PostgreSQL test reproduced500 and passed after fix.",
+    "Test harness corrected API error key and synthetic completion evidence; no application guard weakened.",
+    "Catalog unit changes now require explicit draft save, like ingredient changes.",
+    "Amendment excludes only its replaced parent from inferred active medication; explicit profile medicines still trigger rules.",
+    "Shared allergic ingredient produces one warning ID; legacy rule pages remain reachable and stale PUT is checked before duplicate classification.",
+    "Prescription list uses explicit business labels; predecessor code appears outside technical UUID disclosure.",
+    "V12 rejects issued/superseded rows with cancellation fields and canceled rows without actor/time/nonblank reason.",
+    "Assigned doctor may cancel issued prescription after encounter completion; existing issued snapshot/items/events retained.",
+    "Staff detail uses whitelisted authorized pharmacist name/code in existing Modal; no admin directory or extra endpoint.",
+    "Duplicate live amendment returns specific409; UI shows existing draft code and hides duplicate action.",
+    "Issue audit only stores override reason when a permitted BLOCK was actually overridden.",
+    "Owner disable-source decision tested: new safety/issue409, replacement requires fresh review, issued evidence and historical replay preserved.",
+    "Unsent restored draft clears old safety review; browser found and fixed reconciliation/review acknowledgement cycle. Uncertain body/key remains exact."
+  ],
+  "localReviewPreflight": {
+    "notDispatchedBytes": [
+      286304,
+      262246,
+      257562
+    ],
+    "limit": 256000,
+    "noBridgeAttemptsConsumed": true
+  },
+  "preImplementationReviewEvidence": {
+    "backend": "13unit+15P5IT clean;37old P4/Stage56 passed before corrected audit Tx",
+    "frontend": "69unit/lint/typecheck/build passed",
+    "browser": "full4/5+focused lifecycle1/1 after selector-only fix, all5unique pass, not single clean5/5",
+    "reports": {
+      "src/backend/target/p5a-backend-final.log": {
+        "bytes": 76970,
+        "sha256": "6daec0a4d99f0949b63e2a70192f6223a634e7397a6737a271b97fbc58c58ae0"
+      },
+      "src/backend/target/p5a-frontend-test.log": {
+        "bytes": 14180,
+        "sha256": "4e5b051ef86d9aeeafc8a547207c1bcd68cdb0248b12a2f9c90da8366e3cddc6"
+      },
+      "src/backend/target/p5a-frontend-lint.log": {
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+      },
+      "src/backend/target/p5a-frontend-typecheck.log": {
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+      },
+      "src/backend/target/p5a-frontend-build.log": {
+        "bytes": 1546,
+        "sha256": "f106419079254a815057681cc452122a1189f9e6f9845c2042f60eb8c71ed900"
+      },
+      "src/backend/target/p5a-browser-final.log": {
+        "bytes": 11178,
+        "sha256": "5f0340f26d0d66bbd7231e9062d33b664c77c76af3cbbc876a066985836b72d0"
+      },
+      "src/backend/target/p5a-browser-final-results.json": {
+        "bytes": 915190,
+        "sha256": "0d8198ba6c7f0937b4f75d862843080b77a55193032c2c0c05cab58726f4c442"
+      },
+      "src/backend/target/p5a-browser-lifecycle.log": {
+        "bytes": 2526,
+        "sha256": "7b154631a12441d4bdd3e77a83aba69988481527edd350e221ce027c73386953"
+      },
+      "src/backend/target/p5a-browser-lifecycle-results.json": {
+        "bytes": 233616,
+        "sha256": "7a5d62080f1e773711b1fc62a8ad9648a656f4975bff90b00412fd6b247cbe34"
+      }
+    }
+  },
+  "postOpusEvidence": {
+    "backendRegression": "13 unit +55 IT clean (P4 12, Stage56 25, P5A18), then13unit+19P5A IT clean with added race/contra/paging assertions",
+    "frontend": "69unit/lint/typecheck/build passed after application corrections",
+    "browser": "7/7 clean one run,0failure/skip/flaky, isolated realAPI/PostgreSQL,2026-12-10T15:10:28Z",
+    "logs": [
+      "src/backend/target/p5a-opus-backend.log",
+      "src/backend/target/p5a-opus-final-backend.log",
+      "src/backend/target/p5a-opus-frontend-unit.log",
+      "src/backend/target/p5a-opus-frontend-lint.log",
+      "src/backend/target/p5a-opus-frontend-typecheck.log",
+      "src/backend/target/p5a-opus-frontend-build.log",
+      "src/backend/target/p5a-opus-browser-clean.log",
+      "src/backend/target/p5a-opus-browser-clean-results.json",
+      "src/backend/target/p5a-opus-final-frontend-lint.log",
+      "src/backend/target/p5a-opus-final-frontend-typecheck.log"
+    ],
+    "selectedUat": [
+      {
+        "name": "P5A-lookup-network-retry",
+        "file": "src/backend/target/P5A-lookup-network-retry.png",
+        "bytes": 94257,
+        "sha256": "0e212b4b4876a3fd3a6ea607cfb83d6595a35bcc98a42081ff1154dfa3f7aaf0",
+        "test": "P5A lookup no-match and injected transport failure have explicit retry without exposing query in URL",
+        "status": "passed",
+        "sourceReport": "src/backend/target/p5a-opus-browser-clean-results.json"
+      },
+      {
+        "name": "P5A-lookup-empty",
+        "file": "src/backend/target/P5A-lookup-empty.png",
+        "bytes": 95604,
+        "sha256": "ff552e7df05ddb589fa78d39f687547579b925c534dc28e8dd9bc617acd6efea",
+        "test": "P5A lookup no-match and injected transport failure have explicit retry without exposing query in URL",
+        "status": "passed",
+        "sourceReport": "src/backend/target/p5a-opus-browser-clean-results.json"
+      },
+      {
+        "name": "P5A-real403-assignment",
+        "file": "src/backend/target/P5A-real403-assignment.png",
+        "bytes": 58528,
+        "sha256": "179971095561530ea5b4e9229ee69fe2894e44a028d0a3e380fd86fc7ceedc7e",
+        "test": "P5A wrong assigned doctor gets real403 and no prescription detail",
+        "status": "passed",
+        "sourceReport": "src/backend/target/p5a-opus-browser-clean-results.json"
+      },
+      {
+        "name": "P5A-completed-encounter-real409",
+        "file": "src/backend/target/P5A-completed-encounter-real409.png",
+        "bytes": 91854,
+        "sha256": "5a6addf59019bb57d27f6abab0755f7437e43e59d589a80c24d43ad9413450f0",
+        "test": "P5A completed encounter rejects an already selected create form with real409 and retained items",
+        "status": "passed",
+        "sourceReport": "src/backend/target/p5a-opus-browser-clean-results.json"
+      }
+    ],
+    "reports": {
+      "src/backend/target/p5a-opus-backend.log": {
+        "bytes": 136618,
+        "sha256": "c3912150f0ebfbafe633b75cd2ed2b57bd5fac7b67130410373256c0f8deab36"
+      },
+      "src/backend/target/p5a-opus-final-backend.log": {
+        "bytes": 82800,
+        "sha256": "4c1480219465857dd65e867413c27f9dd4107d1f976de275574ed43d172fe6b7"
+      },
+      "src/backend/target/p5a-opus-frontend-unit.log": {
+        "bytes": 14172,
+        "sha256": "f1219703f76ca7d9ac188b344d6cad374d24f7cdd3652101958c7889969ecb1e"
+      },
+      "src/backend/target/p5a-opus-frontend-lint.log": {
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+      },
+      "src/backend/target/p5a-opus-frontend-typecheck.log": {
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+      },
+      "src/backend/target/p5a-opus-frontend-build.log": {
+        "bytes": 1548,
+        "sha256": "7621ab25eb06f81158af0aa8d18703135e6dee32d6f76f3493a35f74c4623226"
+      },
+      "src/backend/target/p5a-opus-browser-clean.log": {
+        "bytes": 7514,
+        "sha256": "09dcc035cf0dd927e7218c5efccb74c2ba5461b24f7b7bdd9968345b24748e4d"
+      },
+      "src/backend/target/p5a-opus-browser-clean-results.json": {
+        "bytes": 1487699,
+        "sha256": "a1d9a68b8beedd739eeace80f73b1eb5064156c910f6a60d1859197154eb5cf2"
+      },
+      "src/backend/target/p5a-opus-final-frontend-lint.log": {
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+      },
+      "src/backend/target/p5a-opus-final-frontend-typecheck.log": {
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+      }
+    },
+    "priorBrowserRuns": [
+      {
+        "report": "src/backend/target/p5a-opus-browser-results.json",
+        "result": "5/7; contextual filter selector and wrong synthetic diagnosis code. No application validation changed."
+      },
+      {
+        "report": "src/backend/target/p5a-opus-browser-final-results.json",
+        "result": "6/7; helper incorrectly searched encounter in fixed-context form. Corrected test only."
+      }
+    ],
+    "visualInspection": "Four selected QA42 failure images inspected: retry, empty result, assignment403/noPHI, completed409/retained dose. No clipping that prevents the tested next action."
+  },
+  "cleanup": {
+    "status": "partial-artifact-cleanup-completed-phase-open",
+    "applicationFilesAdded": [
+      "src/backend/src/main/resources/db/migration/V12__prescription_safety_evidence.sql",
+      "src/backend/src/test/java/vn/medora/api/P5WorkflowsIT.java",
+      "src/frontend/src/components/prescription-safety.tsx",
+      "src/frontend/e2e/p5.spec.ts"
+    ],
+    "qaFilesAdded": [
+      "src/docs/qa/verification-p5.json",
+      "src/docs/qa/cleanup-P5.json"
+    ],
+    "reviewPayloadLocation": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210",
+    "artifactLocation": "src/backend/target",
+    "decision": "23 duplicate extracted PNGs and one duplicate extraction index removed only after matching retained evidence SHA and checking writers stopped.33 durable A/B UAT images retained in existing evidence batch07/p5. All source/tests/dependencies, failed runs/traces/history, old cleanup09Dec targets and unknown/shared artifacts kept.",
+    "record": "src/docs/qa/cleanup-P5.json",
+    "deletedFiles": 24,
+    "deletedBytes": 2017260
+  },
+  "acceptanceCoverage": {
+    "source": "src/docs/qa/qa-register.json",
+    "caseCount": 43,
+    "statuses": {
+      "verified-browser-api": 20,
+      "verified-api": 22,
+      "owner-approved-shared-ingredient-api-verified": 1
+    },
+    "openCases": [],
+    "limitation": "P5A case scope only. Explicit failure photos QA42 preserved; remaining negative catalog/DTO contracts verified by real API. Does not complete P5B-D or global51QA; final fixes not independently re-reviewed.",
+    "P5B": {
+      "caseCount": 19,
+      "caseIds": [
+        "TC-QA15-S07",
+        "TC-QA15-S08",
+        "TC-QA15-F10",
+        "TC-QA16-S01",
+        "TC-QA16-S02",
+        "TC-QA16-S03",
+        "TC-QA16-F01",
+        "TC-QA16-F02",
+        "TC-QA16-F03",
+        "TC-QA16-F04",
+        "TC-QA16-F05",
+        "TC-QA16-F06",
+        "TC-QA44-S01",
+        "TC-QA44-S02",
+        "TC-QA44-F01",
+        "TC-QA44-F02",
+        "TC-QA44-F03",
+        "TC-QA44-F04",
+        "TC-QA44-F05"
+      ],
+      "openCases": [],
+      "evidence": "subgates.P5B.finalEvidence",
+      "limitation": "19case B gate only, not P5C-D/global51QA. Final fixes not independently re-reviewed."
+    },
+    "P5C": {
+      "caseCount": 41,
+      "caseIds": [
+        "TC-QA17-S01",
+        "TC-QA17-S02",
+        "TC-QA17-S03",
+        "TC-QA17-S04",
+        "TC-QA17-S05",
+        "TC-QA17-S06",
+        "TC-QA17-S07",
+        "TC-QA17-S08",
+        "TC-QA17-S09",
+        "TC-QA17-F01",
+        "TC-QA17-F02",
+        "TC-QA17-F03",
+        "TC-QA17-F04",
+        "TC-QA17-F05",
+        "TC-QA17-F06",
+        "TC-QA17-F07",
+        "TC-QA17-F08",
+        "TC-QA17-F09",
+        "TC-QA18-S01",
+        "TC-QA18-S02",
+        "TC-QA18-F01",
+        "TC-QA18-F02",
+        "TC-QA18-F03",
+        "TC-QA18-F04",
+        "TC-QA43-S01",
+        "TC-QA43-S02",
+        "TC-QA43-S03",
+        "TC-QA43-S04",
+        "TC-QA43-F01",
+        "TC-QA43-F02",
+        "TC-QA43-F03",
+        "TC-QA43-F04",
+        "TC-QA43-F05",
+        "TC-QA45-S01",
+        "TC-QA45-S02",
+        "TC-QA45-F01",
+        "TC-QA45-F02",
+        "TC-QA45-F03",
+        "TC-QA45-F04",
+        "TC-QA45-F05",
+        "TC-QA45-F06"
+      ],
+      "openCases": [],
+      "evidence": "subgates.P5C.finalEvidence",
+      "status": "completed-local-gate-with-recorded-review-limitations",
+      "limitation": "41C cases only, not P5D/global51QA. Opuspartialcoverage and finalCodex-only fixes explicit."
+    }
+  },
+  "carbonRequestPrepared": {
+    "status": "completed",
+    "taskId": "e8f84f4d-0202-44ae-a5fa-3f2427a540ab",
+    "model": "gemini-4-carbon-high",
+    "logicalAttempt": 3,
+    "bridgeRoundExpected": 2,
+    "authorizationRequired": "ONE supplemental implementation request on same P5A task; initial two consumed including failed INPUT_LIMIT",
+    "fullFiles": 16,
+    "excerptRegions": 25,
+    "focusBytes": 76396,
+    "exactEncodedRequestBytes": 192046,
+    "exactFinalPromptBytes": 193093,
+    "promptSha256": "0361712a32f7d6ec0667b2460576a2ec82ec9b9393d76a62721bd85a892ad949",
+    "jobBytes": 80382,
+    "jobSha256": "6956d72ddc4468faab1a2661d412955c48340b1b0528240aa02957730bf407eb",
+    "coverage": "Core backend/frontend full; exact metadata/rendering/audit/permission/risk tests excerpted. P5B-D/P6 excluded. Other tests/locale/script-only fixture updates not full reviewed.",
+    "manifest": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-carbon-supplement.manifest.json",
+    "job": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/p5a-carbon-supplement.job.json",
+    "permissionQuestion": "Owner explicitly authorized this ONE supplemental request. No new task/counter reset.",
+    "actualJournalPromptBytes": 193091,
+    "preflightDifferenceBytes": 2,
+    "preflightDifferenceCause": "Preview omitted bounded/redact focus step before JSON encoding. Original preview/hash preserved; future preflight mirrors official pipeline."
+  },
+  "pausedScope": {
+    "P7": "Latest owner model-conformance constraint holds external integration despite historical approval; no implementation, no N/A/pass."
+  },
+  "ownerDecisions": {
+    "sourceDisable": "Allow disabling source; fail closed safety/issue until enabled or replaced with valid source; immutable issued evidence preserved",
+    "carbonSupplement": "Exactly ONE supplemental request, same task P5A",
+    "P6": "Latest owner instruction13Dec authorizes continuous completion of documented internal scope after P5; prior pause superseded for that scope. Gateway and conflicting/unspecified business cases remain held.",
+    "prescriptionQuantity": {
+      "date": "2026-12-13",
+      "originalQuestion": "Prior Rx10, dispensed2, successor quantity10: total replacement remaining8 or new additional remaining10?",
+      "decision": "An amendment replaces the old total quantity and deducts prior dispensing for that line. A separate new prescription adds its independently authorized quantity.",
+      "examples": [
+        {
+          "oldTotal": 10,
+          "alreadyDispensed": 2,
+          "amendedTotal": 10,
+          "remaining": 8
+        },
+        {
+          "oldTotal": 10,
+          "alreadyDispensed": 2,
+          "independentNewTotal": 10,
+          "oldRemaining": 8,
+          "newRemaining": 10,
+          "combinedRemaining": 18
+        }
+      ],
+      "scope": "Dispensing quantity. Prior prescriptions and events stay immutable. No patient consumption/dose inference.",
+      "implementationStatus": "P5B gate complete; two implementation reviews completed, final confirmed fixes Codex-tested and not independently re-reviewed.",
+      "bridgeDecisionRecorded": true,
+      "taskId": "a850b0d9-6412-4208-a32f-654e14c945a1",
+      "conversationId": "49bd6e4f-afc9-4e72-9eb9-c9790942cd02"
+    },
+    "modelBoundary": "Latest13Dec instruction resumes documented internalP6 afterP5 within current remote UML/rendered figures/report; protected team files unchanged, P7 gateway held. Prior P6 pause preserved as history.",
+    "P6PauseHistory": "paused by owner",
+    "P6RefundThreshold": {
+      "date": "2026-12-14",
+      "decision": "Cumulative refunds per original payment/receipt; second700k after first700k exceeds1m auto-approval limit and requires a different authorized approver.",
+      "source": "Owner answered pending async question: cumulative per original payment.",
+      "execution": "Apply in documented internalP6 afterP5; no P6 source change yet."
+    }
+  },
+  "postCarbonEvidence": {
+    "date": "2026-12-11",
+    "backend": "13 unit +57 PostgreSQL IT (20 P5,25 Stage56,12 P4),0fail/error/skip",
+    "frontend": "69 unit,lint,typecheck,build passed after final form correction",
+    "browser": "8/8 SINGLE clean,0fail/skip/flaky, real isolated API/PostgreSQL",
+    "reports": {
+      "src/backend/target/p5a-carbon-fixes-backend.log": {
+        "bytes": 142290,
+        "sha256": "62550767d8e43845a66cf2ea608607df0e5b92cd965d3e43291b7144bfbc792c"
+      },
+      "src/backend/target/p5a-carbon-final-frontend-unit.log": {
+        "bytes": 14170,
+        "sha256": "47acafa9d0b833017ebab8dfc3aa51ca5ff2f1f764527667eb9a8b06e8173969"
+      },
+      "src/backend/target/p5a-carbon-final-frontend-lint.log": {
+        "bytes": 128,
+        "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+      },
+      "src/backend/target/p5a-carbon-final-frontend-typecheck.log": {
+        "bytes": 112,
+        "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+      },
+      "src/backend/target/p5a-carbon-final-frontend-build.log": {
+        "bytes": 1544,
+        "sha256": "5aa3d6877f8904ffa32a57ced95b05624a1b54178a3ad6582a251cc78ff071e0"
+      },
+      "src/backend/target/p5a-carbon-fixes-browser-clean.log": {
+        "bytes": 8094,
+        "sha256": "a2141650095abb7bec90754da6d28e7289cf0dfdd4efde1a351644ec1aa149ae"
+      },
+      "src/backend/target/p5a-carbon-fixes-browser-clean-results.json": {
+        "bytes": 2693876,
+        "sha256": "e952f0391e2c9bbbf1ae579fb30ac461e5e71aa4bdd9a2a0b1a1d3d8128f120f"
+      }
+    },
+    "selectedUat": [
+      {
+        "name": "P5A-created-draft-business-list",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-created-draft-business-list.png",
+        "bytes": 81822,
+        "sha256": "aa77f28caa53398c3060b0aa09b795a6acce7477a2763b13642b6d4fccc96d7b",
+        "test": "P5A real named encounter workflow creates, edits, reviews, issues, exports, amends and cancels",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-saved-draft",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-saved-draft.png",
+        "bytes": 79641,
+        "sha256": "f9b31524fd3570848d14c007778dc4f617a18df637ccc2e04cdb01435db3751f",
+        "test": "P5A real named encounter workflow creates, edits, reviews, issues, exports, amends and cancels",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-safety-review",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-safety-review.png",
+        "bytes": 85754,
+        "sha256": "a83504895c6c34e0f60b88b3be74be047382f5e543998342d69448d785672a05",
+        "test": "P5A real named encounter workflow creates, edits, reviews, issues, exports, amends and cancels",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-issued-prescription",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-issued-prescription.png",
+        "bytes": 82629,
+        "sha256": "5d6e71501b906f8de6fb6e0e14f3624e0f3978e7567e821bf29fd467d4855ef0",
+        "test": "P5A real named encounter workflow creates, edits, reviews, issues, exports, amends and cancels",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-authorized-pharmacist-detail",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-authorized-pharmacist-detail.png",
+        "bytes": 81573,
+        "sha256": "a37851b0cda2e9beb07c6d21fae2fc3323a3f747fd4bd1fab057f565f2c60a3a",
+        "test": "P5A real named encounter workflow creates, edits, reviews, issues, exports, amends and cancels",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-draft-amendment",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-draft-amendment.png",
+        "bytes": 85985,
+        "sha256": "74fba097559afec551a247e943772e38c21a610515c4344cbcb3533b4d30f670",
+        "test": "P5A real named encounter workflow creates, edits, reviews, issues, exports, amends and cancels",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-canceled-chain",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-canceled-chain.png",
+        "bytes": 84423,
+        "sha256": "869e20171fa82a015e99170852e36bee99eeccf510d71c4fac4ab1e7c0874b44",
+        "test": "P5A real named encounter workflow creates, edits, reviews, issues, exports, amends and cancels",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-real409-retained-input",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-real409-retained-input.png",
+        "bytes": 93525,
+        "sha256": "be7be1a390f0a0c211a1b2aa0f465708fd2427548da27139bf2535ab6877108a",
+        "test": "P5A safety change gives real409 and recheck retains pharmacist and override reason",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-cancel-issued-after-completion",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-cancel-issued-after-completion.png",
+        "bytes": 96604,
+        "sha256": "f6be44735da10842c7a66c74cfde8ef6d685b65cf40ca2b278a5d263847fa120",
+        "test": "P5A safety change gives real409 and recheck retains pharmacist and override reason",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-restored-unsent-requires-review",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-restored-unsent-requires-review.png",
+        "bytes": 89745,
+        "sha256": "3e7b742f002416cff064fa340ef6557bd7204ab8af02b30f9263dc3b2426cbcd",
+        "test": "P5A restored unsent prescription requires an explicit new safety review",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-lookup-network-retry",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-lookup-network-retry.png",
+        "bytes": 124322,
+        "sha256": "ee5c258df62be83f354de2fd829b816f849c57d2a8017f4ac8afb20ed2cb1197",
+        "test": "P5A lookup no-match and injected transport failure have explicit retry without exposing query in URL",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-lookup-empty",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-lookup-empty.png",
+        "bytes": 98167,
+        "sha256": "05b9ab6966126cd55794692d6a95a885feac69ae20941eb75443b30412ae3cda",
+        "test": "P5A lookup no-match and injected transport failure have explicit retry without exposing query in URL",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-English-eligible-context",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-English-eligible-context.png",
+        "bytes": 95065,
+        "sha256": "ab5e6ebf3ede98ecd1fc0e71b0273d41dccc60e03afedf32c115031fc5084c67",
+        "test": "P5A lookup no-match and injected transport failure have explicit retry without exposing query in URL",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-real403-assignment",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-real403-assignment.png",
+        "bytes": 58528,
+        "sha256": "179971095561530ea5b4e9229ee69fe2894e44a028d0a3e380fd86fc7ceedc7e",
+        "test": "P5A wrong assigned doctor gets real403 and no prescription detail",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-invalid-unit-retained-name",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-invalid-unit-retained-name.png",
+        "bytes": 87787,
+        "sha256": "ac44a4cec0cf2f43004dc953b2153c85311af91b51de5d24bb3bac83d4e024da",
+        "test": "P5A catalog manager validates and saves medicines, rejects a duplicate rule, and versions the policy",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-medicine-created",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-medicine-created.png",
+        "bytes": 77823,
+        "sha256": "7ddb51a25e64c2e0d91fcf01ca11ded12dfbe79e7709feb97aa517414b7c0a86",
+        "test": "P5A catalog manager validates and saves medicines, rejects a duplicate rule, and versions the policy",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-medicine-updated",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-medicine-updated.png",
+        "bytes": 64357,
+        "sha256": "48caf22dccac98133e9821d95be13cdb3ec8a7ad0b5262abd053932b5a355329",
+        "test": "P5A catalog manager validates and saves medicines, rejects a duplicate rule, and versions the policy",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-rule-created",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-rule-created.png",
+        "bytes": 84675,
+        "sha256": "f12640a60f869899cdec78f4c2d64d3b709adc54e06f8512d19ee918a5d7fbfe",
+        "test": "P5A catalog manager validates and saves medicines, rejects a duplicate rule, and versions the policy",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-rule-updated",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-rule-updated.png",
+        "bytes": 63599,
+        "sha256": "de233b2b3a36e0c3d5f0b11e6d235ee70c34d3b5831cbf1f4bbc4fbca38aff9c",
+        "test": "P5A catalog manager validates and saves medicines, rejects a duplicate rule, and versions the policy",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-duplicate-rule-real409",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-duplicate-rule-real409.png",
+        "bytes": 94816,
+        "sha256": "c191b8b78ed9f153a59ea51454c5b951723274db2800e5a1d2596d2be15de121",
+        "test": "P5A catalog manager validates and saves medicines, rejects a duplicate rule, and versions the policy",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-policy-version",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-policy-version.png",
+        "bytes": 67738,
+        "sha256": "68f7e206e78ab8bcdc060bc8073fee448bfbca69fd5f142bc0683dd73763f063",
+        "test": "P5A catalog manager validates and saves medicines, rejects a duplicate rule, and versions the policy",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-completed-encounter-real409",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-completed-encounter-real409.png",
+        "bytes": 92443,
+        "sha256": "31c1abf05cdcea92dd90984a9b25c6e77014fe2ebbf8ba6bf94b8f5ec2223b66",
+        "test": "P5A completed encounter rejects an already selected create form with real409 and retained items",
+        "status": "passed"
+      },
+      {
+        "name": "P5A-uncertain-restored-exact-intent",
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5A-uncertain-restored-exact-intent.png",
+        "bytes": 137846,
+        "sha256": "bc584ea0174a05c5af0cd6324b1760d4f8fa514edf32684fe6ed54e8ca3788d0",
+        "test": "P5A uncertain committed issue survives real session revocation and resends the exact original intent",
+        "status": "passed"
+      }
+    ],
+    "visualInspection": "Authorized staff detail, restored-review validation and cancel-after-completion images inspected; no blocked action. Prior QA42 failure images already inspected. Collection folder batch07 reused; actual run11December.",
+    "priorFailedBrowser": {
+      "result": "7/8; real restore reconciliation/safety cycle found, corrected and full suite rerun",
+      "log": "src/backend/target/p5a-carbon-fixes-browser.log",
+      "report": "src/backend/target/p5a-carbon-fixes-browser-results.json",
+      "trace": "src/backend/target/p5a-carbon-fixes-browser-artifacts/p5-P5A-restored-unsent-pre-c2536--explicit-new-safety-review/trace.zip"
+    },
+    "independentReviewOfFinalCorrections": false
+  },
+  "externalBlockers": [
+    {
+      "kind": "provider-quota",
+      "source": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/cli-validation-20261211-quota.json",
+      "group": "Claude and GPT models / Claude Opus5.5",
+      "weeklyRemainingFraction": 0,
+      "resetUtc": "2026-12-12T15:57:09Z",
+      "resetVietnam": "2026-12-12 22:57:09 +07",
+      "carbonQuotaStillAvailable": true,
+      "decision": "No model substitution or repeated review request; owner quantity decision still independently pending.",
+      "historicalObservationDate": "2026-12-11",
+      "status": "resolved-for-fresh-official-review-sessions-2026-12-13",
+      "resolution": "Official usage read13Dec showed Opus weekly and5h full; actual Opus/Carbon audit requests succeeded. Earlier quota0 remains historical. No claim current quota remains full after calls."
+    },
+    {
+      "kind": "CLI_CHANGED",
+      "approvedSha256Unchanged": "6d37dca0411c925695687eadc38aa414693fa4ac6f8d91db82b768c2dd600b02",
+      "detectedSha256": "1e6bc614f11310a6c6e9c6d643d3309f071d7d9f099e7e24c9007f0fea59e88c",
+      "signature": "Valid Google LLC",
+      "fileUpdatedUtc": "2026-12-11T09:30:59.211056Z",
+      "staticHelp": "Required official flags verified from both stdout/stderr; usage/models commands confirmed available",
+      "liveCanary": "NOT RUN; revalidate permission/continuity immediately before next model request, then approve only tested binary. No allowlist/permission/authentication changes.",
+      "record": "C:/Users/chanl/AppData/Local/AgentBridge/plans/medora-p5-p6-20261210/cli-validation-20261211.json",
+      "historicalObservationDate": "2026-12-11",
+      "status": "resolved-for-fresh-official-review-sessions-2026-12-13",
+      "resolution": "Signed current binary revalidated by actual strict read/write denial and same-conversation continuity; approved only tested hash5e7a6620... with backup and report. Both fresh official review sessions succeeded."
+    }
+  ],
+  "currentSourceManifest": [
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/attachment/AttachmentController.java",
+      "bytes": 2893,
+      "sha256": "f20d108c1848d15502c7ab884eb011c250984c0dafd581df2016f4202c2d7b29",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/attachment/AttachmentService.java",
+      "bytes": 20847,
+      "sha256": "f38d3a3cfe41c33baa389daa61af29ebb1a5ffef47dfc744895bf1c8fdee6f7d",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/attachment/BlobStorage.java",
+      "bytes": 5246,
+      "sha256": "2cf871883356035d9d756c0c910b6c0f5da061355f5b5e6453b01329d56e71b8",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/CareDtos.java",
+      "bytes": 4563,
+      "sha256": "125774bcfd8b8bfde740fe72bc20bbc5573ffc05f4e952727791a47d4c4f207c",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/MedicationCatalogController.java",
+      "bytes": 2554,
+      "sha256": "2fdaa9978c8653f43cc98f0c626aa62bd557d56987c28711331b3d4727d19835",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/MedicationCatalogService.java",
+      "bytes": 11095,
+      "sha256": "73cda3e6e24a8365d90db3474d40b1411bfd6df518d4ea726ef6baa43fdde3ce",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/PrescriptionController.java",
+      "bytes": 3825,
+      "sha256": "796349a50c40ac27a3867d7c0790926010aa26981b312eb43a3a42e32e524fa9",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/PrescriptionService.java",
+      "bytes": 31498,
+      "sha256": "c4cb908d5a842d25353aa95d04bf4153c60f4150a942611f0fc15607ca0120ab",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/ProcedureController.java",
+      "bytes": 3617,
+      "sha256": "8d0300e528de4694d33d3434c0eaf5d64bde96015eaae20d6541147fd694821f",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+      "bytes": 25520,
+      "sha256": "e67b4a536c55db63bf0b77a2045f814ffb3b9339a2101e58662488a8bdd90bdb",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+      "bytes": 22575,
+      "sha256": "1bb044920df99b7113510715634b1a0af530ef30ba03651d93da642f50d6d10c",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/common/SearchTerms.java",
+      "bytes": 1213,
+      "sha256": "cca672d25349dc7d1c72aa882c2997cf3fcb6bcd30f1497b70d9ec66dc9784bc",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/identity/ApiExceptionHandler.java",
+      "bytes": 6605,
+      "sha256": "3856c2b63f405ca69c7a0bb9c9e1e85ec5423c90107601a620553288a0c4649d",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingReferenceController.java",
+      "bytes": 6283,
+      "sha256": "3d0c28240a5333fac1cd30aaf3c436ee8f1c951fe22878274fdde5d8faa52177",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/resources/application.properties",
+      "bytes": 2002,
+      "sha256": "1208945044ca3f6f729881ad2c53c9b467ffd83c17c077d96459c4a8f6b151f3",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/resources/db/migration/V12__prescription_safety_evidence.sql",
+      "bytes": 2078,
+      "sha256": "633fa97b335362aae74238d436f9608c7069a405421c997cb3806f9d38e6f7a0",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/main/resources/db/migration/V13__private_attachment_evidence.sql",
+      "bytes": 1432,
+      "sha256": "d6447deef8a3f8b797c6f048eae7d8b5201a0e58bf88589c95eec43a54a1bb90",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/BrowserFixtureServer.java",
+      "bytes": 6126,
+      "sha256": "6a4752cc6a5de6f616f5f1a8f738682f90814c631ddcf8fdd330d248f779886f",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/ImmutableReferenceIT.java",
+      "bytes": 17212,
+      "sha256": "06514401767df65414f2f113bd614e660fcb0d1b7d45b763e0c67db15cc5153b",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/IntegrationSupport.java",
+      "bytes": 10431,
+      "sha256": "2618b31c4a00ba3ab8baebaaa9c3cc8b8d361726bfc6341a8007e6b5ccb6d3c5",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "bytes": 49348,
+      "sha256": "ce86c4ad5dd9cb9dabae8d472ec4bb0b62343a7b2ceb7832926593d7b556127b",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P4WorkflowsIT.java",
+      "bytes": 35751,
+      "sha256": "102c5c4f65322c0cac9526ec5b7142f00cf8310ffed601656b9b04507346dc7d",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P5WorkflowsIT.java",
+      "bytes": 143280,
+      "sha256": "b56ed10ab001e58d1495908be8f662cdb6dba94cbd2212505c99c85fccb872af",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/ReceptionReferencesIT.java",
+      "bytes": 14312,
+      "sha256": "8ad52f44e4db2da9296371b1a477e663bfc95f645be7a68ca057defac3bded55",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/Stage4IT.java",
+      "bytes": 19557,
+      "sha256": "019e5c5c517fcf97bf48bd72fa63a6c3ead0627c76c109710bd64f478e5a0210",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/Stage56IT.java",
+      "bytes": 53969,
+      "sha256": "2f6dfb37564d5c2f6f8451f10c327335d91a7abbd6e6d93ced8eba611933d803",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/e2e/p5.spec.ts",
+      "bytes": 81708,
+      "sha256": "4629512a4c3752db17aef24d81e2a752c61bd06aedd9036660ef8601f9617a24",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/components/encounter-workbench.tsx",
+      "bytes": 16495,
+      "sha256": "0596464bb427eb1540f77daebf6bcd0cd185a81544cec114bb058c2c27347b99",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/components/forms.tsx",
+      "bytes": 25959,
+      "sha256": "d282531fb5b133033c4c968a081331509778020666beb97b2e71855f53eff164",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/components/prescription-safety.tsx",
+      "bytes": 4090,
+      "sha256": "1d6cc3940672ee804bea8aebb97b7b24a38c082f6bacfe5831e18ddb7fea96d9",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/components/reference-field.tsx",
+      "bytes": 4794,
+      "sha256": "6afcef4ebab724839bbb5b8682fd876242cd9957965767ba4b938e2fd0a26d96",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/components/ui.tsx",
+      "bytes": 12217,
+      "sha256": "65c96f3d62f538bf5d307b07c7ca5e80e08033af9650ced9e75460b7bb536819",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/components/workspace.tsx",
+      "bytes": 24297,
+      "sha256": "2e8d871d190b7e7ca9fedb8d42f1cef99f5586d030f14432307eeebbc4496cdf",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/lib/additional-messages.ts",
+      "bytes": 19877,
+      "sha256": "b92e4c2543696c1b9d8407c85620bbe9748aefe1dd14f727ea733187c6c1d264",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/lib/api.ts",
+      "bytes": 12132,
+      "sha256": "600b4b72ae79954460134db3e3a89de9063c96d37e503e9f9dff50da942ac208",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/lib/contracts.ts",
+      "bytes": 15875,
+      "sha256": "44c1955cc6489d4179f7aa4a10318ac041afd8c2b74d3a28408333640ef50307",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/lib/display.ts",
+      "bytes": 6288,
+      "sha256": "c7599fe544f403648724df87cf6019d23d0d2cdf57eac06b8dd6b15acbad9692",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/lib/draft.ts",
+      "bytes": 1946,
+      "sha256": "451c94db97deaf73f454f56645d25b7fdfe0a8c727e5f5dce567b09e131f0f68",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/lib/messages.ts",
+      "bytes": 30970,
+      "sha256": "f8d249db0e0bb75002385b409d3f0afbc3a91878ebc60068aff5319239d2a1c4",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/lib/module-messages.ts",
+      "bytes": 36938,
+      "sha256": "e8fb1d29b7008aa67d14365efb7d584f4a7a1c8845218303717e020bc74ade6a",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/lib/schema.ts",
+      "bytes": 2152,
+      "sha256": "7f77c90571ad8f41b5a05413ddf0d4a6df7ed38d5d9b17b51aaf3b8a60768de7",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/src/modules/clinical.ts",
+      "bytes": 51735,
+      "sha256": "5b9d13db800d42c9bd6c760e9ca0e12d873956c89f47cbfa6de8c60c78e316c6",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/tests/api.test.ts",
+      "bytes": 13386,
+      "sha256": "d97563e95a9d1c72875eec224d8412b1ef52c5c27152965959a199592cda3f63",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/tests/contracts.test.ts",
+      "bytes": 11671,
+      "sha256": "80f19612ca77eecd5bf1aed1df18fdb6f8c17b6015f7146c7d7ca13b74b801bf",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/tests/encounter.test.ts",
+      "bytes": 5849,
+      "sha256": "09c5cb0f0afa7143d3460c9f334a05cc5764e14f9b5af409c2705d50d3977e2d",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/frontend/tests/modules.test.ts",
+      "bytes": 8985,
+      "sha256": "603a5cfc5b7d9a27e927c732cbbb27b7e8b04cd6b8be1b7aeec512ff310355de",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/scripts/seed_demo.py",
+      "bytes": 27599,
+      "sha256": "e0a5e9d8f22163997cbd335d29bb2f4199825b787b941dd2be67682b1b1bd0d0",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    },
+    {
+      "file": "src/scripts/test_api_workflows.py",
+      "bytes": 16401,
+      "sha256": "71c549f7c3bf8c901d1659f1eaeda916b0eba491403640ce07ed37ac6cb951bb",
+      "coverage": "Current final checkpoint SHA only; NOT additional independent reviewer approval"
+    }
+  ],
+  "finalGitCheck": {
+    "branch": "main",
+    "head": "1fde104eea761cefc7bc7d934ec24865cf26a863",
+    "remoteMainLastVerified": "15Dec2026 current ls-remote main1fde104eea761cefc7bc7d934ec24865cf26a863;featureedc1be59718ec86d8a68e5a3dfddf702a9afce01",
+    "outsideSrcRepositoryDiff": [],
+    "diffCheck": "exit0, lineending warnings only; no outside-src changes; no commit/push/reset/stash",
+    "commitPushPerformed": false,
+    "protectedDirtyFiles": "src/README.md and pre-existing five shared docs kept untouched; old QA/evidence preserved"
+  },
+  "ownerScopeCheck": {
+    "date": "2026-12-13",
+    "remoteMain": "1fde104eea761cefc7bc7d934ec24865cf26a863",
+    "remoteFeature": "edc1be59718ec86d8a68e5a3dfddf702a9afce01",
+    "remoteCheck": "git ls-remote origin; unchanged HEAD. Original QA and inspected UML match tracked HEAD blobs. No source hash changed since checkpoint.",
+    "qaSource": "doc/asset/QA/Recommendation.xlsx",
+    "qaSourceSha256": "cff5155f8846b56750742549962e26f0feaa554e60a9eef0379f2e816d54fe4e",
+    "p6Qa": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      46,
+      48
+    ],
+    "modelAssessment": "Core finance UC060-069, administration/report/audit UC070-079, merge UC016-017 and notifications UC054/074 already modeled. Full UML coverage is not claimed.",
+    "gaps": [
+      "Conditional discharge approval appears in QA26, report FR021/governance text, but is not separately drawn with its approving actor in the clinical closure use case.",
+      "Internal inbox/read and notification queue states are not explicit in focused use cases; functional decomposition still labels operational notifications Phase2 while the current report includes in-app notifications.",
+      "Refund threshold accumulation remains an unconfirmed business detail; do not implement P6 policy by inference.",
+      "QA24 gateway failure conflicts with payment/refund sequence explicitly excluding external gateways. The owner-approved separate P7 extension needs model reconciliation when authorized."
+    ],
+    "actions": "Read-only team-material audit; only existing src QA checkpoint records updated. No application/database/UML/report edits, new files, tests, build, commit or push. P6 remains paused.",
+    "bridgeStatus": "agent_status on 2026-12-13 still CLI_CHANGED; no model call. decision_only stored owner policy on existing P5B task without spending a review round. Provider quota last observed 2026-12-11 is historical and must be checked before resuming review.",
+    "independentReview": {
+      "status": "completed-read-only-conformance-audit-with-confirmed-model-gaps",
+      "date": "2026-12-13",
+      "taskId": "5de8fd20-d255-478b-8d05-f90010eadd03",
+      "conversationId": "7ec9c1f8-8edf-4d20-adbb-33703457b839",
+      "mode": "Deep",
+      "separateScope": "New owner-requested current-remote QA/model conformance audit only. Does not reset/reopen P5, prior planning, or implementation tasks. No phase implementation approval.",
+      "architectureAttemptsUsed": 2,
+      "architectureMaximum": 3,
+      "implementationAttemptsUsed": 0,
+      "implementationMaximum": 2,
+      "reviews": [
+        {
+          "request": 1,
+          "model": "claude-opus-5-5-high",
+          "status": "completed",
+          "conversationId": "7ec9c1f8-8edf-4d20-adbb-33703457b839",
+          "toolSteps": 0,
+          "permissions": "strict plan/explicit deny",
+          "integrityUnchanged": true,
+          "manifest": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p6-p8-uml-audit-architecture-1.manifest.json",
+          "run": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p6-p8-uml-audit-architecture-1.run.json",
+          "jobBytes": 101879,
+          "jobSha256": "00aa430ef92433f8a3493fc4bee3cee5f83c67d95818c55e640995bdd51296df",
+          "promptBytes": 102724,
+          "promptSha256": "1aa52ba5b68edd441217a800bc7de29c616bf16ebaaf300d3133c0c1a3fe451c",
+          "feedbackSha256": "26b29215e07bec87b31ef370f354141e99422daf580f397f51f573bc8a604de1"
+        },
+        {
+          "request": 2,
+          "model": "gemini-4-carbon-high",
+          "status": "completed",
+          "conversationId": "7ec9c1f8-8edf-4d20-adbb-33703457b839",
+          "toolSteps": 0,
+          "permissions": "strict plan/explicit deny",
+          "integrityUnchanged": true,
+          "manifest": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p6-p8-uml-audit-architecture-2.manifest.json",
+          "run": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p5-p6-20261210\\p6-p8-uml-audit-architecture-2.run.json",
+          "jobBytes": 111500,
+          "jobSha256": "bc9c18189af019477f0b89611e4d13278923b1eee37adec80253738b3c985484",
+          "promptBytes": 109165,
+          "promptSha256": "b15f3582693df312d13ec6af9631125a3854e83c9cec802e80749fd8f92377b3",
+          "feedbackSha256": "75fde45246ebb1da365fe1254b393be56dc0500c98cc8ba91af00104f7c09d29"
+        }
+      ],
+      "sourceCoverage": "22 sources/fullfiles or explicitly labeled excerpts;19 original QA rows01-04,22-30,46-51, exact original cells. The32 unrelated QA rows, application source/DDL, other report chapters and verified live-provider specs were not sent. All51 raw requirements were read locally and matched register before selection.",
+      "reviewIndependence": "Opus original architecture review; Carbon same-conversation architecture challenge including Opus feedback and Codex accepted/challenged findings, not a blind pass.",
+      "verdicts": {
+        "overall": "NO: complete P6-P8 cannot be claimed fully consistent and covered by the entire unchanged current UML set.",
+        "P6": {
+          "qa": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            46,
+            48
+          ],
+          "scope": "Existing internal-clinic scope; shared UX01/02/47/49 remains assigned to earlier phases and verified at integration.",
+          "uml": "Core use-case goals remain valid. Approval semantics, notification phase labels and BR/status inventory require reconciliation; inbox/conditional discharge actor detail is abstracted/omitted. This is not a finding that every diagram or business scope is wrong."
+        },
+        "P7": {
+          "qa": [
+            24
+          ],
+          "scope": "Owner-approved real gateway sandbox extension. QA24 mentions gateway failure but does not by itself define full checkout/IPN/query/refund integration.",
+          "uml": "Full new integration is not covered unchanged: SSD explicitly excludes gateways; current report/boundary, component/deployment/security/persistence views need affected integration flows or explicit scope extension. Existing manual/local/staff views stay valid in their stated scope."
+        },
+        "P8": {
+          "qa": [
+            3,
+            51
+          ],
+          "scope": "Executed integrated acceptance/evidence across all51IDs, not new business use cases. CI/rollback are engineering gates from local plan.",
+          "uml": "Testing/evidence alone does not change business boundaries. Reconcile traceability drift and existing model gaps discovered by tests. Original QA03 screenshot path conflicts with protected team directory; authorized src evidence path is recorded as a variance, original-location compliance not passed."
+        }
+      },
+      "confirmedFindings": [
+        {
+          "id": "AUDIT-01",
+          "finding": "Approval model inconsistent/ambiguous: UC065 includes UC066 combining mandatory reason and approval while SSD says UC066 is a separate conditional approval interaction.",
+          "evidence": [
+            "billing-and-payment.puml:18,35",
+            "record-payment-and-refund.puml:26-34",
+            "paper.tex:944"
+          ],
+          "decision": "Require explicit mandatory reason/evidence plus conditional independent human approval in model reconciliation. Do not blindly change include to extend and make reason optional. No runtime self-approval defect proven."
+        },
+        {
+          "id": "AUDIT-02",
+          "finding": "Notification phase label drifts from confirmed in-app requirement; inbox recipient/read goal not explicitly shown.",
+          "evidence": [
+            "functional-decomposition.py:22",
+            "paper.tex:539,806,971",
+            "administration-and-governance.puml:16"
+          ],
+          "decision": "Keep in-app queue/inbox in existing QA29 scope; clarify model labels/recipient behavior with team. Portal/SMS/email not implicitly added."
+        },
+        {
+          "id": "AUDIT-03",
+          "finding": "Conditional discharge separate approving actor is in report but not explicit in focused closure use case.",
+          "evidence": [
+            "clinical-note-lifecycle.puml:7-24",
+            "paper.tex:968"
+          ],
+          "decision": "Coverage/abstraction gap, not a newly invented inpatient workflow."
+        },
+        {
+          "id": "AUDIT-04",
+          "finding": "Canonical BR IDs and entity status inventory differ between model inventory and report.",
+          "evidence": [
+            "model-inventory.md:55-59,83,89-95",
+            "paper.tex:668-674,752-754"
+          ],
+          "decision": "Confirmed traceability drift: e.g.BR010 audit vs refund, audit/evidence nowBR012. Record for team reconciliation; never silently renumber original QA/test IDs."
+        },
+        {
+          "id": "AUDIT-05",
+          "finding": "Explicit no-gateway sequence/current internal boundary cannot describe full newP7 unchanged.",
+          "evidence": [
+            "record-payment-and-refund.puml:38",
+            "paper.tex:539",
+            "medora-deployment-view.puml:33,43",
+            "medora-application-components.puml:29-37"
+          ],
+          "decision": "Extend affected views when P7 is actually authorized for implementation; preserve staff-session and local/manual core views within scope."
+        },
+        {
+          "id": "AUDIT-06",
+          "finding": "QA24 acceptance spans P6 core and P7 external cases; QA03 original path and proposed QA48 API-equivalence remain acceptance constraints.",
+          "decision": "Do not remove QA24 from P6, shrink gates, mark falseN/A, or close original path/API-equivalence acceptance silently. No fake edit/delete controls; owner/team reconciliation precedes any final acceptance variance."
+        }
+      ],
+      "challengedOverclaims": [
+        "Absent method field/system-actor definition in a selective ERD does not prove application/schema defects, human-only processing or missing mandatory tables.",
+        "Carbon late-IPN rollback/deadlock described a future risk; no gateway code/DDL supplied and P7 already explicitly requires accountable unapplied late receipts/exceptions.",
+        "No current Next rewrite/HMAC bug was demonstrated. Later provider-defined canonicalization/duplicate-input/signature/callback exposure need actual protocol/code tests; raw query order is not assumed to be a universal provider requirement.",
+        "Default refund threshold0 remains a proposal, not an applied behavior change. Existing business decisions are not inferred by this audit.",
+        "Earlier phase assignments were verified from full local plan; absence from selected P6-P8 objects is not missing assignment. QA04 remains patient-management P3."
+      ],
+      "decisions": "Individual accepted/challenged findings with reasons recorded in official bridge decision_only history after each reviewer; no further model round spent.",
+      "futureRisksNotExecuted": [
+        "mixed manual/online payment and refund races",
+        "source-bound refund channel and rejected-provider reservation release",
+        "late settlement and durable unapplied-receipt handling",
+        "canonicalization/replay/callback privacy",
+        "last-admin concurrency",
+        "CSV formula safety/export failure",
+        "template variables/non-owner inbox read",
+        "in-use diagnosis warning behavior"
+      ],
+      "phaseGates": "P6 remains paused; P7/P8 unopened. This audit does not close any implementation or global51 acceptance gate.",
+      "postReviewClarification": "Only existing local QA/plan/checkpoint records clarified by Codex after review; final local wording NOT independently re-reviewed. Public team documents/UML/report and application/database source unchanged."
+    },
+    "postReviewVisualCheck": {
+      "date": "2026-12-13",
+      "reviewStatus": "Codex visual/source verification AFTER Opus/Carbon audit; not independently re-reviewed",
+      "baseline": "Current remote main unchanged; inspected files match tracked HEAD blobs.",
+      "files": [
+        {
+          "file": "doc/asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/code/cashier-invoice-wireframe.puml",
+          "sha256": "5572fed4a4955b98e9d3dffee5a14a1d9ee424a0093c27f813d24891cd5a1214"
+        },
+        {
+          "file": "doc/asset/05-behavioral-modeling-implementation/ui-api-evidence/ui/figure/cashier-invoice-wireframe.png",
+          "sha256": "d965a39edeb855cdcf219ec79bab1afd24fb97023137a5788dd51985b2b74954"
+        },
+        {
+          "file": "doc/asset/03-system-requirements/use-case-model/figure/overall-use-case-model.png",
+          "sha256": "c97d743d771f6f09823fe82826be46251dcc1d3c6ca0be348006ce1794c25ae9"
+        }
+      ],
+      "finding": "Rendered cashier PNG has Refund review/Reports/Request adjustment; matching PlantUML source instead has Receipts and lacks adjustment action. Report paper.tex1997 embeds that PNG. These baseline representations are already not identical.",
+      "decision": "Do not regenerate/edit protected images/report or invent adjustment business semantics. Hold only dependent decisions; normal documented invoice/payment goals remain eligible. No claim all remote figures were visually checked or all contradictions can be solved by code."
+    }
+  }
+}

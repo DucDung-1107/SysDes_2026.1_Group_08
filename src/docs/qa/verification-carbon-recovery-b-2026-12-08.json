@@ -1,0 +1,462 @@
+{
+  "date": "2026-12-08",
+  "scope": "Carbon recovery scopeB confirmed fixes and auth/shared transport regression",
+  "status": "tests-build-passed-final-auth-review-pending",
+  "tests": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unit": 62,
+    "browser": 37,
+    "build": "passed"
+  },
+  "browserCases": [
+    {
+      "file": "email.spec.ts",
+      "title": "duplicate work email shows field feedback, retains inputs and succeeds after correction",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 5390
+        }
+      ]
+    },
+    {
+      "file": "email.spec.ts",
+      "title": "invalid email is rejected in the browser without a mutation",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2112
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "locale changes preserve a filled draft, strict dates and its current record context",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2522
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "English pilot creates a patient and booking with named references and fixed 24-hour time",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 4382
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "filters retain pending invalid values and search terms never enter URL or request queries",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2372
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "uncertain booking read recovers the committed request without a new intent",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3950
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "uncertain booking resend recovers the committed request without a new intent",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3953
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "real session revocation restores a safe draft only after the same account signs in",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3217
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "a different account cannot restore the previous account draft after revocation",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2683
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "a real cookie identity change is rejected on the next protected read and clears old data",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2278
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "non-JSON upload-size failures remain localized and show no false success",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2212
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "mobile keyboard interaction and reduced motion keep validation reachable",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2479
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "stale account edits explicitly compare and preserve a concurrent untouched email change",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2806
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "the quarantined draft expires after five minutes using an injected clock advance",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3478
+        }
+      ]
+    },
+    {
+      "file": "p1p2.spec.ts",
+      "title": "injected BFCache lifecycle removes protected forms and never restores a hidden-page draft",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2134
+        }
+      ]
+    },
+    {
+      "file": "p3-resources.spec.ts",
+      "title": "room, service, requirements, shift and capability forms use real API and retain rejected drafts",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 8674
+        }
+      ]
+    },
+    {
+      "file": "p3.spec.ts",
+      "title": "Today shows five of seven with authorized patient links and a distinct full queue",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3580
+        }
+      ]
+    },
+    {
+      "file": "p3.spec.ts",
+      "title": "queue nurse assignment uses real references and assigned-only nurse scope",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3646
+        }
+      ]
+    },
+    {
+      "file": "p3.spec.ts",
+      "title": "pending overlong date filter does not fetch or replace applied data and Reset recovers",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2573
+        }
+      ]
+    },
+    {
+      "file": "p3.spec.ts",
+      "title": "load failure is labeled injected and Retry returns to the real scoped API",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1793
+        }
+      ]
+    },
+    {
+      "file": "p3.spec.ts",
+      "title": "full queue pages beyond twenty and walk-in requires explicit identity verification",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3916
+        }
+      ]
+    },
+    {
+      "file": "reception.spec.ts",
+      "title": "possible duplicate can be inspected inside the retained draft without automatic identity acknowledgement",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2908
+        }
+      ]
+    },
+    {
+      "file": "reception.spec.ts",
+      "title": "readable references support booking and a slot conflict retains the complete draft",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 4782
+        }
+      ]
+    },
+    {
+      "file": "reception.spec.ts",
+      "title": "booking the second available slot submits that exact slot and preserves its room",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 4238
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "logout hides PHI immediately and a delayed real revocation survives pagehide and focus events",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1774
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "same-identity focus validation preserves a transmitted mutation and its draft",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2379
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "a late focus validation cannot reveal a tab that became hidden while awaiting permissions",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2028
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "an injected permission change unmounts local forms even when the current module stays allowed",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2114
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "a real changed cookie identity is rejected before installing its scoped request context",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2041
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "an injected transient read failure preserves a quarantined edit for explicit retry",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2944
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "access invalidation during a delayed restore cannot resurrect the previous draft",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3093
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "disabled facility metadata never starts a scoped permissions request",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 968
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "real navigation away and Back clears the previous page draft",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2826
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "a committed patient with a truncated response stays uncertain and can be explicitly dismissed without resend",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2536
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "Escape, X and footer cancel each ask once when closing a dirty form",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 4306
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "reference dependencies block unscoped reads and keyboard search preserves the selected identity",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2165
+        }
+      ]
+    },
+    {
+      "file": "session-recovery.spec.ts",
+      "title": "a prefilled submission rejected401 is quarantined even when no field was edited",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2748
+        }
+      ]
+    }
+  ],
+  "actualExecution": "All37browser in one command on isolated synthetic API/PostgreSQL, zero skipped/retries. Body truncation injected after real patient201; actual database result verified exactly once via authorized search. Scope lookup delay/permission metadata/visibility faults labeled in test source. No shared/demo DB touched.",
+  "review": {
+    "taskId": "891077f5-f984-4b69-85e1-19c4705cea80",
+    "conversationId": "05e086b0-9434-48da-af79-ec147f5e5bdb",
+    "implementationAttempt": 1,
+    "integrityUnchanged": true,
+    "decisions": "carbon-recovery-followup-b.json",
+    "limit": "Codex fixes after B review are tested; next pass is auth/shared transport verification, not a full second B review."
+  },
+  "reports": [
+    {
+      "path": "src/.test-results/browser/results.json",
+      "bytes": 48294,
+      "sha256": "7d5441409a04d27798f7b360b835bc4ee8f5be9604c885784cf35d169ff0fa8b"
+    },
+    {
+      "path": "src/backend/target/qa-recovery-b-browser.log",
+      "bytes": 26576,
+      "sha256": "dc025fa318a57b5918ec2b1f105a58b102204b42620c9ee3b599ab033e8475cb"
+    },
+    {
+      "path": "src/backend/target/qa-recovery-b-frontend-lint.log",
+      "bytes": 128,
+      "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+    },
+    {
+      "path": "src/backend/target/qa-recovery-b-frontend-typecheck.log",
+      "bytes": 112,
+      "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+    },
+    {
+      "path": "src/backend/target/qa-recovery-b-frontend-unit.log",
+      "bytes": 12260,
+      "sha256": "322dabbe5e7fec5858c6a32015a29ac49fbf93ab7d9046937c09f9053305aaae"
+    },
+    {
+      "path": "src/backend/target/qa-recovery-b-frontend-build.log",
+      "bytes": 1544,
+      "sha256": "6d78adc6c902b12ab8fa56b5108919afa60df018767c2a4279f09443f60c9dd7"
+    }
+  ]
+}

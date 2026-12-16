@@ -1,4 +1,5 @@
 import type {ActionSpec, DataRecord} from './schema.ts';
+import {safeSafetyReview} from './contracts.ts';
 
 export const draftLifetimeMs = 5 * 60 * 1000;
 export type MutationIntent = {
@@ -25,13 +26,19 @@ export function safeDraftIntent(fields:NonNullable<ActionSpec['fields']>, intent
 
 // Deliberately keep this in memory. Passwords and File objects never enter quarantine.
 export function safeDraftValues(fields:NonNullable<ActionSpec['fields']>, values:DataRecord):DataRecord {
-  return Object.fromEntries(fields.filter(field => field.type !== 'password' && field.type !== 'file')
+  const safe=Object.fromEntries(fields.filter(field => field.type !== 'password' && field.type !== 'file')
     .map(field => {
       const value = values[field.name];
-      return [field.name, field.type === 'array'
+      return [field.name, field.type === 'prescription-safety' ? safeSafetyReview(value) : field.type === 'array'
         ? (Array.isArray(value) ? value : []).map(row => safeDraftValues(field.fields ?? [], row as DataRecord))
         : value];
     }));
+  // Keep only the selected, already-authorized label alongside its ID, within this scoped in-memory draft.
+  for (const field of fields) {
+    const name=field.name.replace(/Id$/,'Name');
+    if (field.lookup && field.name.endsWith('Id') && safe[field.name] && typeof values[name]==='string') safe[name]=values[name];
+  }
+  return safe;
 }
 
 export function restorable(quarantine:Quarantine|null, actor:string, facility:string, now = Date.now()):boolean {

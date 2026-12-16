@@ -8,6 +8,49 @@ let csrfPending:Promise<Csrf>|null = null;
 let csrfGeneration = 0;
 
 const errorKeys:Record<string,MessageKey> = {
+  EXPORT_DOWNLOAD_INVALID:'error.exportInvalid', EXPORT_INTEGRITY_UNAVAILABLE:'error.exportUnavailable',
+  REPORT_HAS_NO_DATA:'error.exportEmpty',
+  NOTIFICATION_TEMPLATE_CODE_ALREADY_EXISTS:'error.templateDuplicate', INVALID_NOTIFICATION_BODY:'error.notificationBody',
+  UNSUPPORTED_TEMPLATE_PLACEHOLDER:'error.templatePlaceholder', NOTIFICATION_TOO_LONG:'error.notificationBody',
+  RECIPIENT_NOT_IN_FACILITY:'error.notificationRecipient',
+  INVALID_DATE_RANGE:'error.dateRange', INVALID_AUDIT_ACTION:'error.auditAction',
+  INVALID_ACCOUNT_DISPLAY_NAME:'error.accountDisplayName',
+  ACCOUNT_ALREADY_EXISTS:'error.usernameExists', ACCOUNT_SCOPE_NOT_AUTHORIZED:'error.accountScopes',
+  SELF_ADMINISTRATION_NOT_ALLOWED:'error.selfAdministration',
+  PASSWORD_MUST_HAVE_12_CHARACTERS_AND_AT_MOST_72_UTF8_BYTES:'error.passwordPolicy',
+  INVALID_PRICE_PERIOD:'error.pricePeriod', PRICE_PERIOD_OVERLAP:'error.priceOverlap',
+  PRICE_CAN_ONLY_END_IN_FUTURE:'error.priceFuture', PRICE_PERIOD_ALREADY_ENDED:'error.priceEnded',
+  DIAGNOSIS_CODE_ALREADY_EXISTS:'error.diagnosisExists', DIAGNOSIS_CODE_UNAVAILABLE:'error.diagnosisUnavailable',
+  INVALID_DIAGNOSIS_NAME:'error.diagnosisName', DIAGNOSIS_IN_USE_ACKNOWLEDGEMENT_REQUIRED:'error.diagnosisAcknowledgement',
+  DISCOUNT_EXCEEDS_TOTAL:'error.discountAmount', PAYMENT_EXCEEDS_BALANCE:'error.paymentBalance',
+  REFUND_EXCEEDS_AVAILABLE_PAYMENT:'error.refundBalance', SELF_APPROVAL_NOT_ALLOWED:'error.selfApproval',
+  SEPARATE_APPROVAL_REQUIRED:'error.refundApproval', PAYMENT_RECEIPT_REQUIRES_VERIFICATION:'error.paymentVerification',
+  INVOICE_TOTAL_OUT_OF_RANGE:'error.invoiceTotal', INVOICE_ALREADY_EXISTS:'error.invoiceExists',
+  INVALID_FINANCIAL_REASON:'error.financialReason',
+  NO_ELIGIBLE_BILLABLE_ITEMS:'error.billableItems', EFFECTIVE_PRICE_NOT_CONFIGURED:'error.effectivePrice',
+  ATTACHMENT_NOT_ASSIGNED:'error.attachmentAssignment', ORDER_ATTACHMENT_REQUIRED:'error.attachmentOrder',
+  FILE_SIZE_OUT_OF_RANGE:'error.fileSize', UNSUPPORTED_FILE_CONTENT:'error.fileContent',
+  PRIVATE_STORAGE_UNAVAILABLE:'error.privateStorage', ATTACHMENT_ALREADY_ARCHIVED:'error.attachmentArchived',
+  PROCEDURE_NOT_ASSIGNED:'error.procedureAssignment', OUTSIDE_ALLOCATED_SLOT:'error.procedureTime',
+  SERVICE_RESULT_REQUIRED:'error.procedureResult', INVALID_STATE:'error.procedureState',
+  REASON_REQUIRED:'error.reasonRequired', ALLOCATION_TOO_FAR_IN_PAST:'error.procedurePast',
+  PRESCRIPTION_NOT_ASSIGNED:'error.pharmacyAssignment', PRESCRIPTION_NOT_DISPENSABLE:'error.pharmacyState',
+  MEDICINE_QUANTITY_EXCEEDED:'error.medicineQuantity', EVENT_PREDATES_PRESCRIPTION:'error.medicineTime',
+  AMENDMENT_QUANTITY_BELOW_RECORDED:'error.amendmentQuantity', AMENDMENT_MEDICATION_UNIT_CHANGED:'error.amendmentUnit',
+  PATIENT_MERGED_USE_CANONICAL_RECORD:'error.patientMerged',
+  CANNOT_MERGE_SAME_PATIENT:'error.mergeSamePatient',
+  RESOLVE_ACTIVE_WORK_BEFORE_MERGE:'error.mergeActiveWork',
+  IDENTITY_VERIFICATION_REQUIRED:'error.identityVerification',
+  DISCHARGE_REQUEST_SUPERSEDED:'error.dischargeSuperseded',
+  INVALID_GOVERNANCE_REASON:'error.governanceReason',
+  DISCHARGE_APPROVAL_REQUIRED:'error.dischargeRequired',
+  PRESCRIPTION_HAS_DRAFT_AMENDMENT:'error.liveAmendment',
+  ENCOUNTER_COMPLETED:'error.encounterCompleted',
+  SAFETY_REVIEW_CHANGED:'error.safetyReview', SAFETY_WARNINGS_REQUIRE_REVIEW:'error.safetyReview',
+  SAFETY_POLICY_NOT_CONFIGURED:'error.safetyPolicy', MEDICATION_PROFILE_REQUIRED:'error.safetyProfile',
+  ALLERGY_STATUS_UNKNOWN:'error.safetyProfile', MEDICATION_CHANGED_REFRESH_DRAFT:'error.medicineChanged',
+  MEDICATION_DISABLED_REFRESH_DRAFT:'error.medicineChanged', DUPLICATE_MEDICATION_RULE:'error.ruleDuplicate',
+  CONFLICTING_MEDICATION_RULE:'error.ruleConflict', NON_OVERRIDABLE_SAFETY_WARNING:'error.safetyBlocked',
   INVALID_CREDENTIALS:'error.credentials', UNAUTHENTICATED:'auth.expired', CONTEXT_MISMATCH:'auth.changed',
   FORBIDDEN:'error.forbidden', RESOURCE_NOT_FOUND:'error.notFound', STALE_VERSION:'error.stale',
   DATA_CONFLICT:'error.conflict', SLOT_UNAVAILABLE:'error.slot', NETWORK_ERROR:'error.network',
@@ -125,9 +168,13 @@ async function exchange(path:string, options:RequestInit, blob = false):Promise<
       assertCurrent(context);
       const fields = data.fieldErrors && typeof data.fieldErrors==='object' && !Array.isArray(data.fieldErrors)
         ? data.fieldErrors as Record<string,string> : {};
-      const error = new ApiError(response.status, typeof data.error==='string' ? data.error : 'REQUEST_REJECTED',
+      const code = typeof data.error==='string' ? data.error : 'REQUEST_REJECTED';
+      // This exact rejection rolls metadata back; other server/network failures remain uncertain.
+      const storageRejected = response.status === 503 && code === 'PRIVATE_STORAGE_UNAVAILABLE' && method === 'POST'
+        && /^\/api\/facilities\/[^/]+\/encounters\/[^/]+\/attachments$/.test(path.split('?')[0]);
+      const error = new ApiError(response.status, code,
         fields, typeof data.traceId==='string' ? data.traceId : response.headers.get('X-Request-ID') ?? '',
-        typeof data.recovery==='string' ? data.recovery : '',!['GET','HEAD'].includes(method) && response.status>=500);
+        typeof data.recovery==='string' ? data.recovery : '',mutation && response.status>=500 && !storageRejected);
       if (response.status === 401) {
         resetCsrf();
         if (!path.endsWith('/login') && !path.endsWith('/me')) signalIdentityLoss('expired');
@@ -136,7 +183,24 @@ async function exchange(path:string, options:RequestInit, blob = false):Promise<
         signalIdentityLoss('context');
       } else if (response.status === 403) {
         resetCsrf();
-        if (scoped) signalIdentityLoss('access');
+        // A verified role with a different task assignment is a local resource denial.
+        const pharmacyAssignment = error.code === 'PRESCRIPTION_NOT_ASSIGNED'
+          && /^\/api\/facilities\/[^/]+\/prescriptions\/[^/]+(?:\/(?:medicine-events|safety|export))?$/.test(path.split('?')[0]);
+        const procedureAssignment = error.code === 'PROCEDURE_NOT_ASSIGNED'
+          && /^\/api\/facilities\/[^/]+\/(?:orders\/(?!search(?:\/|$))[^/]+(?:\/(?:events|actions|allocation|review))?|encounters\/[^/]+\/orders)$/.test(path.split('?')[0]);
+        const attachmentAssignment = ['ATTACHMENT_NOT_ASSIGNED','ORDER_ATTACHMENT_REQUIRED'].includes(error.code)
+          && /^\/api\/facilities\/[^/]+\/(?:attachments\/(?!search(?:\/|$))[^/]+(?:\/(?:download|archive))?|encounters\/[^/]+\/attachments)$/.test(path.split('?')[0]);
+        const ownRefundDecision = error.code === 'SELF_APPROVAL_NOT_ALLOWED' && method === 'POST'
+          && /^\/api\/facilities\/[^/]+\/refunds\/(?!search(?:\/|$))[^/]+\/approval$/.test(path.split('?')[0]);
+        const ownDischargeDecision = error.code === 'SELF_APPROVAL_NOT_ALLOWED' && method === 'POST'
+          && /^\/api\/facilities\/[^/]+\/discharge-requests\/(?!search(?:\/|$))[^/]+\/decision$/.test(path.split('?')[0]);
+        const accountMutation = path.split('?')[0].match(/^\/api\/admin\/facilities\/[^/]+\/accounts\/[^/]+(\/(?:roles|password|revoke-sessions))?$/);
+        const ownAccountMutation = error.code === 'SELF_ADMINISTRATION_NOT_ALLOWED' && accountMutation
+          && (method === 'PUT' && accountMutation[1] !== '/revoke-sessions' || method === 'POST' && accountMutation[1] === '/revoke-sessions');
+        const otherAccountScopes = error.code === 'ACCOUNT_SCOPE_NOT_AUTHORIZED' && accountMutation
+          && (method === 'PUT' && [undefined,'/password'].includes(accountMutation[1]) || method === 'POST' && accountMutation[1] === '/revoke-sessions');
+        if (scoped && !pharmacyAssignment && !procedureAssignment && !attachmentAssignment && !ownRefundDecision && !ownDischargeDecision
+          && !ownAccountMutation && !otherAccountScopes) signalIdentityLoss('access');
       }
       throw error;
     }
@@ -158,7 +222,42 @@ export async function request<T = unknown>(path:string, options:RequestInit = {}
   return await exchange(path, options) as T;
 }
 export async function download(path:string, name?:string):Promise<void> {
+  const context = requestContext();
+  const reportCsv = /^\/api\/facilities\/[^/]+\/reports\/(?:revenue|invoices)\.csv$/.test(path.split('?')[0]);
+  if (reportCsv && !globalThis.crypto?.subtle) throw new ApiError(503,'EXPORT_INTEGRITY_UNAVAILABLE');
   const result = await exchange(path, {}, true) as {blob:Blob; response:Response};
+  if (reportCsv) {
+    const type = result.response.headers.get('Content-Type') ?? '';
+    const expectedDigest = result.response.headers.get('X-Export-SHA256') ?? '';
+    const count = result.response.headers.get('X-Export-Rows') ?? '';
+    if (!/^text\/csv(?:;|$)/i.test(type) || !/^[0-9a-f]{64}$/.test(expectedDigest) || !/^(?:0|[1-9]\d*)$/.test(count)
+      || Number(count) > 100 || !(result.blob instanceof Blob) || result.blob.size === 0) throw new ApiError(422,'EXPORT_DOWNLOAD_INVALID');
+    const data = await result.blob.arrayBuffer();
+    assertCurrent(context);
+    let text:string;
+    try {text=new TextDecoder('utf-8',{fatal:true}).decode(data);} catch {throw new ApiError(422,'EXPORT_DOWNLOAD_INVALID');}
+    const header = path.split('?')[0].endsWith('/revenue.csv')
+      ? 'from,to,currency,paymentsReceived,refundsCompleted,netCash\r\n'
+      : 'id,code,status,currency,total,netPaid\r\n';
+    if (!text.startsWith(header) || !text.endsWith('\r\n') || Number(count)>0 && text.length===header.length) {
+      throw new ApiError(422,'EXPORT_DOWNLOAD_INVALID');
+    }
+    // Both existing exports have six quoted fields per record. Quoted CRLF and escaped quotes stay inside a field.
+    const record = /"(?:[^"]|"")*"(?:,"(?:[^"]|"")*"){5}\r\n/gy;
+    let position = header.length, records = 0;
+    while (position < text.length) {
+      record.lastIndex = position;
+      if (!record.exec(text) || ++records > 100) throw new ApiError(422,'EXPORT_DOWNLOAD_INVALID');
+      position = record.lastIndex;
+    }
+    if (records !== Number(count) || path.split('?')[0].endsWith('/revenue.csv') && records !== 1) {
+      throw new ApiError(422,'EXPORT_DOWNLOAD_INVALID');
+    }
+    const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)), byte => byte.toString(16).padStart(2,'0')).join('');
+    assertCurrent(context);
+    if (digest !== expectedDigest) throw new ApiError(422,'EXPORT_DOWNLOAD_INVALID');
+    if (count === '0') throw new ApiError(422,'REPORT_HAS_NO_DATA');
+  }
   const disposition = result.response.headers.get('Content-Disposition') ?? '';
   const encoded = disposition.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
   let filename = name ?? disposition.match(/filename="?([^";]+)"?/i)?.[1] ?? 'medora-export';
@@ -166,6 +265,7 @@ export async function download(path:string, name?:string):Promise<void> {
     try { filename = decodeURIComponent(encoded); } catch { /* Preserve the safe fallback filename. */ }
   }
   if (filename === 'medora-export' && result.response.headers.get('Content-Type')?.includes('json')) filename += '.json';
+  assertCurrent(context);
   const url = URL.createObjectURL(result.blob);
   const anchor = document.createElement('a');
   anchor.href = url;

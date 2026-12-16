@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-07",
+  "images": [
+    {
+      "file": "src/docs/evidence/qa-2026-12-07/p1-p2/booking-english-confirmed.png",
+      "bytes": 30696,
+      "sha256": "117274d3969bcb578cb0e25c3f226efe71dfecaf7aa0d6a5896c779c9856b921",
+      "provenance": "Synthetic browser fixture only",
+      "visualInspection": "See P1-P2.md; screenshots support assertions, not a substitute for executed tests"
+    },
+    {
+      "file": "src/docs/evidence/qa-2026-12-07/p1-p2/patient-draft-english.png",
+      "bytes": 34690,
+      "sha256": "cbf572782aefedaa3c2e26b856f219ae23bbde727b9fe46b12f1a1eb3969067a",
+      "provenance": "Synthetic browser fixture only",
+      "visualInspection": "See P1-P2.md; screenshots support assertions, not a substitute for executed tests"
+    },
+    {
+      "file": "src/docs/evidence/qa-2026-12-07/p1-p2/patient-draft-vietnamese.png",
+      "bytes": 36270,
+      "sha256": "279c1465a8e0939a10fc2da44d0320d05769f9cb33b29d7fe14cd3e076ff90e5",
+      "provenance": "Synthetic browser fixture only",
+      "visualInspection": "See P1-P2.md; screenshots support assertions, not a substitute for executed tests"
+    },
+    {
+      "file": "src/docs/evidence/qa-2026-12-07/p1-p2/mobile-validation-keyboard.png",
+      "bytes": 68556,
+      "sha256": "dd219bca13a9307c671ff702466ceacda66f1af6b6b64a0cabc6277b006469d4",
+      "provenance": "Synthetic browser fixture only",
+      "visualInspection": "See P1-P2.md; screenshots support assertions, not a substitute for executed tests"
+    },
+    {
+      "file": "src/docs/evidence/qa-2026-12-07/p1-p2/booking-uncertain-read-recovered.png",
+      "bytes": 31673,
+      "sha256": "4eb14dbc1f77e4f43ff7b73293b444612172011248fe169272128af3091b25dc",
+      "provenance": "Synthetic browser fixture only",
+      "visualInspection": "See P1-P2.md; screenshots support assertions, not a substitute for executed tests"
+    },
+    {
+      "file": "src/docs/evidence/qa-2026-12-07/p1-p2/booking-uncertain-resend-recovered.png",
+      "bytes": 31835,
+      "sha256": "3f52294d1ea6ca5b2aa110460b4ffac94733f0cf42fafc3adc3a862458754098",
+      "provenance": "Synthetic browser fixture only",
+      "visualInspection": "See P1-P2.md; screenshots support assertions, not a substitute for executed tests"
+    },
+    {
+      "file": "src/docs/evidence/qa-2026-12-07/p1-p2/availability-second-slot-booked.png",
+      "bytes": 32448,
+      "sha256": "0afcd95ae6a648f5f919ce6a1df5f5d410af3659c71732d7f2901f75137b6aa3",
+      "provenance": "Synthetic browser fixture only",
+      "visualInspection": "See P1-P2.md; screenshots support assertions, not a substitute for executed tests"
+    },
+    {
+      "file": "src/docs/evidence/qa-2026-12-07/p1-p2/appointments-slot-conflict-retains-draft.png",
+      "bytes": 118859,
+      "sha256": "0adfa752fb9ec59842e4909fe9d4df64586f68d5ed1211f3ba9a11c76d0272a9",
+      "provenance": "Synthetic browser fixture only",
+      "visualInspection": "See P1-P2.md; screenshots support assertions, not a substitute for executed tests"
+    }
+  ]
+}

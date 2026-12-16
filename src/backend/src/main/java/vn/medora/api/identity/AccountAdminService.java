@@ -64,14 +64,16 @@ public class AccountAdminService {
     public AccountView create(UUID facilityId, CreateAccountRequest request) {
         UserAccount actor = guard.require(facilityId, "account.create");
         guard.require(facilityId, "account.assign_role");
-        Facility facility = facilities.findById(facilityId).orElseThrow(this::notFound);
+        Facility facility = facilities.lock(facilityId).orElseThrow(this::notFound);
+        requireCurrentActor(actor, facilityId, "account.create");
+        guard.require(facilityId, "account.assign_role");
         String username = request.username().strip().toLowerCase(Locale.ROOT);
         if (accounts.existsByUsername(username)) {
             throw conflict("ACCOUNT_ALREADY_EXISTS");
         }
         List<Role> selectedRoles = resolveRoles(request.roles());
         requireAvailableEmail(request.email(), new UUID(0, 0));
-        var account = new UserAccount(username, request.displayName().strip(),
+        var account = new UserAccount(username, displayName(request.displayName()),
             passwords.encode(request.password()));
         account.setEmail(request.email());
         account = accounts.saveAndFlush(account);
@@ -87,16 +89,16 @@ public class AccountAdminService {
     public AccountView update(UUID facilityId, UUID accountId,
         UpdateAccountRequest request) {
         UserAccount actor = guard.require(facilityId, "account.update");
-        UserAccount target = lockTarget(actor.getId(), accountId, facilityId);
+        UserAccount target = lockTarget(actor, accountId, facilityId, "account.update", true);
         checkVersion(target, request.version());
         // Profile/status belongs to the global account: require control of ALL scopes.
-        Set<UUID> scopes = requireAllScopes(accountId);
+        Set<UUID> scopes = requireAllScopes(accountId, facilityId);
         AccountStatus previousStatus = target.getStatus();
         if (request.email() != null) {
             requireAvailableEmail(request.email(), accountId);
             target.setEmail(request.email());
         }
-        target.updateProfile(request.displayName(), request.status());
+        target.updateProfile(displayName(request.displayName()), request.status());
         accounts.flush();
         for (UUID scope : scopes) {
             record(actor.getId(), accountId, scope, "ACCOUNT_UPDATED",
@@ -108,7 +110,7 @@ public class AccountAdminService {
     public AccountView replaceRoles(UUID facilityId, UUID accountId,
         ReplaceRolesRequest request) {
         UserAccount actor = guard.require(facilityId, "account.assign_role");
-        UserAccount target = lockTarget(actor.getId(), accountId, facilityId);
+        UserAccount target = lockTarget(actor, accountId, facilityId, "account.assign_role", false);
         checkVersion(target, request.version());
         List<Role> selectedRoles = resolveRoles(request.roles());
         List<UserRoleAssignment> existing = assignments
@@ -139,9 +141,9 @@ public class AccountAdminService {
     public AccountView resetPassword(UUID facilityId, UUID accountId,
         ResetPasswordRequest request) {
         UserAccount actor = guard.require(facilityId, "account.update");
-        UserAccount target = lockTarget(actor.getId(), accountId, facilityId);
+        UserAccount target = lockTarget(actor, accountId, facilityId, "account.update", true);
         checkVersion(target, request.version());
-        Set<UUID> scopes = requireAllScopes(accountId);
+        Set<UUID> scopes = requireAllScopes(accountId, facilityId);
         target.resetPassword(passwords.encode(request.password()));
         accounts.flush();
         for (UUID scope : scopes) {
@@ -152,21 +154,42 @@ public class AccountAdminService {
     }
     public AccountView revokeSessions(UUID facilityId, UUID accountId, Long version) {
         UserAccount actor = guard.require(facilityId, "account.update");
-        UserAccount target = lockTarget(actor.getId(), accountId, facilityId);
+        UserAccount target = lockTarget(actor, accountId, facilityId, "account.update", true);
         checkVersion(target, version);
-        Set<UUID> scopes = requireAllScopes(accountId);
+        Set<UUID> scopes = requireAllScopes(accountId, facilityId);
         target.invalidateSessions(); accounts.flush();
         for (UUID scope : scopes) { record(actor.getId(), accountId, scope, "ACCOUNT_SESSIONS_REVOKED", "sessions_invalidated"); }
         return view(target, facilityId);
     }
 
-    private UserAccount lockTarget(UUID actorId, UUID accountId, UUID facilityId) {
-        if (actorId.equals(accountId)) {
+    private UserAccount lockTarget(UserAccount actor, UUID accountId, UUID facilityId,
+        String permission, boolean global) {
+        if (actor.getId().equals(accountId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN,
                 "SELF_ADMINISTRATION_NOT_ALLOWED");
         }
         requireMembership(accountId, facilityId);
-        return accounts.findForUpdate(accountId).orElseThrow(this::notFound);
+        Set<UUID> scopes = global ? requireAllScopes(accountId, facilityId) : Set.of(facilityId);
+        // Serialize role changes and global mutations in a consistent facility order.
+        for (UUID scope : scopes.stream().sorted().toList()) {
+            facilities.lock(scope).orElseThrow(this::notFound);
+        }
+        UserAccount target = accounts.findForUpdate(accountId).orElseThrow(this::notFound);
+        requireCurrentActor(actor, facilityId, permission);
+        requireMembership(accountId, facilityId);
+        if (global && !scopes.equals(requireAllScopes(accountId, facilityId))) {
+            throw conflict("RETRY_TRANSACTION");
+        }
+        return target;
+    }
+
+    private void requireCurrentActor(UserAccount actor, UUID facilityId, String permission) {
+        // A row loaded before a lock wait can remain stale in Hibernate's first-level cache.
+        if (!accounts.existsByIdAndStatusAndAuthVersion(actor.getId(), AccountStatus.ACTIVE,
+            actor.getAuthVersion())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED");
+        }
+        guard.require(facilityId, permission);
     }
 
     private void requireMembership(UUID accountId, UUID facilityId) {
@@ -175,10 +198,35 @@ public class AccountAdminService {
         }
     }
 
-    private Set<UUID> requireAllScopes(UUID accountId) {
+    private Set<UUID> requireAllScopes(UUID accountId, UUID activeFacility) {
         Set<UUID> scopes = assignments.findFacilityIds(accountId);
-        for (UUID scope : scopes) { guard.require(scope, "account.update"); }
+        for (UUID scope : scopes) {
+            if (scope.equals(activeFacility)) {
+                guard.require(scope, "account.update");
+            } else if (!assignments.hasAccountUpdateGrant(guard.currentActor().getId(), scope, AccountStatus.ACTIVE)) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "ACCOUNT_SCOPE_NOT_AUTHORIZED");
+            }
+        }
         return scopes;
+    }
+
+    private String displayName(String value) {
+        if (value == null || value.codePoints().anyMatch(point -> point == 0
+            || point >= Character.MIN_SURROGATE && point <= Character.MAX_SURROGATE)) {
+            throw badRequest("INVALID_ACCOUNT_DISPLAY_NAME");
+        }
+        String name = java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFC);
+        int start = 0, end = name.length();
+        while (start < end && namePadding(name.codePointAt(start))) start += Character.charCount(name.codePointAt(start));
+        while (end > start && namePadding(name.codePointBefore(end))) end -= Character.charCount(name.codePointBefore(end));
+        name = name.substring(start, end);
+        if (name.isEmpty() || name.length() > 160) throw badRequest("INVALID_ACCOUNT_DISPLAY_NAME");
+        return name;
+    }
+
+    private boolean namePadding(int point) {
+        return Character.isWhitespace(point) || Character.isSpaceChar(point)
+            || Character.isISOControl(point) || Character.getType(point) == Character.FORMAT;
     }
 
     private List<Role> resolveRoles(Set<String> codes) {

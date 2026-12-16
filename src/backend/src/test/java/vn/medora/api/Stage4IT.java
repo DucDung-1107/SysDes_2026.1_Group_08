@@ -30,7 +30,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 // This isolated database never uses a developer's datasource or clinic records.
 class Stage4IT extends IntegrationSupport {
     @Test void migrationsHibernateAndDatabaseGuardsAreReal() {
-        assertThat(jdbc.queryForObject("select count(*) from public.flyway_schema_history where success", Integer.class)).isEqualTo(11);
+        assertThat(jdbc.queryForObject("select count(*) from public.flyway_schema_history where success", Integer.class)).isEqualTo(15);
         assertThat(jdbc.queryForObject("show server_version", String.class)).startsWith("17.");
         assertThat(jdbc.queryForObject("select count(*) from medora.app_role", Integer.class)).isEqualTo(11);
         UUID event = UUID.randomUUID();

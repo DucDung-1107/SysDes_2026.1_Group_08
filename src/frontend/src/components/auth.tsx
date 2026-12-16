@@ -2,6 +2,7 @@
 
 import {createContext, useContext, useEffect, useRef, useState} from 'react';
 import {flushSync} from 'react-dom';
+import {usePathname} from 'next/navigation';
 import type {FormEvent, ReactNode} from 'react';
 import {HeartPulse, LockKeyhole, ArrowRight, ShieldCheck} from 'lucide-react';
 import {ApiError, getCsrf, publicError, request, resetCsrf} from '@/lib/api';
@@ -317,6 +318,8 @@ export function SessionProvider({children}:{children:ReactNode}) {
 function Login({onLogin,error:initialError,reason,blocked}:{onLogin:(username:string,password:string) => Promise<void>;
   error:unknown; reason:'expired'|'changed'|'access'|null; blocked:boolean}) {
   const {locale,t} = useLocale();
+  const pathname = usePathname();
+  const auditDenied = reason === 'access' && (pathname === '/workspace/audit' || pathname === '/workspace/patient-audit');
   const [error,setError] = useState<unknown>(initialError);
   const [busy,setBusy] = useState(false);
   async function submit(event:FormEvent<HTMLFormElement>) {
@@ -337,7 +340,7 @@ function Login({onLogin,error:initialError,reason,blocked}:{onLogin:(username:st
     <span className="icon-tile"><LockKeyhole size={24} aria-hidden="true"/></span>
     <h2>{t('auth.welcome')}</h2><p className="muted">{t('auth.subtitle')}</p>
     <form onSubmit={submit}>
-      {reason ? <Notice>{t(reason === 'expired' ? 'auth.expired' : reason === 'access' ? 'error.forbidden' : 'auth.changed')}</Notice> : null}
+      {reason ? <Notice>{t(reason === 'expired' ? 'auth.expired' : auditDenied ? 'audit.forbidden' : reason === 'access' ? 'error.forbidden' : 'auth.changed')}</Notice> : null}
       {error || initialError ? <Notice kind="error">{publicError(error || initialError,locale)}</Notice> : null}
       <label className="field">{t('auth.username')}<input name="username" placeholder="staff.demo"
         autoComplete="username" required spellCheck={false} autoCapitalize="none" maxLength={64}/></label>

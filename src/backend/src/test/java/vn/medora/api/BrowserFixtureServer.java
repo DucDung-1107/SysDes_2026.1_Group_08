@@ -31,7 +31,7 @@ public final class BrowserFixtureServer {
                 "--debug=false", "--logging.level.org.springframework=INFO", "--server.servlet.session.cookie.secure=false",
                 "--spring.datasource.url=" + jdbcUrl, "--spring.datasource.username=postgres", "--spring.datasource.password=",
                 "--medora.storage.driver=filesystem", "--medora.storage.path=" + root.resolve("attachments"),
-                "--medora.notifications.poll-ms=600000")) {
+                "--medora.notifications.poll-ms=1000")) {
                 var facilities = context.getBean(FacilityRepository.class);
                 var accounts = context.getBean(UserAccountRepository.class);
                 var roles = context.getBean(RoleRepository.class);
@@ -39,14 +39,22 @@ public final class BrowserFixtureServer {
                 var encoder = context.getBean(PasswordEncoder.class);
                 var clinic = facilities.saveAndFlush(new Facility("QA-UAT", "Synthetic QA Clinic"));
                 Map<String, UUID> people = new LinkedHashMap<>();
-                for (var entry : Map.of("admin", "SYSTEM_ADMINISTRATOR", "reception", "RECEPTIONIST",
-                    "doctor", "DOCTOR", "nurse", "NURSE", "manager", "CLINIC_MANAGER").entrySet()) {
+                for (var entry : Map.ofEntries(
+                    Map.entry("admin", "SYSTEM_ADMINISTRATOR"), Map.entry("reception", "RECEPTIONIST"),
+                    Map.entry("doctor", "DOCTOR"), Map.entry("nurse", "NURSE"), Map.entry("manager", "CLINIC_MANAGER"),
+                    Map.entry("pharm", "PHARMACIST"), Map.entry("otherpharm", "PHARMACIST"), Map.entry("otherdoctor", "DOCTOR"),
+                    Map.entry("tech", "TECHNICIAN"), Map.entry("othertech", "TECHNICIAN"),
+                    Map.entry("registrar", "AUTHORIZED_REGISTRAR"), Map.entry("auditor", "AUDITOR"),
+                    Map.entry("cashier", "CASHIER"), Map.entry("finance", "FINANCE"), Map.entry("reviewer", "FINANCE")).entrySet()) {
                     var account = accounts.saveAndFlush(new UserAccount("qa." + entry.getKey(),
                         "Synthetic " + entry.getKey(), encoder.encode(PASSWORD)));
                     assignments.saveAndFlush(new UserRoleAssignment(account, roles.findById(entry.getValue()).orElseThrow(), clinic));
                     people.put(entry.getKey(), account.getId());
                 }
                 var jdbc = context.getBean(JdbcTemplate.class);
+                jdbc.update("insert into medora.staff_schedule(id,facility_id,provider_id,kind,starts_at,ends_at) values(?,?,?,'WORK',?,?)",
+                    UUID.randomUUID(),clinic.getId(),people.get("tech"),java.sql.Timestamp.from(Instant.now().minusSeconds(7200)),
+                    java.sql.Timestamp.from(Instant.now().plusSeconds(43200)));
                 jdbc.update("update medora.user_account set email='qa.nurse@example.test' where id=?", people.get("nurse"));
                 UUID room = UUID.randomUUID(), service = UUID.randomUUID();
                 jdbc.update("insert into medora.room(id,facility_id,code,name,room_type,equipment) values(?,?,'P101','QA consultation room','CONSULTATION','')", room, clinic.getId());
@@ -59,7 +67,7 @@ public final class BrowserFixtureServer {
                 int port = ((WebServerApplicationContext) context).getWebServer().getPort();
                 var fixture = Map.of("kind", "isolated-synthetic-browser-fixture", "apiOrigin", "http://127.0.0.1:" + port,
                     "facilityId", clinic.getId(), "password", PASSWORD, "startsAt", start.toString(), "stopToken", token,
-                    "actors", people, "roomId", room, "serviceId", service);
+                    "actors", people, "roomId", room, "serviceId", service, "storagePath", root.resolve("attachments").toString());
                 Path staging = Path.of(output + ".tmp");
                 Files.writeString(staging, JsonMapper.builder().findAndAddModules().build().writeValueAsString(fixture));
                 Files.move(staging, output, StandardCopyOption.ATOMIC_MOVE);

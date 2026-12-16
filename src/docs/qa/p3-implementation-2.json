@@ -1,0 +1,537 @@
+{
+  "date": "2026-12-08",
+  "phase": "P3",
+  "taskId": "9b186c27-12af-41dc-9326-335567180774",
+  "model": "gemini-4-carbon-high",
+  "status": "completed-findings-under-verification",
+  "attemptsUsed": 1,
+  "maximumAttempts": 1,
+  "logicalImplementationAttempt": 2,
+  "sourceBytes": 68402,
+  "files": [
+    {
+      "path": "src/docs/qa/p3-carbon-material.md",
+      "bytes": 68402,
+      "sha256": "a9e9917275c9411b6d0f94dc9b9b10317c733f272e4256db55402d9fedefb242"
+    }
+  ],
+  "sections": [
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/identity/PermissionGuard.java",
+      "label": "Complete current supporting contract/guard",
+      "fromLine": 1,
+      "toLine": 60,
+      "sourceSha256": "9a11dc7929efa8017444eb4ec9460031f645badc520f9af23e864121e29162c4",
+      "sourceBytes": 2422,
+      "bytes": 2422
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/identity/FacilityRepository.java",
+      "label": "Complete current supporting contract/guard",
+      "fromLine": 1,
+      "toLine": 14,
+      "sourceSha256": "20584078644762ca7db420ab921ba20bf0c6da53eb0889783058835c2913f113",
+      "sourceBytes": 585,
+      "bytes": 585
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/identity/UserRoleAssignmentRepository.java",
+      "label": "Complete current supporting contract/guard",
+      "fromLine": 1,
+      "toLine": 51,
+      "sourceSha256": "d418b91bb87ee501fe9cd82db3720a696c7c2206269cc43fcc5f978d59c9cf4e",
+      "sourceBytes": 1569,
+      "bytes": 1569
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/identity/UserAccountRepository.java",
+      "label": "Complete current supporting contract/guard",
+      "fromLine": 1,
+      "toLine": 45,
+      "sourceSha256": "562c63b8d3805778aa6d049866ead1ca1804f20585cd065132a8785ad74f8b94",
+      "sourceBytes": 1607,
+      "bytes": 1607
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/common/ClinicAccess.java",
+      "label": "Complete current supporting contract/guard",
+      "fromLine": 1,
+      "toLine": 53,
+      "sourceSha256": "5510ef973456155d3d6e03c0022c3302a69128a5bd62bf1ab782311035672b3a",
+      "sourceBytes": 2982,
+      "bytes": 2982
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingDtos.java",
+      "label": "Complete current supporting contract/guard",
+      "fromLine": 1,
+      "toLine": 30,
+      "sourceSha256": "22ca59869b86c2bc23d148cd95dcdf1416d4280f7698156bec74f03f2c5aa3c1",
+      "sourceBytes": 1834,
+      "bytes": 1834
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/RoomRequirements.java",
+      "label": "Complete current supporting contract/guard",
+      "fromLine": 1,
+      "toLine": 23,
+      "sourceSha256": "3340f85d2ac8bf23b707766bc7541df00a32a6bf3d753e625db7b3081de5ea7a",
+      "sourceBytes": 922,
+      "bytes": 922
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Repository header and mapper helper",
+      "fromLine": 1,
+      "toLine": 22,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 808
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Complete current method saveRoom",
+      "fromLine": 35,
+      "toLine": 49,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 894
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Complete current method saveService",
+      "fromLine": 50,
+      "toLine": 64,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 903
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Complete current method capability",
+      "fromLine": 65,
+      "toLine": 71,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 404
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Complete current method overlapsSchedule",
+      "fromLine": 73,
+      "toLine": 78,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 377
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Complete current method hasOngoingRoomUse",
+      "fromLine": 80,
+      "toLine": 86,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 420
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Complete current method hasActiveAppointments",
+      "fromLine": 94,
+      "toLine": 99,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 361
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Complete current method available",
+      "fromLine": 107,
+      "toLine": 120,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 1101
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java",
+      "label": "Complete current method appointments",
+      "fromLine": 138,
+      "toLine": 151,
+      "sourceSha256": "a63a90bb969d8e39c3fa2170268f2c5eafbca1a92d2b3c82435f50dd311dc6bc",
+      "sourceBytes": 11886,
+      "bytes": 992
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingService.java",
+      "label": "Complete diff from pre-P3 request snapshot; includes any later foundation fixes too, not a claim all hunks are P3-only",
+      "sourceSha256": "47961716dae21039dc2d596286d910986e11a37a0195276bff63cc960285d9e5",
+      "sourceBytes": 14683,
+      "baseline": {
+        "path": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingService.java",
+        "privateFile": "p3-baseline-scheduling-service.txt",
+        "bytes": 13516,
+        "sha256": "5b319d71a89fd69cca31f21334614c7e0a7bbc5388e22ab4fa5ef73f2bd193d8",
+        "taskId": "874111db-91f6-46bb-92a0-e70dd16dd765",
+        "conversationId": "4f3213fc-91df-4bf9-b205-31ddc161e1c0",
+        "turnStatus": "success",
+        "meaning": "Exact request source snapshot; pending turn is NOT claimed as completed review."
+      },
+      "bytes": 4224
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/scheduling/SchedulingService.java",
+      "label": "Current class transaction boundary",
+      "fromLine": 15,
+      "toLine": 18,
+      "sourceSha256": "47961716dae21039dc2d596286d910986e11a37a0195276bff63cc960285d9e5",
+      "sourceBytes": 14683,
+      "bytes": 109
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+      "label": "Complete diff from pre-P3 request snapshot; includes any later foundation fixes too, not a claim all hunks are P3-only",
+      "sourceSha256": "b3d880aec408db019dcf8fb6f70e85a88cbd168d1168dbd54ea27372fce9a1bf",
+      "sourceBytes": 14114,
+      "baseline": {
+        "path": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+        "privateFile": "p3-baseline-procedure-service.txt",
+        "bytes": 12168,
+        "sha256": "bb7a1c20a2413d9bd37df167db4cad9600e5dbe2b9370a089497674d95c78513",
+        "taskId": "874111db-91f6-46bb-92a0-e70dd16dd765",
+        "conversationId": "4f3213fc-91df-4bf9-b205-31ddc161e1c0",
+        "turnStatus": "success",
+        "meaning": "Exact request source snapshot; pending turn is NOT claimed as completed review."
+      },
+      "bytes": 3838
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/ProcedureService.java",
+      "label": "Current class transaction boundary",
+      "fromLine": 15,
+      "toLine": 18,
+      "sourceSha256": "b3d880aec408db019dcf8fb6f70e85a88cbd168d1168dbd54ea27372fce9a1bf",
+      "sourceBytes": 14114,
+      "bytes": 103
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+      "label": "Current class transaction and constructor",
+      "fromLine": 1,
+      "toLine": 37,
+      "sourceSha256": "1105bc0c217af830affabfc022f25af2b92d9beb1510b4d59d80a86466310cf6",
+      "sourceBytes": 18414,
+      "bytes": 1798
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+      "label": "Complete current method queue",
+      "fromLine": 68,
+      "toLine": 71,
+      "sourceSha256": "1105bc0c217af830affabfc022f25af2b92d9beb1510b4d59d80a86466310cf6",
+      "sourceBytes": 18414,
+      "bytes": 280
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+      "label": "Complete current method activeEncounters",
+      "fromLine": 73,
+      "toLine": 86,
+      "sourceSha256": "1105bc0c217af830affabfc022f25af2b92d9beb1510b4d59d80a86466310cf6",
+      "sourceBytes": 18414,
+      "bytes": 950
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+      "label": "Complete current method assignNurse",
+      "fromLine": 87,
+      "toLine": 97,
+      "sourceSha256": "1105bc0c217af830affabfc022f25af2b92d9beb1510b4d59d80a86466310cf6",
+      "sourceBytes": 18414,
+      "bytes": 798
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+      "label": "Complete current method get",
+      "fromLine": 98,
+      "toLine": 101,
+      "sourceSha256": "1105bc0c217af830affabfc022f25af2b92d9beb1510b4d59d80a86466310cf6",
+      "sourceBytes": 18414,
+      "bytes": 203
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java",
+      "label": "Complete current method access",
+      "fromLine": 251,
+      "toLine": 258,
+      "sourceSha256": "1105bc0c217af830affabfc022f25af2b92d9beb1510b4d59d80a86466310cf6",
+      "sourceBytes": 18414,
+      "bytes": 449
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+      "label": "Current ACTIVE_FROM predicate and mapper helpers",
+      "fromLine": 1,
+      "toLine": 25,
+      "sourceSha256": "20bd5d7dce1d19b89f24dd8401056549c4e08016ee90553fd3753cd136b5ce3f",
+      "sourceBytes": 12874,
+      "bytes": 1179
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+      "label": "Complete current method encounter",
+      "fromLine": 26,
+      "toLine": 39,
+      "sourceSha256": "20bd5d7dce1d19b89f24dd8401056549c4e08016ee90553fd3753cd136b5ce3f",
+      "sourceBytes": 12874,
+      "bytes": 898
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+      "label": "Complete current method queue",
+      "fromLine": 52,
+      "toLine": 54,
+      "sourceSha256": "20bd5d7dce1d19b89f24dd8401056549c4e08016ee90553fd3753cd136b5ce3f",
+      "sourceBytes": 12874,
+      "bytes": 196
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+      "label": "Complete current method activeCount",
+      "fromLine": 56,
+      "toLine": 59,
+      "sourceSha256": "20bd5d7dce1d19b89f24dd8401056549c4e08016ee90553fd3753cd136b5ce3f",
+      "sourceBytes": 12874,
+      "bytes": 242
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+      "label": "Complete current method activeEncounters",
+      "fromLine": 61,
+      "toLine": 69,
+      "sourceSha256": "20bd5d7dce1d19b89f24dd8401056549c4e08016ee90553fd3753cd136b5ce3f",
+      "sourceBytes": 12874,
+      "bytes": 636
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java",
+      "label": "Complete current method assignNurse",
+      "fromLine": 70,
+      "toLine": 72,
+      "sourceSha256": "20bd5d7dce1d19b89f24dd8401056549c4e08016ee90553fd3753cd136b5ce3f",
+      "sourceBytes": 12874,
+      "bytes": 160
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/care/CareDtos.java",
+      "label": "Complete RequirementsInput; unrelated care DTOs omitted",
+      "fromLine": 38,
+      "toLine": 39,
+      "sourceSha256": "be97de0a4770b700bf4f9e917f0b10b600396bd5264a2899a0313e37c3025b8e",
+      "sourceBytes": 3676,
+      "bytes": 176
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalController.java",
+      "label": "Controller header; unrelated routes omitted",
+      "fromLine": 1,
+      "toLine": 14,
+      "sourceSha256": "89f1b73f7d82251d835eaee74163f8e6ceee265166a80b3658b25a925356632a",
+      "sourceBytes": 6741,
+      "bytes": 561
+    },
+    {
+      "file": "src/backend/src/main/java/vn/medora/api/clinical/ClinicalController.java",
+      "label": "Complete current method activeEncounters",
+      "fromLine": 23,
+      "toLine": 28,
+      "sourceSha256": "89f1b73f7d82251d835eaee74163f8e6ceee265166a80b3658b25a925356632a",
+      "sourceBytes": 6741,
+      "bytes": 392
+    },
+    {
+      "file": "src/frontend/src/components/home.tsx",
+      "label": "Current Home queue hooks; other dashboard code omitted",
+      "fromLine": 16,
+      "toLine": 29,
+      "sourceSha256": "eccce4e21ed0382e0f9992aa5ad493e70bb60370077e01fcc8ef9d9281d05efe",
+      "sourceBytes": 5992,
+      "bytes": 810
+    },
+    {
+      "file": "src/frontend/src/components/home.tsx",
+      "label": "Shared refresh button",
+      "fromLine": 43,
+      "toLine": 45,
+      "sourceSha256": "eccce4e21ed0382e0f9992aa5ad493e70bb60370077e01fcc8ef9d9281d05efe",
+      "sourceBytes": 5992,
+      "bytes": 190
+    },
+    {
+      "file": "src/frontend/src/components/home.tsx",
+      "label": "Complete Today operational queue panel",
+      "fromLine": 61,
+      "toLine": 84,
+      "sourceSha256": "eccce4e21ed0382e0f9992aa5ad493e70bb60370077e01fcc8ef9d9281d05efe",
+      "sourceBytes": 5992,
+      "bytes": 2134
+    },
+    {
+      "file": "src/frontend/src/lib/display.ts",
+      "label": "Complete UUID-to-authorized-business-label helper",
+      "fromLine": 6,
+      "toLine": 18,
+      "sourceSha256": "086ceb2d857a1e534c5eed2ab27df5b90764925681a4c2d9b872e129c16d413c",
+      "sourceBytes": 5789,
+      "bytes": 588
+    },
+    {
+      "file": "src/frontend/src/components/ui.tsx",
+      "label": "Complete DataTable rendering/link consumer",
+      "fromLine": 30,
+      "toLine": 35,
+      "sourceSha256": "10da341d3e0b7594cb0532b7eb50124e46c1e08ae3fe64c99bbd50db6b653181",
+      "sourceBytes": 10260,
+      "bytes": 1359
+    },
+    {
+      "file": "src/frontend/src/components/workspace.tsx",
+      "label": "Current resource selection, count/clamp and refresh callbacks; unrelated shared UI omitted",
+      "fromLine": 75,
+      "toLine": 124,
+      "sourceSha256": "31b06319a62f2e7caec00eaf80878c7fe9a3a68c3a1d010a89e198ec8b543ca1",
+      "sourceBytes": 19646,
+      "bytes": 3044
+    },
+    {
+      "file": "src/frontend/src/modules/reception.ts",
+      "label": "Complete active-queue module definition",
+      "fromLine": 172,
+      "toLine": 201,
+      "sourceSha256": "ee255468db64bb4eef540e4229f14fddac86cdace234416f5d955a9de8ad5d31",
+      "sourceBytes": 25962,
+      "bytes": 3001
+    },
+    {
+      "file": "src/frontend/src/modules/reception.ts",
+      "label": "Appointment31day range declaration",
+      "fromLine": 109,
+      "toLine": 115,
+      "sourceSha256": "ee255468db64bb4eef540e4229f14fddac86cdace234416f5d955a9de8ad5d31",
+      "sourceBytes": 25962,
+      "bytes": 372
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "label": "Complete current method activePagesUseTheSameScopeForRowsAndCountsAndNeverIncludeClinicalBodies",
+      "fromLine": 39,
+      "toLine": 69,
+      "sourceSha256": "803044db42fb436521a0da13f7818109baf026a7cd0670c17c753afbea55c489",
+      "sourceBytes": 39341,
+      "bytes": 2468
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "label": "Complete current method appointmentPermissionAloneDoesNotGrantFullQueueAndAuthorizationPrecedesSemanticValidation",
+      "fromLine": 71,
+      "toLine": 96,
+      "sourceSha256": "803044db42fb436521a0da13f7818109baf026a7cd0670c17c753afbea55c489",
+      "sourceBytes": 39341,
+      "bytes": 2565
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "label": "Complete current method shiftsAreHalfOpenGlobalAndConcurrentOverlapHasOneWinner",
+      "fromLine": 234,
+      "toLine": 257,
+      "sourceSha256": "803044db42fb436521a0da13f7818109baf026a7cd0670c17c753afbea55c489",
+      "sourceBytes": 39341,
+      "bytes": 2282
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "label": "Complete current method ongoingProcedureProtectsRoomEvenAfterItsReservationExpires",
+      "fromLine": 383,
+      "toLine": 399,
+      "sourceSha256": "803044db42fb436521a0da13f7818109baf026a7cd0670c17c753afbea55c489",
+      "sourceBytes": 39341,
+      "bytes": 1870
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "label": "Complete current method absenceInAnotherFacilityRacesWithProcedureAllocationOnTheSameStaffLock",
+      "fromLine": 417,
+      "toLine": 432,
+      "sourceSha256": "803044db42fb436521a0da13f7818109baf026a7cd0670c17c753afbea55c489",
+      "sourceBytes": 39341,
+      "bytes": 1338
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "label": "Complete current method absenceInAnotherFacilityRacesWithAppointmentOnTheSameProviderLock",
+      "fromLine": 434,
+      "toLine": 444,
+      "sourceSha256": "803044db42fb436521a0da13f7818109baf026a7cd0670c17c753afbea55c489",
+      "sourceBytes": 39341,
+      "bytes": 865
+    },
+    {
+      "file": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "label": "Complete current method race",
+      "fromLine": 488,
+      "toLine": 496,
+      "sourceSha256": "803044db42fb436521a0da13f7818109baf026a7cd0670c17c753afbea55c489",
+      "sourceBytes": 39341,
+      "bytes": 501
+    }
+  ],
+  "testInventory": [
+    "activePagesUseTheSameScopeForRowsAndCountsAndNeverIncludeClinicalBodies",
+    "appointmentPermissionAloneDoesNotGrantFullQueueAndAuthorizationPrecedesSemanticValidation",
+    "patientValidationAndIdentityConflictsRetainExistingRows",
+    "activeBookingsProtectRoomConfigurationAndFailureRollsBackVersionAndAudit",
+    "roomAndServiceInputsRejectEveryInvalidCatalogShape",
+    "requirementsNeedOneEnabledMatchingRoomAndCannotChangeUnderOpenAppointments",
+    "duplicateCapabilitiesAreExplicitAndProviderScopeRemainsPrivate",
+    "dateRangesAreHalfOpenAndAvailabilityRequiresCompleteResources",
+    "shiftsAreHalfOpenGlobalAndConcurrentOverlapHasOneWinner",
+    "absenceAndBookingRaceNeverCommitBoth",
+    "catalogUpdatesAndImpossibleScheduleDatesHaveExplicitOutcomes",
+    "checkInIdentityRolesAndStaleNurseAssignmentAreEnforced",
+    "appointmentRejectionsPreserveReservationAndEventHistory",
+    "patientProfileLinksFailSafelyForMissingOrUnauthorizedRecords",
+    "mergedSourceCannotBeUpdatedEvenWithItsCurrentVersion",
+    "equipmentNormalizationAndLimitsAreSharedByRoomsAndRequirements",
+    "ongoingProcedureProtectsRoomEvenAfterItsReservationExpires",
+    "checkedInOpenAppointmentStillProtectsServiceRequirements",
+    "absenceInAnotherFacilityRacesWithProcedureAllocationOnTheSameStaffLock",
+    "absenceInAnotherFacilityRacesWithAppointmentOnTheSameProviderLock"
+  ],
+  "scope": "P3 only, independent fresh Carbon implementation2/2 on same task; architecture already exhausted3logical including pre-model failure. Review current concrete privacy/assignment, room/service guards and shared staff-lock races with supplied source diffs and complete key methods/tests. Source coverage/omissions and baseline provenance explicitly labeled; no truncated content. No previous Opus implementation feedback supplied. Preserve declared business rules: actual role full scope, global queue numbering, global same-kind overlaps, half-open31day/1day, no automatic retirement of pending work, IN_PROGRESS overrun room protection. Identify concrete current bugs, security or missing failure/race tests; differentiate omitted test source from tests that do not exist. Full execution inventory/evidence is stated but not claimed reviewer tool execution. No env/credentials/real patient data, no tools or edits; strict deny plan. Workspace frozen. Codex alone verifies and fixes. Flag necessary missing context concisely, no style redesign.",
+  "timeoutMs": 540000,
+  "outputContract": "Private adapter appends trusted500word output contract outside original untrusted envelope; original input bound/strict deny/caps unchanged; offline verification passed.",
+  "noSecretsOrRealPatientData": true,
+  "attemptedAt": "2026-12-08T14:16:26.188Z",
+  "result": {
+    "task_id": "9b186c27-12af-41dc-9326-335567180774",
+    "conversation_id": "cea5387c-6af6-4c6b-a4c4-f33485553247",
+    "phase": "implementation",
+    "rounds": {
+      "architecture": 2,
+      "implementation": 2
+    },
+    "feedback": "### Findings\n\n1. **[HIGH / Security] Clinical data leak in `assignNurse`**\n   - **Where/Trigger:** [ClinicalService.java](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/backend/src/main/java/vn/medora/api/clinical/ClinicalService.java#L87-L97) (`assignNurse`), [ClinicalRepository.java](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/backend/src/main/java/vn/medora/api/clinical/ClinicalRepository.java#L26-L39) (`encounter`); `PUT /encounters/{id}/nurse` once clinical notes exist.\n   - `assignNurse` queries `medora.encounter_display` via `e.*` (the full clinical projection returned by `get` at `L98-101`) and strips only `summary`, `instructions`, and `followUp`. Other clinical columns (e.g., `subjective`, `assessment`, asserted absent in [P3WorkflowsIT.java](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java#L51)) leak to receptionists lacking `clinical.read`.\n\n2. **[MEDIUM-HIGH / Security] Over-granted non-receptionist can mutate/read unassigned encounters via `assignNurse`**\n   - **Where/Trigger:** `ClinicalService.assignNurse` (`L87-96`); non-receptionist holding custom `appointment.write` calls `PUT /encounters/{id}/nurse` on an unassigned encounter.\n   - `assignNurse` checks only `guard.require(facility, \"appointment.write\")`, omitting `hasRole(facility, \"RECEPTIONIST\")` or encounter assignment—allowing cross-encounter nurse edits and `encounter_display` readback despite assigned-only operational visibility (unresolved contract ambiguity on whether non-receptionist `appointment.write` mutations are intended to remain facility-wide while list views are assigned-only).\n\n3. **[MEDIUM / Bug] Scheduled encounters lose appointment label in Queue detail**\n   - **Where/Trigger:** `ClinicalRepository.activeEncounters` (`L13-20`, `L61-69`), [reception.ts](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/frontend/src/modules/reception.ts#L183), [display.ts](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/frontend/src/lib/display.ts#L6-L18) (`displayValue`); viewing an appointment-backed visit in `/workspace/queue`.\n   - `activeEncounters` selects `e.appointment_id` without joining `medora.appointment` for `appointment_code`. `displayValue(row, \"appointmentId\")` finds neither `appointmentName` nor `appointmentCode` and returns `null`.\n\n4. **[MEDIUM / Bug] Contiguous `WORK` shifts reject bookings spanning their boundary**\n   - **Where/Trigger:** [SchedulingRepository.java](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/backend/src/main/java/vn/medora/api/scheduling/SchedulingRepository.java#L107-L120) (`available`); availability/booking `[start, end)` crossing two adjacent `WORK` shifts.\n   - `available` (`L111`) requires one `staff_schedule` row satisfying `starts_at <= start` and `ends_at >= end`, failing across adjacent shifts (`P3WorkflowsIT:236-237`).\n\n5. **[LOW-MEDIUM / Bugs & Assumptions] Room `code` mutable while active; room edits can orphan service requirements; no-op requirement saves bump version**\n   - **Where/Trigger:** [SchedulingService.java](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/backend/src/main/java/vn/medora/api/scheduling/SchedulingService.java#L36-L56) (`room`), [ProcedureService.java](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/backend/src/main/java/vn/medora/api/care/ProcedureService.java#L32-L64) (`requirements`), [workspace.tsx](file:///C:/Users/chanl/AppData/Local/AgentBridge/scratch/9b186c27-12af-41dc-9326-335567180774/src/frontend/src/components/workspace.tsx#L111-L120) (`openAction`).\n   - `changesAvailability` (`L47-50`) ignores `code` changes (violating name-only edits during active bookings/`IN_PROGRESS` overrun) and assumes disabling a service's sole matching room is permissible until booking time. When `changed == false`, `requirements` (`L53-62`) skips room checks yet increments `version`. List-backed `refreshRecord` (`workspace.tsx:117`) throws `404` if an active encounter leaves the current filter/page.\n\n### Missing Tests vs. Omitted Test Source\n- **Missing in supplied `P3WorkflowsIT`:** (1) `assignNurse` response check after clinical notes exist (`L46-51` runs pre-consultation); (2) over-granted `otherDoctorSession` calling `PUT /encounters/{id}/nurse` or appointment writes (`L71-96` tests `GET` only); (3) appointment-backed check-in in `/active-encounters` (`L41-45` uses walk-ins); (4) cross-facility `ABSENCE` racing `PUT /appointments/{id}` (`reschedule`) and `book` racing `allocation` (`L417-444`); (5) booking across adjacent `WORK` shifts.\n- **Unverifiable (omitted source):** 14 omitted `P3WorkflowsIT` test names/bodies and Playwright specs may already cover name-only/code room edits under overrun.\n\n### Missing Context\n- Omitted unchanged bodies of `SchedulingService` (`book`, `reschedule`, `transition`, `availability`), `ProcedureService` (`allocate`, `actions`, `consultation`), and `medora.encounter_display` DDL are needed to verify `lock(facility) -> accounts.findForUpdate` ordering on provider-switching `reschedule`, non-receptionist `appointment.write` guards on appointment mutations, whether `consultation` attaches walk-in services outside `appointment`/`procedure_order`, and all `encounter_display` clinical columns.\n",
+    "integrity": {
+      "unchanged": true,
+      "changed": []
+    },
+    "reviewer_permissions": "strict",
+    "tool_steps": 0
+  },
+  "finishedAt": "2026-12-08T14:23:27.148Z",
+  "sourceArchive": {
+    "original": "src/docs/qa/p3-carbon-material.md",
+    "archive": "C:\\Users\\chanl\\AppData\\Local\\AgentBridge\\plans\\medora-p3-p4-20261207\\qa-archive-p4-p3-carbon-material.md",
+    "bytes": 68402,
+    "sha256": "a9e9917275c9411b6d0f94dc9b9b10317c733f272e4256db55402d9fedefb242",
+    "note": "Original bytes/SHA of archived review input; current .md is index, not model-reviewed payload. Review/history/counters unchanged."
+  }
+}

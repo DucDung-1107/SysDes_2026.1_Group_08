@@ -38,8 +38,12 @@ class Stage56IT extends IntegrationSupport {
         ok(request(managerSession,put(url("/medication-policy")),Map.of("source","Synthetic reviewed teaching rules","dataVersion","test-1","enabled",true)),200);
         ok(request(nurseSession,put(url("/encounters/"+encounter+"/medication-profile")),Map.of("allergyStatus",allergyStatus,"allergyCodes",codes,"conditionCodes",List.of(),"currentMedicationIds",List.of())),200);
     }
-    Map<String,Object> issueInput(long version,List<String> warnings) {
-        return new LinkedHashMap<>(Map.of("version",version,"pharmacistId",pharmacist,"acknowledgedWarnings",warnings));
+    Map<String,Object> issueInput(UUID prescription,long version,List<String> warnings) throws Exception {
+        var checked = request(doctorSession,get(url("/prescriptions/"+prescription+"/safety")),null);
+        assertThat(checked.status()).isIn(200,409);
+        String revision = checked.status()==200 ? checked.body().get("safetyRevision").asText() : "0".repeat(64);
+        return new LinkedHashMap<>(Map.of("version",version,"pharmacistId",pharmacist,
+            "acknowledgedWarnings",warnings,"safetyRevision",revision));
     }
     void noteAndVitals(UUID encounter) throws Exception {
         String base="/encounters/"+encounter;
@@ -88,12 +92,12 @@ class Stage56IT extends IntegrationSupport {
 
     @Test void medicationPolicyAndKnownAllergyInputsAreRequiredAndIssueDoesNotDispense() throws Exception {
         UUID encounter=visit("Rx "+suffix),medication=medicine("MED1","ING1"),rx=prescription(encounter,medication);
-        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","issue-no-policy"),issueInput(0,List.of())),409);
+        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","issue-no-policy"),issueInput(rx,0,List.of())),409);
         policyAndProfile(encounter,"KNOWN_NONE",List.of());
-        JsonNode issued=ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","issue-success-1"),issueInput(0,List.of())),200);
+        JsonNode issued=ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","issue-success-1"),issueInput(rx,0,List.of())),200);
         assertThat(issued.get("status").asText()).isEqualTo("ISSUED");
         assertThat(jdbc.queryForObject("select count(*) from medora.medication_event where prescription_id=?",Integer.class,rx)).isZero();
-        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","issue-success-1"),issueInput(0,List.of())),200);
+        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","issue-success-1"),issueInput(rx,0,List.of())),200);
         assertThatThrownBy(()->jdbc.update("update medora.prescription_item set dose='tampered' where prescription_id=?",rx)).hasMessageContaining("immutable");
         assertThatThrownBy(()->jdbc.update("update medora.prescription set safety_source='tampered' where id=?",rx)).hasMessageContaining("immutable");
         UUID item=UUID.fromString(issued.get("items").get(0).get("id").asText());
@@ -108,25 +112,25 @@ class Stage56IT extends IntegrationSupport {
     @Test void allergyBlocksAndConfiguredOverridesRequireReasonAndAcknowledgement() throws Exception {
         UUID encounter=visit("Allergy "+suffix),medication=medicine("MED1","ING1"),rx=prescription(encounter,medication);
         policyAndProfile(encounter,"RECORDED",List.of("ING1"));
-        var body=issueInput(0,List.of("ALLERGY:ING1")); body.put("overrideReason","Attempt forbidden allergy override");
+        var body=issueInput(rx,0,List.of("ALLERGY:ING1")); body.put("overrideReason","Attempt forbidden allergy override");
         ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","allergy-attempt1"),body),409);
         ok(request(nurseSession,put(url("/encounters/"+encounter+"/medication-profile")),Map.of("version",0,"allergyStatus","KNOWN_NONE","allergyCodes",List.of(),"conditionCodes",List.of("COND1"),"currentMedicationIds",List.of())),200);
         JsonNode rule=ok(request(managerSession,post(url("/medication-rules")),Map.of("medicationId",medication,"kind","CONTRAINDICATION","conditionCode","COND1","severity","BLOCK","overridable",true,"message","Synthetic overridable warning","source","Synthetic rule source","enabled",true)),200);
         String warning=rule.get("id").asText();
-        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","override-no-reason"),issueInput(0,List.of(warning))),422);
-        var valid=issueInput(0,List.of(warning)); valid.put("overrideReason","Synthetic approved override decision");
+        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","override-no-reason"),issueInput(rx,0,List.of(warning))),422);
+        var valid=issueInput(rx,0,List.of(warning)); valid.put("overrideReason","Synthetic approved override decision");
         ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","override-valid-1"),valid),200);
         assertThat(jdbc.queryForObject("select status from medora.prescription where id=?",String.class,rx)).isEqualTo("ISSUED");
     }
     @Test void amendmentsKeepOldPrescriptionAndClosureRejectsOutstandingDraft() throws Exception {
         UUID encounter=visit("AmendRx "+suffix),medication=medicine("MED1","ING1"),rx=prescription(encounter,medication);
         policyAndProfile(encounter,"KNOWN_NONE",List.of());
-        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","rx-original-issue"),issueInput(0,List.of())),200);
+        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","rx-original-issue"),issueInput(rx,0,List.of())),200);
         UUID amended=id(ok(request(doctorSession,post(url("/prescriptions/"+rx+"/amendments")),Map.of("version",1,"reason","Synthetic correction")),200));
         noteAndVitals(encounter);
         JsonNode current=ok(request(doctorSession,get(url("/encounters/"+encounter)),null),200);
         ok(request(doctorSession,post(url("/encounters/"+encounter+"/submit-for-closure")),Map.of("version",current.get("version").asLong())),409);
-        ok(request(doctorSession,post(url("/prescriptions/"+amended+"/issue")).header("Idempotency-Key","rx-amended-issue"),issueInput(0,List.of())),200);
+        ok(request(doctorSession,post(url("/prescriptions/"+amended+"/issue")).header("Idempotency-Key","rx-amended-issue"),issueInput(amended,0,List.of())),200);
         assertThat(jdbc.queryForObject("select status from medora.prescription where id=?",String.class,rx)).isEqualTo("SUPERSEDED");
         assertThat(jdbc.queryForObject("select count(*) from medora.prescription_item where prescription_id=?",Integer.class,rx)).isEqualTo(1);
         complete(encounter);
@@ -135,18 +139,18 @@ class Stage56IT extends IntegrationSupport {
         UUID encounter=visit("Procedure "+suffix); var r=resources();
         ok(request(adminSession,post(url("/provider-services")),Map.of("providerId",technician,"serviceId",r.service())),204);
         ok(request(adminSession,post(url("/staff-schedules")),Map.of("providerId",technician,"kind","WORK","startsAt",Instant.now().minusSeconds(3600).toString(),"endsAt",Instant.now().plusSeconds(28800).toString())),201);
-        UUID order=id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/orders")),Map.of("serviceId",r.service(),"reason","Synthetic lab request","priority","ROUTINE","preparation","Synthetic preparation","required",true,"kind","LAB")),200));
+        UUID order=id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/orders")).header("Idempotency-Key","legacy-procedure-1"),Map.of("serviceId",r.service(),"reason","Synthetic lab request","priority","ROUTINE","preparation","Synthetic preparation","required",true,"kind","LAB")),200));
         assertThat(jdbc.queryForObject("select count(*) from medora.resource_booking where procedure_order_id=?",Integer.class,order)).isZero();
-        ok(request(doctorSession,put(url("/orders/"+order+"/allocation")),Map.of("version",0,"staffId",technician,"roomId",r.room(),"startsAt",Instant.now().minusSeconds(1).toString(),"reason","Synthetic allocation")),200);
-        ok(request(otherDoctorSession,post(url("/orders/"+order+"/actions")),Map.of("action","START","version",1)),403);
-        ok(request(technicianSession,post(url("/orders/"+order+"/actions")),Map.of("action","START","version",1)),200);
-        ok(request(technicianSession,post(url("/orders/"+order+"/actions")),Map.of("action","COMPLETE","version",2)),422);
-        ok(request(technicianSession,post(url("/orders/"+order+"/actions")),Map.of("action","COMPLETE","version",2,"result","Synthetic lab outcome")),200);
+        ok(request(doctorSession,put(url("/orders/"+order+"/allocation")).header("Idempotency-Key","legacy-procedure-2"),Map.of("version",0,"staffId",technician,"roomId",r.room(),"startsAt",Instant.now().minusSeconds(1).toString(),"reason","Synthetic allocation")),200);
+        ok(request(otherDoctorSession,post(url("/orders/"+order+"/actions")).header("Idempotency-Key","legacy-procedure-3"),Map.of("action","START","version",1)),403);
+        ok(request(technicianSession,post(url("/orders/"+order+"/actions")).header("Idempotency-Key","legacy-procedure-4"),Map.of("action","START","version",1)),200);
+        ok(request(technicianSession,post(url("/orders/"+order+"/actions")).header("Idempotency-Key","legacy-procedure-5"),Map.of("action","COMPLETE","version",2)),422);
+        ok(request(technicianSession,post(url("/orders/"+order+"/actions")).header("Idempotency-Key","legacy-procedure-6"),Map.of("action","COMPLETE","version",2,"result","Synthetic lab outcome")),200);
         assertThat(jdbc.queryForObject("select count(*) from medora.resource_booking where procedure_order_id=? and active",Integer.class,order)).isZero();
         assertThatThrownBy(()->jdbc.update("update medora.procedure_order set result='tampered' where id=?",order)).hasMessageContaining("immutable");
-        var reviewed=ok(request(doctorSession,post(url("/orders/"+order+"/review")),Map.of("version",3,"reason","Synthetic result reviewed")),200);
+        var reviewed=ok(request(doctorSession,post(url("/orders/"+order+"/review")).header("Idempotency-Key","legacy-procedure-7"),Map.of("version",3,"reason","Synthetic result reviewed")),200);
         String evidence=jdbc.queryForObject("select row_to_json(o)::text from medora.procedure_order o where id=?",String.class,order);
-        var repeated=ok(request(doctorSession,post(url("/orders/"+order+"/review")),Map.of("version",reviewed.get("version").asLong(),"reason","Must not overwrite recorded review")),409);
+        var repeated=ok(request(doctorSession,post(url("/orders/"+order+"/review")).header("Idempotency-Key","legacy-procedure-8"),Map.of("version",reviewed.get("version").asLong(),"reason","Must not overwrite recorded review")),409);
         assertThat(repeated.get("error").asText()).isEqualTo("PROCEDURE_ALREADY_REVIEWED");
         assertThat(jdbc.queryForObject("select row_to_json(o)::text from medora.procedure_order o where id=?",String.class,order)).isEqualTo(evidence);
         assertThat(jdbc.queryForObject("select count(*) from medora.procedure_event where order_id=? and action='RESULT_REVIEWED'",Integer.class,order)).isEqualTo(1);
@@ -336,15 +340,15 @@ class Stage56IT extends IntegrationSupport {
         ok(request(adminSession,post(url("/provider-services")),Map.of("providerId",technician,"serviceId",r.service())),204);
         ok(request(adminSession,post(url("/staff-schedules")),Map.of("providerId",technician,"kind","WORK","startsAt",Instant.now().minusSeconds(3600).toString(),"endsAt",Instant.now().plusSeconds(28800).toString())),201);
         var orderInput=Map.of("serviceId",r.service(),"reason","Synthetic service","priority","ROUTINE","preparation","","required",true,"kind","PROCEDURE");
-        UUID first=id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/orders")),orderInput),200));
-        UUID second=id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/orders")),orderInput),200));
+        UUID first=id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/orders")).header("Idempotency-Key","legacy-procedure-9"),orderInput),200));
+        UUID second=id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/orders")).header("Idempotency-Key","legacy-procedure-10"),orderInput),200));
         var slot=Map.of("version",0,"staffId",technician,"roomId",r.room(),"startsAt",Instant.now().minusSeconds(1).toString(),"reason","Synthetic booking");
-        ok(request(doctorSession,put(url("/orders/"+first+"/allocation")),slot),200);
-        ok(request(doctorSession,put(url("/orders/"+second+"/allocation")),slot),409);
+        ok(request(doctorSession,put(url("/orders/"+first+"/allocation")).header("Idempotency-Key","legacy-procedure-11"),slot),200);
+        ok(request(doctorSession,put(url("/orders/"+second+"/allocation")).header("Idempotency-Key","legacy-procedure-12"),slot),409);
         assertThat(jdbc.queryForObject("select status from medora.procedure_order where id=?",String.class,second)).isEqualTo("PENDING_ALLOCATION");
         assertThat(jdbc.queryForObject("select count(*) from medora.resource_booking where procedure_order_id=?",Integer.class,second)).isZero();
-        ok(request(doctorSession,post(url("/orders/"+first+"/actions")),Map.of("version",1,"action","CANCEL","reason","No longer clinically requested in test")),200);
-        ok(request(doctorSession,put(url("/orders/"+second+"/allocation")),slot),200);
+        ok(request(doctorSession,post(url("/orders/"+first+"/actions")).header("Idempotency-Key","legacy-procedure-13"),Map.of("version",1,"action","CANCEL","reason","No longer clinically requested in test")),200);
+        ok(request(doctorSession,put(url("/orders/"+second+"/allocation")).header("Idempotency-Key","legacy-procedure-14"),slot),200);
     }
     @Test void futurePriceChangesPreserveHistoricalInvoicesAndAutoRefundUsesExplicitPolicy() throws Exception {
         var fixture=issuedInvoice();
@@ -411,8 +415,8 @@ class Stage56IT extends IntegrationSupport {
         assertThat(ok(request(nurseSession,get(url("/encounters/"+encounter+"/medication-profile")),null),200).get("version").asInt()).isEqualTo(1);
         UUID rx=prescription(encounter,one);var safety=ok(request(doctorSession,get(url("/prescriptions/"+rx+"/safety")),null),200);
         assertThat(safety.get("warnings").size()).isEqualTo(1);
-        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","warn-no-ack-key"),issueInput(0,List.of())),409);
-        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","warn-ack-key"),issueInput(0,List.of(safety.get("warnings").get(0).get("id").asText()))),200);
+        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","warn-no-ack-key"),issueInput(rx,0,List.of())),409);
+        ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","warn-ack-key"),issueInput(rx,0,List.of(safety.get("warnings").get(0).get("id").asText()))),200);
         assertThat(ok(request(pharmacySession,get(url("/pharmacy-queue")),null),200).toString()).contains(rx.toString());
         assertThat(ok(request(pharmacySession,get(url("/prescriptions/"+rx)),null),200).get("items").size()).isEqualTo(1);
         assertThat(ok(request(doctorSession,get(url("/prescriptions/"+rx+"/export")),null),200).get("id").asText()).isEqualTo(rx.toString());
@@ -423,7 +427,7 @@ class Stage56IT extends IntegrationSupport {
         policyAndProfile(encounter,"KNOWN_NONE",List.of());
         var changed=ok(request(doctorSession,put(url("/prescriptions/"+rx)),Map.of("version",0,"items",List.of(rxItem(med)))),200);
         ok(request(doctorSession,put(url("/prescriptions/"+rx)),Map.of("version",0,"items",List.of(rxItem(med)))),409);
-        var issued=ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","cancel-issue-key"),issueInput(changed.get("version").asLong(),List.of())),200);
+        var issued=ok(request(doctorSession,post(url("/prescriptions/"+rx+"/issue")).header("Idempotency-Key","cancel-issue-key"),issueInput(rx,changed.get("version").asLong(),List.of())),200);
         var canceled=ok(request(doctorSession,post(url("/prescriptions/"+rx+"/cancel")),Map.of("version",issued.get("version").asLong(),"reason","Synthetic cancellation")),200);
         assertThat(canceled.get("status").asText()).isEqualTo("CANCELED");assertThat(canceled.get("items").size()).isEqualTo(1);
         ok(request(pharmacySession,post(url("/prescriptions/"+rx+"/medicine-events")).header("Idempotency-Key","cancel-no-dispense"),Map.of("itemId",issued.get("items").get(0).get("id").asText(),"kind","DISPENSED","quantity",1,"performedAt",issued.get("issuedAt").asText())),409);
@@ -433,9 +437,9 @@ class Stage56IT extends IntegrationSupport {
         UUID encounter=visit("Procedure reads "+suffix);var r=resources();
         ok(request(adminSession,post(url("/provider-services")),Map.of("providerId",technician,"serviceId",r.service())),204);
         ok(request(adminSession,post(url("/staff-schedules")),Map.of("providerId",technician,"kind","WORK","startsAt",Instant.now().minusSeconds(3600).toString(),"endsAt",Instant.now().plusSeconds(28800).toString())),201);
-        UUID order=id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/orders")),Map.of("serviceId",r.service(),"reason","Synthetic lab","priority","ROUTINE","preparation","","required",true,"kind","LAB")),200));
+        UUID order=id(ok(request(doctorSession,post(url("/encounters/"+encounter+"/orders")).header("Idempotency-Key","legacy-procedure-15"),Map.of("serviceId",r.service(),"reason","Synthetic lab","priority","ROUTINE","preparation","","required",true,"kind","LAB")),200));
         assertThat(ok(request(technicianSession,get(url("/procedure-queue")),null),200).size()).isZero();
-        ok(request(doctorSession,put(url("/orders/"+order+"/allocation")),Map.of("staffId",technician,"roomId",r.room(),"startsAt",Instant.now().minusSeconds(1).toString(),"version",0,"reason","Synthetic scheduling")),200);
+        ok(request(doctorSession,put(url("/orders/"+order+"/allocation")).header("Idempotency-Key","legacy-procedure-16"),Map.of("staffId",technician,"roomId",r.room(),"startsAt",Instant.now().minusSeconds(1).toString(),"version",0,"reason","Synthetic scheduling")),200);
         assertThat(ok(request(technicianSession,get(url("/procedure-queue")),null),200).get(0).get("id").asText()).isEqualTo(order.toString());
         assertThat(ok(request(technicianSession,get(url("/orders/"+order)),null),200).get("staffId").asText()).isEqualTo(technician.toString());
         ok(request(otherDoctorSession,get(url("/orders/"+order)),null),403);
@@ -454,11 +458,18 @@ class Stage56IT extends IntegrationSupport {
         UUID pay=id(ok(request(cashierSession,post(url("/invoices/"+invoice+"/payments")).header("Idempotency-Key","read-payment-key"),payment(90000)),200));
         assertThat(ok(request(cashierSession,get(url("/invoices")),null),200).get(0).get("id").asText()).isEqualTo(invoice.toString());
         var details=ok(request(cashierSession,get(url("/invoices/"+invoice)),null),200);
-        assertThat(details.get("balance").asInt()).isZero();assertThat(details.get("payments").size()).isEqualTo(1);
+        assertThat(details.get("balance").asInt()).isZero();
+        var payments=ok(request(cashierSession,get(url("/invoices/"+invoice+"/payments")),null),200);
+        assertThat(payments.get("totalElements").asInt()).isEqualTo(1);
+        assertThat(payments.get("items").size()).isEqualTo(1);
         assertThat(ok(request(cashierSession,get(url("/payments/"+pay+"/receipt")),null),200).get("amount").asInt()).isEqualTo(90000);
         var refund=ok(request(financeSession,post(url("/refunds")).header("Idempotency-Key","read-refund-key"),Map.of("paymentId",pay,"amount",10000,"reason","Synthetic refund")),200);
         var pending=ok(request(financeSession,get(url("/refunds/"+id(refund))),null),200);
-        assertThat(pending.get("status").asText()).isEqualTo("PENDING_APPROVAL");assertThat(pending.has("invoice")).isFalse();
+        assertThat(refund.has("invoice")).isFalse(); // The original pending mutation result remains unchanged.
+        assertThat(pending.get("status").asText()).isEqualTo("PENDING_APPROVAL");
+        assertThat(pending.get("invoice").get("status").asText()).isEqualTo("PAID");
+        assertThat(pending.get("invoice").get("netPaid").asInt()).isEqualTo(90000);
+        assertThat(pending.get("invoice").get("balance").asInt()).isZero();
         var csv=mvc.perform(get(url("/reports/invoices.csv")).session(managerSession).header("X-Medora-Actor",manager).header("X-Medora-Facility",facility).param("from",Instant.now().minusSeconds(3600).toString()).param("to",Instant.now().plusSeconds(3600).toString())).andReturn().getResponse();
         assertThat(csv.getStatus()).isEqualTo(200);assertThat(csv.getContentType()).contains("text/csv");assertThat(csv.getContentAsString()).contains(invoice.toString());
         ok(request(doctorSession,get(url("/payments/"+pay+"/receipt")),null),403);

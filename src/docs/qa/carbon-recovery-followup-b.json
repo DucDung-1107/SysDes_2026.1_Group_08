@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-08",
+  "status": "auth-verification-timeout-counted",
+  "attemptsUsed": 2,
+  "maximumAttempts": 2,
+  "ownerAuthorization": "gọi bao nhiêu lượt cũng được; tiếp tục",
+  "linkedTasks": [
+    "874111db-91f6-46bb-92a0-e70dd16dd765",
+    "389f4d1c-cb9e-44c2-a56c-6018f03e98f1",
+    "b4c84c99-2ce0-4a32-b8e5-50d7d697656d"
+  ],
+  "priorLogicalAttempts": 5,
+  "reason": "Prior follow-up used both hard-cap implementation slots: one pre-model CLI_CHANGED and one successful scopeA review. ScopeB remains unreviewed. Codex fixed confirmed security findings after scopeA; a bounded second pass verifies those changed auth contracts. No old task/counter/history reset.",
+  "scopesDefinedBeforeDispatch": true,
+  "parts": {
+    "B": {
+      "files": [
+        {
+          "path": "src/frontend/src/components/workspace.tsx",
+          "bytes": 19416,
+          "sha256": "e883f35924ff95933a927125ee04260c9d023475ec56a89f14886f3face37f13"
+        },
+        {
+          "path": "src/frontend/src/components/forms.tsx",
+          "bytes": 20649,
+          "sha256": "87f276f99b7a64bab99d0642088121fe4b20fe15bc3df84a13fac815e42e55df"
+        },
+        {
+          "path": "src/frontend/src/components/reference-field.tsx",
+          "bytes": 4260,
+          "sha256": "3eb56c49c2a81eed39a7a6f33f07bb5b1134e5751c61b6eba3a086875154244f"
+        },
+        {
+          "path": "src/frontend/src/components/ui.tsx",
+          "bytes": 10215,
+          "sha256": "9898053cd1754c4a36da6a731660b83937aa4a561d6f146207ae32a7f6c30c09"
+        },
+        {
+          "path": "src/frontend/src/lib/contracts.ts",
+          "bytes": 11525,
+          "sha256": "1622f5d6737fd083dd3e29404e7404dc4229781eecef8872abb936a3127b133d"
+        },
+        {
+          "path": "src/frontend/src/lib/display.ts",
+          "bytes": 5641,
+          "sha256": "dc6ad970da58bdd1f0b5dca18f23713905524748ce439a33dad981dad79ef572"
+        },
+        {
+          "path": "src/frontend/src/lib/schema.ts",
+          "bytes": 1952,
+          "sha256": "bfd9c209107cf05ac06aa79178a5e97c7b607b7176e344949e07d1752855bf63"
+        },
+        {
+          "path": "src/frontend/src/lib/api.ts",
+          "bytes": 8672,
+          "sha256": "fe7453efea08b7dd07f15d0ead330c00939369e8dff92be5c42a6d8ce1253d1a"
+        },
+        {
+          "path": "src/frontend/tests/p1p2.test.ts",
+          "bytes": 11803,
+          "sha256": "e4a795ae20a73aca93e4449dee06b8d6a2b969d90558b4fada1196e8de91fefd"
+        },
+        {
+          "path": "src/frontend/src/lib/draft.ts",
+          "bytes": 1774,
+          "sha256": "f16bcf84a5d4b4f803fcdd14352d02acb7f0fd69b68c34366f672e401a8858f6"
+        },
+        {
+          "path": "src/frontend/src/lib/session-context.ts",
+          "bytes": 1031,
+          "sha256": "48fa9b092b5e3d4d9b172ba140b9f2d4bca89e601426bfc484c4bc98a9ca8b91"
+        }
+      ],
+      "sourceBytes": 96938,
+      "scope": "Forms/reference/workspace/display and relevant contracts; shared draft/context helpers provide missing context.",
+      "review": {
+        "conversationId": "05e086b0-9434-48da-af79-ec147f5e5bdb",
+        "rounds": {
+          "architecture": 0,
+          "implementation": 1
+        },
+        "integrity": {
+          "unchanged": true,
+          "changed": []
+        },
+        "permissions": "strict",
+        "toolSteps": 0,
+        "feedback": "### Concrete Bugs & Security\n\n1. **[CRITICAL] Wrong-entity label on UUID & lookup scope/keyboard bugs** ([forms.tsx:29-32,49-54,325](src/frontend/src/components/forms.tsx#L29-L54), [reference-field.tsx:29-40,48-69](src/frontend/src/components/reference-field.tsx#L29-L69))\n   - **Wrong label**: Changing `*Id` (e.g., `patientId`/`providerId`) then restoring a 401 draft (or deleting an array row with `key={index}`) merges `values={{...base,...values}}` with `base`'s old `*Name`. When initial `choices` omit the new UUID, `<option value={newUuid}>{oldName}</option>` displays Entity A's name while submitting Entity B's UUID.\n   - **Scope/keyboard**: Empty `dependsOn` values still fetch unscoped options; empty `search` (`''`) passes `!tooShort` and prefetches on mount; non-UUID `Field` lookups ignore `query`/`dependsOn`; array items drop parent `values` and `changeWithDependencies`; disabled `<select>` during `settling || loading` makes `Tab` skip selection; typing/Escape clears `value`.\n\n2. **[HIGH] `ActionDialog` uncertain-commit deadlocks & boundary bugs** ([forms.tsx:116,121,136-142,154-200,257-269,281](src/frontend/src/components/forms.tsx#L116-L281), [api.ts:87-104,123-124](src/frontend/src/lib/api.ts#L87-L124), [draft.ts:17-23](src/frontend/src/lib/draft.ts#L17-L23))\n   - **Deadlock**: `setUncertain(false)` runs only in `confirmedResult()`. Modal cannot close when `!idempotent && !recoveryPath` (including `UPLOAD`), `checkStatus()` !== `'RECORDED'` (`statusUnknown`), `intentExpired`, or password/file drafts restore `outcome.uncertain=true` with `intent=null`.\n   - **`resend()` catch**: Leaves `uncertain` and `outcome.current.uncertain` `true` on 4xx/401 rejections, blocking edits and poisoning quarantined draft status.\n   - **Boundaries**: Pre-send `AbortError` in `getCsrf()` marks unsent mutations uncertain; post-200 `response.json()`/`text()` failures escape `fetch`'s `catch`, setting `uncertain=false` after commit; unedited submissions (`dirty=false`) skip `registerDraft`.\n\n3. **[HIGH] `validateFilterPeriod` breaks `date` ranges and misattributes `from` errors** ([contracts.ts:80-91,194-210](src/frontend/src/lib/contracts.ts#L80-L210), [workspace.tsx:53-54,123-124](src/frontend/src/components/workspace.tsx#L53-L54), [forms.tsx:86](src/frontend/src/components/forms.tsx#L86))\n   - `zonedInstant('YYYY-MM-DD')` always throws (`Date.parse('...Z')` is `NaN`; 16- vs 10-char check), breaking `type:'date'` `from`/`to` filters; invalid `from` blames `to`; `validateFields` `>=` rejects single-day `from===to` and overwrites malformed `end` errors; `date` `inputMode=\"numeric\"` omits `/` on mobile.\n\n4. **[MEDIUM] Stale-version comparison corrupts baseline & skips versionless records** ([forms.tsx:133,137-140,238-239,279-280,307-313](src/frontend/src/components/forms.tsx#L133-L313), [workspace.tsx:230](src/frontend/src/components/workspace.tsx#L230))\n   - `comparisonFields` diffs normalized `values` against raw `latest` (false `datetime`/`string-list`/null diffs). Checking `compared` overwrites `base` with `latest`, while `registerDraft` drops `latest` (skipping comparison after 401 restore). `needsComparison` checks `record.version` instead of `latest.version`; `View` rows inherit parent `record.version`.\n\n5. **[LOW] Double confirm, clickable `\"—\"` links & stale retry timestamp** ([ui.tsx:33,99](src/frontend/src/components/ui.tsx#L33-L99), [forms.tsx:155,252-256](src/frontend/src/components/forms.tsx#L155-L256), [display.ts:6-13](src/frontend/src/lib/display.ts#L6-L13))\n   - Dirty `Escape`/`X` close fires `window.confirm` twice; unresolved/dotted UUIDs render `<Link>—</Link>`; unchanged retries reuse stale `retry.current.createdAt`.\n\n### Missing Tests ([p1p2.test.ts](src/frontend/tests/p1p2.test.ts))\n- `ActionDialog` uncertain exit paths, `resend` 4xx/401, pre-send abort vs post-200 body failure, unedited draft quarantine, and conflict toggle/restore.\n- `ReferenceField` restored-draft label safety, empty `dependsOn`, and keyboard `Tab`.\n- `validateFilterPeriod` with `YYYY-MM-DD` dates, `from===to`, and invalid `from`.\n\n### Assumptions & Disagreements\n- Assumes URL `?id=` targets never carry PHI and 4xx errors don't consume `Idempotency-Key`s.\n- **Disagreement**: Blocking close while `uncertain` prevents blind retries, yet lacking an explicit dismiss/reload escape hatch deadlocks unrecoverable states.\n\n### Missing Context\n- [auth.tsx](src/frontend/src/components/auth.tsx): verify PHI drafts remain memory-only and purge on contextual `403`/logout.\n- [use-api.ts](src/frontend/src/lib/use-api.ts): verify stale lookup data clears when `path` becomes `null`.\n- [modules/index.ts](src/frontend/src/modules/index.ts) & [patient-duplicate-panel.tsx](src/frontend/src/components/patient-duplicate-panel.tsx): verify module specs (`date` filters, `dependsOn`, `idempotent`/`recoveryPath`) and duplicate-panel PHI handling.\n"
+      },
+      "decisions": [
+        {
+          "finding": "Wrong-entity selected label",
+          "decision": "accepted",
+          "reason": "ReferenceField trusted a base Name after form ID changed. Field now supplies current values separately from authorized reference snapshot; name fallback requires exact snapshot ID match. Changed IDs clear paired name/code metadata, including dependent child rows. Existing array rows use persisted IDs as keys; new rows with missing metadata show neutral selected label instead of borrowing another entity name."
+        },
+        {
+          "finding": "Missing dependency scope/non-UUID queries/keyboard",
+          "decision": "accepted",
+          "reason": "Dependent lookup remains null/disabled until required parent values exist. Non-UUID lookup respects query/dependencies and array child receives parent values with dependency clearing. Search edits preserve chosen ID; loading select stays focusable with busy status and ignores changes until ready."
+        },
+        {
+          "finding": "Empty search prefetch is a bug",
+          "decision": "challenged",
+          "reason": "Empty search intentionally browses the first bounded authorized page; min2 applies only to non-empty search. API purpose/facility/assignment guards still apply and PHI search is POST for patients/staff. Do not replace this approved pilot contract with a mandatory typed query."
+        },
+        {
+          "finding": "Uncertain operation can trap modal permanently",
+          "decision": "accepted",
+          "reason": "Add explicit confirmed dismiss that states outcome remains unknown and does not cancel original request. No new intent or automatic resend; read/replay disabled without original intent or after replay TTL. Password/file restore with no retained intent has this same safe exit."
+        },
+        {
+          "finding": "Resend4xx/401 should clear uncertainty",
+          "decision": "challenged",
+          "reason": "A definitive rejection of the retry does not prove the original possibly committed request did not run. Preserve original uncertainty/key for reconciliation or explicit dismiss;401 quarantine must retain that fact. Clearing it would enable blind new intent and possible duplicate clinical/financial mutation."
+        },
+        {
+          "finding": "Pre-send abort and post-success body parsing",
+          "decision": "accepted",
+          "reason": "Transport now distinguishes context cancellation before dispatch (mayHaveRun=false) from post-dispatch abort/body-read/JSON failure (mayHaveRun=true for writes). Unit tests assert no mutation send before CSRF completion and one actual request after201 body corruption; browser verifies real committed patient remains unknown without resend."
+        },
+        {
+          "finding": "Unedited submission not quarantined",
+          "decision": "accepted",
+          "reason": "Draft supplier checks shared outcome.uncertain even before dirty render; validated submission marks dirty. Same-identity401 restoration is tested with untouched prefilled values."
+        },
+        {
+          "finding": "Date-only ranges/current start attribution",
+          "decision": "accepted-with-scope-correction",
+          "reason": "Current modules use datetime from/to; no current date-only filter was demonstrated. Helper now supports valid date-only bounds, keeps invalid from attributed to from, preserves malformed field errors and allows equal calendar-date bounds while Instant fields retain strict half-open ordering and31day limit."
+        },
+        {
+          "finding": "Comparison baseline corrupt on checkbox",
+          "decision": "challenged-in-part",
+          "reason": "Advancing base after explicit accepted rebase is intentional: it preserves edits while adopting concurrent untouched fields, and provides correct baseline for a later fresh revision. Existing real concurrent email regression remains. Accepted normalized comparison via fieldDefaults, captured latest snapshot, comparison whenever fresh version exists, own row.version only, and404 for disappeared scoped rows."
+        },
+        {
+          "finding": "Double confirmation/unresolved link/stale timestamp",
+          "decision": "accepted-with-boundary",
+          "reason": "Modal handles X/Escape once, footer handles its own confirmation; unknown human references are plain dash rather than links; nested codes resolve in own authorized object. Definitively rejected new attempts discard retry intent; ambiguous retries preserve original createdAt/TTL by design."
+        }
+      ]
+    },
+    "A_fix_verification": {
+      "files": [
+        {
+          "path": "src/frontend/src/components/auth.tsx",
+          "bytes": 17273,
+          "sha256": "e0942ab35385fecc923d26ce01f8620cd7559f5a677992f95356fd99c19da0f4"
+        },
+        {
+          "path": "src/frontend/src/lib/api.ts",
+          "bytes": 9255,
+          "sha256": "3f7d3a0354014c81d554a81ed0d8cd2820f16b2353a4060a209a54210c3e80e2"
+        },
+        {
+          "path": "src/frontend/src/lib/session-context.ts",
+          "bytes": 1031,
+          "sha256": "48fa9b092b5e3d4d9b172ba140b9f2d4bca89e601426bfc484c4bc98a9ca8b91"
+        },
+        {
+          "path": "src/frontend/src/lib/draft.ts",
+          "bytes": 1774,
+          "sha256": "f16bcf84a5d4b4f803fcdd14352d02acb7f0fd69b68c34366f672e401a8858f6"
+        },
+        {
+          "path": "src/frontend/src/lib/use-api.ts",
+          "bytes": 1380,
+          "sha256": "7990a4e5ddf1260151cb5b4f97ab5e05e4c147526ac851c88f2b06f40eb7740d"
+        },
+        {
+          "path": "src/frontend/src/lib/contracts.ts",
+          "bytes": 12932,
+          "sha256": "e852b5351d26788c0743980f06ef9744f7fdd6a496621c0cb6f50cc3a168c7e2"
+        },
+        {
+          "path": "src/frontend/e2e/session-recovery.spec.ts",
+          "bytes": 17503,
+          "sha256": "95211c7c3ea28adc54f9658e667c1ae1caa0fac060e8dd11bc67c12c62579fc0"
+        },
+        {
+          "path": "src/frontend/tests/p1p2.test.ts",
+          "bytes": 14274,
+          "sha256": "5fbd0665bf5ae7c30ac6e8df8965d58ad2e1fb993a18c1320d2f25e385cefbc2"
+        }
+      ],
+      "sourceBytes": 75422,
+      "scope": "Changed auth security/recovery contracts plus9new browser regressions, independent current-source validation.",
+      "previousPreparedManifest": {
+        "files": [
+          {
+            "path": "src/frontend/src/components/auth.tsx",
+            "bytes": 17270,
+            "sha256": "5af7d2f4b545511e6f01da279c4cc0e42ac6d0cc3d8031e50d517877eb3f8566"
+          },
+          {
+            "path": "src/frontend/src/lib/api.ts",
+            "bytes": 8672,
+            "sha256": "fe7453efea08b7dd07f15d0ead330c00939369e8dff92be5c42a6d8ce1253d1a"
+          },
+          {
+            "path": "src/frontend/src/lib/session-context.ts",
+            "bytes": 1031,
+            "sha256": "48fa9b092b5e3d4d9b172ba140b9f2d4bca89e601426bfc484c4bc98a9ca8b91"
+          },
+          {
+            "path": "src/frontend/src/lib/draft.ts",
+            "bytes": 1774,
+            "sha256": "f16bcf84a5d4b4f803fcdd14352d02acb7f0fd69b68c34366f672e401a8858f6"
+          },
+          {
+            "path": "src/frontend/src/lib/use-api.ts",
+            "bytes": 1380,
+            "sha256": "7990a4e5ddf1260151cb5b4f97ab5e05e4c147526ac851c88f2b06f40eb7740d"
+          },
+          {
+            "path": "src/frontend/src/lib/contracts.ts",
+            "bytes": 11525,
+            "sha256": "1622f5d6737fd083dd3e29404e7404dc4229781eecef8872abb936a3127b133d"
+          },
+          {
+            "path": "src/frontend/e2e/session-recovery.spec.ts",
+            "bytes": 12767,
+            "sha256": "79b6a7044d24efb449759f78ed00de393ccabd7ebd51ce0c4c73e38f44fe9b2d"
+          }
+        ],
+        "sourceBytes": 54419,
+        "sent": false
+      },
+      "contextAddition": "Transport unit tests now include pre-CSRF cancellation, transmitted abort and201 body-parse failure; same declared auth/shared-transport verification scope, manifest refreshed before dispatch.",
+      "result": {
+        "status": "failed",
+        "error": {
+          "code": "TIMEOUT",
+          "message": "CLI response deadline exceeded.",
+          "conversationId": "6f5294be-d084-4704-92d1-0d93bd8d5e3e",
+          "task_id": "891077f5-f984-4b69-85e1-19c4705cea80",
+          "rounds": {
+            "architecture": 0,
+            "implementation": 2
+          }
+        },
+        "finishedAt": "2026-12-08T13:21:22.730Z",
+        "conversationId": "6f5294be-d084-4704-92d1-0d93bd8d5e3e",
+        "feedbackAvailable": false,
+        "integrity": "Official task history confirms full workspace unchanged."
+      }
+    }
+  },
+  "timeoutMs": 540000,
+  "noSecretsOrRealPatientData": true,
+  "tests": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unit": 62,
+    "browser": 37,
+    "build": "passed"
+  },
+  "nextLogicalAttempt": 7,
+  "attemptedAt": "2026-12-08T13:12:13.403Z",
+  "taskId": "891077f5-f984-4b69-85e1-19c4705cea80",
+  "logicalAttemptsUsed": 7
+}

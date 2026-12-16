@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {changeWithDependencies,referenceContextLabel} from '../src/lib/contracts.ts';
+import {changeWithDependencies,referenceContextLabel,validateFields} from '../src/lib/contracts.ts';
+import {safeDraftValues} from '../src/lib/draft.ts';
 import {displayValue} from '../src/lib/display.ts';
 import type {FieldSpec} from '../src/lib/schema.ts';
 
@@ -9,6 +10,17 @@ const fields:FieldSpec[]=[
   {name:'serviceId',label:'Service',type:'uuid',lookup:{path:'/services',dependsOn:{providerId:'providerId'}}},
   {name:'roomId',label:'Room',type:'uuid',lookup:{path:'/rooms',dependsOn:{serviceId:'serviceId'}}},
 ];
+
+test('scoped memory drafts retain only the selected lookup label and clear it when identity changes', () => {
+  const lookup:FieldSpec={name:'recipientId',label:'Recipient',type:'uuid',lookup:{path:'/recipients'}};
+  const safe=safeDraftValues([lookup,{name:'password',label:'Password',type:'password'}],
+    {recipientId:'doctor-a',recipientName:'Authorized Doctor A',password:'secret',unrelatedName:'not retained'});
+  assert.deepEqual(safe,{recipientId:'doctor-a',recipientName:'Authorized Doctor A'});
+  assert.equal(referenceContextLabel(lookup,'doctor-a',safe),'Authorized Doctor A');
+  assert.equal(changeWithDependencies([lookup],safe,'recipientId','doctor-b').recipientName,undefined);
+  assert.equal(Object.keys(validateFields([{name:'q',label:'Template code',minSearchLength:1}],{q:'A'})).length,0);
+  assert.ok(validateFields([{name:'q',label:'Person'}],{q:'A'}).q);
+});
 
 test('a restored reference never borrows another entity name from its original snapshot', () => {
   const field:FieldSpec={name:'providerId',label:'Doctor',type:'uuid'};

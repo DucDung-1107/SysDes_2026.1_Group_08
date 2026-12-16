@@ -1,7 +1,9 @@
 import {describe,it} from 'node:test';
 import assert from 'node:assert/strict';
 import {medicationProfileAction,medicationProfileRecord,unresolvedMedications} from '../src/lib/encounter.ts';
-import {fieldDefaults,serializeFields,validateFields} from '../src/lib/contracts.ts';
+import {fieldDefaults,serializeFields,validateFields,rebaseDraft,mutationIntent} from '../src/lib/contracts.ts';
+import {safeDraftValues,safeDraftIntent} from '../src/lib/draft.ts';
+import type {FieldSpec,ActionSpec} from '../src/lib/schema.ts';
 import {clinicalModules} from '../src/modules/clinical.ts';
 
 const patientId = '00000000-0000-0000-0000-000000000001';
@@ -9,6 +11,42 @@ const medicationId = '00000000-0000-0000-0000-000000000002';
 const foreignId = '00000000-0000-0000-0000-000000000003';
 const encounter = {id:'00000000-0000-0000-0000-000000000004',patientId,version:9};
 const original = clinicalModules.find(module => module.id === 'medication-profile')!.actions![0];
+
+describe('prescription safety review and retained intent',() => {
+  const fields:FieldSpec[] = [{name:'safetyReview',label:'Safety',type:'prescription-safety',required:true},
+    {name:'pharmacistId',label:'Pharmacist'},{name:'overrideReason',label:'Reason'},
+    {name:'version',label:'Version',type:'number'}];
+  const review = {revision:'a'.repeat(64),acknowledgedWarnings:['ALLERGY:ING1']};
+
+  it('rejects empty/malformed review and accepts explicitly reviewed zero-warning results',() => {
+    for (const value of [{},'',{revision:'not-a-revision',acknowledgedWarnings:[]},
+      {...review,acknowledgedWarnings:['same','same']},{...review,acknowledgedWarnings:[null]}]) {
+      assert.ok(validateFields(fields,{safetyReview:value}).safetyReview);
+    }
+    assert.equal(validateFields(fields,{safetyReview:{...review,acknowledgedWarnings:[]}}).safetyReview,undefined);
+    assert.deepEqual(fieldDefaults(fields,{safetyReview:review}).safetyReview,{revision:'',acknowledgedWarnings:[]});
+  });
+
+  it('clears safety acknowledgement on explicit rebase while retaining pharmacist and reason edits',() => {
+    const baseline = {pharmacistId:'old',overrideReason:'',version:0};
+    const values = {...baseline,pharmacistId:'selected',overrideReason:'Reviewed reason',safetyReview:review};
+    const rebased = rebaseDraft(fields,baseline,values,{...baseline,version:1});
+    assert.deepEqual(rebased,{pharmacistId:'selected',overrideReason:'Reviewed reason',version:1,
+      safetyReview:{revision:'',acknowledgedWarnings:[]}});
+  });
+
+  it('retains the exact uncertain issue body/key and strips unrelated nested data from the RAM draft',() => {
+    const values = {pharmacistId:'selected',overrideReason:'Reason',version:0,
+      safetyReview:{...review,unrelatedCondition:'PRIVATE'}};
+    const saved = safeDraftValues(fields,values);
+    assert.deepEqual(saved.safetyReview,review);
+    const body = JSON.stringify(serializeFields(fields,saved));
+    const intent = {key:'original-issue-key',fingerprint:mutationIntent('POST','/issue',body),
+      method:'POST',path:'/issue',body,createdAt:1,uncertain:true};
+    assert.equal(safeDraftIntent(fields as NonNullable<ActionSpec['fields']>,intent),intent);
+    assert.equal(JSON.stringify(serializeFields(fields,safeDraftValues(fields,saved))),body);
+  });
+});
 
 describe('encounter medication profile contract',() => {
   it('uses profile version and retains every unresolved original reference without borrowing labels',() => {

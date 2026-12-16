@@ -102,6 +102,15 @@ public class ClinicalService {
         var encounter = access(facility, id, "clinical.read", false);
         encounter.put("hasNoteDraft", repository.hasDraft(id));
         encounter.put("latestSignedNoteId", repository.latestSigned(id).map(note -> note.get("id")).orElse(null));
+        var permissions = guard.permissions(facility);
+        boolean activePatient = !db.exists("select exists(select 1 from medora.patient where id=? and facility_id=? and merged_into_id is not null)",
+            encounter.get("patientId"),facility);
+        encounter.put("canCreateOrder", guard.currentActor().getId().equals(encounter.get("doctorId"))
+            && permissions.contains("clinical.write")
+            && Set.of("IN_CONSULTATION","AWAITING_SERVICE").contains(encounter.get("status"))
+            && activePatient);
+        encounter.put("canUploadAttachment", permissions.contains("attachment.write")
+            && !encounter.get("status").equals("COMPLETED") && activePatient);
         record(facility, id, "ENCOUNTER_READ"); return encounter;
     }
     public Map<String, Object> start(UUID facility, UUID id, Long version) {
@@ -285,7 +294,11 @@ public class ClinicalService {
         boolean dischargeRequired = db.exists(
             "select exists(select 1 from medora.clinic_policy where facility_id=? and discharge_approval_required)", facility);
         boolean dischargeApproved = !dischargeRequired || db.exists(
-            "select exists(select 1 from medora.discharge_request where encounter_id=? and status='APPROVED')", encounter);
+            """
+            select exists(select 1 from medora.current_discharge_request current_request
+                join medora.discharge_request request on request.id=current_request.id
+                where current_request.facility_id=? and current_request.encounter_id=? and request.status='APPROVED')
+            """, facility, encounter);
         return new ClosureState(noDraft, signed, diagnosed, verified, noDraftPrescription,
             proceduresReviewed, dischargeRequired, dischargeApproved);
     }

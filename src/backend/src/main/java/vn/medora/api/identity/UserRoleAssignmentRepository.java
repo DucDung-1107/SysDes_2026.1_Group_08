@@ -24,6 +24,16 @@ public interface UserRoleAssignmentRepository
         @Param("facilityId") UUID facilityId,
         @Param("status") AccountStatus status
     );
+    // Global account ownership still matters when a secondary clinic is disabled.
+    // This does not authorize operations entered through that disabled clinic.
+    @Query("""
+        SELECT count(a) > 0 FROM UserRoleAssignment a
+        JOIN a.role.permissions p
+        WHERE a.account.id=:accountId AND a.facility.id=:facilityId
+          AND a.account.status=:status AND p.code='account.update'
+        """)
+    boolean hasAccountUpdateGrant(@Param("accountId") UUID accountId,
+        @Param("facilityId") UUID facilityId, @Param("status") AccountStatus status);
     @Query("""
         SELECT DISTINCT u.facility.id
         FROM UserRoleAssignment u

@@ -202,6 +202,9 @@ class SecurityFlowTest {
         ReflectionTestUtils.setField(target, "id", targetId);
         ReflectionTestUtils.setField(target, "version", 2L);
         when(assignments.existsByAccount_IdAndFacility_Id(targetId, FACILITY_ID)).thenReturn(true);
+        when(assignments.findFacilityIds(targetId)).thenReturn(Set.of(FACILITY_ID));
+        when(facilities.lock(FACILITY_ID)).thenReturn(Optional.of(new Facility("TEST", "Synthetic clinic")));
+        when(accounts.existsByIdAndStatusAndAuthVersion(ACTOR_ID, AccountStatus.ACTIVE, 0L)).thenReturn(true);
         when(accounts.findForUpdate(targetId)).thenReturn(Optional.of(target));
         mvc.perform(put("/api/admin/facilities/" + FACILITY_ID + "/accounts/" + targetId)
             .session(session).header(csrf.header(), csrf.value())

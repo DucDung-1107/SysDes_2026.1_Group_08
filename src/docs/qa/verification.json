@@ -1,0 +1,142 @@
+{
+  "recordedOn": "2026-12-06",
+  "baselineCommit": "fa071c5810f34351b0e831540799e8644a4279d8",
+  "branch": "codex/qa-recommendations",
+  "scope": "Optional work email and P1 reception/reference checkpoint, not complete QA delivery",
+  "backend": {
+    "unit": 10,
+    "integration": 49,
+    "reports": [
+      {
+        "suite": "unit",
+        "name": "vn.medora.api.CsvExportSafetyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "unit",
+        "name": "vn.medora.api.identity.SecurityFlowTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "integration",
+        "name": "vn.medora.api.AccountAdministrationIT",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "integration",
+        "name": "vn.medora.api.AccountEmailIT",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "integration",
+        "name": "vn.medora.api.BusinessReferenceMigrationIT",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "integration",
+        "name": "vn.medora.api.ReceptionReferencesIT",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "integration",
+        "name": "vn.medora.api.Stage4IT",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "integration",
+        "name": "vn.medora.api.Stage56IT",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "note": "All backend suites passed on the corrected source: five integration suites plus unit tests in qa-carbon-regression.log; remaining AccountAdministrationIT in qa-carbon-account-administration.log."
+  },
+  "frontend": {
+    "unit": 42,
+    "lint": "passed",
+    "typecheck": "passed",
+    "productionBuild": "passed"
+  },
+  "browser": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "locale": "vi",
+    "browser": "Chromium",
+    "environment": "isolated synthetic PostgreSQL + actual loopback Spring API + Next.js",
+    "reportStartTime": "2026-12-06T12:34:33.691Z",
+    "screenshots": [
+      {
+        "file": "src/docs/evidence/qa-2026-12-06/email-reception-checkpoint/accounts/email-duplicate-retained.png",
+        "sha256": "79c5ad1b0ce4f21623e8cebbe86201300d03e771ae8d881d5a54249ca577773d"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-06/email-reception-checkpoint/accounts/email-created.png",
+        "sha256": "4b04bbf8e82b0f84743c11efd4e184311835080d3810c31c8a6a5bc63ceb95ff"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-06/email-reception-checkpoint/patients/duplicate-review-retains-draft.png",
+        "sha256": "35aafa07e0804a97b8e9c8c530fd7177e46b7f3bffef52118d6a8668ca4d7e82"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-06/email-reception-checkpoint/appointments/readable-reference-created.png",
+        "sha256": "2d5ab6af6fef77c606e83a6588d1cb23dfe18dd977dff415c589155273922613"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-06/email-reception-checkpoint/appointments/slot-conflict-retains-draft.png",
+        "sha256": "a61690e8ff607073ecac5e020cccc3ed8a59d0987344728368efe48077778696"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-06/email-reception-checkpoint/availability/second-slot-booked.png",
+        "sha256": "d950ed96c3eceb74b7baf348f4a01a2fadd9273a5eb0e4bf9f2cbfa3e7bb40ca"
+      }
+    ]
+  },
+  "independentReview": {
+    "architectureRequests": 3,
+    "implementationRequests": 2,
+    "completedImplementationReviews": 1,
+    "interruptedImplementationAttempts": 1,
+    "taskId": "e1ebb394-c0d5-43cc-983d-e24ac0a32b99",
+    "conversationId": "1317df6c-fe9d-48ef-bb3d-7f4e8940cf4e",
+    "modelRequested": "Gemini 4 Carbon (High)",
+    "status": "completed-partial-coverage-confirmed-findings-corrected-and-tested",
+    "permissionMode": "strict",
+    "toolSteps": 0,
+    "completedReviewWorkspaceUnchanged": true,
+    "interruptedAttemptIntegrity": "The exact 34 supplied files matched the stored snapshot; full-workspace after-manifest was not persisted.",
+    "suppliedContextBytes": 235527,
+    "coverage": "Reviewer reported truncation; omitted tail and subsequently corrected source have no further independent review. See REVIEW.md.",
+    "sourceSentByRejectedCommand": false,
+    "modelRequestsRemaining": 0
+  },
+  "remaining": [
+    "P1 VI/EN and broader acceptance coverage",
+    "Partial independent review coverage; no third implementation request is permitted by the current task budget",
+    "P2-P8 delivery",
+    "Real gateway sandbox merchant setup and approved callback ingress"
+  ]
+}

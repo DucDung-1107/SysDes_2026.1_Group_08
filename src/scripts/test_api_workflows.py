@@ -84,7 +84,7 @@ def run(base, username, env_file):
     elif not policy["enabled"]:
         raise RuntimeError("Use an isolated test environment with an enabled synthetic policy; existing policy was not replaced.")
     clinic_policy = manager.request("GET", root + "/clinic-policy")
-    if clinic_policy["autoRefundLimit"] != 0:
+    if Decimal(str(clinic_policy["autoRefundLimit"])) != 0:
         raise RuntimeError("Full approval tests require an isolated environment with autoRefundLimit=0; existing policy was not changed.")
     patient = reception.request("POST", root + "/patients", {"fullName": "Synthetic Full Demo " + suffix, "dateOfBirth": "2000-01-02", "sex": "UNKNOWN"})
     room, service = resources["CONSULTATION"]
@@ -108,23 +108,24 @@ def run(base, username, env_file):
     rx = clinician.request("POST", visit + "/prescriptions", {"items": [{"medicationId": medication["id"],
         "dose": "Synthetic dose", "route": "Synthetic route", "frequency": "Synthetic frequency", "durationDays": 2,
         "quantity": 4, "instructions": "Teaching example only; no medical advice"}]})
+    safety = clinician.request("GET", root+f"/prescriptions/{rx['id']}/safety")
     rx = clinician.request("POST", root+f"/prescriptions/{rx['id']}/issue", {"version": rx["version"], "pharmacistId": pharmacist,
-        "acknowledgedWarnings": []}, headers={"Idempotency-Key": "full-rx-"+suffix})
+        "acknowledgedWarnings": [], "safetyRevision": safety["safetyRevision"]}, headers={"Idempotency-Key": "full-rx-"+suffix})
     pharmacy.request("POST", root+f"/prescriptions/{rx['id']}/medicine-events", {"itemId": rx["items"][0]["id"],
         "kind": "DISPENSED", "quantity": 4, "performedAt": rx["issuedAt"]}, headers={"Idempotency-Key": "full-dispense-"+suffix})
     room, service = resources["LAB"]
     order = clinician.request("POST", visit+"/orders", {"serviceId": service, "reason": "Synthetic lab request", "priority": "ROUTINE",
-        "preparation": "Teaching preparation", "required": True, "kind": "LAB"})
+        "preparation": "Teaching preparation", "required": True, "kind": "LAB"}, headers={"Idempotency-Key": "full-order-"+suffix})
     order_path = root+f"/orders/{order['id']}"
     order = clinician.request("PUT", order_path+"/allocation", {"version": order["version"], "staffId": technician, "roomId": room,
-        "startsAt": (parsedate_to_datetime(administrator.raw("GET", "/api/auth/me").headers["date"])-timedelta(seconds=1)).isoformat(), "reason": "Synthetic allocation"})
+        "startsAt": (parsedate_to_datetime(administrator.raw("GET", "/api/auth/me").headers["date"])-timedelta(seconds=1)).isoformat(), "reason": "Synthetic allocation"}, headers={"Idempotency-Key": "full-allocation-"+suffix})
     content = b"Synthetic private laboratory result; no patient data."
     attachment = upload(executor, visit+"/attachments", "result.txt", content, order["id"])
     with clinician.opener.open(clinician.base+root+f"/attachments/{attachment['id']}/download", timeout=30) as response:
         assert hashlib.sha256(response.read()).hexdigest() == hashlib.sha256(content).hexdigest()
-    order = executor.request("POST", order_path+"/actions", {"action": "START", "version": order["version"]})
-    order = executor.request("POST", order_path+"/actions", {"action": "COMPLETE", "version": order["version"], "result": "Synthetic result recorded"})
-    clinician.request("POST", order_path+"/review", {"version": order["version"], "reason": "Synthetic result reviewed"})
+    order = executor.request("POST", order_path+"/actions", {"action": "START", "version": order["version"]}, headers={"Idempotency-Key": "full-start-"+suffix})
+    order = executor.request("POST", order_path+"/actions", {"action": "COMPLETE", "version": order["version"], "result": "Synthetic result recorded"}, headers={"Idempotency-Key": "full-complete-"+suffix})
+    clinician.request("POST", order_path+"/review", {"version": order["version"], "reason": "Synthetic result reviewed"}, headers={"Idempotency-Key": "full-review-"+suffix})
     clinician.request("POST", visit+"/diagnoses", {"code": "DEMO-001", "symptoms": "Synthetic symptoms"})
     note = clinician.request("POST", visit+"/notes", {"subjective": "Synthetic symptoms", "objective": "Synthetic examination",
         "assessment": "Teaching assessment", "plan": "Synthetic plan"})
@@ -174,7 +175,8 @@ def run(base, username, env_file):
     repeated = cashier.request("POST", root+f"/invoices/{invoice['id']}/payments", {"amount":40000,"currency":"VND","method":"CASH","receivedVerified":True}, headers={"Idempotency-Key":"full-pay1-"+suffix})
     assert repeated["id"] == first["id"]
     details = cashier.request("GET", root+f"/invoices/{invoice['id']}")
-    assert len(details["payments"]) == 2 and Decimal(str(details["balance"])) == 30000
+    payments = cashier.request("GET", root+f"/invoices/{invoice['id']}/payments")
+    assert len(payments["items"]) == 2 and payments["totalElements"] == 2 and Decimal(str(details["balance"])) == 30000
     for short, denied in [("cash", "invoice.read"), ("doc", "clinical.read")]:
         assert denied in users[short][1].request("GET", "/api/auth/permissions?facilityId="+facility)
     clients = [administrator] + [client for _, client in users.values()]

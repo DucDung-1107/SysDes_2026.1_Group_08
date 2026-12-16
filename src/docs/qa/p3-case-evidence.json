@@ -1,0 +1,568 @@
+{
+  "phase": "P3",
+  "reviewStatus": "completed-verified-with-final-pass-fix-limitation",
+  "prerequisite": "Required P1/P2 recovery A/B completed; optional final-source checks timed out, Codex fixes verified locally",
+  "cases": {
+    "TC-QA04-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid creation has no patient row"
+    },
+    "TC-QA04-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid creation has no patient row"
+    },
+    "TC-QA04-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid creation has no patient row"
+    },
+    "TC-QA04-F04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201, search/detail/update200, duplicate and stale409, impossible calendar400; rejected writes preserve saved version"
+    },
+    "TC-QA04-F05": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid creation has no patient row"
+    },
+    "TC-QA04-F06": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid creation has no patient row"
+    },
+    "TC-QA04-F07": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201, search/detail/update200, duplicate and stale409, impossible calendar400; rejected writes preserve saved version"
+    },
+    "TC-QA04-F08": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201, search/detail/update200, duplicate and stale409, impossible calendar400; rejected writes preserve saved version"
+    },
+    "TC-QA04-F09": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "After real merge approval, edit merged source with current version409; source row/version and update audit unchanged"
+    },
+    "TC-QA04-S01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201, search/detail/update200, duplicate and stale409, impossible calendar400; rejected writes preserve saved version"
+    },
+    "TC-QA04-S02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201, search/detail/update200, duplicate and stale409, impossible calendar400; rejected writes preserve saved version"
+    },
+    "TC-QA04-S03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201, search/detail/update200, duplicate and stale409, impossible calendar400; rejected writes preserve saved version"
+    },
+    "TC-QA04-S04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201, search/detail/update200, duplicate and stale409, impossible calendar400; rejected writes preserve saved version"
+    },
+    "TC-QA05-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Past422; missing cancellation reason422; early no-show409; canceled reschedule409; cancellation200 releases both resources and exactly one event"
+    },
+    "TC-QA05-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Separate doctor-only and room-only collisions409; next clinic-day check-in409"
+    },
+    "TC-QA05-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Separate doctor-only and room-only collisions409; next clinic-day check-in409"
+    },
+    "TC-QA05-F05": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Past422; missing cancellation reason422; early no-show409; canceled reschedule409; cancellation200 releases both resources and exactly one event"
+    },
+    "TC-QA05-F06": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Past422; missing cancellation reason422; early no-show409; canceled reschedule409; cancellation200 releases both resources and exactly one event"
+    },
+    "TC-QA05-F07": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Past422; missing cancellation reason422; early no-show409; canceled reschedule409; cancellation200 releases both resources and exactly one event"
+    },
+    "TC-QA05-F08": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Separate doctor-only and room-only collisions409; next clinic-day check-in409"
+    },
+    "TC-QA05-S04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Past422; missing cancellation reason422; early no-show409; canceled reschedule409; cancellation200 releases both resources and exactly one event"
+    },
+    "TC-QA05-S07": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Past422; missing cancellation reason422; early no-show409; canceled reschedule409; cancellation200 releases both resources and exactly one event"
+    },
+    "TC-QA06-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unverified422, unknown doctor404, wrong doctor/nurse role422, active duplicate409, stale nurse version409"
+    },
+    "TC-QA06-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unverified422, unknown doctor404, wrong doctor/nurse role422, active duplicate409, stale nurse version409"
+    },
+    "TC-QA06-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unverified422, unknown doctor404, wrong doctor/nurse role422, active duplicate409, stale nurse version409"
+    },
+    "TC-QA06-F04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unverified422, unknown doctor404, wrong doctor/nurse role422, active duplicate409, stale nurse version409"
+    },
+    "TC-QA06-F05": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unverified422, unknown doctor404, wrong doctor/nurse role422, active duplicate409, stale nurse version409"
+    },
+    "TC-QA06-S01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "200: 7 scoped active encounters, pages 5+2, nurse sees 1, unassigned doctor sees 0; filtered count=1; clinical keys absent"
+    },
+    "TC-QA06-S02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "200: 7 scoped active encounters, pages 5+2, nurse sees 1, unassigned doctor sees 0; filtered count=1; clinical keys absent"
+    },
+    "TC-QA06-S03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "200: 7 scoped active encounters, pages 5+2, nurse sees 1, unassigned doctor sees 0; filtered count=1; clinical keys absent"
+    },
+    "TC-QA07-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Missing resource400, invalid or >1day availability422, no-slot empty200; exact31day appointment range200,31days+1second422"
+    },
+    "TC-QA07-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Missing resource400, invalid or >1day availability422, no-slot empty200; exact31day appointment range200,31days+1second422"
+    },
+    "TC-QA07-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Missing resource400, invalid or >1day availability422, no-slot empty200; exact31day appointment range200,31days+1second422"
+    },
+    "TC-QA07-F04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Missing resource400, invalid or >1day availability422, no-slot empty200; exact31day appointment range200,31days+1second422"
+    },
+    "TC-QA07-F05": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Missing resource400, invalid or >1day availability422, no-slot empty200; exact31day appointment range200,31days+1second422"
+    },
+    "TC-QA07-F06": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Missing resource400, invalid or >1day availability422, no-slot empty200; exact31day appointment range200,31days+1second422"
+    },
+    "TC-QA07-F07": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Concurrent absence vs booking returns201+409; exactly one domain effect and no orphan resource booking"
+    },
+    "TC-QA08-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid room input rejected before persistence"
+    },
+    "TC-QA08-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Duplicate code409; empty service code and nonpositive duration422"
+    },
+    "TC-QA08-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid room input rejected before persistence"
+    },
+    "TC-QA08-F04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid room input rejected before persistence"
+    },
+    "TC-QA08-F05": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "422; invalid room input rejected before persistence"
+    },
+    "TC-QA08-F06": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201/name update200; disabling or changing booked resources409; rejected configuration/version/audit unchanged"
+    },
+    "TC-QA08-S01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201/name update200; disabling or changing booked resources409; rejected configuration/version/audit unchanged"
+    },
+    "TC-QA08-S02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Create201/name update200; disabling or changing booked resources409; rejected configuration/version/audit unchanged"
+    },
+    "TC-QA08-S03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unused room disable/enable200; service duration update200; impossible timestamp400"
+    },
+    "TC-QA09-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Duplicate code409; empty service code and nonpositive duration422"
+    },
+    "TC-QA09-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Duplicate code409; empty service code and nonpositive duration422"
+    },
+    "TC-QA09-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Duplicate code409; empty service code and nonpositive duration422"
+    },
+    "TC-QA09-F04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Only single enabled matching room accepted200; missing/split inventory422; open-booking change409 with unchanged version/audit"
+    },
+    "TC-QA09-F05": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Only single enabled matching room accepted200; missing/split inventory422; open-booking change409 with unchanged version/audit"
+    },
+    "TC-QA09-F06": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Only single enabled matching room accepted200; missing/split inventory422; open-booking change409 with unchanged version/audit"
+    },
+    "TC-QA09-S01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Only single enabled matching room accepted200; missing/split inventory422; open-booking change409 with unchanged version/audit"
+    },
+    "TC-QA09-S02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unused room disable/enable200; service duration update200; impossible timestamp400"
+    },
+    "TC-QA09-S03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Only single enabled matching room accepted200; missing/split inventory422; open-booking change409 with unchanged version/audit"
+    },
+    "TC-QA10-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Adjacent WORK201; same-kind overlaps409; ABSENCE inside WORK201; bad range/role422; cross-facility race yields201+409"
+    },
+    "TC-QA10-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Adjacent WORK201; same-kind overlaps409; ABSENCE inside WORK201; bad range/role422; cross-facility race yields201+409"
+    },
+    "TC-QA10-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unused room disable/enable200; service duration update200; impossible timestamp400"
+    },
+    "TC-QA10-F04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Concurrent absence vs booking returns201+409; exactly one domain effect and no orphan resource booking"
+    },
+    "TC-QA10-F05": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Adjacent WORK201; same-kind overlaps409; ABSENCE inside WORK201; bad range/role422; cross-facility race yields201+409"
+    },
+    "TC-QA10-S01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Adjacent WORK201; same-kind overlaps409; ABSENCE inside WORK201; bad range/role422; cross-facility race yields201+409"
+    },
+    "TC-QA10-S02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Adjacent WORK201; same-kind overlaps409; ABSENCE inside WORK201; bad range/role422; cross-facility race yields201+409"
+    },
+    "TC-QA11-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Initial capability204, duplicate409, unknown doctor/service404, unauthorized403; exactly one relation and successful audit"
+    },
+    "TC-QA11-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Initial capability204, duplicate409, unknown doctor/service404, unauthorized403; exactly one relation and successful audit"
+    },
+    "TC-QA11-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Initial capability204, duplicate409, unknown doctor/service404, unauthorized403; exactly one relation and successful audit"
+    },
+    "TC-QA11-F04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Initial capability204, duplicate409, unknown doctor/service404, unauthorized403; exactly one relation and successful audit"
+    },
+    "TC-QA11-S01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Initial capability204, duplicate409, unknown doctor/service404, unauthorized403; exactly one relation and successful audit"
+    },
+    "TC-QA33-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Patient profile404 missing,403 denied with no administrative or clinical payload"
+    },
+    "TC-QA33-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Patient profile404 missing,403 denied with no administrative or clinical payload"
+    },
+    "TC-QA34-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "200: 7 scoped active encounters, pages 5+2, nurse sees 1, unassigned doctor sees 0; filtered count=1; clinical keys absent"
+    },
+    "TC-QA34-F03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "200: 7 scoped active encounters, pages 5+2, nurse sees 1, unassigned doctor sees 0; filtered count=1; clinical keys absent"
+    },
+    "TC-QA34-S02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "200: 7 scoped active encounters, pages 5+2, nurse sees 1, unassigned doctor sees 0; filtered count=1; clinical keys absent"
+    },
+    "TC-QA35-F01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Missing resource400, invalid or >1day availability422, no-slot empty200; exact31day appointment range200,31days+1second422"
+    },
+    "TC-QA36-F02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "403 before semantic validation for unauthorized facility/role; over-granted unassigned doctor still receives 0 rows on both APIs"
+    },
+    "TC-QA36-F04": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java",
+      "actual": "Unverified422, unknown doctor404, wrong doctor/nurse role422, active duplicate409, stale nurse version409"
+    },
+    "TC-QA05-S01": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/Stage4IT.java#availabilityRescheduleConfirmAndBookedCheckInKeepStateHistory",
+      "actual": "Create201, reschedule200/stale409, confirm200, booked check-in201; exact4 events",
+      "images": []
+    },
+    "TC-QA05-S02": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/Stage4IT.java#availabilityRescheduleConfirmAndBookedCheckInKeepStateHistory",
+      "actual": "Create201, reschedule200/stale409, confirm200, booked check-in201; exact4 events",
+      "images": []
+    },
+    "TC-QA05-S03": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/Stage4IT.java#availabilityRescheduleConfirmAndBookedCheckInKeepStateHistory",
+      "actual": "Create201, reschedule200/stale409, confirm200, booked check-in201; exact4 events",
+      "images": []
+    },
+    "TC-QA05-S06": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/Stage4IT.java#availabilityRescheduleConfirmAndBookedCheckInKeepStateHistory",
+      "actual": "Create201, reschedule200/stale409, confirm200, booked check-in201; exact4 events",
+      "images": []
+    },
+    "TC-QA05-S05": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/Stage4IT.java#absenceAndNoShowRejectInvalidStatesAndReleaseBookings",
+      "actual": "Early no-show409, fixture times moved into past then no-show200, all resource reservations released",
+      "images": []
+    },
+    "TC-QA05-F04": {
+      "provenance": "Authoritative service-duration contract + actual API test",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java#roomAndServiceInputsRejectEveryInvalidCatalogShape",
+      "actual": "Service duration0 rejected422. Appointment DTO has no duration field; duration comes from validated service, not a client booking override. This is a documented contract mapping, not a nonexistent booking-form failure.",
+      "images": []
+    },
+    "TC-QA05-F09": {
+      "provenance": "Spring MVC/security + isolated PostgreSQL",
+      "source": "src/backend/src/test/java/vn/medora/api/P3WorkflowsIT.java#checkInIdentityRolesAndStaleNurseAssignmentAreEnforced",
+      "actual": "Same already-active patient check-in409; no second encounter",
+      "images": []
+    },
+    "TC-QA07-S01": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/reception.spec.ts#booking the second available slot",
+      "actual": "Availability200 returns multiple slots; select second and book201 sends exact startsAt/roomId",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p1-p2/availability-second-slot-booked.png"
+      ]
+    },
+    "TC-QA07-S02": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/reception.spec.ts#booking the second available slot",
+      "actual": "Availability200 returns multiple slots; select second and book201 sends exact startsAt/roomId",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p1-p2/availability-second-slot-booked.png"
+      ]
+    },
+    "TC-QA33-S01": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#Today shows five of seven",
+      "actual": "Today5/7 and exact patient href opens matching BN in same session, no name in URL/storage; See all full7, filter empty, Reset restores; screenshots differ",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-today-five-and-total.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-full-active-queue.png"
+      ]
+    },
+    "TC-QA34-S01": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#Today shows five of seven",
+      "actual": "Today5/7 and exact patient href opens matching BN in same session, no name in URL/storage; See all full7, filter empty, Reset restores; screenshots differ",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-today-five-and-total.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-full-active-queue.png"
+      ]
+    },
+    "TC-QA34-S03": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#Today shows five of seven",
+      "actual": "Today5/7 and exact patient href opens matching BN in same session, no name in URL/storage; See all full7, filter empty, Reset restores; screenshots differ",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-today-five-and-total.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-full-active-queue.png"
+      ]
+    },
+    "TC-QA34-F02": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#Today shows five of seven",
+      "actual": "Today5/7 and exact patient href opens matching BN in same session, no name in URL/storage; See all full7, filter empty, Reset restores; screenshots differ",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-today-five-and-total.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-full-active-queue.png"
+      ]
+    },
+    "TC-QA35-S01": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#pending overlong date filter",
+      "actual": "Closed/open; invalid32day retains both inputs and makes0GET; Reset makes1GET; valid1hour Apply200 closes filters",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-closed.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-open.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-date-range-retained.png"
+      ]
+    },
+    "TC-QA35-S02": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#pending overlong date filter",
+      "actual": "Closed/open; invalid32day retains both inputs and makes0GET; Reset makes1GET; valid1hour Apply200 closes filters",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-closed.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-open.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-date-range-retained.png"
+      ]
+    },
+    "TC-QA35-S03": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#pending overlong date filter",
+      "actual": "Closed/open; invalid32day retains both inputs and makes0GET; Reset makes1GET; valid1hour Apply200 closes filters",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-closed.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-open.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-date-range-retained.png"
+      ]
+    },
+    "TC-QA35-S04": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#pending overlong date filter",
+      "actual": "Closed/open; invalid32day retains both inputs and makes0GET; Reset makes1GET; valid1hour Apply200 closes filters",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-closed.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-open.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-date-range-retained.png"
+      ]
+    },
+    "TC-QA35-F02": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#pending overlong date filter",
+      "actual": "Closed/open; invalid32day retains both inputs and makes0GET; Reset makes1GET; valid1hour Apply200 closes filters",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-closed.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-open.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-date-range-retained.png"
+      ]
+    },
+    "TC-QA35-F03": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#pending overlong date filter",
+      "actual": "Closed/open; invalid32day retains both inputs and makes0GET; Reset makes1GET; valid1hour Apply200 closes filters",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-closed.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-appointment-filter-open.png",
+        "src/docs/evidence/qa-2026-12-07/p3/p3-date-range-retained.png"
+      ]
+    },
+    "TC-QA36-S01": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#Today shows five of seven",
+      "actual": "Default has no technical queue help; AWAITING_CLOSURE filter has real200empty then Reset returns rows",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-active-queue-empty.png"
+      ]
+    },
+    "TC-QA36-F01": {
+      "provenance": "Real Playwright + loopback API/PostgreSQL",
+      "source": "src/frontend/e2e/p3.spec.ts#Today shows five of seven",
+      "actual": "Default has no technical queue help; AWAITING_CLOSURE filter has real200empty then Reset returns rows",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-active-queue-empty.png"
+      ]
+    },
+    "TC-QA36-S02": {
+      "provenance": "Explicit injected503 browser fault, then real API recovery",
+      "source": "src/frontend/e2e/p3.spec.ts#load failure is labeled injected",
+      "actual": "Injected503 removes table and shows Retry. Remove route and Retry retrieves7actual rows200",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-injected-load-failure.png"
+      ]
+    },
+    "TC-QA36-F03": {
+      "provenance": "Explicit injected503 browser fault, then real API recovery",
+      "source": "src/frontend/e2e/p3.spec.ts#load failure is labeled injected",
+      "actual": "Injected503 removes table and shows Retry. Remove route and Retry retrieves7actual rows200",
+      "images": [
+        "src/docs/evidence/qa-2026-12-07/p3/p3-injected-load-failure.png"
+      ]
+    }
+  }
+}

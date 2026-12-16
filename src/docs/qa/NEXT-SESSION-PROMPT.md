@@ -1,0 +1,17 @@
+# Tiếp tục Medora từ checkpoint hiện tại
+
+Kiểm tra scope mới nhất ở verification-p6.prePublishScopeAudit20261216: remote spreadsheet không đổi; PDF remote108trang/UML loại gateway khỏi Release1 nên không codeP7; P8 chỉ regression/UAT/evidence, không thêm module. reference-rollout đã đối chiếu36module/view thật, không còn ô UUID nhập tay trên luồng active được rà soát. Hai form đính chính tiền sử/sinh hiệu đã buộc đích vào dòng chọn,91frontendunit/lint/typecheck/build và3/3P4browser pass; task P4 gốc giữ2/2implementation, sửa cuối Codex-tested chưa reviewer duyệt lại. Xem verification-p4.prePublishContextCorrection20261216; không biến thành full51QA pass. Git mới fetch, chưa stage/branch/commit/push/merge; branch feature cũ phải giữ, tên gợi ý mới drax-p5-p6. Sáu protected docs không thuộc commit triển khai.
+Đã dọn 201 file/91.823.548 byte cache Next dev sau khi lưu manifest và xác minh không writer/lock. Giữ production build, dependencies và lịch sử test/review. Record cleanup-P6.prePublishDevCache20261216.
+
+
+Repo C:/Users/chanl/Downloads/PTTK/SysDes_2026.1_Group_08. Đọc src/AGENTS.md, HANDOFF.md, COLLABORATION.md, delivery-plan.json, qa-register.json và verification-p6.json; kiểm tra Git/source thật. Chỉ Drax/src; giữ dirty tree/sáu protected SHA; Codex sole editor. Không root AGENTS/UML/report/phần người khác/commit/push/reset/stash nếu chưa có lệnh mới. Main HEAD1fde104; origin/main a169665 final report của Quân đã đọc, không sửa.
+
+P5A–D và P6A–F đã hoàn tất gate nội bộ với giới hạn review/final fixes đã ghi. Có133case P6 nội bộ map proof; gateway TC-QA24-F07 vẫn HELD theo UML/report, phaseGateComplete/globalQaComplete false. P8internal regression/evidence đã chạy; không nhận full51/globalUAT hoặc liveS3. QA03 protected-path variance và các case global chưa map giữ mở. Không chạy lại recovery P1–P4 lịch sử, không mở P7 hoặc tự tạo thêm chức năng.
+
+Bằng chứng đã lưu: full13unit+214PGIT trước sửa cuối; sau sửa cuối13unit+11PGIT;90frontendunit/lint/typecheck/build; fullbrowser88/90 ban đầu đã ghi2lỗi, sửa và20/20rerun; sau E9/9, cuối F50/50 (26P5+9P6+15session),0skip/retry/flaky. Không nhận full215PG hay một lượt90/90 sạch. Exact log/XMLZIP/JSON/SHA/ảnh ở verification-p6.finalIntegratedRun; không rerun chỉ vì docs.
+
+Review Carbon-only D–F theo lệnh chủ dự án, giữ kiến trúc+implementation gate. A2/3arch2/2impl; B3/3arch2/2impl; C2/3arch2/2impl; D1/3arch1/2impl; E1/3arch1/2impl; F1/3arch2/2impl (first CLI_CHANGED trước init vẫn tính, second SUCCESS). ID/CID/manifest/rawSHA/decision đầy đủ trong verification-p6 và HANDOFF. Không reset/nới cap tự ý, không dùng ngoại lệ P5D/P1–2 cho P6. Sửa cuối Codex-tested, chưa reviewer duyệt lại.
+
+Official agy native đã cập nhật và kiểm chứng Google signature/observed deny canary/continuity trước đổi duy nhất approvedcliSha256 sangbf14c830…80902a; không thay auth/quyền/allowlist. Agent_status process mới verified; process MCP cũ có thể cache config cũ. Giữ failed attempt, không bypass/clear incident. Khi reviewer chạy phải dừng mọi workspace write/build/test/cleanup; manifest source thật trước mỗi lượt, không secret/env/runtimecookie/PHI, không index QA làm source payload.
+
+Giữ code/test/migration/lockfile/dependencies/reprotools/history. Cleanup chỉ artifact giả xác minh/no-writer, sau evidence+checkpoint; record cleanup-P6.json giữ cả lịch sử/caveat cũ. Ưu tiên đúng/đủ rồi nhanh, không thêm chuỗi note/checkpoint/file thừa. Công việc code nội bộ hiện đã xong; chỉ bắt đầu việc mới theo lệnh tiếp theo.

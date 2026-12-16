@@ -105,16 +105,16 @@ class ReceptionReferencesIT extends IntegrationSupport {
             "endsAt", resources.at().plusSeconds(3600).toString())), 201);
         UUID encounter = walkIn(patient("Synthetic procedure patient"));
         start(encounter);
-        var order = ok(request(doctorSession, post(url("/encounters/" + encounter + "/orders")), Map.of(
+        var order = ok(request(doctorSession, post(url("/encounters/" + encounter + "/orders")).header("Idempotency-Key","receptionreferencesit-procedure-1"), Map.of(
             "serviceId", resources.service(), "reason", "Synthetic reservation test", "priority", "ROUTINE",
             "preparation", "", "required", true, "kind", "PROCEDURE")), 200);
-        ok(request(doctorSession, put(url("/orders/" + id(order) + "/allocation")), Map.of(
+        ok(request(doctorSession, put(url("/orders/" + id(order) + "/allocation")).header("Idempotency-Key","receptionreferencesit-procedure-2"), Map.of(
             "staffId", technician, "roomId", resources.room(), "startsAt", resources.at().toString(),
             "version", 0, "reason", "Synthetic allocation")), 200);
         var technicianSession = login("technician." + suffix);
-        ok(request(technicianSession, post(url("/orders/" + id(order) + "/actions")), Map.of(
+        ok(request(technicianSession, post(url("/orders/" + id(order) + "/actions")).header("Idempotency-Key","receptionreferencesit-procedure-3"), Map.of(
             "action", "DELAY", "version", 1, "reason", "Synthetic temporary delay")), 200);
-        var reallocated = ok(request(doctorSession, put(url("/orders/" + id(order) + "/allocation")), Map.of(
+        var reallocated = ok(request(doctorSession, put(url("/orders/" + id(order) + "/allocation")).header("Idempotency-Key","receptionreferencesit-procedure-4"), Map.of(
             "staffId", technician, "roomId", resources.room(), "startsAt", resources.at().toString(),
             "version", 2, "reason", "Synthetic rescheduling after delay")), 200);
         assertThat(reallocated.get("resolutionReason").isNull()).isTrue();

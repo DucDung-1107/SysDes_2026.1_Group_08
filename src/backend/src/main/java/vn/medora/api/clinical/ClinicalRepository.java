@@ -159,8 +159,9 @@ public class ClinicalRepository {
             MAPPER, facility, encounter);
     }
     public Map<String, Object> addDiagnosis(UUID facility, UUID encounter, UUID actor, DiagnosisInput r) {
-        boolean enabled = Boolean.TRUE.equals(jdbc.queryForObject(
-            "select exists(select 1 from medora.diagnosis_catalog where code=? and enabled and (facility_id is null or facility_id=?))", Boolean.class, r.code(), facility));
+        boolean enabled = jdbc.query(
+            "select enabled from medora.diagnosis_catalog where code=? and (facility_id is null or facility_id=?) for share",
+            (rs, index) -> rs.getBoolean(1), r.code(), facility).stream().findFirst().orElse(false);
         if (!enabled) { throw bad("DIAGNOSIS_CODE_NOT_ENABLED"); }
         UUID id = UUID.randomUUID();
         jdbc.update("""

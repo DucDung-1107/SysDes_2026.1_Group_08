@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-07",
+  "taskId": "874111db-91f6-46bb-92a0-e70dd16dd765",
+  "attempts": {
+    "architecture": 3,
+    "implementation": 2
+  },
+  "status": "pending",
+  "suppliedFiles": 16,
+  "suppliedRedactedSnapshotMatches": true,
+  "storedRequestSha256": "7b3c5fe62122692f2dca53b7710ecf33eae1d26c9526927ea2165c8ae6237ee3",
+  "currentRequestSha256": "7b3c5fe62122692f2dca53b7710ecf33eae1d26c9526927ea2165c8ae6237ee3",
+  "limitation": "Owner process ended while turn was pending; no feedback/conversation ID or full-workspace after-manifest persisted. This comparison establishes only the exact16 supplied redacted source files and request; no completed independent Carbon review or full-workspace integrity claim."
+}

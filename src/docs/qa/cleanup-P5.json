@@ -1,0 +1,1075 @@
+{
+  "phase": "P5",
+  "date": "2026-12-11",
+  "status": "completed-partial-artifact-cleanup",
+  "scope": "Only24 flat task-generated duplicate artifacts, no recursive delete",
+  "intendedArtifactRoot": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target",
+  "evidencePreservedBeforeCleanup": true,
+  "entries": [
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-created-draft-business-list.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 81822,
+      "sha256": "aa77f28caa53398c3060b0aa09b795a6acce7477a2763b13642b6d4fccc96d7b",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-created-draft-business-list.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-saved-draft.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 79641,
+      "sha256": "f9b31524fd3570848d14c007778dc4f617a18df637ccc2e04cdb01435db3751f",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-saved-draft.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-safety-review.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 85754,
+      "sha256": "a83504895c6c34e0f60b88b3be74be047382f5e543998342d69448d785672a05",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-safety-review.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-issued-prescription.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 82629,
+      "sha256": "5d6e71501b906f8de6fb6e0e14f3624e0f3978e7567e821bf29fd467d4855ef0",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-issued-prescription.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-authorized-pharmacist-detail.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 81573,
+      "sha256": "a37851b0cda2e9beb07c6d21fae2fc3323a3f747fd4bd1fab057f565f2c60a3a",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-authorized-pharmacist-detail.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-draft-amendment.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 85985,
+      "sha256": "74fba097559afec551a247e943772e38c21a610515c4344cbcb3533b4d30f670",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-draft-amendment.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-canceled-chain.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 84423,
+      "sha256": "869e20171fa82a015e99170852e36bee99eeccf510d71c4fac4ab1e7c0874b44",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-canceled-chain.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-real409-retained-input.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 93525,
+      "sha256": "be7be1a390f0a0c211a1b2aa0f465708fd2427548da27139bf2535ab6877108a",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-real409-retained-input.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-cancel-issued-after-completion.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 96604,
+      "sha256": "f6be44735da10842c7a66c74cfde8ef6d685b65cf40ca2b278a5d263847fa120",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-cancel-issued-after-completion.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-restored-unsent-requires-review.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 89745,
+      "sha256": "3e7b742f002416cff064fa340ef6557bd7204ab8af02b30f9263dc3b2426cbcd",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-restored-unsent-requires-review.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-lookup-network-retry.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 124322,
+      "sha256": "ee5c258df62be83f354de2fd829b816f849c57d2a8017f4ac8afb20ed2cb1197",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-lookup-network-retry.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-lookup-empty.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 98167,
+      "sha256": "05b9ab6966126cd55794692d6a95a885feac69ae20941eb75443b30412ae3cda",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-lookup-empty.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-English-eligible-context.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 95065,
+      "sha256": "ab5e6ebf3ede98ecd1fc0e71b0273d41dccc60e03afedf32c115031fc5084c67",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-English-eligible-context.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-real403-assignment.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 58528,
+      "sha256": "179971095561530ea5b4e9229ee69fe2894e44a028d0a3e380fd86fc7ceedc7e",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-real403-assignment.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-invalid-unit-retained-name.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 87787,
+      "sha256": "ac44a4cec0cf2f43004dc953b2153c85311af91b51de5d24bb3bac83d4e024da",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-invalid-unit-retained-name.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-medicine-created.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 77823,
+      "sha256": "7ddb51a25e64c2e0d91fcf01ca11ded12dfbe79e7709feb97aa517414b7c0a86",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-medicine-created.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-medicine-updated.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 64357,
+      "sha256": "48caf22dccac98133e9821d95be13cdb3ec8a7ad0b5262abd053932b5a355329",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-medicine-updated.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-rule-created.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 84675,
+      "sha256": "f12640a60f869899cdec78f4c2d64d3b709adc54e06f8512d19ee918a5d7fbfe",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-rule-created.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-rule-updated.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 63599,
+      "sha256": "de233b2b3a36e0c3d5f0b11e6d235ee70c34d3b5831cbf1f4bbc4fbca38aff9c",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-rule-updated.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-duplicate-rule-real409.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 94816,
+      "sha256": "c191b8b78ed9f153a59ea51454c5b951723274db2800e5a1d2596d2be15de121",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-duplicate-rule-real409.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-policy-version.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 67738,
+      "sha256": "68f7e206e78ab8bcdc060bc8073fee448bfbca69fd5f142bc0683dd73763f063",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-policy-version.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-completed-encounter-real409.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 92443,
+      "sha256": "31c1abf05cdcea92dd90984a9b25c6e77014fe2ebbf8ba6bf94b8f5ec2223b66",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-completed-encounter-real409.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-uncertain-restored-exact-intent.png",
+      "kind": "duplicate-selected-UAT-image",
+      "bytes": 137846,
+      "sha256": "bc584ea0174a05c5af0cd6324b1760d4f8fa514edf32684fe6ed54e8ca3788d0",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\evidence\\qa-2026-12-07\\p5\\P5A-uncertain-restored-exact-intent.png",
+      "origin": "Extracted from isolated synthetic P5A browser clean report in this session11Dec",
+      "reason": "Exact byte-identical selected evidence already retained outside target",
+      "recreate": "Run src/scripts/browser-tests.mjs p5.spec.ts, export selected screenshot attachment"
+    },
+    {
+      "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-selected-uat.json",
+      "kind": "duplicate-extraction-index",
+      "bytes": 8393,
+      "sha256": "dd53ba4c1fdd27999cc97e57dce1165d380c46da91c2df30e14cb8141389a440",
+      "retainedEvidence": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\docs\\qa\\verification-p5.json",
+      "origin": "Synthetic UAT extraction index created this session",
+      "reason": "Selected image names/bytes/SHA/test outcomes retained in verification.postCarbonEvidence.selectedUat",
+      "recreate": "Export screenshot attachment metadata from p5a-carbon-fixes-browser-clean-results.json"
+    }
+  ],
+  "kept": [
+    "Application source/tests/migrations/lockfiles/dependencies",
+    "Compiled backend and test classpath needed to reproduce browser tests",
+    "Failed review runs, source manifests and decisions in private AgentBridge",
+    "All failure traces/reports and historical image references pending review closure",
+    "Other contributors files, root/shared data, env and unknown artifacts",
+    "Old cleanup-session-20261209.json and its targets: untouched; this list contains only newly generated11Dec duplicates"
+  ],
+  "deleted": [
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-created-draft-business-list.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-saved-draft.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-safety-review.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-issued-prescription.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-authorized-pharmacist-detail.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-draft-amendment.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-canceled-chain.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-real409-retained-input.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-cancel-issued-after-completion.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-restored-unsent-requires-review.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-lookup-network-retry.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-lookup-empty.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-English-eligible-context.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-real403-assignment.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-invalid-unit-retained-name.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-medicine-created.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-medicine-updated.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-rule-created.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-rule-updated.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-duplicate-rule-real409.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-policy-version.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-completed-encounter-real409.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-P5A-uncertain-restored-exact-intent.png",
+    "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5a-final-selected-uat.json"
+  ],
+  "phaseB20261213": {
+    "status": "completed-four-pass-marker-directories-only",
+    "review": "Both B implementation requests finished.",
+    "preservedEvidence": [
+      "src/docs/qa/verification-p5.json",
+      "src/backend/target/p5b-post-carbon-browser-20261213-results.json",
+      "src/backend/target/p5b-post-carbon-backend-20261213.log"
+    ],
+    "entries": [
+      {
+        "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5b-quantity-browser-clean-20261213-artifacts",
+        "origin": "Known13Dec P5B passing browser runs",
+        "files": [
+          {
+            "name": ".last-run.json",
+            "bytes": 45,
+            "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+          }
+        ],
+        "emptySubdirectories": 13,
+        "bytes": 45,
+        "reason": "Generated pass marker and empty test subfolders only. Full logs/reports and selected UAT already preserved.",
+        "recreate": "Run existing browser-tests.mjs p5.spec.ts; pass marker/empty output folders are disposable.",
+        "status": "deleted-verified"
+      },
+      {
+        "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5b-quantity-browser-final-20261213-artifacts",
+        "origin": "Known13Dec P5B passing browser runs",
+        "files": [
+          {
+            "name": ".last-run.json",
+            "bytes": 45,
+            "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+          }
+        ],
+        "emptySubdirectories": 13,
+        "bytes": 45,
+        "reason": "Generated pass marker and empty test subfolders only. Full logs/reports and selected UAT already preserved.",
+        "recreate": "Run existing browser-tests.mjs p5.spec.ts; pass marker/empty output folders are disposable.",
+        "status": "deleted-verified"
+      },
+      {
+        "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5b-post-opus-browser-20261213-artifacts",
+        "origin": "Known13Dec P5B passing browser runs",
+        "files": [
+          {
+            "name": ".last-run.json",
+            "bytes": 45,
+            "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+          }
+        ],
+        "emptySubdirectories": 13,
+        "bytes": 45,
+        "reason": "Generated pass marker and empty test subfolders only. Full logs/reports and selected UAT already preserved.",
+        "recreate": "Run existing browser-tests.mjs p5.spec.ts; pass marker/empty output folders are disposable.",
+        "status": "deleted-verified"
+      },
+      {
+        "path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5b-post-opus-browser-catalog-20261213-artifacts",
+        "origin": "Known13Dec P5B passing browser runs",
+        "files": [
+          {
+            "name": ".last-run.json",
+            "bytes": 45,
+            "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+          }
+        ],
+        "emptySubdirectories": 1,
+        "bytes": 45,
+        "reason": "Generated pass marker and empty test subfolders only. Full logs/reports and selected UAT already preserved.",
+        "recreate": "Run existing browser-tests.mjs p5.spec.ts; pass marker/empty output folders are disposable.",
+        "status": "deleted-verified"
+      }
+    ],
+    "kept": "All source/tests/migrations/locks/dependencies/compiled classes forC; final logs/report/selected photos and failed traces. No unknown/shared artifacts selected."
+  },
+  "P5C20261214": {
+    "Date": "2026-12-14",
+    "Status": "completed-deletion-and-preserved-evidence-verified",
+    "Scope": "Only verified flat extracted P5C PNG duplicates; no recursive delete",
+    "EvidencePreservedBeforeCleanup": true,
+    "IntendedArtifactRoot": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target",
+    "Entries": [
+      {
+        "AttachmentName": "P5C-completed-history",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-artifacts\\P5C-completed-history.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "b2ad398a92167731b1dd7a479a3b18a9f0cf626b2cb1ad73abfee52550e95d90",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-results.json",
+        "Sha256": "00610c1cd6b9490023f2471cdeef103b175f8a48cac380be916c7152bbfdf17e",
+        "Bytes": 184115,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-empty-assignment",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-artifacts\\P5C-empty-assignment.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "b2ad398a92167731b1dd7a479a3b18a9f0cf626b2cb1ad73abfee52550e95d90",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-results.json",
+        "Sha256": "4aa1cfc81bf625fe6c997bfe03928ca2eedbea2ca4092c9f68902e61b1dfdd90",
+        "Bytes": 61844,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-named-allocation",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-artifacts\\P5C-named-allocation.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "b2ad398a92167731b1dd7a479a3b18a9f0cf626b2cb1ad73abfee52550e95d90",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-results.json",
+        "Sha256": "fe67eee4b482eb5ce8ca46313064a6aef0e483f9ecf3366846bacdf4d529e6e4",
+        "Bytes": 159385,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-disabled-service404",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-artifacts\\P5C-real-disabled-service404.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "b2ad398a92167731b1dd7a479a3b18a9f0cf626b2cb1ad73abfee52550e95d90",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-results.json",
+        "Sha256": "694d84231efcaaa81265fa104a0e1bae2a32bb979eb8a3c4ab0132669cc0d49a",
+        "Bytes": 89787,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-unassigned403",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-artifacts\\P5C-real-unassigned403.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "b2ad398a92167731b1dd7a479a3b18a9f0cf626b2cb1ad73abfee52550e95d90",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-full-20261214-results.json",
+        "Sha256": "4aa1cfc81bf625fe6c997bfe03928ca2eedbea2ca4092c9f68902e61b1dfdd90",
+        "Bytes": 61844,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-cancel-reason-required",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-cancel-reason-required.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "5119d615aa4ba583f05ccaad0a528da6b061cabb022f0edee1528ce6a2eb813a",
+        "Bytes": 134428,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-canceled-action-blocked",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-canceled-action-blocked.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "8db43c848252ddb52e8f52443aa774a28c60b0ca67740a5d0d958a4027a97b7d",
+        "Bytes": 82950,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-canceled-order",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-canceled-order.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "20e080bfc8cd231c0be9c9f25d7e573dc00c9f5e1ee0c1d203fa2ab51f31b977",
+        "Bytes": 271484,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-complete-result-required",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-complete-result-required.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "1fcd23c8e2496d7c70232de86bd36b4f880ead39b10dc905625e0790eebf3279",
+        "Bytes": 130343,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-completed-history",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-completed-history.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "b94e3f3e1c71c2da6e810c80bf873f9e734f5e8b631b338c3fc73f0622698fa3",
+        "Bytes": 180153,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-context-dropdown-retry",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-context-dropdown-retry.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "a22c350e379273702744212dbda3b0c7e4b1ba824fa7012381d0bcaefeb1b195",
+        "Bytes": 117522,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-context-no-results",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-context-no-results.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "f229554b4fefb4b35d267b8dfacdfa434be135d2fbab9b8eef0e19233ce4628d",
+        "Bytes": 92372,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-contextual-order",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-contextual-order.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "b22a1c66572ea9da110e3c9d0867dff4f87a2806cb864fd18f3ba55f5cd06f41",
+        "Bytes": 205675,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-delay-reason-required",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-delay-reason-required.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "826b892b8ee8ef9be2b59c0b2edf7d7f9bce3539de8d08a706bf681b38bbdd4e",
+        "Bytes": 122440,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-doctor-reviewed",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-doctor-reviewed.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "290de20fb58b48012bc74ad2b9ae2c057b591e912c6d27c24d731da0d3c3cddb",
+        "Bytes": 215747,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-empty-assignment",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-empty-assignment.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "4aa1cfc81bf625fe6c997bfe03928ca2eedbea2ca4092c9f68902e61b1dfdd90",
+        "Bytes": 61844,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-list-retry",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-list-retry.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "d772538ea806e368333afebe031a3e4897af3bd6922b019894bdc03577c08101",
+        "Bytes": 59904,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-named-allocation",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-named-allocation.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "02bd7c16ca1c5117606be454aeb3a8c3985f80a73cedb244759a3a6bf1709d1d",
+        "Bytes": 167860,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-no-search-results",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-no-search-results.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "a402b4c77fb81aefdcf0628a48db9db0193aa608e3ae4d4aedd948b3f45fd264",
+        "Bytes": 63959,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-not-performed",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-not-performed.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "cddef6c000a47d01ed585e58f1222b1c48e04e1c3d8bafc4401301ce8e8e11ff",
+        "Bytes": 155963,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-allocation-collision409",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-real-allocation-collision409.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "acc2354a1977d656f7d636ec80c15f7dfbb01aabbfa060a6925f7e4e258716c5",
+        "Bytes": 144908,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-clinical-assignment403",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-real-clinical-assignment403.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "4ef710231c5b338a8eb40b6f330e30c72608d9b516f62fdf5f9b6566b6dd461f",
+        "Bytes": 64176,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-closed-encounter409",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-real-closed-encounter409.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "29a09af2bb4d5ad62143e0fadefad0ff90ce100bad855c7471591ade9c559a5e",
+        "Bytes": 89679,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-disabled-service404",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-real-disabled-service404.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "1ebaca9bb24f2d11d08f28acbb1e3345bf10db680130ca5354815617f0d32453",
+        "Bytes": 90796,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-outside-slot409",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-real-outside-slot409.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "076e5c9caba0b22a1af6e5ae948d01b60efc105ef5b5a0a5c4a7c2befb741b15",
+        "Bytes": 80833,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-stale409",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-real-stale409.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "5d6af870e68eb72a3c87509370d8d88978f9423dbf44efc096554228595e8898",
+        "Bytes": 83247,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-real-unassigned403",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-real-unassigned403.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "b323aa979c020301676e283a5d314cacc0cba29018c78233ce07bc9b1274a989",
+        "Bytes": 62984,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-scheduled-reschedule",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-artifacts\\P5C-scheduled-reschedule.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "f6de37d7eacfb8c263d17c8be84ec49af78b0e17bbda021b074a6e7986872283",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-browser-visual-20261214-results.json",
+        "Sha256": "a1a1753712e0c5eba2a01d1e0bf1ba37ad42eb0f51fcaf0e8ae033e45ec49db1",
+        "Bytes": 269133,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-doctor-reviewed",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-post-opus-browser-20261214-artifacts\\P5C-reviewed-doctor-name.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "7ba7b269fda98c3fc606e30a007893e17eda5b1f6dbcf5287b883aa484fe4243",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-post-opus-browser-20261214-results.json",
+        "Sha256": "8ce0f7f959832a32c214d6bf62165e1f7e740c903539f2c03ca3ae6b00d8286a",
+        "Bytes": 215950,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-named-allocation",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-final-browser-20261214-artifacts\\P5C-final-allocated-list.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "ae0b1b1600f94265debf32a0caf442fb32adfa9c7dede1bf37a765b0c8058a88",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-final-browser-20261214-results.json",
+        "Sha256": "24c48d788a993e5e561ae794edb48287c5b607357203eafbae4ccd3d468a2531",
+        "Bytes": 170924,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-not-performed",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-final-browser-20261214-artifacts\\P5C-final-released-reservation.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "ae0b1b1600f94265debf32a0caf442fb32adfa9c7dede1bf37a765b0c8058a88",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-final-browser-20261214-results.json",
+        "Sha256": "17742a66dd396636a377e4a27634989211b05694ff13d233edc744a3d3f56214",
+        "Bytes": 161106,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-doctor-reviewed",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-final-browser-20261214-artifacts\\P5C-final-reviewed-doctor.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "ae0b1b1600f94265debf32a0caf442fb32adfa9c7dede1bf37a765b0c8058a88",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-final-browser-20261214-results.json",
+        "Sha256": "8043e4e77416623ed1ff3ffde9f7bd93a06f2823c3b4be13c426e37005d1e30d",
+        "Bytes": 220032,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      },
+      {
+        "AttachmentName": "P5C-scheduled-reschedule",
+        "Recreate": "Decode named PNG attachment body from retained JSON report",
+        "Path": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-final-browser-20261214-artifacts\\P5C-final-scheduled-reschedule.png",
+        "Origin": "Codex extraction of synthetic P5C browser attachment",
+        "Status": "deleted-verified",
+        "ReportSha256": "ae0b1b1600f94265debf32a0caf442fb32adfa9c7dede1bf37a765b0c8058a88",
+        "RetainedReport": "C:\\Users\\chanl\\Downloads\\PTTK\\SysDes_2026.1_Group_08\\src\\backend\\target\\p5c-final-browser-20261214-results.json",
+        "Sha256": "aa9d7c4b32a406f7bfd31a913c98fc6c095a5424fde1c5fb7ae4efd04aa3edf2",
+        "Bytes": 270454,
+        "ExclusiveReadCheck": "Succeeded after all Medora test/review runners stopped",
+        "Reason": "Exact reproducible duplicate: raw report plus selected durable evidence retained"
+      }
+    ],
+    "Retained": [],
+    "Kept": "All source/tests/migrations/dependencies/jar/classes, raw reports/logs/failuretraces,23selectedCdurablePNGs and reviewhistory remain",
+    "DeletedFiles": 33,
+    "DeletedBytes": 4543841,
+    "MetadataFinalization": "Native deletion completed; fixed hashtable Measure-Object metadata summation afterward, then verified every deleted path/report/durable SHA. No additional deletion or history reset."
+  },
+  "P5DSelectedEvidence20261215": {
+    "action": "refresh7ownedselectedPNGs-only",
+    "deletedFiles": 0,
+    "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+    "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+    "previousExactBytesPreserved": [
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-named-private-list.png",
+        "bytes": 95480,
+        "sha256": "688ff50347c40235318f93cec0f4f2c96f8655efaaedaeab285603fe62cdbbaf",
+        "rawReport": "src/backend/target/p5d-download-browser-results-20261214.json",
+        "visualInspection": "Codex viewed namedlist: eight readablecolumns, filename/namedpatient/uploader/encounter, noUUID/storageKey visible.",
+        "originalRawReportSha256": "70a36a2a63034865c39d6026acc0e80de8c143e854ad0db6ff33019402b3f8f7",
+        "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-archived-metadata.png",
+        "bytes": 98256,
+        "sha256": "05d0ba1671964fd3c64b8a64cb40ad7018329d88c1ea23adde9a107eb37f9aef",
+        "rawReport": "src/backend/target/p5d-download-browser-results-20261214.json",
+        "visualInspection": "pending",
+        "originalRawReportSha256": "70a36a2a63034865c39d6026acc0e80de8c143e854ad0db6ff33019402b3f8f7",
+        "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-content422.png",
+        "bytes": 85204,
+        "sha256": "8a82b8cad9cbed3770126975d9a1470aba9789361d48aacac4490ae5a655ebc9",
+        "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+        "visualInspection": "pending",
+        "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+        "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-unassigned403.png",
+        "bytes": 58224,
+        "sha256": "8fc291139b8d11a2a62ede1db503aa78b08ecc0e62c565cc3a239c302d66bd78",
+        "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+        "visualInspection": "pending",
+        "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+        "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-stale-archive-blocked.png",
+        "bytes": 69275,
+        "sha256": "157c1dcbb67fd8642585ed918cd06c96eb519bc5af8c736f818a693ce9387315",
+        "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+        "visualInspection": "pending",
+        "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+        "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-closed-authorized-history.png",
+        "bytes": 90262,
+        "sha256": "fcfc6c558aa174263f930e5903ac4c3293991175a973037ece5f1579fe263e5a",
+        "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+        "visualInspection": "pending",
+        "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+        "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-corrupt-storage503.png",
+        "bytes": 76309,
+        "sha256": "01e511933c426c3cbe80d51cfa8839ab72cb9d272a396ea9ef53ac8177cf928f",
+        "rawReport": "src/backend/target/p5d-third-browser-results-20261214.json",
+        "visualInspection": "pending",
+        "originalRawReportSha256": "28b524bc3efd9f0930101cc87c765570501792b3b62db2834c476caae122f211",
+        "disposition": "selectedPNGrefreshed; exactoldbytesretainedinverifiedrawreportbody"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-named-private-list.png",
+        "bytes": 95480,
+        "sha256": "391c977762fd47d90229dec34b8f2fa1218334031b3ddf2c298178928ddae0b3",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": "pending-currentrefresh",
+        "retainedRawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualFinding": "refreshpairedupload/archivefromsametest"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-archived-metadata.png",
+        "bytes": 98223,
+        "sha256": "d0acecdaedc6e15cd1d0aa619f9383334ba0625f7a9895cda3711ab9a49bf2d1",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": "pending-currentrefresh",
+        "retainedRawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualFinding": "old403imageomitsdenial; archive/closedscreenscutcriticalfields; rawAPI/browser assertions stillvalid"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-unassigned403.png",
+        "bytes": 58224,
+        "sha256": "8fc291139b8d11a2a62ede1db503aa78b08ecc0e62c565cc3a239c302d66bd78",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": "pending-currentrefresh",
+        "retainedRawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualFinding": "old403imageomitsdenial; archive/closedscreenscutcriticalfields; rawAPI/browser assertions stillvalid"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-closed-authorized-history.png",
+        "bytes": 90432,
+        "sha256": "3d32f64eaad7805fe272b1b2e8d758f18eaffd23f1b8512418238214de32fc3d",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": "pending-currentrefresh",
+        "retainedRawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualFinding": "old403imageomitsdenial; archive/closedscreenscutcriticalfields; rawAPI/browser assertions stillvalid"
+      }
+    ],
+    "current": [
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-named-private-list.png",
+        "bytes": 95497,
+        "sha256": "51cc15c6d3faa0c7a0b94463194e56808e3fc948506074de83f6b7548e9172b8",
+        "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+        "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+        "visualInspection": "pending-improved-capture"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-archived-metadata.png",
+        "bytes": 31674,
+        "sha256": "a35087fd35227098e466539589a11dc72a8b93f63ac3d91f973c752643b3ec73",
+        "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+        "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+        "visualInspection": "pending-improved-capture"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-content422.png",
+        "bytes": 85432,
+        "sha256": "eb355fab8bd38cd1a862eceacbe60198a92d3a5b45bed23af49d52d3456393df",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": "pending-currentrefresh"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-unassigned403.png",
+        "bytes": 61673,
+        "sha256": "7b76602d28fb7617bba52b1e07f283387bec31b7b26ce5fb08270e14c8b034d1",
+        "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+        "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+        "visualInspection": "pending-improved-capture"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-stale-archive-blocked.png",
+        "bytes": 69272,
+        "sha256": "a6b04ad845f6ab9b3c59d68a79f55839557264ccf04e1b0b0b6c7f4c49e1abe1",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": "pending-currentrefresh"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-closed-authorized-history.png",
+        "bytes": 71540,
+        "sha256": "1d4fede3424cdddc42aa482c8c77fcefe87aac6c48dd3afaa35f5a80983e99dd",
+        "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+        "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+        "visualInspection": "pending-improved-capture"
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-corrupt-storage503.png",
+        "bytes": 76372,
+        "sha256": "bfa6b7463cc169852cc8894fd2fe7c0d02ea081ea75480750f35264dab016f3a",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": "pending-currentrefresh"
+      }
+    ],
+    "safety": "Alltest/build/modelrunnersstopped; verifiedownedpaths/noReparsePoint, oldPNGbytesexactlymatchretainedrawreportbody. No unknownartifact/source/test/dependency/history deleted.",
+    "photoOnlyRerunReport": {
+      "file": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+      "bytes": 353605,
+      "sha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+      "casesPassed": 3
+    }
+  },
+  "P5DFinal20261215": {
+    "status": "evidence-saved-all-runners-stopped",
+    "deletedFiles": 0,
+    "kept": "Required source/test/migration/dependencies, review history/private manifests, raw failure logs/XML and final backend/browser evidence. Selected7 photos retain actual provenance; no UI product edit in final Carbon corrections. No verified disposable duplicates identified in new run artifacts; no broad target cleanup.",
+    "selectedPhotos": [
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-named-private-list.png",
+        "bytes": 95497,
+        "sha256": "51cc15c6d3faa0c7a0b94463194e56808e3fc948506074de83f6b7548e9172b8",
+        "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+        "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+        "visualInspection": {
+          "status": "Codex visually inspected current capture 15Dec2026",
+          "proof": "Named private list and assigned clinical context readable; no raw UUID primary label.",
+          "reviewerInspection": false
+        }
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-archived-metadata.png",
+        "bytes": 31674,
+        "sha256": "a35087fd35227098e466539589a11dc72a8b93f63ac3d91f973c752643b3ec73",
+        "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+        "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+        "visualInspection": {
+          "status": "Codex visually inspected current capture 15Dec2026",
+          "proof": "Archived flag/reason visible in detail element; mutating/download actions absent.",
+          "reviewerInspection": false
+        }
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-content422.png",
+        "bytes": 85432,
+        "sha256": "eb355fab8bd38cd1a862eceacbe60198a92d3a5b45bed23af49d52d3456393df",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": {
+          "status": "Codex visually inspected current capture 15Dec2026",
+          "proof": "Actual 422 invalid content visible with retry file selection.",
+          "reviewerInspection": false
+        }
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-unassigned403.png",
+        "bytes": 61673,
+        "sha256": "7b76602d28fb7617bba52b1e07f283387bec31b7b26ce5fb08270e14c8b034d1",
+        "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+        "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+        "visualInspection": {
+          "status": "Codex visually inspected current capture 15Dec2026",
+          "proof": "Actual assignment denial scrolled into view; different technician cannot access private file.",
+          "reviewerInspection": false
+        }
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-stale-archive-blocked.png",
+        "bytes": 69272,
+        "sha256": "a6b04ad845f6ab9b3c59d68a79f55839557264ccf04e1b0b0b6c7f4c49e1abe1",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": {
+          "status": "Codex visually inspected current capture 15Dec2026",
+          "proof": "Stale archive state visibly blocks submission while preserving reason input.",
+          "reviewerInspection": false
+        }
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-closed-authorized-history.png",
+        "bytes": 71540,
+        "sha256": "1d4fede3424cdddc42aa482c8c77fcefe87aac6c48dd3afaa35f5a80983e99dd",
+        "rawReport": "src/backend/target/p5d-evidence-browser-results-20261215.json",
+        "rawReportSha256": "4ed34ebdecd79630912a75b7695826b685fea0a549b64a30bafaa55d18d53c88",
+        "visualInspection": {
+          "status": "Codex visually inspected current capture 15Dec2026",
+          "proof": "COMPLETED encounter and authorized historical download visible; no upload/archive action.",
+          "reviewerInspection": false
+        }
+      },
+      {
+        "file": "src/docs/evidence/qa-2026-12-07/p5/P5D-real-corrupt-storage503.png",
+        "bytes": 76372,
+        "sha256": "bfa6b7463cc169852cc8894fd2fe7c0d02ea081ea75480750f35264dab016f3a",
+        "rawReport": "src/backend/target/p5d-pre-carbon-full-browser-results-20261215.json",
+        "rawReportSha256": "f7c6030ddc489802fdf885024bbab765131048a0cebb478f8840eb4d782e0a62",
+        "visualInspection": {
+          "status": "Codex visually inspected current capture 15Dec2026",
+          "proof": "Actual storage corruption error visible and manual retry available.",
+          "reviewerInspection": false
+        }
+      }
+    ],
+    "newApplicationFilesDuringCorrection": [],
+    "newTables": [],
+    "newDependencies": [],
+    "currentSourceManifest": "verification-p5.json:currentSourceManifest",
+    "processCheck": "No repo java/node/review driver process after final browser; unknown artifacts/shared data untouched."
+  }
+}
