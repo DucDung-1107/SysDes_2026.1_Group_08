@@ -4785,7 +4785,7 @@
     },
     "supersededBy": "finalIntegratedRun; this record remains prior206IT/87frontend/10browser milestone, not the newest source verification"
   },
-  "nextStep": "Owner authorized publishing the completed UAT screenshot set to origin/main. Check actual Git history/remote for result; preserve six protected local document edits and existing review/global-gate limits. No further business scope authorized.",
+  "nextStep": "Owner-requested28-image/font work and verified cleanup complete. Authorized two scoped commits (code/tooling, then image message update ima) to origin/main; actual hashes/push result are in Git history/remote. No new phase/P7/global51 completion implied.",
   "finalUiMarkerCorrection": {
     "requirement": "QA48 required red asterisk and required text; optional filters unmarked",
     "files": [
@@ -5199,6 +5199,276 @@
       "target": "origin/main",
       "baseCommit": "f24fa8bc6088adb46912451f8d611a00c0a46ca2",
       "scope": "106 canonical PNG, gallery/manifest, opt-in capture tooling/config and related QA records; six preexisting protected document edits excluded."
+    },
+    "supersededBy": {
+      "verification": "uatCompact20261216",
+      "historicalManifest": "git:d3889d5a6968786d50e6aad72027562647416d7b:src/docs/evidence/uat-screenshots.json",
+      "archive": "src/backend/target/uat-106-before-reduction-20261216.zip",
+      "archiveSha256": "a989f2cb3b06cc33473baedf7d7c28bfd59dd17c9cdc9a4817b5a920bff329a7",
+      "note": "Original106-image proof and hashes retained; canonical paths now point to owner-approved28-image set."
     }
+  },
+  "uatFontPreview20261216": {
+    "status": "owner-accepted-implemented-in-uatCompact20261216",
+    "authorization": "Owner requested one further font-size step and a concrete image reduction proposal before acting on the106-image set. Three samples only; no deletion/full recapture/commit/push.",
+    "baselineCommit": "d3889d5a6968786d50e6aad72027562647416d7b",
+    "changes": "Existing type tokens: secondary16px, table/labels20px, body/inputs22px, section28px, heading36px. Secondary styles continue using shared token; no business/API/DB changes.",
+    "preview": "src/backend/target/uat-font-preview-larger/preview.json",
+    "previewSha256": "daf330d550f85eb27636b0ca489e1a353fb49365406c31f85fb1403a908825f6",
+    "images": [
+      {
+        "file": "src/backend/target/uat-font-preview-larger/01-patient-list.png",
+        "sha256": "d16573b9be3e61fb4307385d87988e6826da8b60946be10dd1a264b763c751e6"
+      },
+      {
+        "file": "src/backend/target/uat-font-preview-larger/02-patient-form.png",
+        "sha256": "8c6fb42edfb7177baf60762a26a54c9ce6d5fbdcec6cdfc366ba98a79e13bc52"
+      },
+      {
+        "file": "src/backend/target/uat-font-preview-larger/03-signed-soap.png",
+        "sha256": "7d9146c250287f379d81ef3b29f72fb04dc4078b301607496d37bfd536751888"
+      }
+    ],
+    "checks": {
+      "lint": "passed/native0: uat-font-larger-lint.log",
+      "typecheck": "passed/native0: uat-font-larger-typecheck.log",
+      "browser": {
+        "stats": {
+          "startTime": "2026-12-16T14:32:59.024Z",
+          "duration": 25668.885,
+          "expected": 1,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "processExitCode": 0,
+        "log": "src/backend/target/uat-font-larger-browser.log",
+        "results": "src/backend/target/uat-font-larger-browser-results.json"
+      },
+      "layout": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "pageFits": true,
+          "dialogFits": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "pageFits": true,
+          "dialogFits": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "pageFits": true,
+          "dialogFits": true
+        }
+      ],
+      "visual": "All three actual4K images inspected. Larger text wraps some navigation/tab labels; dialog body scrolls with footer visible. No horizontal page/dialog overflow at1920/1366/390px. Canonical106 hashes unchanged.",
+      "productionBuild": "Not rerun for preview; historical backend/full-regression/review evidence unchanged."
+    },
+    "attempts": "First tool launch interrupted with empty log/no worker. Subsequent sandbox run failed before browser: PostgreSQL pg_ctl restricted-token error87. Same isolated harness succeeded outside sandbox; failure log uat-font-preview-browser.log and fixture-e7f1f002-bad6-40ac-8d44-1dd3cba286fd.log retained.",
+    "review": "Small typography/sample task; no new phase or reviewer task, all historical task IDs/counters preserved.",
+    "next": "Accepted font and28-image plan applied; see uatCompact20261216 for full real run and publication.",
+    "previousPreview": {
+      "manifest": "src/backend/target/uat-font-preview/preview.json",
+      "sha256": "33b487384f407aaf4a70f305aa8715cf3f30b5926c35d8ba61f31d170a35bd61",
+      "fonts": {
+        "tableAndLabels": 18,
+        "bodyAndInputs": 20,
+        "secondary": 14
+      }
+    },
+    "imageReductionProposal": {
+      "status": "owner-approved-applied",
+      "current": 106,
+      "coreFlowImages": 24,
+      "reportReferencedImages": 4,
+      "proposedTotal": 28,
+      "groups": [
+        {
+          "group": "Reception",
+          "files": [
+            "patients/FLOW-01-required-validation.png",
+            "patients/FLOW-04-created-in-list.png",
+            "appointments/FLOW-05-book-input.png",
+            "appointments/FLOW-10-check-in-confirmed.png"
+          ]
+        },
+        {
+          "group": "Consultation and closure",
+          "files": [
+            "encounters/FLOW-12-vitals-confirmed.png",
+            "encounters/FLOW-15-closure-blocked-409.png",
+            "encounters/FLOW-19-diagnosis-confirmed.png",
+            "encounters/FLOW-23-soap-sign-confirmed.png",
+            "encounters/FLOW-45-completed-confirmed.png"
+          ]
+        },
+        {
+          "group": "Prescription and assigned dispensing",
+          "files": [
+            "prescriptions/FLOW-24-draft-input.png",
+            "prescriptions/FLOW-26-safety-and-issue-input.png",
+            "pharmacy/FLOW-29-dispense-ten-confirmed.png"
+          ]
+        },
+        {
+          "group": "Technical service and private attachment",
+          "files": [
+            "procedures/FLOW-33-allocate-confirmed.png",
+            "attachments/FLOW-37-private-result-confirmed.png",
+            "procedures/FLOW-39-complete-confirmed.png",
+            "procedures/FLOW-41-doctor-review-confirmed.png"
+          ]
+        },
+        {
+          "group": "Collection and receipt",
+          "files": [
+            "billing/FLOW-51-payment-confirmed.png",
+            "billing/FLOW-53-receipt-download-confirmed.png"
+          ]
+        },
+        {
+          "group": "Automatic and independently approved refund",
+          "files": [
+            "refunds/FLOW-56-completed-state.png",
+            "refunds/FLOW-58-independent-approval-required-confirmed.png",
+            "refunds/FLOW-60-independent-approval-confirmed.png",
+            "refunds/FLOW-62-execute-approved-refund-confirmed.png"
+          ]
+        },
+        {
+          "group": "Revenue and audit",
+          "files": [
+            "reports/FLOW-63-cash-and-refund.png",
+            "audit/FLOW-64-immutable-history.png"
+          ]
+        }
+      ],
+      "reportReferenceCheck": {
+        "file": "doc/report/paper.tex",
+        "sha256": "58bd06490fdbbb3d997323f9af15c43e1f2d60888430eafa3665cb00d6982f18",
+        "keptNames": [
+          "UAT-03-Reception-Queue.png",
+          "UAT-05-Doctor-Encounters.png",
+          "UAT-10-Invoices.png",
+          "UAT-14-Audit-Log.png"
+        ],
+        "readOnly": true
+      },
+      "selectionRule": "Retain significant state transitions, meaningful filled input, real results, clinical safety, actual validation/closure409 and both refund branches. Remove repeated list overviews and per-button confirmation snapshots from the displayed set; keep full scenario actions/assertions and test history.",
+      "limits": "Compact clinical/financial walkthrough, not every administration/catalog screen or global51 QA completion. Four existing report image paths retained; no report/UML edits. Before any future removal recheck all references and exact proposed manifest, retain recovery through existing Git/history and original ZIP."
+    }
+  },
+  "uatCompact20261216": {
+    "status": "complete-canonical-published-and-cleaned-owner-authorized-git-publication",
+    "authorization": "Owner accepted20px table/22px input typography,28-image set and commit/push with image message update ima. Code/tooling and images will be separate commits.",
+    "sourceBaseline": "d3889d5a6968786d50e6aad72027562647416d7b",
+    "images": 28,
+    "coreFlow": 24,
+    "reportReferences": [
+      "UAT-03-Reception-Queue.png",
+      "UAT-05-Doctor-Encounters.png",
+      "UAT-10-Invoices.png",
+      "UAT-14-Audit-Log.png"
+    ],
+    "imageBytes": 10006832,
+    "flowCheckpointsExecuted": 64,
+    "run": {
+      "stats": {
+        "startTime": "2026-12-16T14:52:50.293Z",
+        "duration": 95958.461,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "scenarioCount": 1,
+      "processExitCode": 0,
+      "evidence": [
+        {
+          "file": "src/backend/target/uat-compact-published-browser.log",
+          "sha256": "625285335f1e33e5c90f59cbc4ae847ab08dff7699ea91c9bc96eef911f59824"
+        },
+        {
+          "file": "src/backend/target/uat-compact-published-browser-results.json",
+          "sha256": "bd9d2e27fe0505b6a276e1d2042cfb4435d60ebe68a538a3ef5925792f79c244"
+        },
+        {
+          "file": "src/backend/target/uat-compact-unit.log",
+          "sha256": "3d6e6e8a7247b483a8ae18e8f159e09fffdb7911c8c2dd819b4126ad7a0cba3b"
+        },
+        {
+          "file": "src/backend/target/uat-compact-final-lint.log",
+          "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
+        },
+        {
+          "file": "src/backend/target/uat-compact-final-typecheck.log",
+          "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
+        },
+        {
+          "file": "src/backend/target/uat-compact-build.log",
+          "sha256": "1720f77fa3c5ceebe527b4dcdd1a968dc1ca36d78811491b8859bf5dd8c7a3e2"
+        }
+      ]
+    },
+    "fontSizes": {
+      "secondary": 16,
+      "tableAndLabels": 20,
+      "bodyAndInputs": 22,
+      "sectionHeading": 28,
+      "pageHeading": 36
+    },
+    "checks": "91frontend unit, lint/typecheck/build passed. Final complete isolated PostgreSQL/API/browser scenario passed with0skip/retry/flaky; no backend Java suite rerun for CSS/capture work.",
+    "visualCorrections": "First successful capture hid dispensing history after reload; added actual expand+10-unit UI assertion. Next successful capture showed receipt budget instead of pending refund; added navigation to returned refund and visible Chờ phê duyệt assertion. Prior logs/results/manifests retained; final authoritative run uat-compact-published-browser-results.json.",
+    "archive": {
+      "images": 106,
+      "gitCommit": "d3889d5a6968786d50e6aad72027562647416d7b",
+      "archive": "src/backend/target/uat-106-before-reduction-20261216.zip",
+      "archiveSha256": "a989f2cb3b06cc33473baedf7d7c28bfd59dd17c9cdc9a4817b5a920bff329a7",
+      "manifestSha256": "18cca7cd38b206c657596e541143a7689397f9573578421e2f8a909f2dc3a072"
+    },
+    "publicationPlan": "src/backend/target/uat-compact-publication-plan.json",
+    "planSha256": "7b0b2b1420e6605185a618ad6adf98b70a294ef045a412fa900f3519afb31d1b",
+    "manifest": "src/docs/evidence/uat-screenshots.json",
+    "manifestSha256": "1dbd0f169cd9eb85696c1307c46a7a57ea207176820f785f49db47a50dfe2ef6",
+    "gallery": "src/docs/evidence/uat-screenshots.html",
+    "gallerySha256": "7cca77d413665658c87893928f8a529e541dad9af59047ee4852ceb4c28ba71c",
+    "cleanup": {
+      "redundantCanonicalImagesRemoved": 78,
+      "oldRemovedBytes": 22486833,
+      "duplicateStagingAndDerivedFilesRemoved": 34,
+      "duplicateBytes": 11615205,
+      "manifest": "src/backend/target/uat-compact-cleanup-manifest.json",
+      "manifestSha256": "9efbd5c200f302d11dfd1c3f6382a834c1e85d88448933ded27558e371443c28",
+      "writerCount": 0,
+      "kept": "28canonical images, gallery/manifest, original17ZIP and106ZIP, meaningful logs/results/manifests, sample photos, source/tests/dependencies/build/review history."
+    },
+    "limits": [
+      "Compact clinical/financial walkthrough, not every administration/catalog screen or full51 QA acceptance.",
+      "Desktop1920x1080 CSS/DPR2. Previously verified enlarged-font sample dialog fits1920/1366/390px; no new full mobile/accessibility suite claim.",
+      "Private attachment uses isolated test storage; no liveS3 claim.",
+      "No new reviewer task/counter or business/API/DB change. Historical review limits and P7 hold preserved."
+    ],
+    "galleryCheck": {
+      "images": 28,
+      "workflowSections": 11,
+      "allImagePathsExist": true,
+      "browser": "Actual Chromium file open passed; preview visually inspected.",
+      "preview": "src/backend/target/uat-compact-gallery-preview.png",
+      "sha256": "f94aedaab3b2253bf06b7ddd0e0e5493106ed2c1eab55c2cad6a851e62689f97"
+    },
+    "publication": {
+      "replacedImages": 28,
+      "removedRedundantImages": 78,
+      "reportReferenceNamesPreserved": 4,
+      "groupReportOrUmlEdited": false,
+      "target": "origin/main",
+      "codeCommitMessage": "Increase UI font size and focus UAT capture",
+      "imageCommitMessage": "update ima"
+    },
+    "visual": "Contact sheets and native key frames inspected; final pending-refund frame shows Chờ phê duyệt, dispensing history shows10viên, private file confirmation shows real returned filename/context, result/closure/payment states readable. Gallery viewed in Chromium with28valid paths."
   }
 }

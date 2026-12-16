@@ -20,11 +20,11 @@
   --color-control-border: #7b8b9b;
   --color-focus: #2563a6;
   --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-  --font-xs: 0.75rem;
-  --font-sm: 0.875rem;
-  --font-base: 1rem;
-  --font-lg: 1.25rem;
-  --font-xl: 1.75rem;
+  --font-xs: 1rem;
+  --font-sm: 1.25rem;
+  --font-base: 1.375rem;
+  --font-lg: 1.75rem;
+  --font-xl: 2.25rem;
   --line-body: 1.5;
   --line-heading: 1.25;
   --space-1: 0.25rem;

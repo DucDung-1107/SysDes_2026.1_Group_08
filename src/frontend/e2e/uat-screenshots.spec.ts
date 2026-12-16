@@ -8,7 +8,34 @@ import {displayDateInput, localDateTime} from '../src/lib/contracts';
 // Images are staged under target; publishing them is a separate, inspected step.
 const fixture = JSON.parse(readFileSync(process.env.MEDORA_BROWSER_FIXTURE!, 'utf8'));
 const prefix = `/api/facilities/${fixture.facilityId}`;
-const output = resolve('../backend/target/uat-screenshots-new');
+const preview = process.env.MEDORA_UAT_PREVIEW === 'true';
+const output = resolve(preview ? '../backend/target/uat-font-preview-larger' : '../backend/target/uat-screenshots-new');
+const selectedFlowFiles = new Set([
+  'patients/FLOW-01-required-validation.png',
+  'patients/FLOW-04-created-in-list.png',
+  'appointments/FLOW-05-book-input.png',
+  'appointments/FLOW-10-check-in-confirmed.png',
+  'encounters/FLOW-12-vitals-confirmed.png',
+  'encounters/FLOW-15-closure-blocked-409.png',
+  'encounters/FLOW-19-diagnosis-confirmed.png',
+  'encounters/FLOW-23-soap-sign-confirmed.png',
+  'prescriptions/FLOW-24-draft-input.png',
+  'prescriptions/FLOW-26-safety-and-issue-input.png',
+  'pharmacy/FLOW-29-dispense-ten-confirmed.png',
+  'procedures/FLOW-33-allocate-confirmed.png',
+  'attachments/FLOW-37-private-result-confirmed.png',
+  'procedures/FLOW-39-complete-confirmed.png',
+  'procedures/FLOW-41-doctor-review-confirmed.png',
+  'encounters/FLOW-45-completed-confirmed.png',
+  'billing/FLOW-51-payment-confirmed.png',
+  'billing/FLOW-53-receipt-download-confirmed.png',
+  'refunds/FLOW-56-completed-state.png',
+  'refunds/FLOW-58-independent-approval-required-confirmed.png',
+  'refunds/FLOW-60-independent-approval-confirmed.png',
+  'refunds/FLOW-62-execute-approved-refund-confirmed.png',
+  'reports/FLOW-63-cash-and-refund.png',
+  'audit/FLOW-64-immutable-history.png',
+]);
 const clients = new Map<string, APIRequestContext>();
 const captures: {file:string; route:string; requestedRoute:string; actor:string; purpose:string; sha256:string; bytes:number; httpStatus?:number; endpoint?:string}[] = [];
 let requestedRoute = '/';
@@ -176,8 +203,10 @@ async function capture(page:Page, file:string, actorName:string, purpose:string,
   await page.mouse.move(1900, 1060);
   mkdirSync(dirname(resolve(output, file)), {recursive:true});
   const bytes = await page.screenshot({path:resolve(output, file), fullPage:false, animations:'disabled', caret:'hide', scale:'device'});
-  captures.push({file, route:new URL(page.url()).pathname, requestedRoute:requestedRoute.split('?')[0], actor:actorName, purpose,
-    bytes:bytes.length, sha256:createHash('sha256').update(bytes).digest('hex')});
+  const recorded = {file, route:new URL(page.url()).pathname, requestedRoute:requestedRoute.split('?')[0], actor:actorName, purpose,
+    bytes:bytes.length, sha256:createHash('sha256').update(bytes).digest('hex')};
+  captures.push(recorded);
+  return recorded;
 }
 
 function gallery() {
@@ -214,10 +243,10 @@ function gallery() {
     @media(max-width:700px){main{padding:24px 12px}li{padding:12px}h1{font-size:26px}}@media print{nav{display:none}li{break-inside:avoid}}
     </style><main><header><h1>MEDORA · UAT theo luồng nghiệp vụ</h1>
     <p>Hồ sơ xuyên suốt: <strong>UAT Vũ Thanh Hà</strong>. Tiếp nhận → khám → kê/cấp thuốc → kỹ thuật → kết thúc → thu/hoàn tiền → báo cáo, kiểm toán.</p>
-    <p>${flow.length} ảnh theo thứ tự thao tác và ${overview.length} ảnh tổng quan. PNG 3840×2160, tiếng Việt, cùng môi trường UAT với dữ liệu giả.</p>
+    <p>${flow.length} ảnh mốc theo luồng và ${overview.length} ảnh giữ tên tham chiếu báo cáo. PNG 3840×2160; chữ bảng 20px, ô nhập 22px; dữ liệu giả.</p>
     <p>Nhấp ảnh để mở bản 4K. Các bước xác nhận chỉ được chụp sau phản hồi thật từ máy chủ; ảnh lỗi ghi đúng trạng thái bị chặn.</p></header>
     <nav aria-label="Đi đến bước trong luồng UAT">${links}</nav><ol>${flow.map((item,index)=>figure(item,index,true)).join('')}</ol>
-    <details><summary>${overview.length} ảnh tổng quan màn hình và vai trò</summary><ol>${overview.map((item,index)=>figure(item,index,false)).join('')}</ol></details></main></html>`;
+    <details><summary>${overview.length} ảnh được báo cáo tham chiếu</summary><ol>${overview.map((item,index)=>figure(item,index,false)).join('')}</ol></details></main></html>`;
 }
 
 async function captureFlow(page:Page, data:Awaited<ReturnType<typeof seed>>) {
@@ -235,12 +264,13 @@ async function captureFlow(page:Page, data:Awaited<ReturnType<typeof seed>>) {
   }
   async function shot(group:string, name:string, purpose:string, allowError=false) {
     const filename = `${group}/FLOW-${String(++step).padStart(2, '0')}-${name}.png`;
-    await capture(page, filename, currentActor, purpose, allowError);
+    if (selectedFlowFiles.has(filename)) return capture(page, filename, currentActor, purpose, allowError);
   }
   async function save(label:string, endpoint:string, group:string, name:string, status=200, readOnly=false) {
     const dialog = page.getByRole('dialog');
     const confirmation = dialog.locator('.confirmation input');
     if (await confirmation.count()) await confirmation.check();
+    if (['draft','book','safety-and-issue'].includes(name)) await dialog.evaluate(element => {element.scrollTop = 0;});
     await shot(group, `${name}-input`, `${label}: dữ liệu đã nhập, trước khi gửi.`);
     const sent = page.waitForResponse(response => response.url().endsWith(endpoint)
       && (readOnly || !['GET','HEAD'].includes(response.request().method())));
@@ -249,13 +279,33 @@ async function captureFlow(page:Page, data:Awaited<ReturnType<typeof seed>>) {
     expect(response.status(), await response.text()).toBe(status);
     await expect(dialog.getByText('Máy chủ đã xác nhận yêu cầu.', {exact:true})).toBeVisible();
     const result = readOnly ? undefined : await response.json();
-    await dialog.getByRole('button', {name:'Đóng', exact:true}).click();
-    await expect(dialog).toHaveCount(0);
-    if (await page.getByRole('tablist').count()) await showRegion(page.getByRole('tablist'));
-    else if (await page.locator('.detail-panel').count()) await showRegion(page.locator('.detail-panel'));
-    else await page.evaluate(() => window.scrollTo(0, 0));
-    await shot(group, `${name}-confirmed`, `${label}: máy chủ xác nhận và giao diện sau cập nhật, HTTP ${status}.`);
-    Object.assign(captures[captures.length-1], {httpStatus:status, endpoint});
+    // Upload confirmation contains the file metadata; other photos show updated records.
+    if (group !== 'attachments') {
+      await dialog.getByRole('button', {name:'Đóng', exact:true}).click();
+      await expect(dialog).toHaveCount(0);
+      if (name === 'independent-approval-required') {
+        expect(result.status).toBe('PENDING_APPROVAL');
+        await go('finance', `/workspace/refunds?id=${result.id}`);
+        await expect(page.locator('.detail-panel')).toContainText('Chờ phê duyệt');
+      } else if (group === 'pharmacy') {
+        const history = page.locator('.view-section').filter({has:page.getByRole('heading', {name:'Lịch sử cấp / dùng thuốc', exact:true})});
+        await history.getByRole('button', {name:'Xem thông tin', exact:true}).click();
+        await expect(history).toContainText(data.medicine.name);
+        await expect(history.getByRole('cell', {name:'10', exact:true})).toBeVisible();
+        await showRegion(history);
+      } else if (group === 'procedures' && ['complete','doctor-review'].includes(name)) {
+        await page.locator('.record-details dt').filter({hasText:/^Kết quả$/}).first().evaluate(element => element.scrollIntoView({block:'center'}));
+      } else if (name === 'completed') await showRegion(page.locator('.detail-panel'));
+      else if (await page.getByRole('tablist').count()) await showRegion(page.getByRole('tablist'));
+      else if (await page.locator('.detail-panel').count()) await showRegion(page.locator('.detail-panel'));
+      else await page.evaluate(() => window.scrollTo(0, 0));
+    }
+    const recorded = await shot(group, `${name}-confirmed`, `${label}: máy chủ xác nhận và giao diện sau cập nhật, HTTP ${status}.`);
+    if (recorded) Object.assign(recorded, {httpStatus:status, endpoint});
+    if (group === 'attachments') {
+      await dialog.getByRole('button', {name:'Đóng', exact:true}).click();
+      await expect(dialog).toHaveCount(0);
+    }
     return result;
   }
   async function tab(name:string) {
@@ -295,7 +345,8 @@ async function captureFlow(page:Page, data:Awaited<ReturnType<typeof seed>>) {
   await dialog.getByRole('combobox', {name:/Bác sĩ phụ trách/}).selectOption(fixture.actors.doctor);
   await dialog.getByRole('combobox', {name:/Dịch vụ khám/}).selectOption(fixture.serviceId);
   await dialog.getByRole('combobox', {name:/^Phòng/}).selectOption(fixture.roomId);
-  await dialog.getByLabel(/^Bắt đầu khám/).fill(displayDateInput(localDateTime(new Date(Date.parse(fixture.startsAt)+7200000).toISOString()), true));
+  // The consultation and buffer occupy30 minutes; use the gap before the second seeded booking.
+  await dialog.getByLabel(/^Bắt đầu khám/).fill(displayDateInput(localDateTime(new Date(Date.parse(fixture.startsAt)+1800000).toISOString()), true));
   const appointment = await save('Tạo lịch hẹn', '/appointments', 'appointments', 'book', 201);
   await go('reception', `/workspace/appointments?id=${appointment.id}`);
   await page.getByRole('button', {name:'Xác nhận lịch', exact:true}).click();
@@ -320,8 +371,9 @@ async function captureFlow(page:Page, data:Awaited<ReturnType<typeof seed>>) {
   await dialog.getByRole('button', {name:'Gửi kiểm tra kết thúc', exact:true}).click();
   expect((await rejected).status()).toBe(409);
   await expect(dialog.getByRole('alert')).toBeVisible();
-  await shot('encounters', 'closure-blocked-409', 'Thiếu chẩn đoán và SOAP đã ký: máy chủ chặn kết thúc, không hiện thành công.', true);
-  Object.assign(captures[captures.length-1], {httpStatus:409, endpoint:`/encounters/${encounter.id}/submit-for-closure`});
+  const blocked = await shot('encounters', 'closure-blocked-409', 'Thiếu chẩn đoán và SOAP đã ký: máy chủ chặn kết thúc, không hiện thành công.', true);
+  expect(blocked).toBeDefined();
+  Object.assign(blocked!, {httpStatus:409, endpoint:`/encounters/${encounter.id}/submit-for-closure`});
   page.once('dialog', prompt => prompt.accept());
   await dialog.getByRole('button', {name:'Hủy', exact:true}).click();
   await tab('Hồ sơ an toàn thuốc');
@@ -452,121 +504,91 @@ async function captureFlow(page:Page, data:Awaited<ReturnType<typeof seed>>) {
   await shot('reports', 'cash-and-refund', 'Báo cáo thu chi cập nhật từ các giao dịch UAT vừa thực hiện.');
   await go('auditor', '/workspace/audit');
   await shot('audit', 'immutable-history', 'Nhật ký kiểm toán lưu các bước trong luồng UAT.');
+  expect(step).toBe(64);
 }
 
-test('complete coherent UAT screenshot set on real isolated application', async ({page}) => {
+async function captureFontPreview(page:Page, data:Awaited<ReturnType<typeof seed>>) {
+  await login(page, 'reception');
+  requestedRoute = '/workspace/patients';
+  await page.goto(requestedRoute);
+  await expect(page.getByRole('table')).toContainText(data.patient.fullName);
+  await expect(page.getByRole('table')).toHaveCSS('font-size', '20px');
+  await capture(page, '01-patient-list.png', 'reception', 'Mẫu chữ lớn thêm một nấc: danh sách bệnh nhân, chữ bảng 20px.');
+  await page.getByRole('button', {name:'Tạo hồ sơ bệnh nhân', exact:true}).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel(/^Họ và tên/).fill('UAT Vũ Thanh Hà');
+  await dialog.getByLabel(/^Ngày sinh/).fill('18/06/1990');
+  await dialog.getByRole('combobox', {name:/Giới tính/}).selectOption('FEMALE');
+  await expect(dialog.getByLabel(/^Họ và tên/)).toHaveCSS('font-size', '22px');
+  await expect(dialog.getByRole('button', {name:'Tạo hồ sơ bệnh nhân', exact:true})).toBeInViewport();
+  await capture(page, '02-patient-form.png', 'reception', 'Mẫu chữ lớn thêm một nấc: biểu mẫu đã nhập, chưa gửi, chữ nhập liệu 22px.');
+
+  const layoutChecks:{width:number; height:number; pageFits:boolean; dialogFits?:boolean}[] = [];
+  for (const size of [{width:1920,height:1080}, {width:1366,height:768}, {width:390,height:844}]) {
+    await page.setViewportSize(size);
+    const layout = await dialog.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return {pageFits:document.documentElement.scrollWidth <= window.innerWidth,
+        dialogFits:bounds.left >= 0 && bounds.right <= window.innerWidth && bounds.top >= 0 && bounds.bottom <= window.innerHeight};
+    });
+    expect(layout.pageFits, `Page width at ${size.width}px`).toBe(true);
+    expect(layout.dialogFits, `Dialog bounds at ${size.width}px`).toBe(true);
+    layoutChecks.push({...size, ...layout});
+  }
+  await page.setViewportSize({width:1920,height:1080});
+  page.once('dialog', confirmation => confirmation.accept());
+  await dialog.getByRole('button', {name:'Hủy', exact:true}).click();
+  await login(page, 'doctor');
+  requestedRoute = '/workspace/encounters';
+  await page.goto(`${requestedRoute}?id=${data.encounter.id}`);
+  await expect(page.locator('.detail-panel')).toBeVisible();
+  await page.getByRole('tab', {name:'Ghi chú SOAP', exact:true}).click();
+  await showRegion(page.getByRole('tablist'));
+  await expect(page.getByRole('tabpanel')).toContainText('Đã ký');
+  await capture(page, '03-signed-soap.png', 'doctor', 'Mẫu chữ lớn: hồ sơ khám và SOAP đã ký.');
+  writeFileSync(resolve(output, 'preview.json'), JSON.stringify({kind:'synthetic-font-preview-not-published',
+    sourceCommit:process.env.MEDORA_UAT_COMMIT, viewport:{width:1920,height:1080}, deviceScaleFactor:2,
+    fonts:{secondary:16, tableAndLabels:20, bodyAndInputs:22, sectionHeading:28, pageHeading:36},
+    layoutChecks, captures}, null, 2)+'\n');
+  expect(captures).toHaveLength(3);
+}
+
+test(preview ? 'enlarged typography samples on real isolated application' : 'complete coherent UAT screenshot set on real isolated application', async ({page}) => {
   test.setTimeout(600000);
   mkdirSync(output, {recursive:true});
   try {
     const data = await seed();
-    const flowOnly = process.env.MEDORA_UAT_FLOW_ONLY === 'true';
-    if (!flowOnly) {
-    await page.goto('/');
-    await expect(page.getByRole('button', {name:'Đăng nhập', exact:true})).toBeVisible();
-    await capture(page, 'Login.png', 'anonymous', 'Đăng nhập, không hiển thị mật khẩu.');
-    let currentActor = '';
-    async function screen(name:string, route:string, file:string, purpose:string) {
-      if (currentActor !== name) {await login(page, name); currentActor = name;}
+    if (preview) {
+      await captureFontPreview(page, data);
+      return;
+    }
+    // Keep the four published report references while the walkthrough uses24 key states.
+    for (const [name, route, file, purpose] of [
+      ['reception', '/workspace/queue', 'UAT-03-Reception-Queue.png', 'Hàng đợi tiếp nhận; giữ tên ảnh báo cáo đang tham chiếu.'],
+      ['doctor', `/workspace/encounters?id=${data.encounter.id}`, 'UAT-05-Doctor-Encounters.png', 'Ngữ cảnh bác sĩ và lượt khám; giữ tên tham chiếu báo cáo.'],
+      ['cashier', '/workspace/invoices', 'UAT-10-Invoices.png', 'Danh sách hóa đơn; giữ tên tham chiếu báo cáo.'],
+      ['auditor', '/workspace/audit', 'UAT-14-Audit-Log.png', 'Nhật ký kiểm toán; giữ tên tham chiếu báo cáo.'],
+    ]) {
+      await login(page, name);
       requestedRoute = route;
       await page.goto(route);
       await expect(page.locator('#main')).toBeVisible();
       if (route.includes('?id=')) {
         await expect(page.locator('.detail-panel')).toBeVisible();
-        await page.locator('.detail-panel').evaluate(element => element.scrollIntoView({block:'start'}));
-      }
-      if (route.startsWith('/workspace/longitudinal') || route.startsWith('/workspace/medication-profile')) {
-        const tab = route.startsWith('/workspace/longitudinal') ? 'Lượt khám trước' : 'Hồ sơ an toàn thuốc';
-        await page.getByRole('tab', {name:tab, exact:true}).click();
-        await page.getByRole('tablist').evaluate(element => element.scrollIntoView({block:'start'}));
-        if (tab === 'Lượt khám trước') await expect(page.getByRole('tabpanel')).toContainText(data.previous.code);
-      }
-      if (route === '/workspace/provider-services') {
-        await page.getByRole('button', {name:'Bổ sung năng lực', exact:true}).click();
-        const dialog = page.getByRole('dialog');
-        await dialog.getByRole('searchbox').fill('Bác sĩ Minh');
-        await dialog.getByRole('combobox', {name:/Bác sĩ hoặc kỹ thuật viên/}).selectOption(fixture.actors.doctor);
-        await dialog.getByRole('combobox', {name:/Dịch vụ khám/}).selectOption(fixture.serviceId);
+        await showRegion(page.locator('.detail-panel'));
       }
       await capture(page, file, name, purpose);
-      if (route === '/workspace/provider-services') {
-        page.once('dialog', dialog => dialog.accept());
-        await page.getByRole('dialog').getByRole('button', {name:'Hủy', exact:true}).click();
-      }
     }
-    await screen('reception', '/', 'UAT-01-Reception-Home.png', 'Tổng quan tiếp nhận có lượt đang hoạt động.');
-    await screen('reception', '/workspace/appointments', 'UAT-02-Appointments.png', 'Lịch hẹn cùng ngày có dữ liệu UAT.');
-    await screen('reception', '/workspace/queue', 'UAT-03-Reception-Queue.png', 'Hàng đợi tiếp nhận, các trạng thái khác nhau.');
-    await screen('reception', '/workspace/patients', 'UAT-15-Patients.png', 'Danh sách hồ sơ hành chính UAT.');
-    await screen('nurse', `/workspace/encounters?id=${data.encounter.id}`, 'UAT-04-Nurse-Encounters.png', 'Điều dưỡng xem đúng lượt được phân công.');
-    await page.getByRole('tab', {name:'Sinh hiệu', exact:true}).click();
-    await page.getByRole('tablist').evaluate(element => element.scrollIntoView({block:'start'}));
-    await capture(page, 'UAT-37-Vitals.png', 'nurse', 'Sinh hiệu đã xác nhận từ API thật.');
-    await screen('doctor', `/workspace/encounters?id=${data.encounter.id}`, 'UAT-05-Doctor-Encounters.png', 'Bác sĩ và ngữ cảnh lượt khám.');
-    await page.getByRole('tab', {name:'Ghi chú SOAP', exact:true}).click();
-    await page.getByRole('tablist').evaluate(element => element.scrollIntoView({block:'start'}));
-    await capture(page, 'UAT-38-Signed-SOAP.png', 'doctor', 'Ghi chú SOAP đã ký.');
-    await screen('doctor', '/workspace/encounters', 'PatientList-doctor.png', 'Danh sách lượt khám thuộc bác sĩ.');
-    await screen('doctor', `/workspace/longitudinal?id=${data.encounter.id}`, 'UAT-16-Prior-Encounters.png', 'Đường dẫn hồ sơ trước qua ngữ cảnh được phân công.');
-    await screen('doctor', `/workspace/medication-profile?id=${data.encounter.id}`, 'UAT-17-Medication-Profile.png', 'Hồ sơ an toàn thuốc đã cập nhật.');
-    await screen('doctor', '/workspace/prescriptions', 'UAT-06-Prescriptions.png', 'Đơn đã phát hành có tên người bệnh.');
-    await screen('doctor', '/workspace/procedures', 'UAT-07-Service-Orders.png', 'Chỉ định đã được phân công kỹ thuật.');
-    await screen('doctor', '/workspace/attachments', 'UAT-18-Private-Attachments.png', 'Tệp riêng tư trong phạm vi lượt khám.');
-    await screen('doctor', `/workspace/inbox?id=${data.notification.id}`, 'UAT-19-Inbox.png', 'Thông báo nội bộ đã chuyển đúng người nhận.');
-    await screen('pharm', `/workspace/pharmacy?id=${data.rx.id}`, 'UAT-08-Pharmacy-Queue.png', 'Nhà thuốc được phân công, đã cấp một phần.');
-    await screen('tech', `/workspace/procedure-queue?id=${data.order.id}`, 'UAT-09-Technician-Queue.png', 'Kỹ thuật viên xem đúng chỉ định được phân công.');
-    await screen('cashier', '/workspace/invoices', 'UAT-10-Invoices.png', 'Hóa đơn đã thanh toán của lượt hoàn tất.');
-    await screen('cashier', '/workspace/receipts', 'UAT-11-Receipts.png', 'Khoản thu và số còn có thể hoàn.');
-    await screen('finance', `/workspace/refunds?id=${data.refund.id}`, 'UAT-20-Refunds.png', 'Hoàn nội bộ theo chính sách, có lịch sử.');
-    for (const [route, file, purpose] of [
-      ['operations', 'UAT-12-Operations-Report.png', 'Báo cáo vận hành có dữ liệu từ luồng UAT.'],
-      ['revenue', 'UAT-13-Revenue-Report.png', 'Báo cáo thu chi có khoản thu và hoàn nội bộ.'],
-      ['medications', 'UAT-21-Medications.png', 'Danh mục thuốc giả lập.'],
-      ['medication-rules', 'UAT-22-Medication-Rules.png', 'Quy tắc an toàn giả lập.'],
-      ['medication-policy', 'UAT-23-Medication-Policy.png', 'Nguồn chính sách thuốc được bật.'],
-      ['prices', 'UAT-24-Service-Prices.png', 'Bảng giá dịch vụ và hiệu lực.'],
-      ['clinic-policy', 'UAT-25-Clinic-Policy.png', 'Chính sách hoàn nội bộ và duyệt ra về.'],
-      ['discharge-approvals', 'UAT-26-Discharge-Approvals.png', 'Yêu cầu duyệt ra về chờ quyết định.'],
-      ['notification-templates', 'UAT-27-Notification-Templates.png', 'Mẫu thông báo nội bộ.'],
-      ['diagnosis-admin', 'UAT-28-Diagnosis-Catalog.png', 'Danh mục chẩn đoán minh họa.'],
-    ]) await screen('manager', `/workspace/${route}`, file, purpose);
-    await screen('reception', '/workspace/notifications', 'UAT-29-Sent-Notifications.png', 'Trạng thái thông báo đã gửi.');
-    await screen('registrar', '/workspace/merges', 'UAT-30-Merge-Requests.png', 'Hồ sơ yêu cầu xác minh hợp nhất.');
-    for (const [route, file, purpose] of [
-      ['rooms', 'UAT-31-Rooms.png', 'Phòng khám và phòng kỹ thuật.'],
-      ['services', 'UAT-32-Services.png', 'Dịch vụ và thời lượng xếp lịch.'],
-      ['staff-schedules', 'UAT-33-Staff-Schedules.png', 'Ca làm phục vụ nguồn lực trong ngày.'],
-      ['provider-services', 'UAT-34-Provider-Services.png', 'Biểu mẫu quản lý năng lực dịch vụ.'],
-      ['accounts', 'UAT-35-Staff-Accounts.png', 'Nhân sự UAT theo vai trò độc lập.'],
-      ['roles', 'UAT-36-Roles.png', 'Danh mục vai trò và phân quyền.'],
-    ]) await screen('admin', `/workspace/${route}`, file, purpose);
-    await screen('auditor', '/workspace/audit', 'UAT-14-Audit-Log.png', 'Audit ghi nhận các thao tác UAT thật, không narrative lâm sàng.');
-    await login(page, 'auditor'); currentActor = 'auditor';
-    await page.goto('/workspace/patient-audit');
-    requestedRoute = '/workspace/patient-audit';
-    await page.getByRole('searchbox').fill(data.patient.fullName);
-    await page.getByRole('combobox', {name:/Bệnh nhân/}).selectOption(data.patient.id);
-    await page.getByRole('button', {name:'Áp dụng bộ lọc', exact:true}).click();
-    await expect(page.locator('table')).toBeVisible();
-    await capture(page, 'UAT-39-Patient-Audit.png', 'auditor', 'Lịch sử kiểm toán hồ sơ được chọn bằng tên.');
-    await login(page, 'doctor'); currentActor = 'doctor';
-    await page.goto('/workspace/availability');
-    requestedRoute = '/workspace/availability';
-    await page.getByRole('searchbox').fill('Bác sĩ Minh');
-    await page.getByRole('combobox', {name:/Bác sĩ phụ trách/}).selectOption(fixture.actors.doctor);
-    await page.getByRole('combobox', {name:/Dịch vụ khám/}).selectOption(fixture.serviceId);
-    await page.getByRole('combobox', {name:/^Phòng/}).selectOption(fixture.roomId);
-    await page.getByRole('button', {name:'Áp dụng bộ lọc', exact:true}).click();
-    await expect(page.locator('table')).toBeVisible();
-    await capture(page, 'Khung giờ trống - doctor.png', 'doctor', 'Khung trống đã tra qua tên bác sĩ/dịch vụ/phòng.');
-    expect(captures).toHaveLength(42);
-    }
+    expect(captures).toHaveLength(4);
     await captureFlow(page, data);
     writeFileSync(resolve(output, 'manifest.json'), JSON.stringify({synthetic:true, sourceCommit:process.env.MEDORA_UAT_COMMIT,
       viewport:{width:1920, height:1080}, deviceScaleFactor:2, pixels:{width:3840, height:2160}, locale:'vi-VN',
-      timezone:'Asia/Ho_Chi_Minh', overviewIncluded:!flowOnly,
+      timezone:'Asia/Ho_Chi_Minh', overviewIncluded:true, selection:'24-core-flow-and4-report-references',
+      fonts:{secondary:16, tableAndLabels:20, bodyAndInputs:22, sectionHeading:28, pageHeading:36},
       app:'Real Next frontend with isolated PostgreSQL/API fixture; dev indicator disabled by documented configuration', captures}, null, 2)+'\n');
     writeFileSync(resolve(output, 'index.html'), gallery());
-    expect(captures).toHaveLength(flowOnly ? 64 : 106);
+    expect(captures).toHaveLength(28);
+    expect(captures.filter(item => item.file.includes('/FLOW-')).map(item => item.file).sort()).toEqual([...selectedFlowFiles].sort());
   } finally {
     await Promise.all([...clients.values()].map(client => client.dispose()));
   }

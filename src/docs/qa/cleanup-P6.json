@@ -1167,5 +1167,27 @@
         "manifestSha256": "6394ec887fd70c5f57020fa29e73b8f2c06eb79cabb3c0b970343f179828506e",
         "verification": "106 canonical PNG checksums reverified immediately before deletion;108 stage files and13 derived contact sheets only, no reparse points, each target exclusively readable, saved per-file SHA inventory and checkpoint before deletion; all121targets absent afterward.",
         "remainingCanonicalImages": 106
+    },
+    "uatCompact20261216": {
+        "status": "complete",
+        "canonicalImagesRemoved": 78,
+        "canonicalRemovedBytes": 22486833,
+        "reason": "Owner approved24core+4report-reference images; all106original hashes matched exact saved plan before copying28and removing78. Four report names and report text hash preserved.",
+        "publicationPlan": "src/backend/target/uat-compact-publication-plan.json",
+        "publicationPlanSha256": "7b0b2b1420e6605185a618ad6adf98b70a294ef045a412fa900f3519afb31d1b",
+        "backup": {
+            "images": 106,
+            "gitCommit": "d3889d5a6968786d50e6aad72027562647416d7b",
+            "archive": "src/backend/target/uat-106-before-reduction-20261216.zip",
+            "archiveSha256": "a989f2cb3b06cc33473baedf7d7c28bfd59dd17c9cdc9a4817b5a920bff329a7",
+            "manifestSha256": "18cca7cd38b206c657596e541143a7689397f9573578421e2f8a909f2dc3a072"
+        },
+        "duplicateFilesDeleted": 34,
+        "duplicateBytesDeleted": 11615205,
+        "duplicateManifest": "src/backend/target/uat-compact-cleanup-manifest.json",
+        "duplicateManifestSha256": "9efbd5c200f302d11dfd1c3f6382a834c1e85d88448933ded27558e371443c28",
+        "verification": "Native PowerShell literal paths under resolved boundaries; no reparse points, writerCount0, exclusive file reads, saved checkpoint/inventories before removal; all28canonical SHA matched before duplicate deletion.",
+        "kept": "Canonical28PNG and gallery/manifest; original17/106ZIP archives; logs/results/sample decision evidence; source/tests/build/dependencies/review history.",
+        "recreate": "Opt-in capture command in src/docs/evidence/uat-screenshots.json; old106set recoverable from d3889d5 and ZIP."
     }
 }
