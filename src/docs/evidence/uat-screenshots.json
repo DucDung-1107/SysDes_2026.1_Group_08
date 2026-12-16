@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "sourceCommit": "f24fa8bc6088adb46912451f8d611a00c0a46ca2",
+  "sourceCommit": "d3889d5a6968786d50e6aad72027562647416d7b",
   "viewport": {
     "width": 1920,
     "height": 1080
@@ -13,385 +13,51 @@
   "locale": "vi-VN",
   "timezone": "Asia/Ho_Chi_Minh",
   "overviewIncluded": true,
+  "selection": "24-core-flow-and4-report-references",
+  "fonts": {
+    "secondary": 16,
+    "tableAndLabels": 20,
+    "bodyAndInputs": 22,
+    "sectionHeading": 28,
+    "pageHeading": 36
+  },
   "app": "Real Next frontend with isolated PostgreSQL/API fixture; dev indicator disabled by documented configuration",
   "captures": [
-    {
-      "file": "Login.png",
-      "route": "/",
-      "requestedRoute": "/",
-      "actor": "anonymous",
-      "purpose": "Đăng nhập, không hiển thị mật khẩu.",
-      "bytes": 167581,
-      "sha256": "c48a77b8cd368f285042890959d8559bc5481ce1239c2423bd136fa3616536d7"
-    },
-    {
-      "file": "UAT-01-Reception-Home.png",
-      "route": "/",
-      "requestedRoute": "/",
-      "actor": "reception",
-      "purpose": "Tổng quan tiếp nhận có lượt đang hoạt động.",
-      "bytes": 285656,
-      "sha256": "027bbf90b3bc0ad72d5f2908640436139a007b5838940b4f842ec10a3b03ba53"
-    },
-    {
-      "file": "UAT-02-Appointments.png",
-      "route": "/workspace/appointments",
-      "requestedRoute": "/workspace/appointments",
-      "actor": "reception",
-      "purpose": "Lịch hẹn cùng ngày có dữ liệu UAT.",
-      "bytes": 242904,
-      "sha256": "32d0f50f677bcf65180afa94023986083de60bf968c60c85226bdf6464746c3c"
-    },
     {
       "file": "UAT-03-Reception-Queue.png",
       "route": "/workspace/queue",
       "requestedRoute": "/workspace/queue",
       "actor": "reception",
-      "purpose": "Hàng đợi tiếp nhận, các trạng thái khác nhau.",
-      "bytes": 265536,
-      "sha256": "3709af656c01d7460e8c319de9a9b18f3d062554b25d7bb6eeb3902db7df08b0"
-    },
-    {
-      "file": "UAT-15-Patients.png",
-      "route": "/workspace/patients",
-      "requestedRoute": "/workspace/patients",
-      "actor": "reception",
-      "purpose": "Danh sách hồ sơ hành chính UAT.",
-      "bytes": 289195,
-      "sha256": "06967008b2f4ee439ee9886b9292171af28f181b6daa722351dd3a3868e6e7b1"
-    },
-    {
-      "file": "UAT-04-Nurse-Encounters.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "nurse",
-      "purpose": "Điều dưỡng xem đúng lượt được phân công.",
-      "bytes": 308870,
-      "sha256": "4570e6fab75a85fc7c596bc013e2b5ea2781018de90f68be5057cf5d7aa504e9"
-    },
-    {
-      "file": "UAT-37-Vitals.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "nurse",
-      "purpose": "Sinh hiệu đã xác nhận từ API thật.",
-      "bytes": 259541,
-      "sha256": "7bb76582bead50cfc8c1797699fa5afe55125bfce61a6539b0690eb42047eeee"
+      "purpose": "Hàng đợi tiếp nhận; giữ tên ảnh báo cáo đang tham chiếu.",
+      "bytes": 343908,
+      "sha256": "6673d9c43bc6574d2a03772ba637fb1dd7659908f749469ea922feee7f8d1fa1"
     },
     {
       "file": "UAT-05-Doctor-Encounters.png",
       "route": "/workspace/encounters",
       "requestedRoute": "/workspace/encounters",
       "actor": "doctor",
-      "purpose": "Bác sĩ và ngữ cảnh lượt khám.",
-      "bytes": 310477,
-      "sha256": "6d7667f7652f08d959128398c6525c0daeffb90f2975c03c2b22c88bf242c96f"
-    },
-    {
-      "file": "UAT-38-Signed-SOAP.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Ghi chú SOAP đã ký.",
-      "bytes": 284638,
-      "sha256": "6a40f9ac51aedd8e88eb8b8ba4d072fcf1bdb2ce123d4e28267d8a996c772354"
-    },
-    {
-      "file": "PatientList-doctor.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Danh sách lượt khám thuộc bác sĩ.",
-      "bytes": 298161,
-      "sha256": "d1d6e435daf67336c00f564879ef3277bf26012366431ad8ff758fc02a2c0612"
-    },
-    {
-      "file": "UAT-16-Prior-Encounters.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/longitudinal",
-      "actor": "doctor",
-      "purpose": "Đường dẫn hồ sơ trước qua ngữ cảnh được phân công.",
-      "bytes": 326529,
-      "sha256": "18b8c19560c2aac01f2b25a77957f243a76f702d62e22304d77ae62830c7632d"
-    },
-    {
-      "file": "UAT-17-Medication-Profile.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/medication-profile",
-      "actor": "doctor",
-      "purpose": "Hồ sơ an toàn thuốc đã cập nhật.",
-      "bytes": 289033,
-      "sha256": "56cdf0e687a57f5aac9fab79fc9644e7235cf33f6235c083bb4ce04193b81680"
-    },
-    {
-      "file": "UAT-06-Prescriptions.png",
-      "route": "/workspace/prescriptions",
-      "requestedRoute": "/workspace/prescriptions",
-      "actor": "doctor",
-      "purpose": "Đơn đã phát hành có tên người bệnh.",
-      "bytes": 265452,
-      "sha256": "b4e4cab5f542fcd631ace70d9b0b97c5d6d3714c88ccdd986d938809d28357ef"
-    },
-    {
-      "file": "UAT-07-Service-Orders.png",
-      "route": "/workspace/procedures",
-      "requestedRoute": "/workspace/procedures",
-      "actor": "doctor",
-      "purpose": "Chỉ định đã được phân công kỹ thuật.",
-      "bytes": 276862,
-      "sha256": "abce1d17a661254726b1a2260eed522765d90c599bf2af7ccb4dd8b223f81904"
-    },
-    {
-      "file": "UAT-18-Private-Attachments.png",
-      "route": "/workspace/attachments",
-      "requestedRoute": "/workspace/attachments",
-      "actor": "doctor",
-      "purpose": "Tệp riêng tư trong phạm vi lượt khám.",
-      "bytes": 244440,
-      "sha256": "ba349b954bc08327cb163441fa8032891b56ae8bc9492cd76445b232562f1191"
-    },
-    {
-      "file": "UAT-19-Inbox.png",
-      "route": "/workspace/inbox",
-      "requestedRoute": "/workspace/inbox",
-      "actor": "doctor",
-      "purpose": "Thông báo nội bộ đã chuyển đúng người nhận.",
-      "bytes": 281620,
-      "sha256": "f957f985e7fd45a94a88bf1c646d3287c3f8d6c1cf15dd1754d4d37bc512cfd2"
-    },
-    {
-      "file": "UAT-08-Pharmacy-Queue.png",
-      "route": "/workspace/pharmacy",
-      "requestedRoute": "/workspace/pharmacy",
-      "actor": "pharm",
-      "purpose": "Nhà thuốc được phân công, đã cấp một phần.",
-      "bytes": 239895,
-      "sha256": "4bb16e2ad61bf3077894ced3bd59a5f9358a32e029df75b2d11eb7575ac68e2b"
-    },
-    {
-      "file": "UAT-09-Technician-Queue.png",
-      "route": "/workspace/procedure-queue",
-      "requestedRoute": "/workspace/procedure-queue",
-      "actor": "tech",
-      "purpose": "Kỹ thuật viên xem đúng chỉ định được phân công.",
-      "bytes": 274814,
-      "sha256": "b0467d9636b8d7e07d3824be52deb3723ec33436c835c11fd62b0a51f797e8e8"
+      "purpose": "Ngữ cảnh bác sĩ và lượt khám; giữ tên tham chiếu báo cáo.",
+      "bytes": 369072,
+      "sha256": "eb02b6e885afb1f084fa70c26bbdf33de088ceac1f0cbfa3454ef29989d0bbf1"
     },
     {
       "file": "UAT-10-Invoices.png",
       "route": "/workspace/invoices",
       "requestedRoute": "/workspace/invoices",
       "actor": "cashier",
-      "purpose": "Hóa đơn đã thanh toán của lượt hoàn tất.",
-      "bytes": 196787,
-      "sha256": "d7274abd2c25b9f1d8e89d9707090677d7ff3ade9e7ba199607d98019bf39211"
-    },
-    {
-      "file": "UAT-11-Receipts.png",
-      "route": "/workspace/receipts",
-      "requestedRoute": "/workspace/receipts",
-      "actor": "cashier",
-      "purpose": "Khoản thu và số còn có thể hoàn.",
-      "bytes": 199198,
-      "sha256": "0f5ab6653479959f4d75cc8f16d38c45c956ada3168550563ee7de6c699e64a1"
-    },
-    {
-      "file": "UAT-20-Refunds.png",
-      "route": "/workspace/refunds",
-      "requestedRoute": "/workspace/refunds",
-      "actor": "finance",
-      "purpose": "Hoàn nội bộ theo chính sách, có lịch sử.",
-      "bytes": 268927,
-      "sha256": "e99029c7cd9d2f8fc08cc6e38ccc0c7bd7b675362a2e6bf5326b93d146a987db"
-    },
-    {
-      "file": "UAT-12-Operations-Report.png",
-      "route": "/workspace/operations",
-      "requestedRoute": "/workspace/operations",
-      "actor": "manager",
-      "purpose": "Báo cáo vận hành có dữ liệu từ luồng UAT.",
-      "bytes": 231839,
-      "sha256": "ab7225369f289b7e8f44065ff6a73f5b4f576619452b089d4fdba39eec933b31"
-    },
-    {
-      "file": "UAT-13-Revenue-Report.png",
-      "route": "/workspace/revenue",
-      "requestedRoute": "/workspace/revenue",
-      "actor": "manager",
-      "purpose": "Báo cáo thu chi có khoản thu và hoàn nội bộ.",
-      "bytes": 229630,
-      "sha256": "bd0f1faca28d8756e6718188cf3883c4428cd8b57c977cc740a6d0c343a67587"
-    },
-    {
-      "file": "UAT-21-Medications.png",
-      "route": "/workspace/medications",
-      "requestedRoute": "/workspace/medications",
-      "actor": "manager",
-      "purpose": "Danh mục thuốc giả lập.",
-      "bytes": 242638,
-      "sha256": "09e9196cf37ffa4affcc33e068b7e245ad00c4265cb218ae0a8fcd1d94ac2d8e"
-    },
-    {
-      "file": "UAT-22-Medication-Rules.png",
-      "route": "/workspace/medication-rules",
-      "requestedRoute": "/workspace/medication-rules",
-      "actor": "manager",
-      "purpose": "Quy tắc an toàn giả lập.",
-      "bytes": 266521,
-      "sha256": "74391812ebc50922c682d76086227eae04514d9440acdbd464ad8c19b10d9369"
-    },
-    {
-      "file": "UAT-23-Medication-Policy.png",
-      "route": "/workspace/medication-policy",
-      "requestedRoute": "/workspace/medication-policy",
-      "actor": "manager",
-      "purpose": "Nguồn chính sách thuốc được bật.",
-      "bytes": 236709,
-      "sha256": "f4e681f4536080fa632449755adb20831f069da38fc620c76d02126df7a05760"
-    },
-    {
-      "file": "UAT-24-Service-Prices.png",
-      "route": "/workspace/prices",
-      "requestedRoute": "/workspace/prices",
-      "actor": "manager",
-      "purpose": "Bảng giá dịch vụ và hiệu lực.",
-      "bytes": 233112,
-      "sha256": "2a861d4e4f39e1f0cfd646a817dc6cbecfd5b597bad3e8cabc677ea1685efdce"
-    },
-    {
-      "file": "UAT-25-Clinic-Policy.png",
-      "route": "/workspace/clinic-policy",
-      "requestedRoute": "/workspace/clinic-policy",
-      "actor": "manager",
-      "purpose": "Chính sách hoàn nội bộ và duyệt ra về.",
-      "bytes": 217811,
-      "sha256": "b3309806ba0a9862d8f2d08d99600bc0cea3ebb800bcd4562845ed6cb470a4cd"
-    },
-    {
-      "file": "UAT-26-Discharge-Approvals.png",
-      "route": "/workspace/discharge-approvals",
-      "requestedRoute": "/workspace/discharge-approvals",
-      "actor": "manager",
-      "purpose": "Yêu cầu duyệt ra về chờ quyết định.",
-      "bytes": 243124,
-      "sha256": "c9d52186a875ab20e49a6378d6bfc103cdbb34dc846923567d67e702c1ac7359"
-    },
-    {
-      "file": "UAT-27-Notification-Templates.png",
-      "route": "/workspace/notification-templates",
-      "requestedRoute": "/workspace/notification-templates",
-      "actor": "manager",
-      "purpose": "Mẫu thông báo nội bộ.",
-      "bytes": 228965,
-      "sha256": "50ebd5f6b965bb571860ec781024f10e8d2c69b23e3ef5bed5282871f0a25e29"
-    },
-    {
-      "file": "UAT-28-Diagnosis-Catalog.png",
-      "route": "/workspace/diagnosis-admin",
-      "requestedRoute": "/workspace/diagnosis-admin",
-      "actor": "manager",
-      "purpose": "Danh mục chẩn đoán minh họa.",
-      "bytes": 233519,
-      "sha256": "419b3348c5cdf71e22ac3ef228d13b364e9f5522d0528a9412820975039a07ef"
-    },
-    {
-      "file": "UAT-29-Sent-Notifications.png",
-      "route": "/workspace/notifications",
-      "requestedRoute": "/workspace/notifications",
-      "actor": "reception",
-      "purpose": "Trạng thái thông báo đã gửi.",
-      "bytes": 244833,
-      "sha256": "bf0f84879ab08fc7b716eee3f72215a25f8e11b1d86f15edc9e4ebd2887a9c04"
-    },
-    {
-      "file": "UAT-30-Merge-Requests.png",
-      "route": "/workspace/merges",
-      "requestedRoute": "/workspace/merges",
-      "actor": "registrar",
-      "purpose": "Hồ sơ yêu cầu xác minh hợp nhất.",
-      "bytes": 199506,
-      "sha256": "8b197f02732b5347f4a91b9a7d448ba0342c85557e5fbf503c50a935adf3e83b"
-    },
-    {
-      "file": "UAT-31-Rooms.png",
-      "route": "/workspace/rooms",
-      "requestedRoute": "/workspace/rooms",
-      "actor": "admin",
-      "purpose": "Phòng khám và phòng kỹ thuật.",
-      "bytes": 230922,
-      "sha256": "97edc9af6d44061b363da971b873ca2f05e34ccd769b28e573b82cd6982e7eeb"
-    },
-    {
-      "file": "UAT-32-Services.png",
-      "route": "/workspace/services",
-      "requestedRoute": "/workspace/services",
-      "actor": "admin",
-      "purpose": "Dịch vụ và thời lượng xếp lịch.",
-      "bytes": 230202,
-      "sha256": "962a31d333237c85480cf029054a76ecec2b185188506824eb68110756d2b289"
-    },
-    {
-      "file": "UAT-33-Staff-Schedules.png",
-      "route": "/workspace/staff-schedules",
-      "requestedRoute": "/workspace/staff-schedules",
-      "actor": "admin",
-      "purpose": "Ca làm phục vụ nguồn lực trong ngày.",
-      "bytes": 247396,
-      "sha256": "e2fc0bd27490ddd1373ab21bef2df952c97a367162398e6d9df26d623e0fc531"
-    },
-    {
-      "file": "UAT-34-Provider-Services.png",
-      "route": "/workspace/provider-services",
-      "requestedRoute": "/workspace/provider-services",
-      "actor": "admin",
-      "purpose": "Biểu mẫu quản lý năng lực dịch vụ.",
-      "bytes": 288321,
-      "sha256": "cec1c71b5bc7b2e0ab3ca963a0c81da075ab8c7aa073c4c5a32baf0041eaee62"
-    },
-    {
-      "file": "UAT-35-Staff-Accounts.png",
-      "route": "/workspace/accounts",
-      "requestedRoute": "/workspace/accounts",
-      "actor": "admin",
-      "purpose": "Nhân sự UAT theo vai trò độc lập.",
-      "bytes": 357613,
-      "sha256": "f47754a7e29b6b41d51d1c42b2117e21b9d36286f92bab1b7e26ee795f94b4a4"
-    },
-    {
-      "file": "UAT-36-Roles.png",
-      "route": "/workspace/roles",
-      "requestedRoute": "/workspace/roles",
-      "actor": "admin",
-      "purpose": "Danh mục vai trò và phân quyền.",
-      "bytes": 271531,
-      "sha256": "9c8e57a5b6184476eb0ce188a2689c4df2f9e23ab7d5bb14d850c49ecb61451c"
+      "purpose": "Danh sách hóa đơn; giữ tên tham chiếu báo cáo.",
+      "bytes": 257585,
+      "sha256": "d60e9899a940740ad7811549981b4156b68b01e246cf86d96efa8729c0755ffd"
     },
     {
       "file": "UAT-14-Audit-Log.png",
       "route": "/workspace/audit",
       "requestedRoute": "/workspace/audit",
       "actor": "auditor",
-      "purpose": "Audit ghi nhận các thao tác UAT thật, không narrative lâm sàng.",
-      "bytes": 323886,
-      "sha256": "9482e04b7600c8ffc15359d8fb3cded962dbf7cb9f4bd9076ac10b3a3839b2e3"
-    },
-    {
-      "file": "UAT-39-Patient-Audit.png",
-      "route": "/workspace/patient-audit",
-      "requestedRoute": "/workspace/patient-audit",
-      "actor": "auditor",
-      "purpose": "Lịch sử kiểm toán hồ sơ được chọn bằng tên.",
-      "bytes": 326423,
-      "sha256": "398bfe3b7104ae4936ab50ce63c7b5f22499a1a549d45bdf6fe6cdd81d1004c0"
-    },
-    {
-      "file": "Khung giờ trống - doctor.png",
-      "route": "/workspace/availability",
-      "requestedRoute": "/workspace/availability",
-      "actor": "doctor",
-      "purpose": "Khung trống đã tra qua tên bác sĩ/dịch vụ/phòng.",
-      "bytes": 292735,
-      "sha256": "f4bc4b811f9493ca3b2fb0957162502cbceffefc534e458c544806e45d1cd8da"
+      "purpose": "Nhật ký kiểm toán; giữ tên tham chiếu báo cáo.",
+      "bytes": 399974,
+      "sha256": "f2f86232b31790dfddb8d6669c34e0a9dfcbc598a62d987f184b638b08cbe5b2"
     },
     {
       "file": "patients/FLOW-01-required-validation.png",
@@ -399,28 +65,8 @@
       "requestedRoute": "/workspace/patients",
       "actor": "reception",
       "purpose": "Thiếu thông tin bắt buộc: hiện lỗi tại trường, chưa gửi POST.",
-      "bytes": 416975,
-      "sha256": "131eefbd6e2604d4e71146e3bd80ed63588540a93cb14e4b9b179498cfe14b48"
-    },
-    {
-      "file": "patients/FLOW-02-create-patient-input.png",
-      "route": "/workspace/patients",
-      "requestedRoute": "/workspace/patients",
-      "actor": "reception",
-      "purpose": "Tạo hồ sơ bệnh nhân: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 394356,
-      "sha256": "9720b6d43d1cd3998547a4c827fb00afddfad308f4329759fbd49f14e750c004"
-    },
-    {
-      "file": "patients/FLOW-03-create-patient-confirmed.png",
-      "route": "/workspace/patients",
-      "requestedRoute": "/workspace/patients",
-      "actor": "reception",
-      "purpose": "Tạo hồ sơ bệnh nhân: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.",
-      "bytes": 304584,
-      "sha256": "3a7fa4128c0b1404af6ade90bc5b571dc619fb6ce4a747317f5bb4547617c991",
-      "httpStatus": 201,
-      "endpoint": "/patients"
+      "bytes": 530258,
+      "sha256": "dd99dc3d24dd965138e97154e73b7c01965f33630fdd08a4990fce91cd21a8e9"
     },
     {
       "file": "patients/FLOW-04-created-in-list.png",
@@ -428,8 +74,8 @@
       "requestedRoute": "/workspace/patients",
       "actor": "reception",
       "purpose": "Mở hồ sơ vừa tạo, đối chiếu tên, mã bệnh nhân và ngày sinh trước khi đặt lịch.",
-      "bytes": 271763,
-      "sha256": "3aec8e9df25bb9a6141455cd689d7a87e9590dd162c4e8ca37f6a6c091987949"
+      "bytes": 333628,
+      "sha256": "00f5e77f3a13d1ca2150c35a0ae4c1cd2cbbd152940d383a3d37adad2fa2a925"
     },
     {
       "file": "appointments/FLOW-05-book-input.png",
@@ -437,48 +83,8 @@
       "requestedRoute": "/workspace/appointments",
       "actor": "reception",
       "purpose": "Tạo lịch hẹn: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 376914,
-      "sha256": "0ac1545a8c115f6ec170583567a15c1fcabeb668cf97a4f04dc4331f1fb1909e"
-    },
-    {
-      "file": "appointments/FLOW-06-book-confirmed.png",
-      "route": "/workspace/appointments",
-      "requestedRoute": "/workspace/appointments",
-      "actor": "reception",
-      "purpose": "Tạo lịch hẹn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.",
-      "bytes": 274876,
-      "sha256": "31372eda20153cdcaf11424b7fce7d9863f5c58ef16931317d733713716d464c",
-      "httpStatus": 201,
-      "endpoint": "/appointments"
-    },
-    {
-      "file": "appointments/FLOW-07-confirm-input.png",
-      "route": "/workspace/appointments",
-      "requestedRoute": "/workspace/appointments",
-      "actor": "reception",
-      "purpose": "Xác nhận lịch: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 326793,
-      "sha256": "a27092d680dfaeb4c1049230dc743a2217ebdddae9151de7e42ae6f9c9884bae"
-    },
-    {
-      "file": "appointments/FLOW-08-confirm-confirmed.png",
-      "route": "/workspace/appointments",
-      "requestedRoute": "/workspace/appointments",
-      "actor": "reception",
-      "purpose": "Xác nhận lịch: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 279511,
-      "sha256": "51844dc53e302d4154261f4a6d2c7c03a17ad6765067dd330e5692d778723bf6",
-      "httpStatus": 200,
-      "endpoint": "/appointments/1c601d3a-fa0c-4158-bd60-8bf553160d65/transitions"
-    },
-    {
-      "file": "appointments/FLOW-09-check-in-input.png",
-      "route": "/workspace/appointments",
-      "requestedRoute": "/workspace/appointments",
-      "actor": "reception",
-      "purpose": "Xác minh và tiếp nhận: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 383612,
-      "sha256": "d4651375c98b654904ee14738d8b709a51024a3921862de45cf371678a236422"
+      "bytes": 484718,
+      "sha256": "703800f8ca37c47657b583a21365e86851c27c7e3c966e24480a1060fa984a6b"
     },
     {
       "file": "appointments/FLOW-10-check-in-confirmed.png",
@@ -486,19 +92,10 @@
       "requestedRoute": "/workspace/appointments",
       "actor": "reception",
       "purpose": "Xác minh và tiếp nhận: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.",
-      "bytes": 290764,
-      "sha256": "1df924aa0a8aa9db4288bdb870473d44e86ef7af4d0aaa618e62b738c9e52de6",
+      "bytes": 324264,
+      "sha256": "d85407e20e58f5f2f660b6603211b1ce7250a81f0848166ef5efdb9112185cad",
       "httpStatus": 201,
       "endpoint": "/check-ins"
-    },
-    {
-      "file": "encounters/FLOW-11-vitals-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "nurse",
-      "purpose": "Ghi sinh hiệu: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 383938,
-      "sha256": "3ac717f44cb86dd1a750611781d727338974836cc5d953e90651f835ee2b363d"
     },
     {
       "file": "encounters/FLOW-12-vitals-confirmed.png",
@@ -506,30 +103,10 @@
       "requestedRoute": "/workspace/encounters",
       "actor": "nurse",
       "purpose": "Ghi sinh hiệu: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.",
-      "bytes": 260296,
-      "sha256": "14b65afe1dfcf28ba3249cb124ee5f182f0ffdc3d62a1c7648dcf051a96d94ee",
+      "bytes": 297017,
+      "sha256": "91f7a288b4c46ebc65ab537ba47c9b95ca12d2b28b44732983039930359133c3",
       "httpStatus": 201,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/vitals"
-    },
-    {
-      "file": "encounters/FLOW-13-start-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Bắt đầu khám: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 330882,
-      "sha256": "2c40ce4b2729d63a3dc092ee1d9f165e62906b3a01fbeda8f43f91304bfe46fa"
-    },
-    {
-      "file": "encounters/FLOW-14-start-confirmed.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Bắt đầu khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 252317,
-      "sha256": "94f1de739de7477d327cc395c506569511693f7f13ffc0ef72d4134757bd9ad4",
-      "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/start"
+      "endpoint": "/encounters/a05d356d-011e-4b0f-9600-5561452c9295/vitals"
     },
     {
       "file": "encounters/FLOW-15-closure-blocked-409.png",
@@ -537,39 +114,10 @@
       "requestedRoute": "/workspace/encounters",
       "actor": "doctor",
       "purpose": "Thiếu chẩn đoán và SOAP đã ký: máy chủ chặn kết thúc, không hiện thành công.",
-      "bytes": 337481,
-      "sha256": "f1bcdc8bc0aec725035b77492bac4d575c88cee0d55afd87c9d88de028a4490e",
+      "bytes": 421325,
+      "sha256": "94e6c3c514887e0a715bc0f25b93ea3ce952b0409cb032899ecb04d132f682b3",
       "httpStatus": 409,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/submit-for-closure"
-    },
-    {
-      "file": "prescriptions/FLOW-16-safety-profile-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Ghi hồ sơ an toàn thuốc: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 448982,
-      "sha256": "28a149b1c5f7e283f360c3c09c89ddb4681a07c4f22c87a5828fd9a2559a7d5e"
-    },
-    {
-      "file": "prescriptions/FLOW-17-safety-profile-confirmed.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Ghi hồ sơ an toàn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 289233,
-      "sha256": "d2e6bafb8e7505732f434e96db8797a62c92e1ce856f9987623c3967501e914c",
-      "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/medication-profile"
-    },
-    {
-      "file": "encounters/FLOW-18-diagnosis-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Ghi chẩn đoán: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 339823,
-      "sha256": "939beec2801adfb63483ffbaa710ef5b055f77f04d11b951d5d920530df5316c"
+      "endpoint": "/encounters/a05d356d-011e-4b0f-9600-5561452c9295/submit-for-closure"
     },
     {
       "file": "encounters/FLOW-19-diagnosis-confirmed.png",
@@ -577,39 +125,10 @@
       "requestedRoute": "/workspace/encounters",
       "actor": "doctor",
       "purpose": "Ghi chẩn đoán: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.",
-      "bytes": 300550,
-      "sha256": "be296c93d71d0f8fced53ec501fd852b1a9c6c7e645133ace4a72d6e7817de79",
+      "bytes": 334481,
+      "sha256": "08bc1cbb3ff9a0849a920b611bdd9962fcb861db84933f37fa4703cc2f4243bd",
       "httpStatus": 201,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/diagnoses"
-    },
-    {
-      "file": "encounters/FLOW-20-soap-draft-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Tạo ghi chú SOAP: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 329877,
-      "sha256": "07f38b685b91ed0c3b809cde0e44e3ed7c4e21dd2b23390b8a0e7653df388581"
-    },
-    {
-      "file": "encounters/FLOW-21-soap-draft-confirmed.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Tạo ghi chú SOAP: máy chủ xác nhận và giao diện sau cập nhật, HTTP 201.",
-      "bytes": 283233,
-      "sha256": "50f9f1d5d408fab1afd089731eff03e194be6987bb2a6d82bed071cc55d12e82",
-      "httpStatus": 201,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/notes"
-    },
-    {
-      "file": "encounters/FLOW-22-soap-sign-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Ký ghi chú: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 332221,
-      "sha256": "6fa8606a1130f2481d3bb53dc6e19a66ead1cc183e6277223364f13950224e87"
+      "endpoint": "/encounters/a05d356d-011e-4b0f-9600-5561452c9295/diagnoses"
     },
     {
       "file": "encounters/FLOW-23-soap-sign-confirmed.png",
@@ -617,10 +136,10 @@
       "requestedRoute": "/workspace/encounters",
       "actor": "doctor",
       "purpose": "Ký ghi chú: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 282521,
-      "sha256": "4c123754dc9f4dd0ba35f67db10bf5580475d086766ab3c58bd5811fafb491ba",
+      "bytes": 321113,
+      "sha256": "496e4949e20675933c5916ebc339836ea443195c4a7bf144bb61e0ecdc64dacc",
       "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/notes/278ee5bf-3436-4ec2-99be-7d5e5e1d3582/sign"
+      "endpoint": "/encounters/a05d356d-011e-4b0f-9600-5561452c9295/notes/e513514e-aa4d-4f44-a3bc-8046bd532261/sign"
     },
     {
       "file": "prescriptions/FLOW-24-draft-input.png",
@@ -628,19 +147,8 @@
       "requestedRoute": "/workspace/encounters",
       "actor": "doctor",
       "purpose": "Tạo nháp đơn thuốc: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 375364,
-      "sha256": "6b3f155655845daf922f62b57b5accd1ab745ad7dc8004cc676fc3e84ead63e2"
-    },
-    {
-      "file": "prescriptions/FLOW-25-draft-confirmed.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Tạo nháp đơn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 301451,
-      "sha256": "918809fc77ca7595328698b21dd84f388662eeebcca0ce3faa7697ca8b81f952",
-      "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/prescriptions"
+      "bytes": 418403,
+      "sha256": "b726df9a3344be97d444b16b97dcc6cdc0e59237df9210d04f18463500d5b2fb"
     },
     {
       "file": "prescriptions/FLOW-26-safety-and-issue-input.png",
@@ -648,28 +156,8 @@
       "requestedRoute": "/workspace/prescriptions",
       "actor": "doctor",
       "purpose": "Phát hành đơn thuốc: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 415353,
-      "sha256": "6d46c578664e89adc645d9c3313cbfbe5962a906a53e6b5a97daef4204746e17"
-    },
-    {
-      "file": "prescriptions/FLOW-27-safety-and-issue-confirmed.png",
-      "route": "/workspace/prescriptions",
-      "requestedRoute": "/workspace/prescriptions",
-      "actor": "doctor",
-      "purpose": "Phát hành đơn thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 285856,
-      "sha256": "e31a6d46ddffe3713a2851a8d36bb0521f65bca049537aad290ce0b996d0fd40",
-      "httpStatus": 200,
-      "endpoint": "/prescriptions/52755e0b-4d4b-499c-8f44-d1d9cbeaa7fb/issue"
-    },
-    {
-      "file": "pharmacy/FLOW-28-dispense-ten-input.png",
-      "route": "/workspace/pharmacy",
-      "requestedRoute": "/workspace/pharmacy",
-      "actor": "pharm",
-      "purpose": "Ghi nhận cấp / dùng thuốc: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 365749,
-      "sha256": "a06b1533f21484a1ef035b0876d81cb6697830ae45c216aa794927427fbfee5c"
+      "bytes": 466809,
+      "sha256": "60f7abb35c6785cf199e868ddd802516650af79acdfb303c98059df8258f231a"
     },
     {
       "file": "pharmacy/FLOW-29-dispense-ten-confirmed.png",
@@ -677,39 +165,10 @@
       "requestedRoute": "/workspace/pharmacy",
       "actor": "pharm",
       "purpose": "Ghi nhận cấp / dùng thuốc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 237641,
-      "sha256": "41200b0bf00af2c41fb80674f5016e4ee9cabae76fbe897b92c7ebb6e21c2bd4",
+      "bytes": 288169,
+      "sha256": "83d3297667301225ca350e5dab149edbeaee865af861d841f994b826d54f1a6b",
       "httpStatus": 200,
-      "endpoint": "/prescriptions/52755e0b-4d4b-499c-8f44-d1d9cbeaa7fb/medicine-events"
-    },
-    {
-      "file": "procedures/FLOW-30-order-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Tạo chỉ định: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 359508,
-      "sha256": "0b4feaac83160aeba770b19c2659ee7cee946a12bd2c87f467b89293a5f3ff88"
-    },
-    {
-      "file": "procedures/FLOW-31-order-confirmed.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Tạo chỉ định: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 278241,
-      "sha256": "e15bea174bb5b5cef7db67390fddc3602786232b3bef8051473e888cd03fe771",
-      "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/orders"
-    },
-    {
-      "file": "procedures/FLOW-32-allocate-input.png",
-      "route": "/workspace/procedures",
-      "requestedRoute": "/workspace/procedures",
-      "actor": "doctor",
-      "purpose": "Phân lịch / đổi lịch: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 393232,
-      "sha256": "e065b561b4a163ea706b8e5a188f8d72ca381b122952268c91b045a216976529"
+      "endpoint": "/prescriptions/dd0c487d-f9e8-4d20-a52a-ad9345575527/medicine-events"
     },
     {
       "file": "procedures/FLOW-33-allocate-confirmed.png",
@@ -717,39 +176,10 @@
       "requestedRoute": "/workspace/procedures",
       "actor": "doctor",
       "purpose": "Phân lịch / đổi lịch: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 297147,
-      "sha256": "e04109c0fdd873c7b1557f9fc7c31e5f764267f12860cbd427586367c605dfb5",
+      "bytes": 364447,
+      "sha256": "35904266756f7826e7c15bed428536559b97ef2319b13e8047ede3ff8f88291e",
       "httpStatus": 200,
-      "endpoint": "/orders/e3c13380-5e4e-4bf3-969c-c7207a401b10/allocation"
-    },
-    {
-      "file": "procedures/FLOW-34-start-input.png",
-      "route": "/workspace/procedure-queue",
-      "requestedRoute": "/workspace/procedure-queue",
-      "actor": "tech",
-      "purpose": "Bắt đầu thực hiện: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 301310,
-      "sha256": "f4c7e4c5e851281c89d55324b3a9e4d37265103a5ddd4424642f7d0b0ee4cbcc"
-    },
-    {
-      "file": "procedures/FLOW-35-start-confirmed.png",
-      "route": "/workspace/procedure-queue",
-      "requestedRoute": "/workspace/procedure-queue",
-      "actor": "tech",
-      "purpose": "Bắt đầu thực hiện: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 269983,
-      "sha256": "da5ae4534c86cb86710319352d38ea350d9a0cb29e012ad0ba1efdc5c07a005c",
-      "httpStatus": 200,
-      "endpoint": "/orders/e3c13380-5e4e-4bf3-969c-c7207a401b10/actions"
-    },
-    {
-      "file": "attachments/FLOW-36-private-result-input.png",
-      "route": "/workspace/procedure-queue",
-      "requestedRoute": "/workspace/procedure-queue",
-      "actor": "tech",
-      "purpose": "Tải tệp cho chỉ định: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 329108,
-      "sha256": "d5edb557b5f100b577584002c5669fd9268b828403c7d8f99fa824d78f8ba28d"
+      "endpoint": "/orders/3c6f0a06-c3da-4543-a7dd-d273e871a2e5/allocation"
     },
     {
       "file": "attachments/FLOW-37-private-result-confirmed.png",
@@ -757,19 +187,10 @@
       "requestedRoute": "/workspace/procedure-queue",
       "actor": "tech",
       "purpose": "Tải tệp cho chỉ định: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 269983,
-      "sha256": "da5ae4534c86cb86710319352d38ea350d9a0cb29e012ad0ba1efdc5c07a005c",
+      "bytes": 444646,
+      "sha256": "cefbf2b453876e29f24c12aa935f32c1af4449a6da92845ac09cd18b939f29d2",
       "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/attachments?orderId=e3c13380-5e4e-4bf3-969c-c7207a401b10"
-    },
-    {
-      "file": "procedures/FLOW-38-complete-input.png",
-      "route": "/workspace/procedure-queue",
-      "requestedRoute": "/workspace/procedure-queue",
-      "actor": "tech",
-      "purpose": "Ghi kết quả và hoàn tất: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 335481,
-      "sha256": "e9a8f07360110c50f4c3f52a9ee7046deeb8c9df5d0cb9c8095db6cbf04a85b1"
+      "endpoint": "/encounters/a05d356d-011e-4b0f-9600-5561452c9295/attachments?orderId=3c6f0a06-c3da-4543-a7dd-d273e871a2e5"
     },
     {
       "file": "procedures/FLOW-39-complete-confirmed.png",
@@ -777,19 +198,10 @@
       "requestedRoute": "/workspace/procedure-queue",
       "actor": "tech",
       "purpose": "Ghi kết quả và hoàn tất: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 279996,
-      "sha256": "078bb8c6be543cc2646d70be4d93f3a7653ed45dca8b64f86d87bd5afff0debe",
+      "bytes": 315660,
+      "sha256": "24dee16a88ad1ac60b7433ae94ac7859c51976aafed0e186f829316b0a130217",
       "httpStatus": 200,
-      "endpoint": "/orders/e3c13380-5e4e-4bf3-969c-c7207a401b10/actions"
-    },
-    {
-      "file": "procedures/FLOW-40-doctor-review-input.png",
-      "route": "/workspace/procedures",
-      "requestedRoute": "/workspace/procedures",
-      "actor": "doctor",
-      "purpose": "Xác nhận đã xem kết quả: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 360670,
-      "sha256": "00234ab16e518001bf57826f68026f4dd2d0b84b6f8807371b2ba42a8c4ea72e"
+      "endpoint": "/orders/3c6f0a06-c3da-4543-a7dd-d273e871a2e5/actions"
     },
     {
       "file": "procedures/FLOW-41-doctor-review-confirmed.png",
@@ -797,39 +209,10 @@
       "requestedRoute": "/workspace/procedures",
       "actor": "doctor",
       "purpose": "Xác nhận đã xem kết quả: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 313732,
-      "sha256": "3d5c4ddbe3454e625e471f45df02b6a00a961193e127c992f0f84a5a47ffc340",
+      "bytes": 349014,
+      "sha256": "529c6377484b09baedb4ab7d8caa39d9a12f0b527e043ed2c749c4848473b65f",
       "httpStatus": 200,
-      "endpoint": "/orders/e3c13380-5e4e-4bf3-969c-c7207a401b10/review"
-    },
-    {
-      "file": "encounters/FLOW-42-closure-ready-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Gửi kiểm tra kết thúc: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 357335,
-      "sha256": "673ea1e1059b79283245e46f2049e1d63c39db811c8ad3d0858b04526b7742b6"
-    },
-    {
-      "file": "encounters/FLOW-43-closure-ready-confirmed.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Gửi kiểm tra kết thúc: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 257077,
-      "sha256": "1fe7d5cd1a96eefc3516a1350540e6ba665a637ee72447d7f571c17b83bc19b7",
-      "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/submit-for-closure"
-    },
-    {
-      "file": "encounters/FLOW-44-completed-input.png",
-      "route": "/workspace/encounters",
-      "requestedRoute": "/workspace/encounters",
-      "actor": "doctor",
-      "purpose": "Kết thúc lượt khám: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 341042,
-      "sha256": "347ea1f1df084c286d9ca64a5bde777d68291eeea71314791dd3f28e84696db5"
+      "endpoint": "/orders/3c6f0a06-c3da-4543-a7dd-d273e871a2e5/review"
     },
     {
       "file": "encounters/FLOW-45-completed-confirmed.png",
@@ -837,59 +220,10 @@
       "requestedRoute": "/workspace/encounters",
       "actor": "doctor",
       "purpose": "Kết thúc lượt khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 258544,
-      "sha256": "b3645a8e5e07132b342565a110a49027e1e97c87a16214b5649eb82d94260e66",
+      "bytes": 354228,
+      "sha256": "05eb6ff2a24dfba66c94dd83672869dcc93ef92e3aba856833a8e04fc13393f0",
       "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/complete"
-    },
-    {
-      "file": "billing/FLOW-46-invoice-input.png",
-      "route": "/workspace/invoices",
-      "requestedRoute": "/workspace/invoices",
-      "actor": "cashier",
-      "purpose": "Lập hóa đơn từ lượt khám: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 250412,
-      "sha256": "2744bf46597045228ba38926e990f2f1eb69cbf9098974f729485abace88a2fc"
-    },
-    {
-      "file": "billing/FLOW-47-invoice-confirmed.png",
-      "route": "/workspace/invoices",
-      "requestedRoute": "/workspace/invoices",
-      "actor": "cashier",
-      "purpose": "Lập hóa đơn từ lượt khám: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 226513,
-      "sha256": "a334214e1bc45e62dc1435a1d39f26bac061462ce8e906d614dec647a9959089",
-      "httpStatus": 200,
-      "endpoint": "/encounters/8a42482b-1857-4bf3-9f4d-258d0afbed3e/invoice"
-    },
-    {
-      "file": "billing/FLOW-48-issue-input.png",
-      "route": "/workspace/invoices",
-      "requestedRoute": "/workspace/invoices",
-      "actor": "cashier",
-      "purpose": "Phát hành hóa đơn: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 269609,
-      "sha256": "5a6c565e5aeaa6ed4f6018b2dc66c4b0c6c81053b93e60f22c1b2ef0b19ec520"
-    },
-    {
-      "file": "billing/FLOW-49-issue-confirmed.png",
-      "route": "/workspace/invoices",
-      "requestedRoute": "/workspace/invoices",
-      "actor": "cashier",
-      "purpose": "Phát hành hóa đơn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 216669,
-      "sha256": "f1545cbbcac21d7c6cfa1e2ef0dce1367f4a608313c3020aa486dd2a2daa538d",
-      "httpStatus": 200,
-      "endpoint": "/invoices/2d5bc377-784b-4a95-8c33-e7f2dec478e8/issue"
-    },
-    {
-      "file": "billing/FLOW-50-payment-input.png",
-      "route": "/workspace/invoices",
-      "requestedRoute": "/workspace/invoices",
-      "actor": "cashier",
-      "purpose": "Ghi nhận thanh toán: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 300506,
-      "sha256": "d1bf401da13a41f910250b4979d9e798d62e8b5286fbf3d0a68487a2f808c351"
+      "endpoint": "/encounters/a05d356d-011e-4b0f-9600-5561452c9295/complete"
     },
     {
       "file": "billing/FLOW-51-payment-confirmed.png",
@@ -897,19 +231,10 @@
       "requestedRoute": "/workspace/invoices",
       "actor": "cashier",
       "purpose": "Ghi nhận thanh toán: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 212886,
-      "sha256": "bf494df014ef4ec29e5d27839662c6180f7622a8b26c34ab4bd89f0da9551a67",
+      "bytes": 272025,
+      "sha256": "1c73bd14ee03e5430b3083fc7db1f8679b6b56f61c2f9523c1ae7a70c18033ad",
       "httpStatus": 200,
-      "endpoint": "/invoices/2d5bc377-784b-4a95-8c33-e7f2dec478e8/payments"
-    },
-    {
-      "file": "billing/FLOW-52-receipt-download-input.png",
-      "route": "/workspace/receipts",
-      "requestedRoute": "/workspace/receipts",
-      "actor": "cashier",
-      "purpose": "Tải biên nhận: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 286543,
-      "sha256": "83becec8eea42d6de263aa2e0e1e960bb5e086dd5a3ffc27de51eee7c5c6b3aa"
+      "endpoint": "/invoices/9f269fc5-f211-471a-a7b9-9cddde9d3e05/payments"
     },
     {
       "file": "billing/FLOW-53-receipt-download-confirmed.png",
@@ -917,30 +242,10 @@
       "requestedRoute": "/workspace/receipts",
       "actor": "cashier",
       "purpose": "Tải biên nhận: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 265309,
-      "sha256": "5b94d9b1115d77093a7ef8ffd9b9d13a110292d2e6a569e0b1071a7d8f02ddfa",
+      "bytes": 335151,
+      "sha256": "d2ed8b0b88fb3c6bd1f2565f3f60253f6d2c01ac22f6d92cb1b5c6e4752eec45",
       "httpStatus": 200,
-      "endpoint": "/payments/7f8324ef-85a0-428b-b849-934819e0ee90/receipt"
-    },
-    {
-      "file": "refunds/FLOW-54-internal-refund-input.png",
-      "route": "/workspace/receipts",
-      "requestedRoute": "/workspace/receipts",
-      "actor": "finance",
-      "purpose": "Yêu cầu hoàn tiền: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 322544,
-      "sha256": "a906840b862dfc008d25ae62063f443ed9c7f1b4fe0f590e5b72f97b5dba4fd5"
-    },
-    {
-      "file": "refunds/FLOW-55-internal-refund-confirmed.png",
-      "route": "/workspace/receipts",
-      "requestedRoute": "/workspace/receipts",
-      "actor": "finance",
-      "purpose": "Yêu cầu hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 268359,
-      "sha256": "3f77d97b1f9e2cd778ea66b6112bf5688572d7db78eb10f5acc9322caa2bda4f",
-      "httpStatus": 200,
-      "endpoint": "/refunds"
+      "endpoint": "/payments/752aca69-b7cd-4fec-929e-4840d6115738/receipt"
     },
     {
       "file": "refunds/FLOW-56-completed-state.png",
@@ -948,37 +253,19 @@
       "requestedRoute": "/workspace/refunds",
       "actor": "finance",
       "purpose": "Kết quả hoàn và lịch sử gắn đúng khoản thu gốc.",
-      "bytes": 246320,
-      "sha256": "9f91bf9d28533b37478eda3d6da48c36bef79d771751e586b6f6e269a5adb41a"
-    },
-    {
-      "file": "refunds/FLOW-57-independent-approval-required-input.png",
-      "route": "/workspace/receipts",
-      "requestedRoute": "/workspace/receipts",
-      "actor": "finance",
-      "purpose": "Yêu cầu hoàn tiền: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 327937,
-      "sha256": "df30b340be72ee025b5212f2fb2edc915672ee87a66dfe1fd85db4fc4a8a1d79"
+      "bytes": 314160,
+      "sha256": "d790c1bcc9e893e0f8fabeb6da60d4324d0ccac01079f2c2ac2d7afb53357e6f"
     },
     {
       "file": "refunds/FLOW-58-independent-approval-required-confirmed.png",
-      "route": "/workspace/receipts",
-      "requestedRoute": "/workspace/receipts",
-      "actor": "finance",
-      "purpose": "Yêu cầu hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 268100,
-      "sha256": "89371577a74b17e876541754bd3ececf340fbc09d436185742ad7f7c3c6a8942",
-      "httpStatus": 200,
-      "endpoint": "/refunds"
-    },
-    {
-      "file": "refunds/FLOW-59-independent-approval-input.png",
       "route": "/workspace/refunds",
       "requestedRoute": "/workspace/refunds",
-      "actor": "reviewer",
-      "purpose": "Duyệt yêu cầu hoàn: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 312688,
-      "sha256": "77c1c20c8fcbe811e8a69d84fe62bc16ae00135727825f9648133a8d3f5c4a30"
+      "actor": "finance",
+      "purpose": "Yêu cầu hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
+      "bytes": 311239,
+      "sha256": "5b06b6820ffb5da070c7bd4af12ba53f9e5df60d0e382426d626adf52b2032ef",
+      "httpStatus": 200,
+      "endpoint": "/refunds"
     },
     {
       "file": "refunds/FLOW-60-independent-approval-confirmed.png",
@@ -986,19 +273,10 @@
       "requestedRoute": "/workspace/refunds",
       "actor": "reviewer",
       "purpose": "Duyệt yêu cầu hoàn: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 249115,
-      "sha256": "1f348599c003d7c0b918868ddd821f55a5b347e4407b1e9528bb363c68c58994",
+      "bytes": 325211,
+      "sha256": "8d3e3556cf96d607ec7f9fadb5bc28eaa34edacd533de3c6afb68ff65a744294",
       "httpStatus": 200,
-      "endpoint": "/refunds/03257f6b-d403-422e-8e41-9315e9b157b3/approval"
-    },
-    {
-      "file": "refunds/FLOW-61-execute-approved-refund-input.png",
-      "route": "/workspace/refunds",
-      "requestedRoute": "/workspace/refunds",
-      "actor": "finance",
-      "purpose": "Thực hiện hoàn tiền: dữ liệu đã nhập, trước khi gửi.",
-      "bytes": 358106,
-      "sha256": "adf3608ed784a5aec960413592e1a00e9b8fdcf8786832a8b653c86e0eaa9a4e"
+      "endpoint": "/refunds/4ec0804a-5cec-461a-9889-17dccbe75cdc/approval"
     },
     {
       "file": "refunds/FLOW-62-execute-approved-refund-confirmed.png",
@@ -1006,10 +284,10 @@
       "requestedRoute": "/workspace/refunds",
       "actor": "finance",
       "purpose": "Thực hiện hoàn tiền: máy chủ xác nhận và giao diện sau cập nhật, HTTP 200.",
-      "bytes": 253087,
-      "sha256": "4bc146af09ef6ef2f7717c3e9a8111029cd8933a15fa09080b04b2a2c952324c",
+      "bytes": 326306,
+      "sha256": "e7d395d7f0c201eba053f95b50c1ce4f634d9d3b2c979a87117f4e9b9e66ff56",
       "httpStatus": 200,
-      "endpoint": "/refunds/03257f6b-d403-422e-8e41-9315e9b157b3/execute"
+      "endpoint": "/refunds/4ec0804a-5cec-461a-9889-17dccbe75cdc/execute"
     },
     {
       "file": "reports/FLOW-63-cash-and-refund.png",
@@ -1017,8 +295,8 @@
       "requestedRoute": "/workspace/revenue",
       "actor": "manager",
       "purpose": "Báo cáo thu chi cập nhật từ các giao dịch UAT vừa thực hiện.",
-      "bytes": 230548,
-      "sha256": "2e4f95afd04b5b9769f7a75a3a136e64b8fb63b7e63e68b7faec6b0aca823c11"
+      "bytes": 284069,
+      "sha256": "acc166331ab0cb85777cc7ac811c0f4d5a6d8e4d398fc5753f6d1fb6c7188217"
     },
     {
       "file": "audit/FLOW-64-immutable-history.png",
@@ -1026,96 +304,79 @@
       "requestedRoute": "/workspace/audit",
       "actor": "auditor",
       "purpose": "Nhật ký kiểm toán lưu các bước trong luồng UAT.",
-      "bytes": 323155,
-      "sha256": "f11c40851b4ea0fe287d7e7ecd6888eb8a0da8d471e649b16ae6713c3540d0e7"
+      "bytes": 419952,
+      "sha256": "57336912611e7478381177029f72e26a60cd747395e9eaeede992c27eeeecfe6"
     }
   ],
   "kind": "synthetic-browser-uat-screenshot-set",
-  "recordedAt": "2026-12-16T12:58:58.817113+00:00",
+  "recordedAt": "2026-12-16T14:56:17.068524+00:00",
   "directory": "doc/asset/screenshots",
   "gallery": "src/docs/evidence/uat-screenshots.html",
-  "gallerySha256": "6720c1d4b0dad7d409d891f3c5b723c027965a7ca30cf1c092a0a808d7e1de09",
-  "sourceCommitMeaning": "Application baseline commit; opt-in capture tooling/config in working tree recorded below. No business source changed for photography.",
+  "gallerySha256": "7cca77d413665658c87893928f8a529e541dad9af59047ee4852ceb4c28ba71c",
+  "sourceCommitMeaning": "Application baseline d3889d5; exact tested typography/capture working-tree hashes below. Git publication separates code/tooling from images.",
   "tooling": [
     {
       "file": "src/frontend/e2e/uat-screenshots.spec.ts",
-      "bytes": 47985,
-      "sha256": "137615eb0679043f122bcde29bfbaebe00e3c148fbfd91f3f9c3e40dc1213430",
-      "gitCanonicalLfSha256": "137615eb0679043f122bcde29bfbaebe00e3c148fbfd91f3f9c3e40dc1213430"
+      "sha256": "9c3b73824b9d8e7c4d4a0e545b9d2a991d74c1c3f390dce1693ad1f43ed7b23c",
+      "gitCanonicalLfSha256": "9c3b73824b9d8e7c4d4a0e545b9d2a991d74c1c3f390dce1693ad1f43ed7b23c"
+    },
+    {
+      "file": "src/frontend/src/app/tokens.css",
+      "sha256": "d8855ef931f75a89f47d087f2d4ec44d19522fe32148e12891bbc95a1fc008b6",
+      "gitCanonicalLfSha256": "2dea0650847fada29f2b23d825b8516e76dd70c52fc18900433ff6bfa9a35a9f"
+    },
+    {
+      "file": "src/frontend/src/app/globals.css",
+      "sha256": "a4416b1f9a099f50d605585c66460fd969d93850dbb4e6a1be197edd0675419b",
+      "gitCanonicalLfSha256": "a4416b1f9a099f50d605585c66460fd969d93850dbb4e6a1be197edd0675419b"
     },
     {
       "file": "src/frontend/playwright.config.ts",
-      "bytes": 1236,
       "sha256": "f92fb4a1ddbd9522e050df745fdc79110553491978aad35b421d3a4384a22b20",
       "gitCanonicalLfSha256": "7a13b898c1371cda8faedca6943c4e1b213ed864bdd9b0e37e265c43c23f99b3"
     },
     {
       "file": "src/frontend/next.config.ts",
-      "bytes": 1082,
       "sha256": "479fe8cbcef31c9ec162255a2cda1c567ee62745af9e2173533b982596af0110",
       "gitCanonicalLfSha256": "acdb7fd48f519a1702c9c05fe9b33fa615d77a6479c280b70d9ae687242a5984"
     },
     {
       "file": "src/scripts/browser-tests.mjs",
-      "bytes": 2569,
       "sha256": "86f9816789500b4ca4d67184c936e6b29b732e871540c1dd123f27de8aee4796",
       "gitCanonicalLfSha256": "bfb904e4cc855b6b2777aeb6a5d5220ee28ec50de788f31dda2c4f5fa84365bb"
     }
   ],
   "coverage": {
-    "images": 106,
-    "workflowImages": 64,
-    "overviewImages": 42,
+    "images": 28,
+    "workflowImages": 24,
+    "reportReferenceImages": 4,
+    "flowCheckpointsExecuted": 64,
     "moduleRoutes": [
-      "/workspace/accounts",
       "/workspace/appointments",
-      "/workspace/attachments",
       "/workspace/audit",
-      "/workspace/availability",
-      "/workspace/clinic-policy",
-      "/workspace/diagnosis-admin",
-      "/workspace/discharge-approvals",
       "/workspace/encounters",
-      "/workspace/inbox",
       "/workspace/invoices",
-      "/workspace/longitudinal",
-      "/workspace/medication-policy",
-      "/workspace/medication-profile",
-      "/workspace/medication-rules",
-      "/workspace/medications",
-      "/workspace/merges",
-      "/workspace/notification-templates",
-      "/workspace/notifications",
-      "/workspace/operations",
-      "/workspace/patient-audit",
       "/workspace/patients",
       "/workspace/pharmacy",
       "/workspace/prescriptions",
-      "/workspace/prices",
       "/workspace/procedure-queue",
       "/workspace/procedures",
-      "/workspace/provider-services",
       "/workspace/queue",
       "/workspace/receipts",
       "/workspace/refunds",
-      "/workspace/revenue",
-      "/workspace/roles",
-      "/workspace/rooms",
-      "/workspace/services",
-      "/workspace/staff-schedules"
+      "/workspace/revenue"
     ],
-    "imageBytes": 30617063,
-    "workflow": "Same synthetic patient UAT Vũ Thanh Hà: registration, booking, check-in, vitals, consultation, diagnosis, signed SOAP, prescription/safety/issue, assigned dispensing, technical order/allocation/private upload/result/review, closure, invoice, collection, receipt download, automatic and independent-approval refunds, revenue/audit.",
+    "imageBytes": 10006832,
     "negativeStates": [
-      "Client required-field validation; zero patient POSTs before correction.",
-      "Premature encounter closure returns actual HTTP409; input retained and later completion succeeds."
+      "Missing required patient fields: client validation,0patient POSTs before correction.",
+      "Premature encounter closure: actual409, then valid signed SOAP/diagnosis and successful completion."
     ],
-    "confirmation": "Action photos follow actual HTTP acknowledgement, success-message assertion and UI refresh; downloaded receipt content verified against actual payment ID/amount."
+    "confirmation": "Full real HTTP actions/assertions retained; selected photos show key input/result states. Dispensing history explicitly opened and10-unit row verified; pending refund detail explicitly opened and Chờ phê duyệt asserted. Receipt JSON download validated against payment ID and200000VND."
   },
   "run": {
     "stats": {
-      "startTime": "2026-12-16T12:49:34.697Z",
-      "duration": 189548.379,
+      "startTime": "2026-12-16T14:52:50.293Z",
+      "duration": 95958.461,
       "expected": 1,
       "skipped": 0,
       "unexpected": 0,
@@ -1123,150 +384,69 @@
     },
     "scenarioCount": 1,
     "processExitCode": 0,
-    "artifacts": "src/backend/target/uat-complete-state-browser-artifacts",
     "evidence": [
       {
-        "file": "src/backend/target/uat-complete-state-browser.log",
-        "sha256": "5d31fa99773192fd3b0f9154a8cd9da8734bcff60439a20a78b212afafdffe01"
+        "file": "src/backend/target/uat-compact-published-browser.log",
+        "sha256": "625285335f1e33e5c90f59cbc4ae847ab08dff7699ea91c9bc96eef911f59824"
       },
       {
-        "file": "src/backend/target/uat-complete-state-browser-results.json",
-        "sha256": "395f92ecf44db781a51dda011671c64bdea28af99b2f2c311260d1e5bf81c80f"
+        "file": "src/backend/target/uat-compact-published-browser-results.json",
+        "sha256": "bd9d2e27fe0505b6a276e1d2042cfb4435d60ebe68a538a3ef5925792f79c244"
       },
       {
-        "file": "src/backend/target/uat-state-final-lint.log",
+        "file": "src/backend/target/uat-compact-unit.log",
+        "sha256": "3d6e6e8a7247b483a8ae18e8f159e09fffdb7911c8c2dd819b4126ad7a0cba3b"
+      },
+      {
+        "file": "src/backend/target/uat-compact-final-lint.log",
         "sha256": "5bfa09399ed3f0d146319b6df06c4a2f570770a11e784e25cdfaed8fc60d48e7"
       },
       {
-        "file": "src/backend/target/uat-state-final-typecheck.log",
+        "file": "src/backend/target/uat-compact-final-typecheck.log",
         "sha256": "ac00388d3b057435a2e2dfc0f48142aecc7822a4db557b45d44a99b6e28a3f85"
       },
       {
-        "file": "src/backend/target/uat-final-build.log",
-        "sha256": "25c12541ac753e7eadb7f8461beffffe9acb2522cc28155be2edb04e34c261fe"
+        "file": "src/backend/target/uat-compact-build.log",
+        "sha256": "1720f77fa3c5ceebe527b4dcdd1a968dc1ca36d78811491b8859bf5dd8c7a3e2"
       }
     ]
   },
-  "originalsBackup": {
-    "archive": "src/backend/target/uat-screenshots-originals-20261216.zip",
-    "sha256": "6c6a8e8c45866c119bf409c79961bf68766dcfc5dc8820a334da0449200b1975",
-    "originals": [
-      {
-        "file": "Khung giờ trống - doctor.png",
-        "bytes": 303980,
-        "sha256": "efc5dd96dd3e8c13b19f449a849b3c1321d8c7e90efd41a3aa76d7ccde372b27"
-      },
-      {
-        "file": "Login.png",
-        "bytes": 91894,
-        "sha256": "030ef0e517b0ba11c490dee307322d812fc243e8ffa2dc9264a9f3221f2f9f6e"
-      },
-      {
-        "file": "PatientList-doctor.png",
-        "bytes": 269767,
-        "sha256": "279f73f1e03507b270c868b07d56bcf6875b93adee5d0e4248ba04a0d601de08"
-      },
-      {
-        "file": "UAT-01-Reception-Home.png",
-        "bytes": 203342,
-        "sha256": "2e09008c556c792bbce0099b031ad87222ecc989f644abbd10d08aaa2aa1f7ba"
-      },
-      {
-        "file": "UAT-02-Appointments.png",
-        "bytes": 145552,
-        "sha256": "40e51bac43394fb7f0eb6b71a519039ba0f2be23772bbfb8c44fdb711c3c82a4"
-      },
-      {
-        "file": "UAT-03-Reception-Queue.png",
-        "bytes": 184844,
-        "sha256": "e9eba7f8954df624234ac5ca7445129d7f94bbafdf4fe07f4e6d7daa32186cd1"
-      },
-      {
-        "file": "UAT-04-Nurse-Encounters.png",
-        "bytes": 133331,
-        "sha256": "87af0af366bcc02fb1b5f531652930d5e339b74f6a8426f9f527109dd62dc746"
-      },
-      {
-        "file": "UAT-05-Doctor-Encounters.png",
-        "bytes": 143225,
-        "sha256": "2b9cd8eb5aa8075406ee5c9f58a7a051eccebdbf250eac5874c85a7da13cf5a2"
-      },
-      {
-        "file": "UAT-06-Prescriptions.png",
-        "bytes": 156999,
-        "sha256": "f9bb13a0d304606ab7ca8a82402f32dcff191f8ed4c403336fbc6126d5defee8"
-      },
-      {
-        "file": "UAT-07-Service-Orders.png",
-        "bytes": 149396,
-        "sha256": "ff2bbfa83b416549803a9d85e21f6342bf96a633cb3e37961a5d4302fb6977fa"
-      },
-      {
-        "file": "UAT-08-Pharmacy-Queue.png",
-        "bytes": 134526,
-        "sha256": "88b5ff84777bd5739f459a2ae1c870f87e04cd24ebf6c9ba82c247665d7582f6"
-      },
-      {
-        "file": "UAT-09-Technician-Queue.png",
-        "bytes": 169384,
-        "sha256": "95361673da9030f78aede6410f11075793f87192397be56e48c429f0ca16b7cd"
-      },
-      {
-        "file": "UAT-10-Invoices.png",
-        "bytes": 131978,
-        "sha256": "9d244808fb5078168e40b5cedb1314de4cba3237e7c5d88db0baaf1ad0af2805"
-      },
-      {
-        "file": "UAT-11-Receipts.png",
-        "bytes": 132053,
-        "sha256": "a20159709d9642a5a0b94dc17245a7f6dc4ceb60a393b09382d751938845cdcc"
-      },
-      {
-        "file": "UAT-12-Operations-Report.png",
-        "bytes": 127239,
-        "sha256": "cc2d63db1713aa148d595f76737efa74e8ed6f679b44ff01a1fde275f0857e4b"
-      },
-      {
-        "file": "UAT-13-Revenue-Report.png",
-        "bytes": 125078,
-        "sha256": "d95d2692ab39c6fa0a11436f5dfdebcc206be5a98088dbc0685352ec0bdb07c9"
-      },
-      {
-        "file": "UAT-14-Audit-Log.png",
-        "bytes": 166965,
-        "sha256": "5df04bc406a949bf0a9d10f1cdf539e39577ba9dcc9a8fd56d49b3fb8f83ff69"
-      }
-    ]
+  "replacedSet": {
+    "images": 106,
+    "gitCommit": "d3889d5a6968786d50e6aad72027562647416d7b",
+    "archive": "src/backend/target/uat-106-before-reduction-20261216.zip",
+    "archiveSha256": "a989f2cb3b06cc33473baedf7d7c28bfd59dd17c9cdc9a4817b5a920bff329a7",
+    "manifestSha256": "18cca7cd38b206c657596e541143a7689397f9573578421e2f8a909f2dc3a072"
   },
   "publication": {
-    "oldImageNamesPreserved": 17,
-    "oldImagesVerifiedAgainstBackupBeforeReplacement": true,
-    "allCanonicalImagesVerifiedSha256": true,
-    "unknownFilesRemoved": false,
-    "groupReportOrUmlEdited": false,
-    "ownerGitAuthorization": {
-      "message": "Ảnh flow UAT Medora",
-      "target": "origin/main",
-      "baseCommit": "f24fa8bc6088adb46912451f8d611a00c0a46ca2",
-      "scope": "106 canonical PNG, gallery/manifest, opt-in capture tooling/config and related QA records; six preexisting protected document edits excluded."
-    }
+    "ownerAuthorized": true,
+    "imageCommitMessage": "update ima",
+    "target": "origin/main",
+    "removedRedundantImages": 78,
+    "reportReferencedNamesPreserved": [
+      "UAT-03-Reception-Queue.png",
+      "UAT-05-Doctor-Encounters.png",
+      "UAT-10-Invoices.png",
+      "UAT-14-Audit-Log.png"
+    ],
+    "reportTexSha256": "58bd06490fdbbb3d997323f9af15c43e1f2d60888430eafa3665cb00d6982f18",
+    "reportOrUmlEdited": false
   },
   "reproduce": {
     "cwd": "src",
-    "prerequisites": "Existing JDK21/backend test classes/test-classpath.txt and installed frontend/Playwright dependencies; established browser harness uses fresh private PostgreSQL, no shared database. Run during facility daytime because same-day appointment check-in is enforced.",
+    "prerequisites": "Existing JDK21/backend test classes/test-classpath.txt and installed frontend/Playwright. Uses fresh isolated PostgreSQL/API; fixture start+30minutes must be within the same facility day for appointment check-in.",
     "powershell": [
       "$env:MEDORA_UAT_CAPTURE='true'",
-      "$env:MEDORA_UAT_FLOW_ONLY='false'",
+      "$env:MEDORA_UAT_PREVIEW='false'",
       "$env:MEDORA_UAT_COMMIT=(git rev-parse HEAD)",
       "node scripts/browser-tests.mjs uat-screenshots.spec.ts"
     ],
-    "output": "src/backend/target/uat-screenshots-new; verify and publish separately. Clear opt-in environment variables after capture."
+    "output": "src/backend/target/uat-screenshots-new; inspect before publishing."
   },
   "limitations": [
-    "Desktop 1920x1080 CSS viewport at DPR2; not a new mobile/accessibility/global error matrix.",
-    "One full synthetic core scenario and module overviews do not close all51 QA recommendations or every per-function failure requirement.",
-    "Private attachment uses isolated test storage; no live S3 claim.",
-    "No new independent model review; historical task IDs/counters and P7 hold unchanged."
-  ],
-  "toolingHashMeaning": "sha256 records the exact tested Windows working-tree bytes; gitCanonicalLfSha256 supports Git-normalized LF checkouts. Both describe identical source text."
+    "Compact clinical/financial walkthrough, not every administration/catalog screen or full51 QA acceptance.",
+    "Desktop1920x1080 CSS/DPR2. Previously verified enlarged-font sample dialog fits1920/1366/390px; no new full mobile/accessibility suite claim.",
+    "Private attachment uses isolated test storage; no liveS3 claim.",
+    "No new reviewer task/counter or business/API/DB change. Historical review limits and P7 hold preserved."
+  ]
 }
