@@ -14,8 +14,6 @@ rectangle "MEDORA System\nBilling and Payment" {
   usecase "UC-062\nApply Authorized\nDiscount" as discount
   usecase "UC-063\nRecord Payment" as payment
   usecase "UC-064\nIssue Receipt" as receipt
-  usecase "UC-065\nRecord Refund" as refund
-  usecase "UC-066\nRecord Refund\nReason and Approval" as refundApproval
   usecase "UC-067\nView Invoice and\nPayment Status" as status
   usecase "UC-068\nManage Service\nand Price List" as priceList
   usecase "UC-069\nView Revenue\nReport" as revenue
@@ -25,13 +23,10 @@ cashier -- invoice
 cashier -- payment
 cashier -- receipt
 cashier -- status
-finance -- refund
 finance -- discount
 manager -- priceList
 manager -- revenue
 
 invoice .> price : <<include>>
 discount .> invoice : <<extend>>\n[discount requested and authorized]
-refund .> refundApproval : <<include>>
-
 @enduml

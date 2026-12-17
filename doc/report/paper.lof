@@ -1,43 +1,102 @@
-\contentsline {figure}{\numberline {1}{\ignorespaces Target business workflow for a standard outpatient journey}}{18}{figure.caption.23}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Appointment and check-in workflow with alternative and exception paths}}{19}{figure.caption.24}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Core clinical and financial conceptual domain model}}{22}{figure.caption.35}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Functional decomposition of MEDORA}}{26}{figure.caption.43}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Overall use-case model of MEDORA}}{27}{figure.caption.45}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Patient-management use cases}}{28}{figure.caption.48}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Appointment-management use cases}}{29}{figure.caption.50}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Check-in and queue-management use cases}}{30}{figure.caption.51}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Screening and consultation use cases}}{31}{figure.caption.53}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Clinical-note lifecycle and encounter-closure use cases}}{32}{figure.caption.54}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Service-order and execution use cases}}{33}{figure.caption.55}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Prescription and medication-safety use cases}}{34}{figure.caption.57}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Billing and payment use cases}}{35}{figure.caption.58}%
-\contentsline {figure}{\numberline {14}{\ignorespaces Administration, reporting and governance use cases}}{36}{figure.caption.59}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Request layers and responsibility boundaries in the implementation}}{63}{figure.caption.120}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Configured development and test topology from Docker Compose}}{68}{figure.caption.122}%
-\contentsline {figure}{\numberline {17}{\ignorespaces Patient, appointment, encounter, and resource booking tables from V4--V5}}{69}{figure.caption.127}%
-\contentsline {figure}{\numberline {18}{\ignorespaces Encounter documentation and signed-note lineage from V4}}{69}{figure.caption.128}%
-\contentsline {figure}{\numberline {19}{\ignorespaces Clinical orders, stored procedure results, and events from V5}}{70}{figure.caption.129}%
-\contentsline {figure}{\numberline {20}{\ignorespaces Invoice snapshots and payment and refund evidence from V6}}{71}{figure.caption.130}%
-\contentsline {figure}{\numberline {21}{\ignorespaces Controller, service, and repository dependencies for registration and check-in}}{72}{figure.caption.135}%
-\contentsline {figure}{\numberline {22}{\ignorespaces Billing service dependencies for persistence, replay, and audit}}{72}{figure.caption.136}%
-\contentsline {figure}{\numberline {23}{\ignorespaces Domain relationships for a patient, appointment, and encounter}}{73}{figure.caption.138}%
-\contentsline {figure}{\numberline {24}{\ignorespaces Domain relationships for invoice settlement and refund history}}{74}{figure.caption.139}%
-\contentsline {figure}{\numberline {25}{\ignorespaces Selected Java package dependencies inside the Spring Boot application}}{77}{figure.caption.141}%
-\contentsline {figure}{\numberline {26}{\ignorespaces Runtime interfaces between the staff UI, API, database, and attachment adapter}}{78}{figure.caption.142}%
-\contentsline {figure}{\numberline {27}{\ignorespaces Session establishment and authorization for a protected request}}{79}{figure.caption.143}%
-\contentsline {figure}{\numberline {28}{\ignorespaces System sequence for appointment booking and availability validation}}{89}{figure.caption.158}%
-\contentsline {figure}{\numberline {29}{\ignorespaces System sequence for check-in, encounter creation, and queue assignment}}{90}{figure.caption.159}%
-\contentsline {figure}{\numberline {30}{\ignorespaces System sequence for signing a clinical note and appending a correction}}{91}{figure.caption.160}%
-\contentsline {figure}{\numberline {31}{\ignorespaces System sequence for configured prescription safety checks and issue}}{92}{figure.caption.161}%
-\contentsline {figure}{\numberline {32}{\ignorespaces System sequence for resource allocation and service-order execution}}{93}{figure.caption.162}%
-\contentsline {figure}{\numberline {33}{\ignorespaces System sequence for payment and separately authorized refund events}}{94}{figure.caption.163}%
-\contentsline {figure}{\numberline {34}{\ignorespaces Activity model for service-order allocation and execution}}{95}{figure.caption.165}%
-\contentsline {figure}{\numberline {35}{\ignorespaces Activity model for encounter closure and independent financial settlement}}{96}{figure.caption.166}%
-\contentsline {figure}{\numberline {36}{\ignorespaces Appointment lifecycle and terminal outcomes}}{97}{figure.caption.169}%
-\contentsline {figure}{\numberline {37}{\ignorespaces Encounter lifecycle from check-in to clinical completion}}{97}{figure.caption.170}%
-\contentsline {figure}{\numberline {38}{\ignorespaces Clinical-note version lifecycle with immutable signed versions}}{98}{figure.caption.171}%
-\contentsline {figure}{\numberline {39}{\ignorespaces Procedure-order lifecycle with allocation and execution outcomes}}{98}{figure.caption.172}%
-\contentsline {figure}{\numberline {40}{\ignorespaces Invoice lifecycle with payment and completed-refund transitions}}{99}{figure.caption.173}%
-\contentsline {figure}{\numberline {41}{\ignorespaces Front desk and queue wireframe}}{102}{figure.caption.198}%
-\contentsline {figure}{\numberline {42}{\ignorespaces Clinician encounter workspace wireframe}}{103}{figure.caption.199}%
-\contentsline {figure}{\numberline {43}{\ignorespaces Cashier invoice and payment wireframe}}{103}{figure.caption.200}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Target business workflow for a standard outpatient journey}}{20}{figure.caption.21}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Appointment and check-in workflow with alternative and exception paths}}{21}{figure.caption.22}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Patient identity conceptual domain model}}{24}{figure.caption.33}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Patient and visit conceptual domain model}}{25}{figure.caption.34}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Clinical care and service conceptual domain model}}{26}{figure.caption.35}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Settlement conceptual domain model}}{27}{figure.caption.36}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Functional decomposition of MEDORA}}{31}{figure.caption.43}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Clinical workflow use-case overview of MEDORA}}{32}{figure.caption.45}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Finance and governance use-case overview of MEDORA}}{33}{figure.caption.46}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Patient registration, search, demographic update and duplicate detection use cases}}{34}{figure.caption.49}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Record-merge request and authorized execution use cases}}{34}{figure.caption.50}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Clinical staff access to longitudinal records, allergy and history data}}{35}{figure.caption.51}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Encounter or order attachment management and patient audit review}}{36}{figure.caption.52}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Appointment booking and rescheduling use cases}}{37}{figure.caption.54}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Appointment lifecycle and notification use cases}}{37}{figure.caption.55}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Proposed Phase-2 patient portal use cases}}{37}{figure.caption.56}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Check-in and queue-management use cases}}{38}{figure.caption.57}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Screening and consultation use cases}}{39}{figure.caption.59}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Clinical-note lifecycle and encounter-closure use cases}}{40}{figure.caption.60}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Service order, execution, result review and cancellation use cases}}{40}{figure.caption.61}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Prescription draft and medicine-selection use cases}}{41}{figure.caption.63}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Medication safety checks and prescription-issue use cases}}{42}{figure.caption.64}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Prescription amendment, cancellation and printing use cases}}{43}{figure.caption.65}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Medicine dispensing or administration and catalog-management use cases}}{44}{figure.caption.66}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Billing and payment use cases}}{45}{figure.caption.67}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Refund request and independent-approval use cases}}{46}{figure.caption.68}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Account, catalog, resource and notification administration use cases}}{47}{figure.caption.69}%
+\contentsline {figure}{\numberline {28}{\ignorespaces Scoped reporting and audit use cases}}{48}{figure.caption.70}%
+\contentsline {figure}{\numberline {29}{\ignorespaces Request layers and responsibility boundaries in the implementation}}{69}{figure.caption.99}%
+\contentsline {figure}{\numberline {30}{\ignorespaces Configured development and test topology from Docker Compose}}{73}{figure.caption.101}%
+\contentsline {figure}{\numberline {31}{\ignorespaces Patient, appointment, encounter, and resource booking tables from V4--V5}}{74}{figure.caption.105}%
+\contentsline {figure}{\numberline {32}{\ignorespaces Encounter documentation and signed-note lineage from V4}}{74}{figure.caption.106}%
+\contentsline {figure}{\numberline {33}{\ignorespaces Clinical orders, stored procedure results, and events from V5}}{75}{figure.caption.107}%
+\contentsline {figure}{\numberline {34}{\ignorespaces Invoice snapshots and payment and refund evidence from V6}}{76}{figure.caption.108}%
+\contentsline {figure}{\numberline {35}{\ignorespaces Controller, service, and repository dependencies for registration and check-in}}{77}{figure.caption.112}%
+\contentsline {figure}{\numberline {36}{\ignorespaces Billing service dependencies for persistence, replay, and audit}}{78}{figure.caption.113}%
+\contentsline {figure}{\numberline {37}{\ignorespaces Domain relationships for a patient, appointment, and encounter}}{79}{figure.caption.115}%
+\contentsline {figure}{\numberline {38}{\ignorespaces Domain relationships for invoice settlement and refund history}}{80}{figure.caption.116}%
+\contentsline {figure}{\numberline {39}{\ignorespaces Selected Java package dependencies inside the Spring Boot application}}{81}{figure.caption.118}%
+\contentsline {figure}{\numberline {40}{\ignorespaces Implemented runtime path through the UI, API, database, and attachment adapter}}{82}{figure.caption.119}%
+\contentsline {figure}{\numberline {41}{\ignorespaces Session establishment and authorization for a protected request}}{83}{figure.caption.120}%
+\contentsline {figure}{\numberline {42}{\ignorespaces ECB analysis classes for UC-021 booking}}{84}{figure.caption.122}%
+\contentsline {figure}{\numberline {43}{\ignorespaces ECB analysis interaction for UC-021 booking}}{85}{figure.caption.123}%
+\contentsline {figure}{\numberline {44}{\ignorespaces A new appointment reserves both resources or neither.}}{88}{figure.caption.128}%
+\contentsline {figure}{\numberline {45}{\ignorespaces Appointment exits are shared by both bookable states.}}{88}{figure.caption.129}%
+\contentsline {figure}{\numberline {46}{\ignorespaces Check-in creates one queue entry per active patient at the facility.}}{89}{figure.caption.131}%
+\contentsline {figure}{\numberline {47}{\ignorespaces The encounter can return to consultation before completion.}}{89}{figure.caption.132}%
+\contentsline {figure}{\numberline {48}{\ignorespaces Signing a note preserves the exact version reviewed by the doctor.}}{90}{figure.caption.134}%
+\contentsline {figure}{\numberline {49}{\ignorespaces Each amendment creates a successor. The previous row remains signed.}}{90}{figure.caption.135}%
+\contentsline {figure}{\numberline {50}{\ignorespaces The read-only checklist cannot authorize a later write on its own.}}{91}{figure.caption.137}%
+\contentsline {figure}{\numberline {51}{\ignorespaces A failed closure check preserves the current stage of the encounter.}}{91}{figure.caption.138}%
+\contentsline {figure}{\numberline {52}{\ignorespaces The doctor issues a decision. Execution requires another command.}}{93}{figure.caption.141}%
+\contentsline {figure}{\numberline {53}{\ignorespaces Prescription states. A medicine event does not replace the issued state.}}{94}{figure.caption.143}%
+\contentsline {figure}{\numberline {54}{\ignorespaces A medicine event checks cumulative quantity within one event kind.}}{94}{figure.caption.144}%
+\contentsline {figure}{\numberline {55}{\ignorespaces Allocation serializes the staff and room reservation, including the buffer.}}{95}{figure.caption.146}%
+\contentsline {figure}{\numberline {56}{\ignorespaces Normal order states and the delay loop. Early termination is detailed below.}}{95}{figure.caption.147}%
+\contentsline {figure}{\numberline {57}{\ignorespaces Execution and review use separate transactions and different staff identities.}}{96}{figure.caption.149}%
+\contentsline {figure}{\numberline {58}{\ignorespaces Review of one terminal outcome and the encounter it belongs to.}}{96}{figure.caption.150}%
+\contentsline {figure}{\numberline {59}{\ignorespaces Invoice creation snapshots the effective price of every eligible charge.}}{97}{figure.caption.152}%
+\contentsline {figure}{\numberline {60}{\ignorespaces A payment adds one row and saves its response in the same transaction.}}{98}{figure.caption.154}%
+\contentsline {figure}{\numberline {61}{\ignorespaces Invoice settlement is derived from net receipts after each financial event.}}{98}{figure.caption.155}%
+\contentsline {figure}{\numberline {62}{\ignorespaces Refund commands reserve funds before a separate approval and execution.}}{99}{figure.caption.157}%
+\contentsline {figure}{\numberline {63}{\ignorespaces A refund has its own status. An automatic refund completes in the request transaction.}}{100}{figure.caption.159}%
+\contentsline {figure}{\numberline {64}{\ignorespaces Completed refunds lead to a fresh calculation of the invoice balance.}}{100}{figure.caption.160}%
+\contentsline {figure}{\numberline {65}{\ignorespaces The blob store and PostgreSQL have separate failure boundaries.}}{101}{figure.caption.162}%
+\contentsline {figure}{\numberline {66}{\ignorespaces Delivery attempts stop on success or after the fifth failed check.}}{102}{figure.caption.164}%
+\contentsline {figure}{\numberline {67}{\ignorespaces UC-021. Slot selection precedes this booking request.}}{111}{figure.caption.187}%
+\contentsline {figure}{\numberline {68}{\ignorespaces UC-027. Both arrival routes enforce the same active-visit constraint.}}{111}{figure.caption.188}%
+\contentsline {figure}{\numberline {69}{\ignorespaces UC-037. A signature applies to the selected version only.}}{112}{figure.caption.190}%
+\contentsline {figure}{\numberline {70}{\ignorespaces UC-048. Issuing does not record dispensing.}}{112}{figure.caption.191}%
+\contentsline {figure}{\numberline {71}{\ignorespaces UC-039/057. Reallocation also checks the latest order version.}}{113}{figure.caption.193}%
+\contentsline {figure}{\numberline {72}{\ignorespaces UC-040. A technician cannot perform the subsequent doctor review.}}{113}{figure.caption.194}%
+\contentsline {figure}{\numberline {73}{\ignorespaces UC-063. Retrying an accepted payment does not create another receipt.}}{114}{figure.caption.196}%
+\contentsline {figure}{\numberline {74}{\ignorespaces UC-065. A pending reservation carries no post-refund balance.}}{114}{figure.caption.197}%
+\contentsline {figure}{\numberline {75}{\ignorespaces Workflow 05 book input.}}{119}{figure.caption.208}%
+\contentsline {figure}{\numberline {76}{\ignorespaces Workflow 10 check in confirmed.}}{120}{figure.caption.209}%
+\contentsline {figure}{\numberline {77}{\ignorespaces Workflow 37 private result confirmed.}}{120}{figure.caption.211}%
+\contentsline {figure}{\numberline {78}{\ignorespaces Workflow 64 immutable history.}}{121}{figure.caption.213}%
+\contentsline {figure}{\numberline {79}{\ignorespaces Workflow 51 payment confirmed.}}{121}{figure.caption.215}%
+\contentsline {figure}{\numberline {80}{\ignorespaces Workflow 53 receipt download confirmed.}}{122}{figure.caption.216}%
+\contentsline {figure}{\numberline {81}{\ignorespaces Workflow 12 vitals confirmed.}}{122}{figure.caption.218}%
+\contentsline {figure}{\numberline {82}{\ignorespaces Workflow 15 closure blocked 409.}}{123}{figure.caption.219}%
+\contentsline {figure}{\numberline {83}{\ignorespaces Workflow 19 diagnosis confirmed.}}{123}{figure.caption.220}%
+\contentsline {figure}{\numberline {84}{\ignorespaces Workflow 23 soap sign confirmed.}}{124}{figure.caption.221}%
+\contentsline {figure}{\numberline {85}{\ignorespaces Workflow 45 completed confirmed.}}{124}{figure.caption.222}%
+\contentsline {figure}{\numberline {86}{\ignorespaces Workflow 01 required validation.}}{125}{figure.caption.224}%
+\contentsline {figure}{\numberline {87}{\ignorespaces Workflow 04 created in list.}}{125}{figure.caption.225}%
+\contentsline {figure}{\numberline {88}{\ignorespaces Workflow 29 dispense ten confirmed.}}{126}{figure.caption.227}%
+\contentsline {figure}{\numberline {89}{\ignorespaces Workflow 24 draft input.}}{126}{figure.caption.229}%
+\contentsline {figure}{\numberline {90}{\ignorespaces Workflow 26 safety and issue input.}}{127}{figure.caption.230}%
+\contentsline {figure}{\numberline {91}{\ignorespaces Workflow 33 allocate confirmed.}}{127}{figure.caption.232}%
+\contentsline {figure}{\numberline {92}{\ignorespaces Workflow 39 complete confirmed.}}{128}{figure.caption.233}%
+\contentsline {figure}{\numberline {93}{\ignorespaces Workflow 41 doctor review confirmed.}}{128}{figure.caption.234}%
+\contentsline {figure}{\numberline {94}{\ignorespaces Workflow 56 completed state.}}{129}{figure.caption.236}%
+\contentsline {figure}{\numberline {95}{\ignorespaces Workflow 58 independent approval required confirmed.}}{129}{figure.caption.237}%
+\contentsline {figure}{\numberline {96}{\ignorespaces Workflow 60 independent approval confirmed.}}{130}{figure.caption.238}%
+\contentsline {figure}{\numberline {97}{\ignorespaces Workflow 62 execute approved refund confirmed.}}{130}{figure.caption.239}%
+\contentsline {figure}{\numberline {98}{\ignorespaces Workflow 63 cash and refund.}}{131}{figure.caption.241}%
+\contentsline {figure}{\numberline {99}{\ignorespaces UAT 03 Reception Queue.}}{131}{figure.caption.243}%
+\contentsline {figure}{\numberline {100}{\ignorespaces UAT 05 Doctor Encounters.}}{132}{figure.caption.244}%
+\contentsline {figure}{\numberline {101}{\ignorespaces UAT 10 Invoices.}}{132}{figure.caption.245}%
+\contentsline {figure}{\numberline {102}{\ignorespaces UAT 14 Audit Log.}}{133}{figure.caption.246}%

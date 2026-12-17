@@ -1,0 +1,22 @@
+@startuml
+title MEDORA: Patient Record Merge Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam defaultFontSize 16
+skinparam titleFontSize 20
+top to bottom direction
+
+actor Receptionist as reception
+actor "Authorized Registrar" as registrar
+
+rectangle "MEDORA System\nControlled Record Merge" {
+  usecase "UC-010\nSearch Patient" as search
+  usecase "UC-016\nRequest Record Merge" as request
+  usecase "UC-017\nPerform Record Merge" as merge
+}
+
+reception -- request
+registrar -- merge
+request .> search : <<include>>
+
+@enduml

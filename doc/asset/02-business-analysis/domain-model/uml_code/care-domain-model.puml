@@ -1,0 +1,44 @@
+@startuml
+title MEDORA: Clinical Care and Service Domain Model
+!include ../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam defaultFontSize 16
+skinparam titleFontSize 20
+
+class Encounter <<entity>> {
+  encounterNumber
+  status
+}
+class ClinicalNote <<entity>> {
+  noteType
+  signedAt
+  versionStatus
+}
+class Prescription <<entity>> {
+  issuedAt
+  status
+}
+class PrescriptionItem <<entity>> {
+  dosage
+  frequency
+}
+class Medication <<entity>> {
+  medicationCode
+  name
+}
+class ProcedureOrder <<entity>> {
+  priority
+  status
+}
+class ClinicService <<entity>> {
+  serviceCode
+  name
+}
+
+Encounter "1" *-- "0..*" ClinicalNote : contains >
+Encounter "1" *-- "0..*" Prescription : issues >
+Prescription "1" *-- "1..*" PrescriptionItem : contains >
+PrescriptionItem "0..*" --> "1" Medication : selects >
+Encounter "1" *-- "0..*" ProcedureOrder : creates >
+ProcedureOrder "0..*" --> "1" ClinicService : requests >
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+title MEDORA: Prescription Safety and Issue Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam linetype ortho
+left to right direction
+
+actor Doctor as doctor
+
+rectangle "MEDORA System\nPrescription Safety and Issue" {
+  usecase "UC-046\nCheck Medication\nSafety Rules" as warning
+  usecase "UC-047\nOverride Safety Warning\nwith Reason" as override
+  usecase "UC-048\nValidate and Issue\nPrescription" as issue
+}
+
+doctor -- issue
+doctor -- override
+issue .> warning : <<include>>
+override .> issue : <<extend>>\n[override allowed]
+
+@enduml

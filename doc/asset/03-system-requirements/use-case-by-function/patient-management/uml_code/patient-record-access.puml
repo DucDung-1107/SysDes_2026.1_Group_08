@@ -1,0 +1,20 @@
+@startuml
+title MEDORA: Clinical Record Access Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+top to bottom direction
+
+actor "Clinical Staff" as staff <<abstract>>
+actor Nurse as nurse
+actor Doctor as doctor
+rectangle "MEDORA System\nClinical Record Access" {
+  usecase "UC-013\nView Longitudinal\nHealth Record" as timeline
+  usecase "UC-014\nRecord Allergy\nand History" as history
+}
+
+nurse --|> staff
+doctor --|> staff
+staff -- timeline
+staff -- history
+
+@enduml

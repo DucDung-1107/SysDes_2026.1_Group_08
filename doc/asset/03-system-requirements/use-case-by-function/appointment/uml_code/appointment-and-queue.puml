@@ -1,38 +1,29 @@
 @startuml
-title MEDORA: Appointment Management Use Cases
+title MEDORA: Appointment Booking and Rescheduling Use Cases
 !include ../../../../shared/templates/medora-style.puml
 skinparam dpi 192
-left to right direction
+top to bottom direction
 
-actor Patient as patient
 actor Receptionist as reception
 
 rectangle "MEDORA System\nAppointment Management" {
   usecase "UC-020\nView Availability" as availability
   usecase "UC-021\nBook Appointment" as book
-  usecase "UC-022\nConfirm Appointment" as confirm
   usecase "UC-023\nReschedule Appointment" as reschedule
-  usecase "UC-024\nCancel Appointment" as cancel
-  usecase "UC-025\nMark No-show" as noshow
   usecase "UC-026\nCheck Appointment\nAvailability" as validate
-  usecase "UC-054\nSend Appointment\nor Instruction Notification" as notification
 }
 
-patient -- book
 reception -- availability
 reception -- book
-reception -- confirm
 reception -- reschedule
-reception -- cancel
-reception -- noshow
-reception -- notification
 
 book .> validate : <<include>>
 reschedule .> validate : <<include>>
 
-note right of patient
-  Proposed Phase 2 portal interaction;
-  not an MVP capability.
+note right of validate
+  Booking and rescheduling recheck the slot at commit. A past or
+  invalid interval, conflict, stale version or disallowed status
+  leaves the appointment unchanged.
 end note
 
 @enduml

@@ -1,0 +1,7 @@
+<map id="uc021-booking-analysis-sequence_map" name="uc021-booking-analysis-sequence_map">
+<area shape="rect" id="id1" href="new" title="new" alt="" coords="54,1101,231,1138"/>
+<area shape="rect" id="id2" href="same" title="same" alt="" coords="201,594,619,631"/>
+<area shape="rect" id="id3" href="same" title="same" alt="" coords="54,858,521,895"/>
+<area shape="rect" id="id4" href="all" title="all" alt="" coords="92,1744,620,1781"/>
+<area shape="rect" id="id5" href="invalid" title="invalid" alt="" coords="239,1480,918,1517"/>
+</map>

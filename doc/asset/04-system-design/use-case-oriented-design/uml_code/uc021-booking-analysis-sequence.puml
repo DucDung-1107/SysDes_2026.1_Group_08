@@ -1,0 +1,50 @@
+@startuml
+title MEDORA: UC-021 Booking Analysis Interaction
+!include ../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam defaultFontSize 16
+skinparam titleFontSize 20
+skinparam SequenceMessageAlign center
+hide footbox
+
+actor Receptionist
+boundary "SchedulingController\n<<boundary>>" as Boundary
+control "SchedulingService\n<<control>>" as Control
+entity "Patient\n<<entity>>" as Patient
+entity "ResourceBooking\n<<entity>>" as Booking
+entity "Appointment\n<<entity>>" as Appointment
+
+Receptionist -> Boundary : book(facility, requestKey, BookingInput)
+Boundary -> Control : book(facility, requestKey, BookingInput)
+Control -> Control : require appointment.write and provider scope
+Control -> Appointment : findByRequestKey(facility, requestKey)
+alt same key and same request hash
+  Appointment --> Control : existing booking
+  Control --> Boundary : BookingResult(existing appointment)
+  Boundary --> Receptionist : current appointment
+else same key and changed request hash
+  Appointment --> Control : existing hash differs
+  Control --> Boundary : conflict(IDEMPOTENCY_KEY_REUSED)
+  Boundary --> Receptionist : conflict; no new booking
+else new request key
+  Control -> Patient : verify facility and canonical identity
+  Control -> Control : validate provider, service, room, schedule and interval
+  Control -> Booking : check provider/room conflicts
+  alt invalid input, scope, schedule or occupied resource
+    Booking --> Control : reject with reason; reserve nothing
+    Control --> Boundary : BookingRejected(reason)
+    Boundary --> Receptionist : validation/conflict; no state change
+  else all checks pass under the facility lock
+    Control -> Appointment : create BOOKED appointment and event
+    Control -> Booking : save provider and room reservations
+    Control --> Boundary : BookingResult(appointmentId, BOOKED)
+    Boundary --> Receptionist : created appointment
+  end
+end
+
+note over Boundary,Booking
+  The controller mediates the request. The service coordinates policy and state.
+  Entity access is mediated by the control; the implementation persists these
+  concepts through SchedulingRepository inside the SchedulingService transaction.
+end note
+@enduml

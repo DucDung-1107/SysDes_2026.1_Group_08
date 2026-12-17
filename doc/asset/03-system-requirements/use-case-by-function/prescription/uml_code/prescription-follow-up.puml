@@ -1,0 +1,18 @@
+@startuml
+title MEDORA: Prescription Follow-up Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam linetype ortho
+left to right direction
+
+actor Doctor as doctor
+
+rectangle "MEDORA System\nPrescription Follow-up" {
+  usecase "UC-049\nPrint or Export\nPrescription" as print
+  usecase "UC-050\nAmend or Cancel\nPrescription" as amend
+}
+
+doctor -- print
+doctor -- amend
+
+@enduml

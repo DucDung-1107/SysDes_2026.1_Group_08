@@ -1,0 +1,42 @@
+@startuml
+title MEDORA: Settlement Domain Model
+!include ../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam defaultFontSize 16
+skinparam titleFontSize 20
+top to bottom direction
+
+class Encounter <<entity>> {
+  encounterNumber
+  status
+}
+class Invoice <<entity>> {
+  invoiceNumber
+  status
+  balance
+}
+class Payment <<entity>> {
+  transactionRef
+  amount
+  receivedAt
+}
+class Refund <<entity>> {
+  refundRef
+  amount
+  reason
+  status
+}
+
+Encounter "1" -- "0..1" Invoice : is billed by >
+Invoice "1" *-- "0..*" Payment : receives >
+Payment "1" -- "0..*" Refund : is reversed by >
+
+Encounter -[hidden]down- Invoice
+Invoice -[hidden]down- Payment
+Payment -[hidden]down- Refund
+
+note bottom of Refund
+  A Refund is its own accountable event. It refers to one original
+  Payment and never edits it. Only a completed refund changes net paid.
+end note
+@enduml

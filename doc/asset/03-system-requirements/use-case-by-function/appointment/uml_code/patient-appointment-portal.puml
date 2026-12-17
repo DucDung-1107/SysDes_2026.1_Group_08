@@ -1,0 +1,28 @@
+@startuml
+title MEDORA: Patient Appointment Portal Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+top to bottom direction
+
+actor Patient as patient
+
+rectangle "MEDORA Patient Portal\nPhase 2 Proposal" {
+  usecase "UC-020\nView Availability" as availability
+  usecase "UC-021\nBook Appointment" as book
+  usecase "UC-023\nReschedule Own\nAppointment" as reschedule
+  usecase "UC-024\nCancel Own\nAppointment" as cancel
+  usecase "UC-055\nView Released\nDocuments" as documents
+}
+
+patient -- availability
+patient -- book
+patient -- reschedule
+patient -- cancel
+patient -- documents
+
+note bottom of patient
+  Proposed Phase 2 only. Patient access is limited to the
+  patient's own appointments and released documents.
+end note
+
+@enduml

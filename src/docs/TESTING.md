@@ -1,6 +1,6 @@
 # Kiểm thử MEDORA
 
-Cập nhật 2026-11-07. Kết quả dưới đây là bằng chứng chạy source hiện tại; không phải chứng nhận lâm sàng, load/SLA hoặc production readiness. Hướng dẫn sử dụng/UAT nằm ở [USER_GUIDE.md](USER_GUIDE.md).
+Cập nhật 2026-11-07. Bảng đầu là snapshot lịch sử của các lần chạy tại thời điểm đó; không mô tả HEAD hiện tại. Các bằng chứng được ghi sau snapshot nằm ở [qa/HANDOFF.md](qa/HANDOFF.md), [qa/verification-p1-p2.json](qa/verification-p1-p2.json) và [qa/verification-p6.json](qa/verification-p6.json). Kết quả ở bất kỳ mốc nào cũng không phải chứng nhận lâm sàng, load/SLA hay production readiness. Hướng dẫn sử dụng/UAT nằm ở [USER_GUIDE.md](USER_GUIDE.md).
 
 ## Kết quả đã chạy
 
@@ -18,9 +18,17 @@ Cập nhật 2026-11-07. Kết quả dưới đây là bằng chứng chạy sou
 | Session qua frontend demo | **13 checks passed**, gồm form login 204, cookie rotation/flags, fresh CSRF, permissions, PageView, denial, logout |
 | Dữ liệu demo | 10 tài khoản vai trò; 14 hồ sơ (13 chính, một nguồn merge được giữ). Kiểm tra rerun/ID và trạng thái trong evidence riêng |
 | Backend Linux | **46 passed** (10 unit + 36 integration), 0 failure/error/skipped; user 10001, PostgreSQL 17.6 tạm; 128/128 route thành công, 79 phản hồi 4xx, 0 phản hồi 5xx |
-| Browser UAT/animation | **Chưa chạy**: công cụ không có browser surface; không có screenshot/visual acceptance |
+| Browser UAT/animation tại snapshot này | **Chưa chạy tính đến 2026-11-07**; kết quả này không mô tả các browser run được ghi sau đó |
 
 `ApiCoverageRecorder` ghi request MockMvc qua Spring MVC/Security và DB thật; health, auth login/logout cũng được đưa vào inventory. Coverage là đã thực thi từng method/path với phản hồi thành công, **không phải** 100% branch/line coverage hay mọi tổ hợp nghiệp vụ. Test HTTP riêng chạy TCP thật qua Next.js rewrite đến API container. Hai loại bằng chứng bổ sung cho nhau.
+
+## Bằng chứng browser được ghi sau snapshot
+
+- Verification P1–P2 ngày 2026-12-07 ghi 18/18 browser checks cho pilot tham chiếu và phục hồi phiên; phạm vi đó không phải UAT toàn sản phẩm.
+- Verification P6 ngày 2026-12-16 ghi một scenario end-to-end trên dữ liệu giả, PostgreSQL/API kiểm tra riêng và Chromium. Scenario tìm/chọn bác sĩ khi đặt lịch, điều dưỡng khi tiếp nhận và kỹ thuật viên khi phân lịch chỉ định; có xác nhận biểu mẫu bắt buộc và chặn kết thúc lượt quá sớm. Kết quả là **một scenario**, không phải 106 ảnh hay 28 ảnh = số ca kiểm thử.
+- HANDOFF và `verification-p6.json` lưu nhiều lượt test browser có phạm vi khác nhau và các lần chạy sửa lỗi. Không cộng các lần chạy chồng lấp thành một tổng pass, và không suy từ chúng rằng toàn bộ QA/UAT đã đóng.
+
+Đây là bản tóm tắt các mốc đã lưu; không có test nào được chạy lại khi cập nhật đoạn này. Trước khi gọi kết quả là của revision hiện tại, cần đối chiếu source commit và log của chính lần chạy đó.
 
 ## Những kiểm tra sâu có trong bộ backend
 

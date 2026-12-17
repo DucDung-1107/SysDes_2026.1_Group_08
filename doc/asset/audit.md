@@ -1,6 +1,6 @@
 # MEDORA Figure Audit (AGENT.md Sections 9, 11, 13, 15, 16)
 
-Audit date: 22 October 2026. Scope: all 30 figures under `doc/asset` (27 report figures and 3 UI wireframes).
+Audit date: 22 October 2026. Scope at that date: 30 figures under `doc/asset` (27 report figures and 3 UI wireframes). This record is historical; the project now contains implementation code and a compiled report.
 This file supersedes the status table in `figure-audit.md`.
 
 ## 1. Method and evidence
@@ -9,11 +9,15 @@ This file supersedes the status table in `figure-audit.md`.
 - Report-scale legibility was computed from the `\includegraphics` limits in `paper.tex` and each figure's pixel size and font size. Effective text size is now 7.0 pt or larger for every figure (smallest: outpatient journey 7.0 pt, functional decomposition 7.0 pt).
 - Cross-artifact checks: use-case IDs against `model-inventory.md`; actor names, role tables and the RBAC matrix in `paper.tex`; state names against the report; spelling (US) across figures and report.
 - The two course references in `ref/` were checked through rendered slides: `l04` slides 13 to 54 (analysis classes, sequence, state machine notation) and `l05` slides 13 to 18, 25 to 30, 37 to 42 and 49 to 54 (styles, 4+1 views, component and deployment notation), plus extracted text for the rest. Section 4a records the check.
-- Not available and therefore not claimed: the project brief, source code or schema (the report states no application code exists), executed tests. The LaTeX report was not compiled, by decision. Nothing here is marked implemented or verified.
+- At the October audit date, the project brief, implementation source/schema and executed-test evidence were unavailable to that audit, and its LaTeX build was not run. Those are historical limits, not current project status; the source tree and compiled report now exist.
 
 Score bands: 9 = submission-ready; 8 = one meaningful defect remains. Overall = mean of seven dimensions. Dimensions in order: Business and scope (B), UML/notation (U), Flow (F), Consistency (C), Architecture/responsibility (A), Visual (V), Natural writing (N). Critical: B, U, F, C, N.
 
-## 2. Result per figure
+## 2. Historical figure scores (withdrawn 17 December 2026)
+
+The 9.0 entries below were uniform author self-scores and are withdrawn. A later strict review found that they were not defensible: they did not account for report-scale readability, were not independently scored, and were carried forward despite source/layout changes. Do not treat this table as a release pass. The current, limited re-review is recorded in `03-system-requirements/use-case-model/diagram-review.md`, `02-business-analysis/section-2-quality-review.md`, and `03-system-requirements/section-3-quality-review.md`; it explicitly leaves a full figure-by-figure audit open.
+
+## 2a. Historical result per figure (not current)
 
 | ID | Figure | B | U | F | C | A | V | N | Overall | Decision |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +52,7 @@ Score bands: 9 = submission-ready; 8 = one meaningful defect remains. Overall = 
 | F-29 | Wireframe: clinician encounter | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 | Pass (not used in report) |
 | F-30 | Wireframe: cashier invoice and payment | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9.0 | Pass (not used in report) |
 
-All 30 figures pass. Seven of them (F-03, F-06, F-23 to F-27) first stopped at B = 8 because they relied on proposals that nobody had approved. The analyst has since decided each point from `paper.tex`; the decisions are recorded in `model-inventory.md` and listed in Section 4. They are design decisions, not implemented behavior.
+The historical score table above is withdrawn and does not represent a current pass. Seven figures (F-03, F-06, F-23 to F-27) originally stopped at B = 8 because they relied on unapproved proposals. Later review and implementation changed the artefacts, invalidating this audit as a current release assessment. Current strict review and evidence limits are recorded in the linked chapter review files.
 
 ## 3. Defects found and corrections made
 
@@ -103,13 +107,13 @@ Checked: `l04-Analysis & Design.pdf` (54 slides) and `l05-Architecture (1).pdf` 
 | State machine: rounded states, black start dot, bullseye end, `event(params) [guard]/action`, stable finite states | F-23 to F-27 | Met; transition labels are split over lines for width but keep the order event, guard, action |
 | Use case diagram: actors outside, ellipses inside a named system boundary, dashed include/extend with conditions | F-05 to F-14 | Met after corrections 9 to 11 |
 | Package, component and deployment notation (`l05`) | Section 4 of the report | Not applicable yet: see below |
-| ECB analysis classes (boundary, control, entity icons), analysis sequence with boundary, control, entity lifelines, unified class model | Section 4, "Use Case-oriented Design" | Not applicable yet: see below |
+| ECB analysis classes (boundary, control, entity roles), analysis interaction with boundary/control/entity lifelines | Section 4, "Use Case Design and Transaction Ownership" | UC-021 has a representative ECB class view and analysis interaction; the roles map to SchedulingController, SchedulingService and relational records. This does not claim ECB realization for every use case. |
 
-**Gap that no figure edit can close.** Section 4 of `paper.tex` ("System Design and Structural Modeling") contains only empty headings. Appendix B records that it is reserved for the Chapter 4 contributor, so this audit does not fill it. The headings are: logical and deployment architecture, layered design, API design, ERD and schema, class diagrams, package, component and deployment diagrams, and use-case-oriented design. The report therefore has no ECB analysis, no architecture decision record and none of the structural diagrams that `l04` and `l05` teach. The 30 existing figures conform to the reference; the missing ones are missing, not wrong. AGENT.md Section 16 gates 3 (traceability) and 6 (architecture) cannot pass until this section is written.
+The earlier empty-Chapter-4 finding is superseded. Section 4 now documents implementation-grounded architecture, API contracts, database constraints, structural UML, deployment and transaction ownership. The new UC-021 analysis closes the absence of ECB examples, but the report still does not provide ECB realizations for every important use case or a unified class model derived from all flows. That remains a design-depth limitation. The historical all-30-figures pass and uniform 9/10 scores above are withdrawn; the current audit is partial and some diagrams remain below the playbook's strict threshold.
 
 ## 4b. Prose review of `paper.tex` and `appendices.tex`
 
-Method: the full text was read once for naturalness (AGENT.md Section 9), then every hedge or disclaimer was marked in red with `\weak{...}` (defined in the preamble) so the author can decide whether to keep, soften or remove it. The report was not compiled; brace balance of all red spans was checked by script.
+Historical method (October 2026): the then-current text was read once for naturalness (AGENT.md Section 9), then hedge/disclaimer spans were marked in red with `\weak{...}`. The report was not compiled at that time. This section does not describe the current report revision.
 
 | Change | Count |
 | --- | --- |
@@ -119,7 +123,7 @@ Method: the full text was read once for naturalness (AGENT.md Section 9), then e
 | Conclusion and limitation paragraphs recast: results first, then the limit, each in short sentences | 3 |
 | Disclaimers marked in red | 68 in `paper.tex`, 22 in `appendices.tex` |
 
-What the red marks cover: "not implemented", "no application code", "Not Run" and "Not measured" status cells, "cannot establish" sentences, "not claims of production performance", "pending approval", "to be decided" and open-decision sentences. They are honest statements required by AGENT.md Section 11, so none was deleted; a few redundant ones were removed instead (for example "are not implementation claims" after use cases that never claimed implementation).
+At that time the red marks covered statements such as "not implemented", "Not Run" and "Not measured". Those marks and their counts belong to the obsolete October draft; they are not an instruction to alter the current evidence boundaries.
 
 Not changed: the requirement tables use grouped rows, not the per-requirement fields that AGENT.md Sections 12.2 and 12.3 describe. This is structure, not wording, and is the author's call.
 
@@ -130,7 +134,9 @@ Not changed: the requirement tables use grouped rows, not the per-requirement fi
 - The design decisions D-1 to D-5 are the analyst's, taken on the owner's instruction; a clinic stakeholder has not reviewed them.
 - All figures describe specified or designed behavior. None shows implemented or verified behavior.
 
-## 6. Section 16 gate
+## 6. Historical Section 16 gate (withdrawn)
+
+The gate below was completed against the October draft and is withdrawn. It is not a current release approval; current reviews still identify sampled visual checks and evidence gaps.
 
 | Gate | Status |
 | --- | --- |

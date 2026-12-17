@@ -1,0 +1,18 @@
+@startuml
+title MEDORA: Dispensing and Medicine Catalog Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam linetype ortho
+left to right direction
+
+actor "Pharmacist /\nMedicine Staff" as pharmacist
+actor "Clinic Manager" as manager
+
+rectangle "MEDORA System\nDispensing and Catalog Management" {
+  usecase "UC-051\nRecord Dispensing\nor Administration" as administer
+  usecase "UC-052\nManage Medicine\nCatalog and Rules" as catalog
+}
+
+pharmacist -- administer
+manager -- catalog
+@enduml

@@ -1,23 +1,18 @@
 @startuml
-title MEDORA: Administration, Reporting and Governance Use Cases
+title MEDORA: Administration and Configuration Use Cases
 !include ../../../../shared/templates/medora-style.puml
 skinparam dpi 192
 left to right direction
 
 actor "System Administrator" as admin
 actor "Clinic Manager" as manager
-actor Auditor as auditor
 
-rectangle "MEDORA System\nAdministration, Reporting and Governance" {
+rectangle "MEDORA System\nAdministration and Configuration" {
   usecase "UC-070\nManage User Accounts\nand Account Status" as users
   usecase "UC-071\nAssign Roles, Permissions\nand Facility Scope" as roles
   usecase "UC-072\nConfigure Clinical and\nOperational Catalogs" as catalog
-  usecase "UC-073\nConfigure Rooms, Resources\nand Staff Schedules" as resource
+  usecase "UC-073\nConfigure Rooms, Equipment,\nService Needs and Schedules" as resource
   usecase "UC-074\nConfigure Notification\nTemplates and Channels" as notify
-  usecase "UC-075\nView Operational\nDashboard" as dashboard
-  usecase "UC-076\nGenerate Scoped Report\nand Controlled Export" as report
-  usecase "UC-077\nReview Audit Log" as audit
-  usecase "UC-078\nFilter Audit Events" as filter
   usecase "UC-079\nRevoke Session or\nDisable Account" as revoke
 }
 
@@ -26,13 +21,6 @@ admin -- roles
 admin -- catalog
 admin -- resource
 admin -- notify
-admin -- audit
 admin -- revoke
-manager -- dashboard
-manager -- report
 manager -- resource
-auditor -- audit
-
-filter .> audit : <<extend>>\n[filter criteria supplied]
-
 @enduml

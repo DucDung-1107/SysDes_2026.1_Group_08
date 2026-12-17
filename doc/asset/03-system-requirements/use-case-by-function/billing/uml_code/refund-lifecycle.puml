@@ -1,0 +1,28 @@
+@startuml
+title MEDORA: Refund Request and Approval Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+left to right direction
+
+actor "Authorized Finance\nStaff" as finance
+actor "Clinic Manager" as manager
+
+rectangle "MEDORA System\nRefund Lifecycle" {
+  usecase "UC-065\nRequest and Record\nRefund" as refund
+  usecase "UC-066\nReview Refund Request\n(Approve or Reject)" as review
+}
+
+finance -- refund
+finance -- review
+manager -- review
+
+review .> refund : <<extend>>\n[approval required by policy; approver differs from requester]
+
+note right of refund
+  Finance may request and execute an eligible refund.
+  When approval is required, the requester cannot approve it.
+  Pending or rejected requests do not change invoice balance;
+  only completed execution changes net paid.
+end note
+
+@enduml

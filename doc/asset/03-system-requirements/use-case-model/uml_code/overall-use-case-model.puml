@@ -1,64 +1,40 @@
 @startuml
-title MEDORA: Overall Use-Case Model
+title MEDORA: Clinical Workflow Use-Case Overview
 !include ../../../shared/templates/medora-style.puml
 skinparam dpi 192
+skinparam linetype ortho
 left to right direction
 
-actor Patient as patient
+actor "Clinic Staff User" as staffUser
 actor Receptionist as reception
-actor "Clinical Care Staff\n(Nurse, Doctor, Service Staff,\nand Medicine Staff)" as clinical
-actor "Financial Staff\n(Cashier and Authorized\nFinance Staff)" as financial
+actor Nurse as nurse
+actor Doctor as doctor
+actor "Technician / Service Staff" as technician
+actor "Pharmacist / Medicine Staff" as pharmacist
 
-rectangle "MEDORA -- Integrated Clinic Management and EMR System" {
-  package "Patient and Access" {
+rectangle "MEDORA -- Integrated Clinic Management and EMR System\nClinical Workflow" {
+  package "Patient and Scheduling" {
     usecase "UC-001\nAuthenticate User" as UCAuth
     usecase "Manage Patient Record" as UCPatient
     usecase "Manage Appointment,\nCheck-in and Queue" as UCAppointment
   }
   package "Clinical Care" {
-    usecase "Document Encounter" as UCEncounter
+    usecase "Access Record and\nDocument Encounter" as UCEncounter
     usecase "Manage Prescription" as UCPrescription
-    usecase "Manage Service Order\nand Execution" as UCService
-  }
-  package "Operations and Governance" {
-    usecase "Manage Invoice\nand Payment" as UCBilling
-    usecase "View Dashboard\nand Reports" as UCReporting
-    usecase "Administer Access\nand Catalogs" as UCAdmin
-    usecase "Review Audit Trail" as UCAudit
+    usecase "Create Service Order" as UCService
+    usecase "Execute Assigned Order" as UCExecution
+    usecase "Record Medicine\nDispensing or Administration" as UCMedication
   }
 }
 
-actor "Clinic Manager" as manager
-actor "System Administrator" as admin
-actor Auditor as auditor
-
-patient -- UCAppointment
+staffUser -- UCAuth
 reception -- UCPatient
 reception -- UCAppointment
-clinical -- UCPatient
-clinical -- UCEncounter
-clinical -- UCPrescription
-clinical -- UCService
-financial -- UCBilling
-manager -- UCReporting
-manager -- UCAdmin
-admin -- UCAdmin
-admin -- UCAudit
-auditor -- UCAudit
-
-note right of patient
-  Patient self-service is proposed for Phase 2;
-  it is not an MVP capability.
-end note
-
-note right of UCAuth
-  Every staff actor authenticates before using
-  any role-scoped function.
-end note
-
-note bottom of clinical
-  Role groups are used only in this overview.
-  Focused diagrams retain canonical role names.
-end note
+nurse -- UCEncounter
+doctor -- UCEncounter
+doctor -- UCPrescription
+doctor -- UCService
+technician -- UCExecution
+pharmacist -- UCMedication
 
 @enduml

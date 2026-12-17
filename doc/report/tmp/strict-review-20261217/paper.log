@@ -1,0 +1,4730 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.25)  17 DEC 2026 22:03
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./paper.tex
+(paper.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Program Files\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Program Files\MiKTeX\tex/latex/base\size12.clo
+File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(C:\Program Files\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(C:\Program Files\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Program Files\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Program Files\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen149
+\Gin@req@width=\dimen150
+)
+(C:\Program Files\MiKTeX\tex/latex/caption\subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+
+(C:\Program Files\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(C:\Program Files\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen151
+\captionmargin=\dimen152
+\caption@leftmargin=\dimen153
+\caption@rightmargin=\dimen154
+\caption@width=\dimen155
+\caption@indent=\dimen156
+\caption@parindent=\dimen157
+\caption@hangindent=\dimen158
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count283
+\c@continuedfloat=\count284
+)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count285
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count286
+)
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks18
+\ex@=\dimen159
+))
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen160
+)
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count287
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count288
+\leftroot@=\count289
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count290
+\DOTSCASE@=\count291
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen161
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count292
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count293
+\dotsspace@=\muskip17
+\c@parentequation=\count294
+\dspbrk@lvl=\count295
+\tag@help=\toks19
+\row@=\count296
+\column@=\count297
+\maxfields@=\count298
+\andhelp@=\toks20
+\eqnshift@=\dimen162
+\alignsep@=\dimen163
+\tagshift@=\dimen164
+\tagwidth@=\dimen165
+\totwidth@=\dimen166
+\lineht@=\dimen167
+\@envbody=\toks21
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks22
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(C:\Program Files\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+(C:\Program Files\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks23
+\inpenc@posthook=\toks24
+)
+(C:\Program Files\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+
+(C:\Program Files\MiKTeX\tex/latex/vntex\t5enc.def
+File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
+Now handling font encoding T5 ...
+... processing UTF-8 mapping file for font encoding T5
+
+(C:\Program Files\MiKTeX\tex/latex/vntex\t5enc.dfu
+File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+0102 (decimal 258)
+   defining Unicode char U+0103 (decimal 259)
+   defining Unicode char U+0110 (decimal 272)
+   defining Unicode char U+0111 (decimal 273)
+   defining Unicode char U+0128 (decimal 296)
+   defining Unicode char U+0129 (decimal 297)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0168 (decimal 360)
+   defining Unicode char U+0169 (decimal 361)
+   defining Unicode char U+01A0 (decimal 416)
+   defining Unicode char U+01A1 (decimal 417)
+   defining Unicode char U+01AF (decimal 431)
+   defining Unicode char U+01B0 (decimal 432)
+   defining Unicode char U+1EA0 (decimal 7840)
+   defining Unicode char U+1EA1 (decimal 7841)
+   defining Unicode char U+1EA2 (decimal 7842)
+   defining Unicode char U+1EA3 (decimal 7843)
+   defining Unicode char U+1EA4 (decimal 7844)
+   defining Unicode char U+1EA5 (decimal 7845)
+   defining Unicode char U+1EA6 (decimal 7846)
+   defining Unicode char U+1EA7 (decimal 7847)
+   defining Unicode char U+1EA8 (decimal 7848)
+   defining Unicode char U+1EA9 (decimal 7849)
+   defining Unicode char U+1EAA (decimal 7850)
+   defining Unicode char U+1EAB (decimal 7851)
+   defining Unicode char U+1EAC (decimal 7852)
+   defining Unicode char U+1EAD (decimal 7853)
+   defining Unicode char U+1EAE (decimal 7854)
+   defining Unicode char U+1EAF (decimal 7855)
+   defining Unicode char U+1EB0 (decimal 7856)
+   defining Unicode char U+1EB1 (decimal 7857)
+   defining Unicode char U+1EB2 (decimal 7858)
+   defining Unicode char U+1EB3 (decimal 7859)
+   defining Unicode char U+1EB4 (decimal 7860)
+   defining Unicode char U+1EB5 (decimal 7861)
+   defining Unicode char U+1EB6 (decimal 7862)
+   defining Unicode char U+1EB7 (decimal 7863)
+   defining Unicode char U+1EB8 (decimal 7864)
+   defining Unicode char U+1EB9 (decimal 7865)
+   defining Unicode char U+1EBA (decimal 7866)
+   defining Unicode char U+1EBB (decimal 7867)
+   defining Unicode char U+1EBC (decimal 7868)
+   defining Unicode char U+1EBD (decimal 7869)
+   defining Unicode char U+1EBE (decimal 7870)
+   defining Unicode char U+1EBF (decimal 7871)
+   defining Unicode char U+1EC0 (decimal 7872)
+   defining Unicode char U+1EC1 (decimal 7873)
+   defining Unicode char U+1EC2 (decimal 7874)
+   defining Unicode char U+1EC3 (decimal 7875)
+   defining Unicode char U+1EC4 (decimal 7876)
+   defining Unicode char U+1EC5 (decimal 7877)
+   defining Unicode char U+1EC6 (decimal 7878)
+   defining Unicode char U+1EC7 (decimal 7879)
+   defining Unicode char U+1EC8 (decimal 7880)
+   defining Unicode char U+1EC9 (decimal 7881)
+   defining Unicode char U+1ECA (decimal 7882)
+   defining Unicode char U+1ECB (decimal 7883)
+   defining Unicode char U+1ECC (decimal 7884)
+   defining Unicode char U+1ECD (decimal 7885)
+   defining Unicode char U+1ECE (decimal 7886)
+   defining Unicode char U+1ECF (decimal 7887)
+   defining Unicode char U+1ED0 (decimal 7888)
+   defining Unicode char U+1ED1 (decimal 7889)
+   defining Unicode char U+1ED2 (decimal 7890)
+   defining Unicode char U+1ED3 (decimal 7891)
+   defining Unicode char U+1ED4 (decimal 7892)
+   defining Unicode char U+1ED5 (decimal 7893)
+   defining Unicode char U+1ED6 (decimal 7894)
+   defining Unicode char U+1ED7 (decimal 7895)
+   defining Unicode char U+1ED8 (decimal 7896)
+   defining Unicode char U+1ED9 (decimal 7897)
+   defining Unicode char U+1EDA (decimal 7898)
+   defining Unicode char U+1EDB (decimal 7899)
+   defining Unicode char U+1EDC (decimal 7900)
+   defining Unicode char U+1EDD (decimal 7901)
+   defining Unicode char U+1EDE (decimal 7902)
+   defining Unicode char U+1EDF (decimal 7903)
+   defining Unicode char U+1EE0 (decimal 7904)
+   defining Unicode char U+1EE1 (decimal 7905)
+   defining Unicode char U+1EE2 (decimal 7906)
+   defining Unicode char U+1EE3 (decimal 7907)
+   defining Unicode char U+1EE4 (decimal 7908)
+   defining Unicode char U+1EE5 (decimal 7909)
+   defining Unicode char U+1EE6 (decimal 7910)
+   defining Unicode char U+1EE7 (decimal 7911)
+   defining Unicode char U+1EE8 (decimal 7912)
+   defining Unicode char U+1EE9 (decimal 7913)
+   defining Unicode char U+1EEA (decimal 7914)
+   defining Unicode char U+1EEB (decimal 7915)
+   defining Unicode char U+1EEC (decimal 7916)
+   defining Unicode char U+1EED (decimal 7917)
+   defining Unicode char U+1EEE (decimal 7918)
+   defining Unicode char U+1EEF (decimal 7919)
+   defining Unicode char U+1EF0 (decimal 7920)
+   defining Unicode char U+1EF1 (decimal 7921)
+   defining Unicode char U+1EF2 (decimal 7922)
+   defining Unicode char U+1EF3 (decimal 7923)
+   defining Unicode char U+1EF4 (decimal 7924)
+   defining Unicode char U+1EF5 (decimal 7925)
+   defining Unicode char U+1EF6 (decimal 7926)
+   defining Unicode char U+1EF7 (decimal 7927)
+   defining Unicode char U+1EF8 (decimal 7928)
+   defining Unicode char U+1EF9 (decimal 7929)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201A (decimal 8218)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+201E (decimal 8222)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2423 (decimal 9251)
+))
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 11
+6.
+
+(C:\Program Files\MiKTeX\tex/latex/vntex\t5cmr.fd
+File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+))
+(C:\Program Files\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+
+(C:\Program Files\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count299
+\Gm@cntv=\count300
+\c@Gm@tempcnt=\count301
+\Gm@bindingoffset=\dimen168
+\Gm@wd@mp=\dimen169
+\Gm@odd@mp=\dimen170
+\Gm@even@mp=\dimen171
+\Gm@layoutwidth=\dimen172
+\Gm@layoutheight=\dimen173
+\Gm@layouthoffset=\dimen174
+\Gm@layoutvoffset=\dimen175
+\Gm@dimlist=\toks25
+
+(C:\Program Files\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\Admin\AppData\Roaming\MiKTeX\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(C:\Users\Admin\AppData\Roaming\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count302
+\float@exts=\toks26
+\float@box=\box55
+\@float@everytoks=\toks27
+\@floatcapt=\box56
+)
+(C:\Program Files\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty
+(C:\Program Files\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+\pgfutil@everybye=\toks28
+\pgfutil@tempdima=\dimen176
+\pgfutil@tempdimb=\dimen177
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+\pgfutil@abb=\box57
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Program Files\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty
+(C:\Program Files\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks29
+\pgfkeys@temptoks=\toks30
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.
+tex
+\pgfkeys@tmptoks=\toks31
+))
+\pgf@x=\dimen178
+\pgf@y=\dimen179
+\pgf@xa=\dimen180
+\pgf@ya=\dimen181
+\pgf@xb=\dimen182
+\pgf@yb=\dimen183
+\pgf@xc=\dimen184
+\pgf@yc=\dimen185
+\pgf@xd=\dimen186
+\pgf@yd=\dimen187
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count303
+\c@pgf@countb=\count304
+\c@pgf@countc=\count305
+\c@pgf@countd=\count306
+\t@pgf@toka=\toks32
+\t@pgf@tokb=\toks33
+\t@pgf@tokc=\toks34
+\pgf@sys@id@count=\count307
+ (C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count308
+\pgfsyssoftpath@bigbuffer@items=\count309
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Program Files\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(C:\Program Files\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+\pgfmath@dimen=\dimen188
+\pgfmath@count=\count310
+\pgfmath@box=\box58
+\pgfmath@toks=\toks35
+\pgfmath@stack@operand=\toks36
+\pgfmath@stack@operation=\toks37
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.co
+de.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.
+tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmeti
+cs.code.tex) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex
+) (C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count311
+))
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfint.code.tex)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen189
+\pgf@picmaxx=\dimen190
+\pgf@picminy=\dimen191
+\pgf@picmaxy=\dimen192
+\pgf@pathminx=\dimen193
+\pgf@pathmaxx=\dimen194
+\pgf@pathminy=\dimen195
+\pgf@pathmaxy=\dimen196
+\pgf@xx=\dimen197
+\pgf@xy=\dimen198
+\pgf@yx=\dimen199
+\pgf@yy=\dimen256
+\pgf@zx=\dimen257
+\pgf@zy=\dimen258
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.t
+ex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen259
+\pgf@path@lasty=\dimen260
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen261
+\pgf@shorten@start@additional=\dimen262
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box59
+\pgf@hbox=\box60
+\pgf@layerbox@main=\box61
+\pgf@picture@serial@count=\count312
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.te
+x
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen263
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code
+.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen264
+\pgf@pt@y=\dimen265
+\pgf@pt@temp=\dimen266
+) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.
+tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen267
+) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen268
+\pgf@sys@shading@range@num=\count313
+\pgf@shadingcount=\count314
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box62
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.te
+x
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Program Files\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box63
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Program Files\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen269
+\pgf@nodesepend=\dimen270
+)
+(C:\Program Files\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
+(C:\Program Files\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex))
+(C:\Program Files\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Program Files\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex))
+(C:\Program Files\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen271
+\pgffor@skip=\dimen272
+\pgffor@stack=\toks38
+\pgffor@toks=\toks39
+))
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.
+tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count315
+\pgfplotmarksize=\dimen273
+)
+\tikz@lastx=\dimen274
+\tikz@lasty=\dimen275
+\tikz@lastxsaved=\dimen276
+\tikz@lastysaved=\dimen277
+\tikz@lastmovetox=\dimen278
+\tikz@lastmovetoy=\dimen279
+\tikzleveldistance=\dimen280
+\tikzsiblingdistance=\dimen281
+\tikz@figbox=\box64
+\tikz@figbox@bg=\box65
+\tikz@tempbox=\box66
+\tikz@tempbox@bg=\box67
+\tikztreelevel=\count316
+\tikznumberofchildren=\count317
+\tikznumberofcurrentchild=\count318
+\tikz@fig@count=\count319
+ (C:\Program Files\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count320
+\pgfmatrixcurrentcolumn=\count321
+\pgf@matrix@numberofcolumns=\count322
+)
+\tikz@expandcount=\count323
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\Admin\AppData\Roaming\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip54
+\enit@outerparindent=\dimen282
+\enit@toks=\toks40
+\enit@inbox=\box68
+\enit@count@id=\count324
+\enitdp@description=\count325
+)
+(C:\Users\Admin\AppData\Roaming\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen283
+\lightrulewidth=\dimen284
+\cmidrulewidth=\dimen285
+\belowrulesep=\dimen286
+\belowbottomsep=\dimen287
+\aboverulesep=\dimen288
+\abovetopsep=\dimen289
+\cmidrulesep=\dimen290
+\cmidrulekern=\dimen291
+\defaultaddspace=\dimen292
+\@cmidla=\count326
+\@cmidlb=\count327
+\@aboverulesep=\dimen293
+\@belowrulesep=\dimen294
+\@thisruleclass=\count328
+\@lastruleclass=\count329
+\@thisrulewidth=\dimen295
+)
+(C:\Program Files\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip55
+\LTright=\skip56
+\LTpre=\skip57
+\LTpost=\skip58
+\LTchunksize=\count330
+\LTcapwidth=\dimen296
+\LT@head=\box69
+\LT@firsthead=\box70
+\LT@foot=\box71
+\LT@lastfoot=\box72
+\LT@gbox=\box73
+\LT@cols=\count331
+\LT@rows=\count332
+\c@LT@tables=\count333
+\c@LT@chunks=\count334
+\LT@p@ftn=\toks41
+)
+(C:\Program Files\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen297
+\ar@mcellbox=\box74
+\extrarowheight=\dimen298
+\NC@list=\toks42
+\extratabsurround=\skip59
+\backup@length=\skip60
+\ar@cellbox=\box75
+)
+(C:\Users\Admin\AppData\Roaming\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip61
+\f@nch@offset@elh=\skip62
+\f@nch@offset@erh=\skip63
+\f@nch@offset@olh=\skip64
+\f@nch@offset@orh=\skip65
+\f@nch@offset@elf=\skip66
+\f@nch@offset@erf=\skip67
+\f@nch@offset@olf=\skip68
+\f@nch@offset@orf=\skip69
+\f@nch@height=\skip70
+\f@nch@footalignment=\skip71
+\f@nch@widthL=\skip72
+\f@nch@widthC=\skip73
+\f@nch@widthR=\skip74
+\@temptokenb=\toks43
+)
+(C:\Program Files\MiKTeX\tex/latex/tools\tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+\TX@col@width=\dimen299
+\TX@old@table=\dimen300
+\TX@old@col=\dimen301
+\TX@target=\dimen302
+\TX@delta=\dimen303
+\TX@cols=\count335
+\TX@ftn=\toks44
+)
+(C:\Users\Admin\AppData\Roaming\MiKTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip75
+\multirow@cntb=\count336
+\multirow@dima=\skip76
+\bigstrutjot=\dimen304
+)
+(C:\Program Files\MiKTeX\tex/latex/listings\listings.sty
+\lst@mode=\count337
+\lst@gtempboxa=\box76
+\lst@token=\toks45
+\lst@length=\count338
+\lst@currlwidth=\dimen305
+\lst@column=\count339
+\lst@pos=\count340
+\lst@lostspace=\dimen306
+\lst@width=\dimen307
+\lst@newlines=\count341
+\lst@lineno=\count342
+\lst@maxwidth=\dimen308
+
+(C:\Program Files\MiKTeX\tex/latex/listings\lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(C:\Program Files\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count343
+\lst@skipnumbers=\count344
+\lst@framebox=\box77
+)
+(C:\Program Files\MiKTeX\tex/latex/listings\listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(C:\Program Files\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(C:\Program Files\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(C:\Program Files\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(C:\Program Files\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(C:\Program Files\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(C:\Program Files\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Program Files\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(C:\Program Files\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(C:\Program Files\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(C:\Program Files\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Program Files\MiKTeX\tex/generic/gettitlestring\gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(C:\Program Files\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count345
+)
+(C:\Program Files\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count346
+)
+(C:\Program Files\MiKTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen309
+\Hy@linkcounter=\count347
+\Hy@pagecounter=\count348
+
+(C:\Program Files\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(C:\Program Files\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count349
+
+(C:\Program Files\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `hypertexnames' set `false' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count350
+
+(C:\Program Files\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen310
+
+(C:\Program Files\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Program Files\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count351
+\Field@Width=\dimen311
+\Fld@charsize=\dimen312
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count352
+\c@Item=\count353
+\c@Hfootnote=\count354
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(C:\Program Files\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count355
+\c@bookmark@seq@number=\count356
+
+(C:\Program Files\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(C:\Program Files\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip77
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.t
+ex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen313
+\pgfarrowlength=\dimen314
+\pgfarrowwidth=\dimen315
+\pgfarrowlinewidth=\dimen316
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+ryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geom
+etric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+ryshapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Program Files\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.misc
+.code.tex
+File: pgflibraryshapes.misc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+rycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Program Files\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibra
+ryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 144.
+
+(C:\Program Files\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count357
+) (paper.aux)
+\openout1 = `paper.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 146.
+LaTeX Font Info:    ... okay on input line 146.
+
+(C:\Program Files\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count358
+\scratchdimen=\dimen317
+\scratchbox=\box78
+\nofMPsegments=\count359
+\nofMParguments=\count360
+\everyMPshowfont=\toks46
+\MPscratchCnt=\count361
+\MPscratchDim=\dimen318
+\MPnumerator=\count362
+\makeMPintoPDFobject=\count363
+\everyMPtoPDFconversion=\toks47
+) (C:\Program Files\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Program Files\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+
+(C:\Program Files\MiKTeX\tex/latex/caption\ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: End \AtBeginDocument code.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(56.9055pt, 483.69687pt, 56.9055pt)
+* v-part:(T,H,B)=(48.36958pt, 748.30768pt, 48.36958pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=483.69687pt
+* \textheight=748.30768pt
+* \oddsidemargin=-15.36449pt
+* \evensidemargin=-15.36449pt
+* \topmargin=-60.9004pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=35.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+\c@lstlisting=\count364
+Package hyperref Info: Link coloring ON on input line 146.
+(paper.out) (paper.out)
+\@outlinefile=\write4
+\openout4 = `paper.out'.
+
+Package hyperref Info: Option `pageanchor' set `false' on input line 164.
+<HUST.png, id=418, 533.995pt x 307.1475pt>
+File: HUST.png Graphic file (type png)
+<use HUST.png>
+Package pdftex.def Info: HUST.png  used on input line 262.
+(pdftex.def)             Requested size: 187.9766pt x 108.12187pt.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 263
+.
+ (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 263
+.
+
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+<soict.png, id=420, 448.67625pt x 448.67625pt>
+File: soict.png Graphic file (type png)
+<use soict.png>
+Package pdftex.def Info: soict.png  used on input line 271.
+(pdftex.def)             Requested size: 176.407pt x 44.47209pt.
+ [1
+
+{C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./HUST.png> 
+<./soict.png>]
+Package hyperref Info: Option `pageanchor' set `true' on input line 339.
+ [1
+
+]
+(paper.toc [2
+
+] [3] [4])
+\tf@toc=\write5
+\openout5 = `paper.toc'.
+
+ [5] (paper.lof [6
+
+])
+\tf@lof=\write6
+\openout6 = `paper.lof'.
+
+ [7] (paper.lot [8
+
+])
+\tf@lot=\write7
+\openout7 = `paper.lot'.
+
+ [9] [10
+
+]
+Underfull \hbox (badness 4254) in paragraph at lines 419--420
+[]\T5/cmr/m/n/12 ]. In a
+ []
+
+
+Underfull \hbox (badness 1173) in paragraph at lines 421--422
+[]\T5/cmr/m/n/12 The per-sis-tence of legacy work-flows is not unique to one co
+un-try. The OECD re-
+ []
+
+
+Underfull \hbox (badness 1158) in paragraph at lines 421--422
+\T5/cmr/m/n/12 ports that 75% of global fax traf-fic is used for med-i-cal ser-
+vices and that evidence-
+ []
+
+
+Underfull \hbox (badness 2173) in paragraph at lines 421--422
+\T5/cmr/m/n/12 based in-no-va-tions can take as long as 17 years to be-come rou
+-tine prac-tice, il-lus-
+ []
+
+[11
+
+] [12] [13]
+Underfull \hbox (badness 10000) in paragraph at lines 493--494
+[]|\T5/cmr/m/n/10.95 One lon-gi-tu-di-nal
+ []
+
+
+Underfull \hbox (badness 5077) in paragraph at lines 494--494
+[]|\T5/cmr/m/n/10.95 Reception, man-
+ []
+
+
+Underfull \hbox (badness 2376) in paragraph at lines 494--495
+[]|\T5/cmr/m/n/10.95 Visible work-load and
+ []
+
+
+Underfull \hbox (badness 2376) in paragraph at lines 496--496
+\T5/cmr/m/n/10.95 tain amend-ment and medicine-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 496--497
+[]|\T5/cmr/m/n/10.95 Safer hand-offs be-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 497--497
+[]|\T5/cmr/m/n/10.95 Doctors, nurses,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 497--497
+[]|\T5/cmr/m/n/10.95 Create or-ders, al-lo-cate con-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 497--497
+\T5/cmr/m/n/10.95 strained re-sources and record
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 497--498
+[]|\T5/cmr/m/n/10.95 Prevents double-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 497--498
+\T5/cmr/m/n/10.95 booking and links
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 498--498
+[]|\T5/cmr/m/n/10.95 Cashiers, man-
+ []
+
+
+Underfull \hbox (badness 7273) in paragraph at lines 498--498
+\T5/cmr/m/n/10.95 ment/refund his-tory sep-a-rately
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 498--499
+[]|\T5/cmr/m/n/10.95 Clear fi-nan-cial ac-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 498--499
+\T5/cmr/m/n/10.95 count-abil-ity and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 499--499
+[]|\T5/cmr/m/n/10.95 Administrators,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 499--499
+\T5/cmr/m/n/10.95 man-agers, au-di-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 499--500
+[]|\T5/cmr/m/n/10.95 Least priv-i-lege and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 500--500
+[]|\T5/cmr/m/n/10.95 Managers, au-di-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 500--500
+[]|\T5/cmr/m/n/10.95 Present op-er-a-tional in-di-ca-tors,
+ []
+
+
+Underfull \hbox (badness 1577) in paragraph at lines 500--500
+\T5/cmr/m/n/10.95 con-trolled ex-port and sensitive-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 501--501
+[]|\T5/cmr/m/n/10.95 Assigned staff;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 501--501
+\T5/cmr/m/n/10.95 pa-tient por-tal
+ []
+
+
+Underfull \hbox (badness 1215) in paragraph at lines 501--501
+[]|\T5/cmr/m/n/10.95 Store con-trolled doc-u-ments and
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [14] [15]
+[16] [17]
+<../asset/02-business-analysis/business-processes/figure/outpatient-patient-jou
+rney.png, id=815, 2600.71625pt x 3873.47125pt>
+File: ../asset/02-business-analysis/business-processes/figure/outpatient-patien
+t-journey.png Graphic file (type png)
+<use ../asset/02-business-analysis/business-processes/figure/outpatient-patient
+-journey.png>
+Package pdftex.def Info: ../asset/02-business-analysis/business-processes/figur
+e/outpatient-patient-journey.png  used on input line 601.
+(pdftex.def)             Requested size: 467.23569pt x 695.89445pt.
+<../asset/02-business-analysis/business-processes/figure/appointment-and-check-
+in-exceptions.png, id=816, 1982.40625pt x 2824.5525pt>
+File: ../asset/02-business-analysis/business-processes/figure/appointment-and-c
+heck-in-exceptions.png Graphic file (type png)
+<use ../asset/02-business-analysis/business-processes/figure/appointment-and-ch
+eck-in-exceptions.png>
+Package pdftex.def Info: ../asset/02-business-analysis/business-processes/figur
+e/appointment-and-check-in-exceptions.png  used on input line 608.
+(pdftex.def)             Requested size: 467.40823pt x 665.968pt.
+ [18] [19 <../asset/02-business-analysis/business-processes/figure/outpatient-p
+atient-journey.png (PNG copy)>] [20 <../asset/02-business-analysis/business-pro
+cesses/figure/appointment-and-check-in-exceptions.png (PNG copy)>]
+[21]
+<../asset/02-business-analysis/domain-model/figure/conceptual-domain-model.png,
+ id=848, 1535.7375pt x 2606.73875pt>
+File: ../asset/02-business-analysis/domain-model/figure/conceptual-domain-model
+.png Graphic file (type png)
+<use ../asset/02-business-analysis/domain-model/figure/conceptual-domain-model.
+png>
+Package pdftex.def Info: ../asset/02-business-analysis/domain-model/figure/conc
+eptual-domain-model.png  used on input line 675.
+(pdftex.def)             Requested size: 326.24031pt x 553.75562pt.
+ [22] [23 <../asset/02-business-analysis/domain-model/figure/conceptual-domain-
+model.png>]
+Underfull \hbox (badness 3098) in paragraph at lines 736--736
+[]|\T5/cmr/m/n/8 A planned reser-va-tion of provider,
+ []
+
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 7
+36.
+(C:\Program Files\MiKTeX\tex/latex/vntex\t5cmtt.fd
+File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+Underfull \hbox (badness 10000) in paragraph at lines 736--737
+[]|\T5/cmtt/m/n/8 BOOKED\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 CONFIRMED\T5/cmr/m/n/8 ,
+ \T5/cmtt/m/n/8 CHECKED_IN\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 CANCELED\T5/cmr/m/n/8 
+,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 736--737
+\T5/cmtt/m/n/8 NO_SHOW\T5/cmr/m/n/8 . A resched-ule is an event/history-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 737--738
+[]|\T5/cmtt/m/n/8 WAITING\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 IN_CONSULTATION\T5/cmr/
+m/n/8 , \T5/cmtt/m/n/8 AWAITING_SERVICE\T5/cmr/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 739--739
+[]|\T5/cmr/m/n/8 Prescription and
+ []
+
+
+Underfull \hbox (badness 5189) in paragraph at lines 739--739
+[]|\T5/cmr/m/n/8 Prescription is a clin-i-cal de-ci-sion;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 739--740
+[]|\T5/cmr/m/n/8 Prescription: \T5/cmtt/m/n/8 DRAFT\T5/cmr/m/n/8 , \T5/cmtt/m/n
+/8 ISSUED\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 CANCELED\T5/cmr/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 7963) in paragraph at lines 739--740
+\T5/cmtt/m/n/8 SUPERSEDED\T5/cmr/m/n/8 . Medicine event: \T5/cmtt/m/n/8 DISPENS
+ED \T5/cmr/m/n/8 or
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 740--741
+[]|\T5/cmtt/m/n/8 PENDING_ALLOCATION\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 SCHEDULED\T5
+/cmr/m/n/8 , \T5/cmtt/m/n/8 IN_PROGRESS\T5/cmr/m/n/8 ,
+ []
+
+
+Underfull \hbox (badness 3189) in paragraph at lines 740--741
+\T5/cmtt/m/n/8 DELAYED\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 COMPLETED\T5/cmr/m/n/8 , \
+T5/cmtt/m/n/8 CANCELED\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 NOT_PERFORMED\T5/cmr/m/n/8
+ .
+ []
+
+
+Underfull \hbox (badness 4739) in paragraph at lines 741--741
+[]|\T5/cmr/m/n/8 Invoice, Pay-ment and
+ []
+
+
+Underfull \hbox (badness 1024) in paragraph at lines 741--742
+[]|\T5/cmr/m/n/8 Invoice: \T5/cmtt/m/n/8 DRAFT\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 IS
+SUED\T5/cmr/m/n/8 , \T5/cmtt/m/n/8 PARTIALLY_PAID\T5/cmr/m/n/8 , \T5/cmtt/m/n/8
+ PAID\T5/cmr/m/n/8 .
+ []
+
+[24]
+<../asset/03-system-requirements/functional-decomposition/figure/functional-dec
+omposition.png, id=871, 455.301pt x 332.26132pt>
+File: ../asset/03-system-requirements/functional-decomposition/figure/functiona
+l-decomposition.png Graphic file (type png)
+<use ../asset/03-system-requirements/functional-decomposition/figure/functional
+-decomposition.png>
+Package pdftex.def Info: ../asset/03-system-requirements/functional-decompositi
+on/figure/functional-decomposition.png  used on input line 775.
+(pdftex.def)             Requested size: 483.71443pt x 352.99635pt.
+ [25]
+<../asset/03-system-requirements/use-case-model/figure/overall-use-case-model.p
+ng, id=879, 1786.675pt x 2180.145pt>
+File: ../asset/03-system-requirements/use-case-model/figure/overall-use-case-mo
+del.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-model/figure/overall-use-case-mod
+el.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-model/figure/
+overall-use-case-model.png  used on input line 790.
+(pdftex.def)             Requested size: 483.69003pt x 590.21054pt.
+
+Underfull \hbox (badness 1038) in paragraph at lines 795--796
+\T5/cmr/m/n/12 the base use case valid. Val-i-da-tion fail-ures, per-mis-sion d
+e-nials, con-flicts and re-cov-
+ []
+
+<../asset/03-system-requirements/use-case-by-function/patient-management/figure
+/patient-management.png, id=880, 1368.11125pt x 2540.49126pt>
+File: ../asset/03-system-requirements/use-case-by-function/patient-management/f
+igure/patient-management.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/patient-management/fi
+gure/patient-management.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/p
+atient-management/figure/patient-management.png  used on input line 800.
+(pdftex.def)             Requested size: 314.32497pt x 583.68048pt.
+[26] [27 <../asset/03-system-requirements/functional-decomposition/figure/funct
+ional-decomposition.png>] [28 <../asset/03-system-requirements/use-case-model/f
+igure/overall-use-case-model.png>]
+<../asset/03-system-requirements/use-case-by-function/appointment/figure/appoin
+tment-and-queue.png, id=902, 1793.70125pt x 1597.97pt>
+File: ../asset/03-system-requirements/use-case-by-function/appointment/figure/a
+ppointment-and-queue.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/appointment/figure/ap
+pointment-and-queue.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/a
+ppointment/figure/appointment-and-queue.png  used on input line 808.
+(pdftex.def)             Requested size: 483.67632pt x 430.89687pt.
+ [29 <../asset/03-system-requirements/use-case-by-function/patient-management/f
+igure/patient-management.png>]
+<../asset/03-system-requirements/use-case-by-function/appointment/figure/patien
+t-appointment-portal.png, id=909, 1208.515pt x 915.42pt>
+File: ../asset/03-system-requirements/use-case-by-function/appointment/figure/p
+atient-appointment-portal.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/appointment/figure/pa
+tient-appointment-portal.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/a
+ppointment/figure/patient-appointment-portal.png  used on input line 815.
+(pdftex.def)             Requested size: 483.69249pt x 366.38501pt.
+ [30 <../asset/03-system-requirements/use-case-by-function/appointment/figure/a
+ppointment-and-queue.png>]
+<../asset/03-system-requirements/use-case-by-function/appointment/figure/check-
+in-and-queue.png, id=918, 1813.77625pt x 957.5775pt>
+File: ../asset/03-system-requirements/use-case-by-function/appointment/figure/c
+heck-in-and-queue.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/appointment/figure/ch
+eck-in-and-queue.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/a
+ppointment/figure/check-in-and-queue.png  used on input line 822.
+(pdftex.def)             Requested size: 483.69278pt x 255.36409pt.
+<../asset/03-system-requirements/use-case-by-function/medical-examination/figur
+e/medical-examination.png, id=919, 798.985pt x 1236.62pt>
+File: ../asset/03-system-requirements/use-case-by-function/medical-examination/
+figure/medical-examination.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/medical-examination/f
+igure/medical-examination.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/m
+edical-examination/figure/medical-examination.png  used on input line 830.
+(pdftex.def)             Requested size: 348.11647pt x 538.79335pt.
+ [31 <../asset/03-system-requirements/use-case-by-function/appointment/figure/p
+atient-appointment-portal.png> <../asset/03-system-requirements/use-case-by-fun
+ction/appointment/figure/check-in-and-queue.png>]
+<../asset/03-system-requirements/use-case-by-function/medical-examination/figur
+e/clinical-note-lifecycle.png, id=927, 1934.22626pt x 1184.425pt>
+File: ../asset/03-system-requirements/use-case-by-function/medical-examination/
+figure/clinical-note-lifecycle.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/medical-examination/f
+igure/clinical-note-lifecycle.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/m
+edical-examination/figure/clinical-note-lifecycle.png  used on input line 837.
+(pdftex.def)             Requested size: 483.67343pt x 296.17781pt.
+ [32 <../asset/03-system-requirements/use-case-by-function/medical-examination/
+figure/medical-examination.png>]
+<../asset/03-system-requirements/use-case-by-function/medical-examination/figur
+e/service-order-execution.png, id=934, 2118.91624pt x 1407.2575pt>
+File: ../asset/03-system-requirements/use-case-by-function/medical-examination/
+figure/service-order-execution.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/medical-examination/f
+igure/service-order-execution.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/m
+edical-examination/figure/service-order-execution.png  used on input line 844.
+(pdftex.def)             Requested size: 483.68698pt x 321.23596pt.
+<../asset/03-system-requirements/use-case-by-function/prescription/figure/presc
+ription-and-medication-safety.png, id=935, 2309.62875pt x 2240.37pt>
+File: ../asset/03-system-requirements/use-case-by-function/prescription/figure/
+prescription-and-medication-safety.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/prescription/figure/p
+rescription-and-medication-safety.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/p
+rescription/figure/prescription-and-medication-safety.png  used on input line 8
+52.
+(pdftex.def)             Requested size: 483.69716pt x 469.19255pt.
+ [33 <../asset/03-system-requirements/use-case-by-function/medical-examination/
+figure/clinical-note-lifecycle.png> <../asset/03-system-requirements/use-case-b
+y-function/medical-examination/figure/service-order-execution.png>]
+<../asset/03-system-requirements/use-case-by-function/billing/figure/billing-an
+d-payment.png, id=943, 1162.3425pt x 1740.5025pt>
+File: ../asset/03-system-requirements/use-case-by-function/billing/figure/billi
+ng-and-payment.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/billing/figure/billin
+g-and-payment.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/b
+illing/figure/billing-and-payment.png  used on input line 859.
+(pdftex.def)             Requested size: 359.80812pt x 538.78003pt.
+ [34 <../asset/03-system-requirements/use-case-by-function/prescription/figure/
+prescription-and-medication-safety.png>]
+<../asset/03-system-requirements/use-case-by-function/billing/figure/refund-lif
+ecycle.png, id=950, 1648.1575pt x 626.34pt>
+File: ../asset/03-system-requirements/use-case-by-function/billing/figure/refun
+d-lifecycle.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/billing/figure/refund
+-lifecycle.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/b
+illing/figure/refund-lifecycle.png  used on input line 866.
+(pdftex.def)             Requested size: 483.68738pt x 183.81297pt.
+ [35 <../asset/03-system-requirements/use-case-by-function/billing/figure/billi
+ng-and-payment.png>]
+<../asset/03-system-requirements/use-case-by-function/administration/figure/adm
+inistration-and-governance.png, id=957, 943.525pt x 1389.19pt>
+File: ../asset/03-system-requirements/use-case-by-function/administration/figur
+e/administration-and-governance.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/administration/figure
+/administration-and-governance.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/a
+dministration/figure/administration-and-governance.png  used on input line 873.
+
+(pdftex.def)             Requested size: 365.94328pt x 538.7931pt.
+ [36 <../asset/03-system-requirements/use-case-by-function/billing/figure/refun
+d-lifecycle.png>]
+<../asset/03-system-requirements/use-case-by-function/administration/figure/rep
+ort-and-audit.png, id=964, 1778.645pt x 1607.00375pt>
+File: ../asset/03-system-requirements/use-case-by-function/administration/figur
+e/report-and-audit.png Graphic file (type png)
+<use ../asset/03-system-requirements/use-case-by-function/administration/figure
+/report-and-audit.png>
+Package pdftex.def Info: ../asset/03-system-requirements/use-case-by-function/a
+dministration/figure/report-and-audit.png  used on input line 880.
+(pdftex.def)             Requested size: 483.68735pt x 437.01097pt.
+
+[37 <../asset/03-system-requirements/use-case-by-function/administration/figure
+/administration-and-governance.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 895--895
+[]|\T5/cmr/m/n/12 Failure and edge
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [38 <../asset/0
+3-system-requirements/use-case-by-function/administration/figure/report-and-aud
+it.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 907--907
+[]|\T5/cmr/m/n/12 Failure and edge
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [39]
+Underfull \hbox (badness 10000) in paragraph at lines 919--919
+[]|\T5/cmr/m/n/12 Failure and edge
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 931--931
+[]|\T5/cmr/m/n/12 Failure and edge
+ []
+
+
+Underfull \hbox (badness 2205) in paragraph at lines 932--933
+[]|\T5/cmr/m/n/12 Issued items are im-mutable ex-cept can-cel-la-tion/supersess
+ion
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [40]
+Underfull \hbox (badness 10000) in paragraph at lines 943--943
+[]|\T5/cmr/m/n/12 Failure and edge
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 943--944
+[]|\T5/cmr/m/n/12 Missing/invalid ser-vice, cross-facility or un-avail-able
+ []
+
+
+Underfull \hbox (badness 1881) in paragraph at lines 943--944
+\T5/cmr/m/n/12 staff/room/equipment, con-flict-ing sched-ule, start out-side al
+-
+ []
+
+
+Underfull \hbox (badness 1292) in paragraph at lines 943--944
+\T5/cmr/m/n/12 is not freely edited/deleted; cancellation/delay/not-performed
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 955--955
+[]|\T5/cmr/m/n/12 Failure and edge
+ []
+
+[41]
+Underfull \hbox (badness 10000) in paragraph at lines 976--976
+[]|\T5/cmr/m/n/8 Request cre-ates PEND-ING ev-i-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 976--976
+\T5/cmr/m/n/8 merged/missing/cross-facility pro-files
+ []
+
+
+Underfull \hbox (badness 1728) in paragraph at lines 976--977
+[]|\T5/cmr/m/n/8 UC-016/017. Gov-er-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 977--977
+[]|\T5/cmr/m/n/8 Clinic Man-ager adds
+ []
+
+
+Overfull \hbox (3.11217pt too wide) in paragraph at lines 977--977
+\T5/cmr/m/n/8 room/service/capability/schedule
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 977--977
+[]|\T5/cmr/m/n/8 Enabled re-sources and ac-tive
+ []
+
+
+Underfull \hbox (badness 1688) in paragraph at lines 977--977
+\T5/cmr/m/n/8 staff/service ca-pa-bil-ity are re-quired.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 977--977
+\T5/cmr/m/n/8 range/disabled re-source causes no
+ []
+
+
+Underfull \hbox (badness 2828) in paragraph at lines 977--978
+[]|\T5/cmr/m/n/8 UC-073. Schedul-ing
+ []
+
+
+Underfull \hbox (badness 1762) in paragraph at lines 978--978
+[]|\T5/cmr/m/n/8 Completion rechecks no draft note,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 979--979
+[]|\T5/cmr/m/n/8 Assigned Phar-ma-cist records
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 979--979
+\T5/cmr/m/n/8 DIS-PENSED or AD-MIN-IS-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 980--980
+[]|\T5/cmr/m/n/8 Assigned clin-i-cian/technician
+ []
+
+
+Underfull \hbox (badness 5203) in paragraph at lines 980--980
+\T5/cmr/m/n/8 up-loads, lists, down-loads or
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 980--980
+\T5/cmr/m/n/8 archives en-counter/order ev-i-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 980--980
+[]|\T5/cmr/m/n/8 Bytes are signature-validated as
+ []
+
+
+Overfull \hbox (10.29318pt too wide) in paragraph at lines 980--980
+\T5/cmr/m/n/8 Empty/unsupported/oversize/scope/state
+ []
+
+
+Underfull \hbox (badness 1527) in paragraph at lines 980--980
+\T5/cmr/m/n/8 af-ter roll-back. Archive needs rea-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 981--981
+[]|\T5/cmr/m/n/8 Receptionist queues en-abled
+ []
+
+
+Underfull \hbox (badness 1424) in paragraph at lines 981--981
+\T5/cmr/m/n/8 tem-plate for a valid ap-point-
+ []
+
+
+Underfull \hbox (badness 3158) in paragraph at lines 981--981
+\T5/cmr/m/n/8 on same body. Dis-patcher in-de-
+ []
+
+
+Underfull \hbox (badness 1163) in paragraph at lines 982--982
+[]|\T5/cmr/m/n/8 Reports, ex-port and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 982--982
+[]|\T5/cmr/m/n/8 Authorized ac-tor re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 982--982
+\T5/cmr/m/n/8 quests bounded op-er-a-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 982--982
+\T5/cmr/m/n/8 tions/revenue/invoice re-port,
+ []
+
+
+Underfull \hbox (badness 5403) in paragraph at lines 982--982
+[]|\T5/cmr/m/n/8 Server en-forces re-port/audit/invoice
+ []
+
+
+Underfull \hbox (badness 1297) in paragraph at lines 982--983
+[]|\T5/cmr/m/n/8 UC-076/077. Re-port
+ []
+
+
+Underfull \hbox (badness 4872) in paragraph at lines 982--983
+\T5/cmr/m/n/8 012; FR-026--FR-027,
+ []
+
+
+Underfull \hbox (badness 2065) in paragraph at lines 983--983
+[]|\T5/cmr/m/n/8 Session and ac-count
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 983--983
+[]|\T5/cmr/m/n/8 User au-then-ti-cates, mu-tates a
+ []
+
+
+Underfull \hbox (badness 6268) in paragraph at lines 983--983
+\T5/cmr/m/n/8 ro-tates ses-sion and re-quires fresh
+ []
+
+
+Underfull \hbox (badness 7613) in paragraph at lines 983--983
+\T5/cmr/m/n/8 CSRF. Ex-pired, dis-abled, deleted
+ []
+
+
+Underfull \hbox (badness 4660) in paragraph at lines 983--983
+\T5/cmr/m/n/8 or auth-version-changed ses-sion re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 983--983
+\T5/cmr/m/n/8 turns 401; valid ses-sion lack-ing
+ []
+
+
+Underfull \hbox (badness 3713) in paragraph at lines 983--983
+\T5/cmr/m/n/8 role/facility/assignment re-turns 403.
+ []
+
+[42]
+ignored error: Infinite glue shrinkage found in box being split [43] [44]
+Underfull \hbox (badness 7030) in paragraph at lines 1021--1021
+[]|\T5/cmr/m/n/8 Transaction owner and
+ []
+
+
+Underfull \hbox (badness 7030) in paragraph at lines 1025--1025
+[]|\T5/cmr/m/n/8 Transaction owner and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1028--1028
+[]|\T5/cmr/m/n/8 Patient/Governance
+ []
+
+
+Underfull \hbox (badness 2941) in paragraph at lines 1028--1028
+\T5/cmr/m/n/8 ser-vice; fa-cil-ity per-mis-
+ []
+
+
+Underfull \hbox (badness 8151) in paragraph at lines 1028--1028
+\T5/cmr/m/n/8 sion, du-pli-cate re-view,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1028--1028
+\T5/cmr/m/n/8 canonical/active-work
+ []
+
+
+Underfull \hbox (badness 1997) in paragraph at lines 1028--1028
+\T5/cmr/m/n/8 uses key scoped by fa-cil-
+ []
+
+
+Underfull \hbox (badness 4378) in paragraph at lines 1028--1029
+[]|\T5/cmr/m/n/8 Review/audit ev-i-dence is writ-ten;
+ []
+
+
+Underfull \hbox (badness 1117) in paragraph at lines 1028--1029
+\T5/cmr/m/n/8 merge marks source canon-i-cal link
+ []
+
+
+Underfull \hbox (badness 6364) in paragraph at lines 1028--1029
+\T5/cmr/m/n/8 with-out rewrit-ing his-tor-i-cal clin-i-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1029--1029
+[]|\T5/cmr/m/n/8 Scheduling/Procedure
+ []
+
+
+Overfull \hbox (70.28105pt too wide) in paragraph at lines 1029--1029
+\T5/cmr/m/n/8 provider/resource/schedule/capability/buffer
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1029--1029
+[]|\T5/cmr/m/n/8 Booking uses re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1029--1029
+\T5/cmr/m/n/8 quired key/hash
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1029--1029
+\T5/cmr/m/n/8 stored re-sult; resched-
+ []
+
+
+Underfull \hbox (badness 3000) in paragraph at lines 1029--1029
+\T5/cmr/m/n/8 ex-pected ver-sion. Avail-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1029--1029
+\T5/cmr/m/n/8 abil-ity read is ad-vi-sory
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1029--1030
+[]|\T5/cmr/m/n/8 Success writes ap-point-
+ []
+
+
+Underfull \hbox (badness 6708) in paragraph at lines 1029--1030
+\T5/cmr/m/n/8 ment/procedure event and au-dit.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1030--1030
+[]|\T5/cmr/m/n/8 Clinical ser-vice; ver-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1030--1030
+\T5/cmr/m/n/8 i-fied iden-tity, ac-tive
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1030--1030
+\T5/cmr/m/n/8 pa-tient, valid doc-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1030--1030
+\T5/cmr/m/n/8 tor/nurse/appointment
+ []
+
+
+Underfull \hbox (badness 7047) in paragraph at lines 1030--1030
+[]|\T5/cmr/m/n/8 Active-encounter query is
+ []
+
+
+Underfull \hbox (badness 1817) in paragraph at lines 1030--1030
+\T5/cmr/m/n/8 patient-level and se-ri-al-ized
+ []
+
+
+Underfull \hbox (badness 2837) in paragraph at lines 1030--1030
+\T5/cmr/m/n/8 by clinic lock; nurse as-
+ []
+
+
+Underfull \hbox (badness 1715) in paragraph at lines 1030--1031
+[]|\T5/cmr/m/n/8 Creates one en-counter and queue;
+ []
+
+
+Underfull \hbox (badness 1137) in paragraph at lines 1030--1031
+\T5/cmr/m/n/8 pli-cate/invalid path cre-ates no en-
+ []
+
+
+Underfull \hbox (badness 2277) in paragraph at lines 1030--1031
+\T5/cmr/m/n/8 counter/queue; user re-solves iden-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1031--1031
+[]|\T5/cmr/m/n/8 Draft
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1031--1031
+\T5/cmr/m/n/8 save/sign/amend/closure
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1031--1032
+\T5/cmr/m/n/8 Re-jec-tion leaves signed ev-i-dence
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1031--1032
+\T5/cmr/m/n/8 and en-counter state un-changed;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1031--1032
+\T5/cmr/m/n/8 reload/latest-version or cor-rec-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1032--1032
+[]|\T5/cmr/m/n/8 Prescription and
+ []
+
+
+Underfull \hbox (badness 1337) in paragraph at lines 1032--1032
+[]|\T5/cmr/m/n/8 Prescription ser-vice; as-
+ []
+
+
+Underfull \hbox (badness 3417) in paragraph at lines 1032--1032
+[]|\T5/cmr/m/n/8 Issue and medicine event
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1032--1032
+\T5/cmr/m/n/8 use keyed request-result;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1032--1032
+\T5/cmr/m/n/8 amend/cancel/save use
+ []
+
+
+Underfull \hbox (badness 1859) in paragraph at lines 1032--1033
+\T5/cmr/m/n/8 event records ex-e-cu-tion sep-a-rately.
+ []
+
+
+Underfull \hbox (badness 4859) in paragraph at lines 1032--1033
+\T5/cmr/m/n/8 con-flicts; safety/quantity re-jec-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1033--1033
+[]|\T5/cmr/m/n/8 Procedure ac-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1033--1033
+[]|\T5/cmr/m/n/8 Procedure ser-vice; as-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1033--1033
+\T5/cmr/m/n/8 signed staff/doctor,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1033--1033
+\T5/cmr/m/n/8 or-der state, al-lo-cated
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1033--1033
+\T5/cmr/m/n/8 time/resource and re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1033--1033
+\T5/cmr/m/n/8 or-der ver-sion; al-lo-ca-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1033--1033
+\T5/cmr/m/n/8 rechecks re-source con-flict
+ []
+
+
+Underfull \hbox (badness 3240) in paragraph at lines 1033--1034
+[]|\T5/cmr/m/n/8 Procedure/audit event records ac-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1034--1034
+[]|\T5/cmr/m/n/8 Billing ser-vice; in-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1034--1034
+\T5/cmr/m/n/8 voice state, ef-fec-tive
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1034--1034
+\T5/cmr/m/n/8 price, pay-ment re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1034--1034
+\T5/cmr/m/n/8 ceipt/method/amount
+ []
+
+
+Underfull \hbox (badness 6125) in paragraph at lines 1034--1034
+\T5/cmr/m/n/8 keyed request-result; dis-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1035--1035
+[]|\T5/cmr/m/n/8 Refund ap-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1035--1035
+[]|\T5/cmr/m/n/8 Billing ser-vice; re-fund
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1035--1035
+\T5/cmr/m/n/8 re-quest/approval/execute
+ []
+
+
+Underfull \hbox (badness 2261) in paragraph at lines 1035--1035
+\T5/cmr/m/n/8 per-mis-sions and sep-a-ra-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1035--1035
+[]|\T5/cmr/m/n/8 All re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1035--1035
+\T5/cmr/m/n/8 quest/approval/execute
+ []
+
+
+Underfull \hbox (badness 6559) in paragraph at lines 1035--1036
+[]|\T5/cmr/m/n/8 Pending/approved reser-va-tion pre-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1035--1036
+\T5/cmr/m/n/8 vents over-refund; only COM-
+ []
+
+
+Underfull \hbox (badness 7221) in paragraph at lines 1035--1036
+\T5/cmr/m/n/8 Self ap-proval/conflict changes no
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1036--1036
+[]|\T5/cmr/m/n/8 Attachment up-
+ []
+
+
+Underfull \hbox (badness 2452) in paragraph at lines 1036--1036
+[]|\T5/cmr/m/n/8 Attachment ser-vice; fa-
+ []
+
+
+Underfull \hbox (badness 2781) in paragraph at lines 1036--1036
+\T5/cmr/m/n/8 sign-ment/state and pri-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1037--1037
+[]|\T5/cmr/m/n/8 Notification and ac-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1037--1037
+[]|\T5/cmr/m/n/8 Notification/identity
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1037--1037
+\T5/cmr/m/n/8 ser-vice; tem-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1037--1037
+\T5/cmr/m/n/8 plate/recipient/account
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1037--1037
+[]|\T5/cmr/m/n/8 Notification queue uses
+ []
+
+
+Underfull \hbox (badness 2409) in paragraph at lines 1037--1037
+\T5/cmr/m/n/8 keyed request-result; tem-
+ []
+
+
+Underfull \hbox (badness 2020) in paragraph at lines 1037--1038
+[]|\T5/cmr/m/n/8 Delivery worker is in-de-pen-dent of
+ []
+
+
+Underfull \hbox (badness 1789) in paragraph at lines 1037--1038
+\T5/cmr/m/n/8 comes retryable FAILED ev-i-dence.
+ []
+
+
+Underfull \hbox (badness 2790) in paragraph at lines 1037--1038
+\T5/cmr/m/n/8 Ses-sion/account in-val-i-da-tion causes
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [45]
+Underfull \hbox (badness 3977) in paragraph at lines 1056--1056
+[]|\T5/cmr/m/n/8 Session/CSRF au-then-ti-ca-tion; ac-count/role/facility
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1056--1057
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1056--1057
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1056--1057
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1056--1057
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1056--1057
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1057--1057
+[]|\T5/cmr/m/n/8 Create/search/version pa-tient pro-files, du-pli-cate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1057--1057
+\T5/cmr/m/n/8 check/review, and sep-a-rate ver-i-fied merge re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1057--1058
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1057--1058
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1057--1058
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1057--1058
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1057--1058
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1058--1059
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1058--1059
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1058--1059
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1058--1059
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1058--1059
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1059--1060
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1059--1060
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1059--1060
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1059--1060
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1059--1060
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1060--1060
+[]|\T5/cmr/m/n/8 Catalog/rules/policy/profile, pre-scrip-tion
+ []
+
+
+Underfull \hbox (badness 6001) in paragraph at lines 1060--1060
+\T5/cmr/m/n/8 safety/issue/amend/cancel, and sep-a-rate as-signed
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1060--1061
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1060--1061
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1060--1061
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1060--1061
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1060--1061
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 6316) in paragraph at lines 1061--1061
+[]|\T5/cmr/m/n/8 Order cre-ation, al-lo-ca-tion, ac-tion life-cy-cle, re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1061--1062
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1061--1062
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1061--1062
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1061--1062
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1061--1062
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1062--1063
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1062--1063
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1062--1063
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1062--1063
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1062--1063
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1063--1064
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1063--1064
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1063--1064
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1063--1064
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1063--1064
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1064--1065
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1064--1065
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1064--1065
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1064--1065
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1064--1065
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1065--1066
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1065--1066
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1065--1066
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1065--1066
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1065--1066
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1066--1066
+[]|\T5/cmr/m/n/8 Administration, at-tach-ment
+ []
+
+
+Underfull \hbox (badness 7291) in paragraph at lines 1066--1066
+[]|\T5/cmr/m/n/8 Accounts/roles, cat-a-logs, con-trolled at-tach-ments,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1066--1067
+[]|\T5/cmr/m/n/8 Implemented;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1066--1067
+\T5/cmr/m/n/8 test source
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1066--1067
+\T5/cmr/m/n/8 ex-ists. Ex-e-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1066--1067
+\T5/cmr/m/n/8 cu-tion sta-tus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1066--1067
+\T5/cmr/m/n/8 is re-ported in
+ []
+
+
+Underfull \hbox (badness 3872) in paragraph at lines 1067--1067
+[]|\T5/cmr/m/n/8 Client val-i-da-tion, server-confirmed mu-ta-tion out-
+ []
+
+
+Underfull \hbox (badness 1831) in paragraph at lines 1067--1067
+\T5/cmr/m/n/8 comes and er-ror map-ping ex-ist; full failure-state
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [46]
+Underfull \hbox (badness 10000) in paragraph at lines 1089--1089
+[]|\T5/cmr/m/n/8 Server es-tab-lishes/rotates ses-sion on 204; no
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1089--1089
+\T5/cmr/m/n/8 cre-den-tial/token is re-turned. In-valid au-then-
+ []
+
+
+Underfull \hbox (badness 6510) in paragraph at lines 1089--1089
+\T5/cmr/m/n/8 ti-ca-tion is 401 and has no busi-ness mu-ta-tion.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1089--1089
+\T5/cmtt/m/n/8 SecurityConfiguration/AuthController\T5/cmr/m/n/8 ; se-cu-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1091--1091
+[]|\T5/cmr/m/n/8 Any pro-tected busi-ness
+ []
+
+
+Underfull \hbox (badness 2980) in paragraph at lines 1091--1091
+\T5/cmr/m/n/8 read/write has fa-cil-ity, per-
+ []
+
+
+Underfull \hbox (badness 2277) in paragraph at lines 1091--1091
+\T5/cmr/m/n/8 mis-sion, and where rel-e-vant
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1092--1092
+[]|\T5/cmr/m/n/8 Reception cre-
+ []
+
+
+Underfull \hbox (badness 3679) in paragraph at lines 1092--1092
+\T5/cmr/m/n/8 ates/updates/searches pa-tient
+ []
+
+
+Underfull \hbox (badness 1571) in paragraph at lines 1094--1094
+[]|\T5/cmr/m/n/8 Reception queries avail-abil-ity
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1095--1095
+[]|\T5/cmr/m/n/8 Reception resched-ules, con-
+ []
+
+
+Underfull \hbox (badness 5862) in paragraph at lines 1095--1095
+\T5/cmr/m/n/8 firms, can-cels or marks a
+ []
+
+
+Underfull \hbox (badness 1960) in paragraph at lines 1095--1095
+\T5/cmr/m/n/8 no-show for an ap-point-ment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1096--1096
+[]|\T5/cmr/m/n/8 Identity, patient/doctor/nurse/facility/appointment-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1098--1098
+[]|\T5/cmr/m/n/8 History/vital cor-rec-tion re-quires valid pre-de-ces-
+ []
+
+
+Underfull \hbox (badness 2951) in paragraph at lines 1098--1098
+\T5/cmr/m/n/8 sor/reason; vi-tal range/time checks and di-ag-no-sis
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1099--1099
+[]|\T5/cmr/m/n/8 Assigned Doc-tor
+ []
+
+
+Overfull \hbox (22.10274pt too wide) in paragraph at lines 1099--1099
+\T5/cmr/m/n/8 drafts/saves/signs/amends/abandons
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1100--1100
+[]|\T5/cmr/m/n/8 Assigned Doc-tor sub-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1100--1100
+\T5/cmr/m/n/8 mits/returns/completes en-
+ []
+
+
+Underfull \hbox (badness 1199) in paragraph at lines 1100--1100
+\T5/cmr/m/n/8 fail-ure pre-serves state; suc-cess-ful com-ple-tion writes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1101--1101
+[]|\T5/cmr/m/n/8 Catalog man-agers con-fig-ure
+ []
+
+
+Underfull \hbox (badness 6396) in paragraph at lines 1101--1101
+\T5/cmr/m/n/8 rules. As-signed clin-i-cians
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1102--1102
+[]|\T5/cmr/m/n/8 Assigned Doc-tor
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1102--1102
+\T5/cmr/m/n/8 saves/issues/amends/cancels
+ []
+
+
+Underfull \hbox (badness 3039) in paragraph at lines 1103--1103
+[]|\T5/cmr/m/n/8 Assigned Phar-ma-cist records
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1104--1104
+[]|\T5/cmr/m/n/8 Versioned ser-vice re-quire-ment up-date con-trols
+ []
+
+
+Underfull \hbox (badness 2012) in paragraph at lines 1104--1104
+\T5/cmr/m/n/8 room/equipment pre-req-ui-sites; in-valid scope/version
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1106--1106
+[]|\T5/cmr/m/n/8 Staff/room/capability/schedule/equipment/time/buffer
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1107--1107
+[]|\T5/cmr/m/n/8 The tech-ni-cian starts, de-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1107--1107
+\T5/cmr/m/n/8 lays, com-pletes or records
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1108--1108
+[]|\T5/cmr/m/n/8 Authorized ac-tor up-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1108--1108
+\T5/cmr/m/n/8 loads/downloads/archives
+ []
+
+
+Underfull \hbox (badness 3884) in paragraph at lines 1109--1109
+[]|\T5/cmr/m/n/8 Assigned doc-tor sub-mits or
+ []
+
+
+Underfull \hbox (badness 1292) in paragraph at lines 1112--1112
+[]|\T5/cmr/m/n/8 Cashier records ver-i-fied pay-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1117--1117
+[]|\T5/cmr/m/n/8 Administrator man-ages ac-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1121--1121
+[]|\T5/cmr/m/n/8 Client re-ceives val-i-da-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1121--1121
+[]|\T5/cmr/m/n/8 Client maps safe code to cor-rec-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1121--1121
+\T5/cmr/m/n/8 tion/login/reload/search/retry guid-ance and does
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1121--1122
+[]|\T5/cmr/m/n/8 Partial;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1121--1122
+\T5/cmr/m/n/8 browser UAT
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1122--1122
+[]|\T5/cmr/m/n/8 FR-033.1--FR-
+ []
+
+[47]
+ignored error: Infinite glue shrinkage found in box being split [48]
+Underfull \hbox (badness 10000) in paragraph at lines 1138--1138
+[]|\T5/cmr/m/n/12 NFR-01--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1138--1138
+[]|\T5/cmr/m/n/12 Performance, avail-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1139--1139
+[]|\T5/cmr/m/n/12 NFR-04--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1139--1139
+\T5/cmr/m/n/12 side RBAC, least priv-i-lege, time-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1139--1139
+\T5/cmr/m/n/12 synchronized sensitive-event ev-i-dence
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1140--1140
+[]|\T5/cmr/m/n/12 NFR-08--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1141--1141
+[]|\T5/cmr/m/n/12 NFR-10--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1141--1141
+[]|\T5/cmr/m/n/12 Support cur-rent Chrome/Edge desk-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1142--1142
+[]|\T5/cmr/m/n/12 NFR-12--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1142--1142
+[]|\T5/cmr/m/n/12 Maintainability and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1143--1143
+[]|\T5/cmr/m/n/12 NFR-14--
+ []
+
+[49]
+Underfull \hbox (badness 10000) in paragraph at lines 1157--1157
+[]|\T5/cmr/m/n/8 Metric and ac-cep-tance
+ []
+
+
+Underfull \hbox (badness 1859) in paragraph at lines 1157--1157
+[]|\T5/cmr/m/n/8 Evidence owner and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1161--1161
+[]|\T5/cmr/m/n/8 Metric and ac-cep-tance
+ []
+
+
+Underfull \hbox (badness 1859) in paragraph at lines 1161--1161
+[]|\T5/cmr/m/n/8 Evidence owner and
+ []
+
+
+Underfull \hbox (badness 2662) in paragraph at lines 1164--1164
+[]|\T5/cmr/m/n/8 NFR-01.1 per-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1164--1164
+[]|\T5/cmr/m/n/8 p95 or-di-nary pro-tected
+ []
+
+
+Underfull \hbox (badness 6592) in paragraph at lines 1164--1164
+\T5/cmr/m/n/8 read/mutation at or be-
+ []
+
+
+Underfull \hbox (badness 7740) in paragraph at lines 1164--1164
+\T5/cmr/m/n/8 at or be-low 3 sec-onds,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1164--1164
+\T5/cmr/m/n/8 ex-clud-ing in-ten-tional file
+ []
+
+
+Underfull \hbox (badness 1917) in paragraph at lines 1164--1164
+[]|\T5/cmr/m/n/8 Synthetic fa-cil-ity data, de-clared
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1164--1164
+\T5/cmr/m/n/8 con-cur-rent users/request mix,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1164--1164
+\T5/cmr/m/n/8 warm/cold run, server/client
+ []
+
+
+Underfull \hbox (badness 3088) in paragraph at lines 1164--1164
+\T5/cmr/m/n/8 build, dataset, per-
+ []
+
+
+Underfull \hbox (badness 2229) in paragraph at lines 1164--1165
+[]|\T5/cmr/m/n/8 Target; un-mea-
+ []
+
+
+Underfull \hbox (badness 5189) in paragraph at lines 1165--1166
+\T5/cmr/m/n/8 duc-tion teleme-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1166--1166
+[]|\T5/cmr/m/n/8 NFR-03.1
+ []
+
+
+Underfull \hbox (badness 3547) in paragraph at lines 1166--1167
+[]|\T5/cmr/m/n/8 Target; no re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1167--1167
+[]|\T5/cmr/m/n/8 NFR-04.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1167--1167
+\T5/cmr/m/n/8 trans-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1167--1167
+\T5/cmr/m/n/8 port/storage
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1167--1167
+[]|\T5/cmr/m/n/8 Protected de-ploy-ment
+ []
+
+
+Underfull \hbox (badness 3189) in paragraph at lines 1167--1167
+\T5/cmr/m/n/8 test unau-then-ti-cated at-tach-ment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1167--1167
+[]|\T5/cmr/m/n/8 Security owner ap-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1167--1167
+\T5/cmr/m/n/8 proves en-vi-ron-ment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1167--1168
+[]|\T5/cmr/m/n/8 Deployment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1168--1168
+[]|\T5/cmr/m/n/8 NFR-06.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1168--1168
+[]|\T5/cmr/m/n/8 Every pro-tected route
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1168--1168
+\T5/cmr/m/n/8 de-nies miss-ing per-mis-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1168--1168
+\T5/cmr/m/n/8 sion/facility/assignment
+ []
+
+
+Underfull \hbox (badness 1337) in paragraph at lines 1168--1168
+\T5/cmr/m/n/8 with-out pro-tected data or
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1168--1168
+[]|\T5/cmr/m/n/8 Security/integration ma-trix in-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1168--1168
+[]|\T5/cmr/m/n/8 Security owner re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1168--1168
+\T5/cmr/m/n/8 views failed-case
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1169--1169
+[]|\T5/cmr/m/n/8 NFR-07.1
+ []
+
+
+Underfull \hbox (badness 2913) in paragraph at lines 1169--1169
+\T5/cmr/m/n/8 des-ig-nated re-jec-tion cases us-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1169--1169
+[]|\T5/cmr/m/n/8 Governance owner
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1169--1169
+\T5/cmr/m/n/8 sam-ples au-dit trail
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1169--1170
+\T5/cmr/m/n/8 def-i-ni-tions; re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1170--1170
+[]|\T5/cmr/m/n/8 NFR-08.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1170--1170
+[]|\T5/cmr/m/n/8 Inject stor-age/network/database
+ []
+
+
+Underfull \hbox (badness 6641) in paragraph at lines 1170--1170
+\T5/cmr/m/n/8 ver-ify trans-ac-tion roll-back, UI
+ []
+
+
+Underfull \hbox (badness 2503) in paragraph at lines 1170--1170
+[]|\T5/cmr/m/n/8 Technical lead owns
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1170--1170
+\T5/cmr/m/n/8 failure-injection test
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1170--1171
+[]|\T5/cmr/m/n/8 Partially ver-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1170--1171
+\T5/cmr/m/n/8 i-fied; UI/DB
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1171--1171
+[]|\T5/cmr/m/n/8 NFR-09.1
+ []
+
+
+Overfull \hbox (10.79193pt too wide) in paragraph at lines 1171--1171
+\T5/cmr/m/n/8 scale/boundedness| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1171--1171
+[]|\T5/cmr/m/n/8 List/report/query op-er-a-
+ []
+
+
+Underfull \hbox (badness 1430) in paragraph at lines 1171--1171
+\T5/cmr/m/n/8 page/date range; base-line query
+ []
+
+
+Underfull \hbox (badness 2503) in paragraph at lines 1171--1171
+[]|\T5/cmr/m/n/8 Technical lead owns
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1171--1172
+[]|\T5/cmr/m/n/8 Automated
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1172--1172
+[]|\T5/cmr/m/n/8 NFR-10.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1172--1172
+[]|\T5/cmr/m/n/8 Keyboard traver-sal, vis-i-
+ []
+
+
+Underfull \hbox (badness 1009) in paragraph at lines 1172--1172
+\T5/cmr/m/n/8 ble fo-cus, se-man-tic la-bels,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1172--1172
+\T5/cmr/m/n/8 con-trast and er-ror an-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1172--1172
+\T5/cmr/m/n/8 nounce-ment pass agreed
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1172--1172
+[]|\T5/cmr/m/n/8 Manual and au-to-mated ac-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1172--1172
+\T5/cmr/m/n/8 ces-si-bil-ity scan on real ren-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1172--1172
+\T5/cmr/m/n/8 dered pages with doc-u-mented
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1172--1173
+[]|\T5/cmr/m/n/8 Browser UAT
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1173--1173
+[]|\T5/cmr/m/n/8 Current sup-ported
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1173--1173
+\T5/cmr/m/n/8 Chrome/Edge desk-
+ []
+
+
+Underfull \hbox (badness 3590) in paragraph at lines 1173--1173
+\T5/cmr/m/n/8 top/tablet views com-plete
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1173--1173
+\T5/cmr/m/n/8 key work-flows with-out
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1173--1173
+[]|\T5/cmr/m/n/8 QA owner re-tains
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1173--1174
+[]|\T5/cmr/m/n/8 Browser UAT
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1174--1174
+[]|\T5/cmr/m/n/8 NFR-12.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1174--1174
+[]|\T5/cmr/m/n/8 Migration, source/module
+ []
+
+
+Underfull \hbox (badness 2368) in paragraph at lines 1174--1174
+\T5/cmr/m/n/8 map-ping, de-pen-dency and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1174--1174
+\T5/cmr/m/n/8 re-lease doc-u-men-ta-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1174--1174
+[]|\T5/cmr/m/n/8 Run doc-u-mented
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1174--1174
+\T5/cmr/m/n/8 Maven/Node/Compose com-
+ []
+
+
+Underfull \hbox (badness 2503) in paragraph at lines 1174--1174
+[]|\T5/cmr/m/n/8 Technical lead owns
+ []
+
+
+Underfull \hbox (badness 1527) in paragraph at lines 1174--1175
+\T5/cmr/m/n/8 ev-i-dence; ar-chi-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1175
+[]|\T5/cmr/m/n/8 NFR-13.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1175
+\T5/cmr/m/n/8 fail-ure/audit cor-re-la-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1175
+\T5/cmr/m/n/8 and mi-gra-tion out-come
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1175
+\T5/cmr/m/n/8 are in-spectable with-out
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1175
+[]|\T5/cmr/m/n/8 Inspect health end-points and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1175
+\T5/cmr/m/n/8 redacted logs/audit ev-i-dence;
+ []
+
+
+Underfull \hbox (badness 1472) in paragraph at lines 1175--1175
+\T5/cmr/m/n/8 de-fine alert/runbook be-fore pro-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1175
+[]|\T5/cmr/m/n/8 Operations owner
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1175
+\T5/cmr/m/n/8 owns dash-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1176
+[]|\T5/cmr/m/n/8 Health ex-ists;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1175--1176
+\T5/cmr/m/n/8 alerts/runbook
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1176--1176
+[]|\T5/cmr/m/n/8 NFR-14.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1176--1176
+[]|\T5/cmr/m/n/8 Facility-zone date logic,
+ []
+
+
+Underfull \hbox (badness 3271) in paragraph at lines 1176--1176
+\T5/cmr/m/n/8 ISO in-stant con-tract and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1176--1176
+\T5/cmr/m/n/8 ex-pected clin-i-cal/financial
+ []
+
+
+Underfull \hbox (badness 2932) in paragraph at lines 1176--1176
+[]|\T5/cmr/m/n/8 Test date-boundary check-in/no-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1176--1177
+[]|\T5/cmr/m/n/8 Partially au-to-
+ []
+
+
+Underfull \hbox (badness 2173) in paragraph at lines 1176--1177
+\T5/cmr/m/n/8 mated; browser
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1177--1177
+[]|\T5/cmr/m/n/8 NFR-15.1
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1177--1177
+[]|\T5/cmr/m/n/8 Concurrent/stale/replayed
+ []
+
+
+Underfull \hbox (badness 2368) in paragraph at lines 1177--1177
+\T5/cmr/m/n/8 flict-ing book-ing, du-pli-cate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1177--1177
+\T5/cmr/m/n/8 money/medicine event or
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1177--1177
+[]|\T5/cmr/m/n/8 Integration/HTTP con-cur-rency,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1177--1177
+\T5/cmr/m/n/8 key-replay, changed-body and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1177--1177
+\T5/cmr/m/n/8 stale-version tests as-sert fi-nal
+ []
+
+
+Underfull \hbox (badness 1448) in paragraph at lines 1177--1177
+\T5/cmr/m/n/8 in-vari-ant ma-trix per
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1178--1178
+[]|\T5/cmr/m/n/8 NFR-16.1
+ []
+
+
+Underfull \hbox (badness 1577) in paragraph at lines 1178--1178
+\T5/cmr/m/n/8 has suc-cess, re-jec-tion and
+ []
+
+
+Underfull \hbox (badness 2205) in paragraph at lines 1178--1178
+\T5/cmr/m/n/8 syn-thetic data and re-pro-
+ []
+
+
+Underfull \hbox (badness 1460) in paragraph at lines 1178--1178
+[]|\T5/cmr/m/n/8 Generate trace re-port that fails
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1178--1178
+\T5/cmr/m/n/8 or-phan re-quire-ment/rule/test
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1178--1178
+[]|\T5/cmr/m/n/8 QA/technical lead
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1178--1179
+[]|\T5/cmr/m/n/8 Partially
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1178--1179
+\T5/cmr/m/n/8 achieved;
+ []
+
+
+Overfull \hbox (14.90083pt too wide) in paragraph at lines 1178--1179
+\T5/cmr/m/n/8 browser/load/restore
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [50]
+ignored error: Infinite glue shrinkage found in box being split [51]
+ignored error: Infinite glue shrinkage found in box being split [52]
+Underfull \hbox (badness 10000) in paragraph at lines 1212--1212
+[]|\T5/cmr/m/n/8 Business
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1215--1215
+[]|\T5/cmr/m/n/8 Business
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1218--1218
+[]|\T5/cmr/m/n/8 BR-001 iden-tity
+ []
+
+
+Underfull \hbox (badness 5022) in paragraph at lines 1218--1219
+\T5/cmr/m/n/8 tho-rized merge and
+ []
+
+
+Underfull \hbox (badness 3098) in paragraph at lines 1218--1219
+\T5/cmr/m/n/8 source/history re-ten-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1219--1219
+[]|\T5/cmr/m/n/8 BR-002 conflict-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1219--1219
+[]|\T5/cmr/m/n/8 FR-005, FR-015--FR-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1219--1219
+[]|\T5/cmr/m/n/8 Appointment, Re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1219--1219
+\T5/cmr/m/n/8 source-Book-ing, sched-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1219--1220
+[]|\T5/cmr/m/n/8 Integration tests:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1219--1220
+\T5/cmr/m/n/8 retry/key con-flict,
+ []
+
+
+Overfull \hbox (4.2291pt too wide) in paragraph at lines 1219--1220
+\T5/cmr/m/n/8 buffer/leave/reschedule
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1220--1221
+[]|\T5/cmr/m/n/8 Integration tests:
+ []
+
+
+Underfull \hbox (badness 3792) in paragraph at lines 1220--1221
+\T5/cmr/m/n/8 du-pli-cate ac-tive en-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1220--1221
+\T5/cmr/m/n/8 counter, role-scoped
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1220--1221
+\T5/cmr/m/n/8 queue and nurse
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1221--1221
+[]|\T5/cmr/m/n/8 BR-005 signed-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1221--1221
+[]|\T5/cmr/m/n/8 FR-009, FR-020/021;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1221--1221
+[]|\T5/cmr/m/n/8 UC-036--UC-038, UC-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1221--1221
+[]|\T5/cmr/m/n/8 ClinicalNote
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1221--1221
+\T5/cmr/m/n/8 draft/signed/amendment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1221--1222
+[]|\T5/cmr/m/n/8 Integration tests:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1221--1222
+\T5/cmr/m/n/8 miss-ing field,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1221--1222
+\T5/cmr/m/n/8 sign/amend/abandon
+ []
+
+
+Underfull \hbox (badness 3503) in paragraph at lines 1221--1222
+\T5/cmr/m/n/8 and con-cur-rent edit
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1222
+[]|\T5/cmr/m/n/8 BR-007 med-i-ca-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1222
+[]|\T5/cmr/m/n/8 Prescription, Pre-scrip-
+ []
+
+
+Underfull \hbox (badness 4739) in paragraph at lines 1222--1222
+\T5/cmr/m/n/8 tion-Item, Med-i-ca-tion and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1223
+\T5/cmr/m/n/8 icy/profile, warn-ing
+ []
+
+
+Underfull \hbox (badness 6316) in paragraph at lines 1223--1223
+[]|\T5/cmr/m/n/8 BR-008 ac-count-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1223--1223
+[]|\T5/cmr/m/n/8 UC-039--UC-040, UC-
+ []
+
+
+Underfull \hbox (badness 3471) in paragraph at lines 1223--1223
+[]|\T5/cmr/m/n/8 ProcedureOrder, Re-source-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1223--1224
+[]|\T5/cmr/m/n/8 Integration tests:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1223--1224
+\T5/cmr/m/n/8 as-sign-ment, un-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1223--1224
+\T5/cmr/m/n/8 avail-able re-source,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1223--1224
+\T5/cmr/m/n/8 ter-mi-nal state and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1224--1224
+[]|\T5/cmr/m/n/8 BR-008 sep-a-rate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1224--1224
+[]|\T5/cmr/m/n/8 PrescriptionItem ver-sus
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1224--1225
+[]|\T5/cmr/m/n/8 Integration tests:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1224--1225
+\T5/cmr/m/n/8 is-sue cre-ates no
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1225--1225
+[]|\T5/cmr/m/n/8 BR-009/010
+ []
+
+
+Underfull \hbox (badness 2401) in paragraph at lines 1225--1225
+[]|\T5/cmr/m/n/8 Invoice, Pay-ment and re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1225--1226
+[]|\T5/cmr/m/n/8 HTTP/integration
+ []
+
+
+Underfull \hbox (badness 4899) in paragraph at lines 1225--1226
+\T5/cmr/m/n/8 tests: par-tial pay-
+ []
+
+
+Underfull \hbox (badness 5563) in paragraph at lines 1225--1226
+\T5/cmr/m/n/8 ment, over-pay, ap-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1225--1226
+\T5/cmr/m/n/8 proval sep-a-ra-tion,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1225--1226
+\T5/cmr/m/n/8 re-fund reser-va-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1226--1226
+\T5/cmr/m/n/8 gov-er-nance and
+ []
+
+
+Underfull \hbox (badness 1082) in paragraph at lines 1226--1226
+[]|\T5/cmr/m/n/8 UserAccount, Role, Au-dit-
+ []
+
+
+Underfull \hbox (badness 3668) in paragraph at lines 1226--1227
+\T5/cmr/m/n/8 tests: au-tho-riza-tion
+ []
+
+
+Underfull \hbox (badness 5359) in paragraph at lines 1227--1227
+[]|\T5/cmr/m/n/8 Operational vis-i-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1227--1228
+[]|\T5/cmr/m/n/8 Integration/HTTP
+ []
+
+
+Underfull \hbox (badness 1629) in paragraph at lines 1227--1228
+\T5/cmr/m/n/8 tests: re-port scope,
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [53]
+Underfull \hbox (badness 1960) in paragraph at lines 1248--1248
+[]|\T5/cmr/m/n/8 Source scopes in-ter-nal ac-cess; it
+ []
+
+
+Underfull \hbox (badness 7468) in paragraph at lines 1248--1248
+\T5/cmr/m/n/8 use only. Re-cep-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1249--1249
+[]|\T5/cmr/m/n/8 Signed notes, pay-ments,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1249--1249
+\T5/cmr/m/n/8 events and au-dit ev-i-dence are
+ []
+
+
+Underfull \hbox (badness 5175) in paragraph at lines 1249--1249
+[]|\T5/cmr/m/n/8 Retain clin-i-cal, fi-nance
+ []
+
+
+Underfull \hbox (badness 3302) in paragraph at lines 1249--1249
+\T5/cmr/m/n/8 and au-dit ev-i-dence for
+ []
+
+
+Underfull \hbox (badness 2111) in paragraph at lines 1249--1249
+\T5/cmr/m/n/8 10 years af-ter the last
+ []
+
+
+Underfull \hbox (badness 1348) in paragraph at lines 1249--1249
+\T5/cmr/m/n/8 en-counter; archive in-ac-
+ []
+
+
+Underfull \hbox (badness 3138) in paragraph at lines 1250--1250
+\T5/cmr/m/n/8 an in-ci-dent within one
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1250--1251
+[]|\T5/cmr/m/n/8 Exports re-main permission-
+ []
+
+
+Underfull \hbox (badness 3323) in paragraph at lines 1250--1251
+\T5/cmr/m/n/8 SIEM in-te-gra-tion is out of
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1251--1251
+[]|\T5/cmr/m/n/8 Clinical knowl-edge
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1251--1251
+[]|\T5/cmr/m/n/8 Medication pol-icy/rules record
+ []
+
+
+Underfull \hbox (badness 4096) in paragraph at lines 1251--1251
+\T5/cmr/m/n/8 source/data ver-sion, but clin-i-cal
+ []
+
+
+Underfull \hbox (badness 8170) in paragraph at lines 1251--1251
+[]|\T5/cmr/m/n/8 Clinical Lead ap-proves
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1251--1251
+\T5/cmr/m/n/8 sion be-fore ac-ti-va-tion,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1251--1251
+\T5/cmr/m/n/8 with-draws un-safe ver-
+ []
+
+
+Underfull \hbox (badness 2035) in paragraph at lines 1251--1251
+\T5/cmr/m/n/8 sions. A Doc-tor may
+ []
+
+
+Underfull \hbox (badness 4205) in paragraph at lines 1251--1251
+\T5/cmr/m/n/8 over-ride a non-blocking
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1251--1251
+\T5/cmr/m/n/8 warn-ing only with a
+ []
+
+
+Underfull \hbox (badness 2126) in paragraph at lines 1252--1252
+\T5/cmr/m/n/8 old/rationale/segregation pol-icy is
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1252--1252
+[]|\T5/cmr/m/n/8 Refunds up to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1252--1252
+\T5/cmr/m/n/8 VND 500,000 re-quire
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1252--1252
+\T5/cmr/m/n/8 a Fi-nance role ap-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1252--1252
+\T5/cmr/m/n/8 prover dis-tinct from
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1252--1252
+\T5/cmr/m/n/8 re-quire Fi-nance Man-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1252--1252
+\T5/cmr/m/n/8 pay-ments/refunds daily
+ []
+
+
+Underfull \hbox (badness 1648) in paragraph at lines 1253--1253
+\T5/cmr/m/n/8 er-cise. Tech-ni-cal Lead
+ []
+
+
+Underfull \hbox (badness 7203) in paragraph at lines 1253--1254
+[]|\T5/cmr/m/n/8 This es-tab-lishes the tar-get
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1253--1254
+\T5/cmr/m/n/8 op-er-at-ing model; mea-sured
+ []
+
+
+Underfull \hbox (badness 1742) in paragraph at lines 1253--1254
+\T5/cmr/m/n/8 SLA/restore ev-i-dence is still
+ []
+
+
+Underfull \hbox (badness 1132) in paragraph at lines 1253--1254
+\T5/cmr/m/n/8 re-ported sep-a-rately from the
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [54] [55]
+[56] [57
+
+] [58]
+ignored error: Infinite glue shrinkage found in box being split [59] [60]
+<../asset/04-system-design/system-architecture/logical-architecture/figure/bce_
+layered_model.png, id=1119, 681.54625pt x 1122.1925pt>
+File: ../asset/04-system-design/system-architecture/logical-architecture/figure
+/bce_layered_model.png Graphic file (type png)
+<use ../asset/04-system-design/system-architecture/logical-architecture/figure/
+bce_layered_model.png>
+Package pdftex.def Info: ../asset/04-system-design/system-architecture/logical-
+architecture/figure/bce_layered_model.png  used on input line 1359.
+(pdftex.def)             Requested size: 281.76527pt x 463.93752pt.
+<../asset/04-system-design/system-architecture/deployment-architecture/figure/m
+edora-deployment-view.png, id=1120, 1185.42876pt x 1505.625pt>
+File: ../asset/04-system-design/system-architecture/deployment-architecture/fig
+ure/medora-deployment-view.png Graphic file (type png)
+<use ../asset/04-system-design/system-architecture/deployment-architecture/figu
+re/medora-deployment-view.png>
+Package pdftex.def Info: ../asset/04-system-design/system-architecture/deployme
+nt-architecture/figure/medora-deployment-view.png  used on input line 1368.
+(pdftex.def)             Requested size: 394.73798pt x 501.36069pt.
+
+ignored error: Infinite glue shrinkage found in box being split [61]
+<../asset/04-system-design/database-design/entity-relationship/figure/patient-v
+isit-erd.png, id=1134, 1221.56375pt x 1143.27126pt>
+File: ../asset/04-system-design/database-design/entity-relationship/figure/pati
+ent-visit-erd.png Graphic file (type png)
+<use ../asset/04-system-design/database-design/entity-relationship/figure/patie
+nt-visit-erd.png>
+Package pdftex.def Info: ../asset/04-system-design/database-design/entity-relat
+ionship/figure/patient-visit-erd.png  used on input line 1405.
+(pdftex.def)             Requested size: 469.19444pt x 439.12282pt.
+<../asset/04-system-design/database-design/entity-relationship/figure/clinical-
+records-erd.png, id=1135, 1770.615pt x 766.865pt>
+File: ../asset/04-system-design/database-design/entity-relationship/figure/clin
+ical-records-erd.png Graphic file (type png)
+<use ../asset/04-system-design/database-design/entity-relationship/figure/clini
+cal-records-erd.png>
+Package pdftex.def Info: ../asset/04-system-design/database-design/entity-relat
+ionship/figure/clinical-records-erd.png  used on input line 1412.
+(pdftex.def)             Requested size: 469.18373pt x 203.20656pt.
+<../asset/04-system-design/database-design/entity-relationship/figure/clinical-
+orders-erd.png, id=1136, 1304.875pt x 1243.64626pt>
+File: ../asset/04-system-design/database-design/entity-relationship/figure/clin
+ical-orders-erd.png Graphic file (type png)
+<use ../asset/04-system-design/database-design/entity-relationship/figure/clini
+cal-orders-erd.png>
+Package pdftex.def Info: ../asset/04-system-design/database-design/entity-relat
+ionship/figure/clinical-orders-erd.png  used on input line 1419.
+(pdftex.def)             Requested size: 469.17723pt x 447.16199pt.
+<../asset/04-system-design/database-design/entity-relationship/figure/financial
+-transactions-erd.png, id=1137, 1028.84375pt x 1416.29124pt>
+File: ../asset/04-system-design/database-design/entity-relationship/figure/fina
+ncial-transactions-erd.png Graphic file (type png)
+<use ../asset/04-system-design/database-design/entity-relationship/figure/finan
+cial-transactions-erd.png>
+Package pdftex.def Info: ../asset/04-system-design/database-design/entity-relat
+ionship/figure/financial-transactions-erd.png  used on input line 1426.
+(pdftex.def)             Requested size: 396.82037pt x 546.25711pt.
+ [62]
+[63 <../asset/04-system-design/system-architecture/logical-architecture/figure/
+bce_layered_model.png>] [64 <../asset/04-system-design/system-architecture/depl
+oyment-architecture/figure/medora-deployment-view.png>] [65 <../asset/04-system
+-design/database-design/entity-relationship/figure/patient-visit-erd.png> <../a
+sset/04-system-design/database-design/entity-relationship/figure/clinical-recor
+ds-erd.png>] [66 <../asset/04-system-design/database-design/entity-relationship
+/figure/clinical-orders-erd.png>] [67 <../asset/04-system-design/database-desig
+n/entity-relationship/figure/financial-transactions-erd.png>]
+ignored error: Infinite glue shrinkage found in box being split [68]
+<../asset/04-system-design/structural-uml/class-diagram/by-function/figure/medo
+ra-registration-encounter-design.png, id=1184, 1337.99875pt x 611.28375pt>
+File: ../asset/04-system-design/structural-uml/class-diagram/by-function/figure
+/medora-registration-encounter-design.png Graphic file (type png)
+<use ../asset/04-system-design/structural-uml/class-diagram/by-function/figure/
+medora-registration-encounter-design.png>
+Package pdftex.def Info: ../asset/04-system-design/structural-uml/class-diagram
+/by-function/figure/medora-registration-encounter-design.png  used on input lin
+e 1460.
+(pdftex.def)             Requested size: 469.18448pt x 214.35359pt.
+<../asset/04-system-design/structural-uml/class-diagram/by-function/figure/medo
+ra-billing-design.png, id=1186, 1046.91125pt x 859.21pt>
+File: ../asset/04-system-design/structural-uml/class-diagram/by-function/figure
+/medora-billing-design.png Graphic file (type png)
+<use ../asset/04-system-design/structural-uml/class-diagram/by-function/figure/
+medora-billing-design.png>
+Package pdftex.def Info: ../asset/04-system-design/structural-uml/class-diagram
+/by-function/figure/medora-billing-design.png  used on input line 1471.
+(pdftex.def)             Requested size: 459.50818pt x 377.12273pt.
+ [69 <../asset/04-system-design/structural-uml/class-diagram/by-function/figure
+/medora-registration-encounter-design.png>]
+<../asset/04-system-design/structural-uml/class-diagram/by-function/figure/appo
+intment-encounter-classes.png, id=1195, 760.8425pt x 1018.80624pt>
+File: ../asset/04-system-design/structural-uml/class-diagram/by-function/figure
+/appointment-encounter-classes.png Graphic file (type png)
+<use ../asset/04-system-design/structural-uml/class-diagram/by-function/figure/
+appointment-encounter-classes.png>
+Package pdftex.def Info: ../asset/04-system-design/structural-uml/class-diagram
+/by-function/figure/appointment-encounter-classes.png  used on input line 1484.
+
+(pdftex.def)             Requested size: 380.00237pt x 508.84222pt.
+ [70 <../asset/04-system-design/structural-uml/class-diagram/by-function/figure
+/medora-billing-design.png>]
+<../asset/04-system-design/structural-uml/class-diagram/by-function/figure/invo
+ice-payment-classes.png, id=1204, 547.04375pt x 1074.0125pt>
+File: ../asset/04-system-design/structural-uml/class-diagram/by-function/figure
+/invoice-payment-classes.png Graphic file (type png)
+<use ../asset/04-system-design/structural-uml/class-diagram/by-function/figure/
+invoice-payment-classes.png>
+Package pdftex.def Info: ../asset/04-system-design/structural-uml/class-diagram
+/by-function/figure/invoice-payment-classes.png  used on input line 1495.
+(pdftex.def)             Requested size: 259.17235pt x 508.8338pt.
+ [71 <../asset/04-system-design/structural-uml/class-diagram/by-function/figure
+/appointment-encounter-classes.png>]
+<../asset/04-system-design/structural-uml/package-component/figure/medora-logic
+al-packages.png, id=1213, 1305.87875pt x 812.03375pt>
+File: ../asset/04-system-design/structural-uml/package-component/figure/medora-
+logical-packages.png Graphic file (type png)
+<use ../asset/04-system-design/structural-uml/package-component/figure/medora-l
+ogical-packages.png>
+Package pdftex.def Info: ../asset/04-system-design/structural-uml/package-compo
+nent/figure/medora-logical-packages.png  used on input line 1508.
+(pdftex.def)             Requested size: 483.68565pt x 300.76994pt.
+ [72 <../asset/04-system-design/structural-uml/class-diagram/by-function/figure
+/invoice-payment-classes.png>]
+<../asset/04-system-design/structural-uml/package-component/figure/medora-appli
+cation-components.png, id=1222, 888.31876pt x 928.46875pt>
+File: ../asset/04-system-design/structural-uml/package-component/figure/medora-
+application-components.png Graphic file (type png)
+<use ../asset/04-system-design/structural-uml/package-component/figure/medora-a
+pplication-components.png>
+Package pdftex.def Info: ../asset/04-system-design/structural-uml/package-compo
+nent/figure/medora-application-components.png  used on input line 1519.
+(pdftex.def)             Requested size: 464.34114pt x 485.32831pt.
+ [73 <../asset/04-system-design/structural-uml/package-component/figure/medora-
+logical-packages.png>]
+<../asset/04-system-design/system-architecture/logical-architecture/figure/medo
+ra-security-sequence.png, id=1231, 1908.12875pt x 2477.255pt>
+File: ../asset/04-system-design/system-architecture/logical-architecture/figure
+/medora-security-sequence.png Graphic file (type png)
+<use ../asset/04-system-design/system-architecture/logical-architecture/figure/
+medora-security-sequence.png>
+Package pdftex.def Info: ../asset/04-system-design/system-architecture/logical-
+architecture/figure/medora-security-sequence.png  used on input line 1530.
+(pdftex.def)             Requested size: 469.16978pt x 609.1063pt.
+ [74 <../asset/04-system-design/structural-uml/package-component/figure/medora-
+application-components.png>] [75 <../asset/04-system-design/system-architecture
+/logical-architecture/figure/medora-security-sequence.png>]
+ignored error: Infinite glue shrinkage found in box being split [76] [77]
+[78
+
+]
+LaTeX Font Info:    Trying to load font information for T5+cmss on input line 1
+600.
+ (C:\Program Files\MiKTeX\tex/latex/vntex\t5cmss.fd
+File: t5cmss.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+) [79
+
+] [80
+
+] [81
+
+]
+[82
+
+] [83
+
+] [84
+
+] [85
+
+] [86
+
+] [87
+
+] [88
+
+] [89
+
+] [90
+
+] [91
+
+] [92
+
+] [93
+
+] [94
+
+] [95
+
+] [96
+
+]
+[97
+
+] [98
+
+] [99
+
+] [100
+
+] [101
+
+] [102
+
+] [103
+
+] [104
+
+] [105
+
+] [106
+
+] [107
+
+] [108
+
+] [109
+
+]
+<../asset/screenshots/appointments/FLOW-05-book-input.png, id=1496, 3854.4pt x 
+2168.1pt>
+File: ../asset/screenshots/appointments/FLOW-05-book-input.png Graphic file (ty
+pe png)
+<use ../asset/screenshots/appointments/FLOW-05-book-input.png>
+Package pdftex.def Info: ../asset/screenshots/appointments/FLOW-05-book-input.p
+ng  used on input line 3017.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/appointments/FLOW-10-check-in-confirmed.png, id=1497, 385
+4.4pt x 2168.1pt>
+File: ../asset/screenshots/appointments/FLOW-10-check-in-confirmed.png Graphic 
+file (type png)
+<use ../asset/screenshots/appointments/FLOW-10-check-in-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/appointments/FLOW-10-check-in-con
+firmed.png  used on input line 3021.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+
+[110
+
+ <../asset/screenshots/appointments/FLOW-05-book-input.png (PNG copy)>]
+<../asset/screenshots/attachments/FLOW-37-private-result-confirmed.png, id=1505
+, 3854.4pt x 2168.1pt>
+File: ../asset/screenshots/attachments/FLOW-37-private-result-confirmed.png Gra
+phic file (type png)
+<use ../asset/screenshots/attachments/FLOW-37-private-result-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/attachments/FLOW-37-private-resul
+t-confirmed.png  used on input line 3026.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/audit/FLOW-64-immutable-history.png, id=1506, 3854.4pt x 
+2168.1pt>
+File: ../asset/screenshots/audit/FLOW-64-immutable-history.png Graphic file (ty
+pe png)
+<use ../asset/screenshots/audit/FLOW-64-immutable-history.png>
+Package pdftex.def Info: ../asset/screenshots/audit/FLOW-64-immutable-history.p
+ng  used on input line 3031.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+
+[111 <../asset/screenshots/appointments/FLOW-10-check-in-confirmed.png (PNG cop
+y)> <../asset/screenshots/attachments/FLOW-37-private-result-confirmed.png (PNG
+ copy)>]
+<../asset/screenshots/billing/FLOW-51-payment-confirmed.png, id=1512, 3854.4pt 
+x 2168.1pt>
+File: ../asset/screenshots/billing/FLOW-51-payment-confirmed.png Graphic file (
+type png)
+<use ../asset/screenshots/billing/FLOW-51-payment-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/billing/FLOW-51-payment-confirmed
+.png  used on input line 3036.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/billing/FLOW-53-receipt-download-confirmed.png, id=1513, 
+3854.4pt x 2168.1pt>
+File: ../asset/screenshots/billing/FLOW-53-receipt-download-confirmed.png Graph
+ic file (type png)
+<use ../asset/screenshots/billing/FLOW-53-receipt-download-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/billing/FLOW-53-receipt-download-
+confirmed.png  used on input line 3040.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [112 <../asset/screenshots/audit/FLOW-64-immutable-history.png (PNG copy)> <..
+/asset/screenshots/billing/FLOW-51-payment-confirmed.png (PNG copy)>]
+<../asset/screenshots/encounters/FLOW-12-vitals-confirmed.png, id=1521, 3854.4p
+t x 2168.1pt>
+File: ../asset/screenshots/encounters/FLOW-12-vitals-confirmed.png Graphic file
+ (type png)
+<use ../asset/screenshots/encounters/FLOW-12-vitals-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/encounters/FLOW-12-vitals-confirm
+ed.png  used on input line 3045.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/encounters/FLOW-15-closure-blocked-409.png, id=1522, 3854
+.4pt x 2168.1pt>
+File: ../asset/screenshots/encounters/FLOW-15-closure-blocked-409.png Graphic f
+ile (type png)
+<use ../asset/screenshots/encounters/FLOW-15-closure-blocked-409.png>
+Package pdftex.def Info: ../asset/screenshots/encounters/FLOW-15-closure-blocke
+d-409.png  used on input line 3049.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/encounters/FLOW-19-diagnosis-confirmed.png, id=1523, 3854
+.4pt x 2168.1pt>
+File: ../asset/screenshots/encounters/FLOW-19-diagnosis-confirmed.png Graphic f
+ile (type png)
+<use ../asset/screenshots/encounters/FLOW-19-diagnosis-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/encounters/FLOW-19-diagnosis-conf
+irmed.png  used on input line 3053.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+
+[113 <../asset/screenshots/billing/FLOW-53-receipt-download-confirmed.png (PNG 
+copy)> <../asset/screenshots/encounters/FLOW-12-vitals-confirmed.png (PNG copy)
+>]
+<../asset/screenshots/encounters/FLOW-23-soap-sign-confirmed.png, id=1530, 3854
+.4pt x 2168.1pt>
+File: ../asset/screenshots/encounters/FLOW-23-soap-sign-confirmed.png Graphic f
+ile (type png)
+<use ../asset/screenshots/encounters/FLOW-23-soap-sign-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/encounters/FLOW-23-soap-sign-conf
+irmed.png  used on input line 3057.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/encounters/FLOW-45-completed-confirmed.png, id=1531, 3854
+.4pt x 2168.1pt>
+File: ../asset/screenshots/encounters/FLOW-45-completed-confirmed.png Graphic f
+ile (type png)
+<use ../asset/screenshots/encounters/FLOW-45-completed-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/encounters/FLOW-45-completed-conf
+irmed.png  used on input line 3061.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [114 <../asset/screenshots/encounters/FLOW-15-closure-blocked-409.png (PNG cop
+y)> <../asset/screenshots/encounters/FLOW-19-diagnosis-confirmed.png (PNG copy)
+>]
+<../asset/screenshots/patients/FLOW-01-required-validation.png, id=1539, 3854.4
+pt x 2168.1pt>
+File: ../asset/screenshots/patients/FLOW-01-required-validation.png Graphic fil
+e (type png)
+<use ../asset/screenshots/patients/FLOW-01-required-validation.png>
+Package pdftex.def Info: ../asset/screenshots/patients/FLOW-01-required-validat
+ion.png  used on input line 3066.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/patients/FLOW-04-created-in-list.png, id=1540, 3854.4pt x
+ 2168.1pt>
+File: ../asset/screenshots/patients/FLOW-04-created-in-list.png Graphic file (t
+ype png)
+<use ../asset/screenshots/patients/FLOW-04-created-in-list.png>
+Package pdftex.def Info: ../asset/screenshots/patients/FLOW-04-created-in-list.
+png  used on input line 3070.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [115 <../asset/screenshots/encounters/FLOW-23-soap-sign-confirmed.png (PNG cop
+y)> <../asset/screenshots/encounters/FLOW-45-completed-confirmed.png (PNG copy)
+>]
+<../asset/screenshots/pharmacy/FLOW-29-dispense-ten-confirmed.png, id=1547, 385
+4.4pt x 2168.1pt>
+File: ../asset/screenshots/pharmacy/FLOW-29-dispense-ten-confirmed.png Graphic 
+file (type png)
+<use ../asset/screenshots/pharmacy/FLOW-29-dispense-ten-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/pharmacy/FLOW-29-dispense-ten-con
+firmed.png  used on input line 3075.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [116 <../asset/screenshots/patients/FLOW-01-required-validation.png (PNG copy)
+> <../asset/screenshots/patients/FLOW-04-created-in-list.png (PNG copy)>]
+<../asset/screenshots/prescriptions/FLOW-24-draft-input.png, id=1555, 3854.4pt 
+x 2168.1pt>
+File: ../asset/screenshots/prescriptions/FLOW-24-draft-input.png Graphic file (
+type png)
+<use ../asset/screenshots/prescriptions/FLOW-24-draft-input.png>
+Package pdftex.def Info: ../asset/screenshots/prescriptions/FLOW-24-draft-input
+.png  used on input line 3080.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/prescriptions/FLOW-26-safety-and-issue-input.png, id=1556
+, 3854.4pt x 2168.1pt>
+File: ../asset/screenshots/prescriptions/FLOW-26-safety-and-issue-input.png Gra
+phic file (type png)
+<use ../asset/screenshots/prescriptions/FLOW-26-safety-and-issue-input.png>
+Package pdftex.def Info: ../asset/screenshots/prescriptions/FLOW-26-safety-and-
+issue-input.png  used on input line 3084.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+[117 <../asset/screenshots/pharmacy/FLOW-29-dispense-ten-confirmed.png (PNG cop
+y)> <../asset/screenshots/prescriptions/FLOW-24-draft-input.png (PNG copy)>]
+<../asset/screenshots/procedures/FLOW-33-allocate-confirmed.png, id=1563, 3854.
+4pt x 2168.1pt>
+File: ../asset/screenshots/procedures/FLOW-33-allocate-confirmed.png Graphic fi
+le (type png)
+<use ../asset/screenshots/procedures/FLOW-33-allocate-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/procedures/FLOW-33-allocate-confi
+rmed.png  used on input line 3089.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/procedures/FLOW-39-complete-confirmed.png, id=1564, 3854.
+4pt x 2168.1pt>
+File: ../asset/screenshots/procedures/FLOW-39-complete-confirmed.png Graphic fi
+le (type png)
+<use ../asset/screenshots/procedures/FLOW-39-complete-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/procedures/FLOW-39-complete-confi
+rmed.png  used on input line 3093.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/procedures/FLOW-41-doctor-review-confirmed.png, id=1565, 
+3854.4pt x 2168.1pt>
+File: ../asset/screenshots/procedures/FLOW-41-doctor-review-confirmed.png Graph
+ic file (type png)
+<use ../asset/screenshots/procedures/FLOW-41-doctor-review-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/procedures/FLOW-41-doctor-review-
+confirmed.png  used on input line 3097.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+
+[118 <../asset/screenshots/prescriptions/FLOW-26-safety-and-issue-input.png (PN
+G copy)> <../asset/screenshots/procedures/FLOW-33-allocate-confirmed.png (PNG c
+opy)>]
+<../asset/screenshots/refunds/FLOW-56-completed-state.png, id=1573, 3854.4pt x 
+2168.1pt>
+File: ../asset/screenshots/refunds/FLOW-56-completed-state.png Graphic file (ty
+pe png)
+<use ../asset/screenshots/refunds/FLOW-56-completed-state.png>
+Package pdftex.def Info: ../asset/screenshots/refunds/FLOW-56-completed-state.p
+ng  used on input line 3102.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/refunds/FLOW-58-independent-approval-required-confirmed.p
+ng, id=1574, 3854.4pt x 2168.1pt>
+File: ../asset/screenshots/refunds/FLOW-58-independent-approval-required-confir
+med.png Graphic file (type png)
+<use ../asset/screenshots/refunds/FLOW-58-independent-approval-required-confirm
+ed.png>
+Package pdftex.def Info: ../asset/screenshots/refunds/FLOW-58-independent-appro
+val-required-confirmed.png  used on input line 3106.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [119 <../asset/screenshots/procedures/FLOW-39-complete-confirmed.png (PNG copy
+)> <../asset/screenshots/procedures/FLOW-41-doctor-review-confirmed.png (PNG co
+py)>]
+<../asset/screenshots/refunds/FLOW-60-independent-approval-confirmed.png, id=15
+81, 3854.4pt x 2168.1pt>
+File: ../asset/screenshots/refunds/FLOW-60-independent-approval-confirmed.png G
+raphic file (type png)
+<use ../asset/screenshots/refunds/FLOW-60-independent-approval-confirmed.png>
+Package pdftex.def Info: ../asset/screenshots/refunds/FLOW-60-independent-appro
+val-confirmed.png  used on input line 3110.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/refunds/FLOW-62-execute-approved-refund-confirmed.png, id
+=1582, 3854.4pt x 2168.1pt>
+File: ../asset/screenshots/refunds/FLOW-62-execute-approved-refund-confirmed.pn
+g Graphic file (type png)
+<use ../asset/screenshots/refunds/FLOW-62-execute-approved-refund-confirmed.png
+>
+Package pdftex.def Info: ../asset/screenshots/refunds/FLOW-62-execute-approved-
+refund-confirmed.png  used on input line 3114.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [120 <../asset/screenshots/refunds/FLOW-56-completed-state.png (PNG copy)> <..
+/asset/screenshots/refunds/FLOW-58-independent-approval-required-confirmed.png 
+(PNG copy)>]
+<../asset/screenshots/reports/FLOW-63-cash-and-refund.png, id=1591, 3854.4pt x 
+2168.1pt>
+File: ../asset/screenshots/reports/FLOW-63-cash-and-refund.png Graphic file (ty
+pe png)
+<use ../asset/screenshots/reports/FLOW-63-cash-and-refund.png>
+Package pdftex.def Info: ../asset/screenshots/reports/FLOW-63-cash-and-refund.p
+ng  used on input line 3119.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [121 <../asset/screenshots/refunds/FLOW-60-independent-approval-confirmed.png 
+(PNG copy)> <../asset/screenshots/refunds/FLOW-62-execute-approved-refund-confi
+rmed.png (PNG copy)>]
+<../asset/screenshots/UAT-03-Reception-Queue.png, id=1598, 3854.4pt x 2168.1pt>
+
+File: ../asset/screenshots/UAT-03-Reception-Queue.png Graphic file (type png)
+<use ../asset/screenshots/UAT-03-Reception-Queue.png>
+Package pdftex.def Info: ../asset/screenshots/UAT-03-Reception-Queue.png  used 
+on input line 3124.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/UAT-05-Doctor-Encounters.png, id=1599, 3854.4pt x 2168.1p
+t>
+File: ../asset/screenshots/UAT-05-Doctor-Encounters.png Graphic file (type png)
+
+<use ../asset/screenshots/UAT-05-Doctor-Encounters.png>
+Package pdftex.def Info: ../asset/screenshots/UAT-05-Doctor-Encounters.png  use
+d on input line 3128.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+<../asset/screenshots/UAT-10-Invoices.png, id=1600, 3854.4pt x 2168.1pt>
+File: ../asset/screenshots/UAT-10-Invoices.png Graphic file (type png)
+<use ../asset/screenshots/UAT-10-Invoices.png>
+Package pdftex.def Info: ../asset/screenshots/UAT-10-Invoices.png  used on inpu
+t line 3132.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [122 <../asset/screenshots/reports/FLOW-63-cash-and-refund.png (PNG copy)> <..
+/asset/screenshots/UAT-03-Reception-Queue.png (PNG copy)>]
+<../asset/screenshots/UAT-14-Audit-Log.png, id=1609, 3854.4pt x 2168.1pt>
+File: ../asset/screenshots/UAT-14-Audit-Log.png Graphic file (type png)
+<use ../asset/screenshots/UAT-14-Audit-Log.png>
+Package pdftex.def Info: ../asset/screenshots/UAT-14-Audit-Log.png  used on inp
+ut line 3136.
+(pdftex.def)             Requested size: 473.97665pt x 266.61186pt.
+ [123 <../asset/screenshots/UAT-05-Doctor-Encounters.png (PNG copy)> <../asset/
+screenshots/UAT-10-Invoices.png (PNG copy)>] [124 <../asset/screenshots/UAT-14-
+Audit-Log.png (PNG copy)>] (paper.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+
+
+Package rerunfilecheck Warning: File `paper.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `paper.out':
+(rerunfilecheck)             Before: E63E79BBB967870C2595B01E67CF01A5;25640
+(rerunfilecheck)             After:  70E92262297971F934ABF79DF0FA3859;25278.
+ ) 
+Here is how much of TeX's memory you used:
+ 28249 strings out of 467871
+ 543093 string characters out of 5428442
+ 938271 words of memory out of 5000000
+ 56139 multiletter control sequences out of 15000+600000
+ 657777 words of font info for 94 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 84i,13n,104p,1099b,1170s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{table.303} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.263} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.212} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.210} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.207} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.205} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.203} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.196} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.194} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.192} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.168} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.156} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.154} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.150} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.145} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.132} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.124} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.117} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.114} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.109} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.103} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.107} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.105} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.101} has been referenced but does not exist, 
+replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.99} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.97} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.95} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.93} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.78} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.76} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.74} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.40} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.39} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.36} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.33} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.21} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.20} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.15} has been referenced but does not exist, r
+eplaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.199} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.173} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.172} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.171} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.170} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.169} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.166} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.165} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.163} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.162} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.161} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.160} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.159} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.158} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.143} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.138} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.135} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.129} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.127} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.120} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.54} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.50} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.43} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.35} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.24} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.23} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section*.304} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix.302} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.289} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.278} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.265} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix.264} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix.262} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.256} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.249} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.243} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.237} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.231} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.225} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix.224} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.217} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.216} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.214} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.211} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.209} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.208} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.206} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.202} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.201} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.195} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.193} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.174} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.167} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.164} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.157} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.155} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.153} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.152} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.151} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.149} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.147} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.146} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.144} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.140} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.137} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.134} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.133} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.131} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.126} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.125} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.121} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.119} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.118} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.116} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.115} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.113} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.112} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.110} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.108} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.106} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.104} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.102} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.98} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.96} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.94} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.92} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.79} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.77} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.75} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.73} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.71} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.69} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.56} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.52} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.49} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.47} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.46} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.44} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.42} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.41} has been referenced but does not exist,
+ replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsubsection.38} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.34} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.22} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.19} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.16} has been referenced but does not exist,
+ replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.14} has been referenced but does not exi
+st, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.9} has been referenced but does not exist, 
+replaced by a fixed one
+
+ <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi657\vnti10.p
+k>
+!pdfTeX error: pdflatex.exe (file vnssbx10): Font vnssbx10 at 504 not found
+ ==> Fatal error occurred, no output PDF file produced!

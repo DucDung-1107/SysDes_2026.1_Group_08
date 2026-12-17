@@ -1,0 +1,22 @@
+@startuml
+title MEDORA: Patient Attachment and Audit Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam defaultFontSize 16
+skinparam titleFontSize 20
+top to bottom direction
+
+actor Doctor as doctor
+actor "Assigned Technician" as technician
+actor Auditor as auditor
+
+rectangle "MEDORA System\nAttachment and Audit Access" {
+  usecase "UC-015\nManage Encounter\nor Order Attachment" as attachment
+  usecase "UC-019\nReview Patient\nAudit Events" as audit
+}
+
+doctor -- attachment
+technician -- attachment
+auditor -- audit
+
+@enduml

@@ -22,4 +22,9 @@ doctor -- close
 sign .> validate : <<include>>
 close .> validate : <<include>>
 
+note right of sign
+  Incomplete SOAP, missing diagnosis, wrong assignment, stale version,
+  or editing signed content is rejected; signed evidence is preserved.
+end note
+
 @enduml

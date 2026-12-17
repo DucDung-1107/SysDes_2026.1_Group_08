@@ -8,16 +8,26 @@ actor Doctor as doctor
 actor "Technician /\nService Staff" as technician
 
 rectangle "MEDORA System\nService Order and Execution Management" {
-  usecase "UC-039\nCreate and Schedule\nService / Procedure Order" as order
+  usecase "UC-039\nCreate Service /\nProcedure Order" as order
   usecase "UC-056\nValidate Required\nResource Availability" as availability
   usecase "UC-057\nAllocate Room, Staff\nand Resource" as allocation
-  usecase "UC-040\nRecord Service Execution\nand Result" as result
+  usecase "UC-040\nRecord Execution, Delay\nor Non-performance" as result
+  usecase "UC-058\nReview Service Result\nor Non-performance" as review
+  usecase "UC-059\nCancel Service Order\nwith Reason" as cancel
 }
 
 doctor -- order
+doctor -- review
+doctor -- cancel
 technician -- result
 
-order .> availability : <<include>>
-order .> allocation : <<include>>
+allocation .> order : <<extend>>\n[resource allocation requested]
+allocation .> availability : <<include>>
+
+note right of review
+  Encounter closure waits for every required service result
+  to be resolved and reviewed. Stale versions, wrong assignment,
+  missing reason or unavailable resources preserve the last state.
+end note
 
 @enduml

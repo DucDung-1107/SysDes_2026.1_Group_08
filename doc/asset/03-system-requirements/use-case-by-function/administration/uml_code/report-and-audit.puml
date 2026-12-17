@@ -1,0 +1,40 @@
+@startuml
+title MEDORA: Reporting and Audit Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+left to right direction
+
+actor "Clinic Manager" as manager
+actor Auditor as auditor
+actor "Authorized Finance Staff" as finance
+actor "System Administrator" as admin
+actor Doctor as doctor
+actor Nurse as nurse
+actor Cashier as cashier
+
+rectangle "MEDORA System\nReporting and Audit" {
+  usecase "UC-075\nView Operational\nDashboard" as dashboard
+  usecase "UC-076\nGenerate Scoped Report\nand Controlled Export" as report
+  usecase "UC-077\nReview Audit Log" as audit
+  usecase "UC-078\nFilter Audit Events" as filter
+}
+
+manager -- dashboard
+manager -- report
+auditor -- report
+auditor -- audit
+finance -- report
+doctor -- report
+nurse -- report
+cashier -- report
+admin -- audit
+
+filter .> audit : <<extend>>\n[filter criteria supplied]
+
+note right of report
+  Permission, facility and date-range checks apply to every report
+  and export. Export is available only where separately authorized.
+  Denial returns no data; an allowed empty result is valid.
+end note
+
+@enduml

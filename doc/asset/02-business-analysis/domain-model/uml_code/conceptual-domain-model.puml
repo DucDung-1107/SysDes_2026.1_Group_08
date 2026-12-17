@@ -1,5 +1,5 @@
 @startuml
-title MEDORA: Core Clinical and Financial Domain Analysis Model
+title MEDORA: Patient and Visit Domain Model
 !include ../../../shared/templates/medora-style.puml
 skinparam dpi 192
 skinparam defaultFontSize 16
@@ -10,11 +10,6 @@ class Patient <<entity>> {
   fullName
   dateOfBirth
 }
-class MedicalRecord <<entity>> {
-  recordNumber
-  allergySummary
-  activeAlerts
-}
 class Appointment <<entity>> {
   scheduledStart
   status
@@ -24,66 +19,7 @@ class Encounter <<entity>> {
   checkInTime
   status
 }
-class ClinicalNote <<entity>> {
-  noteType
-  signedAt
-  versionStatus
-}
-class Prescription <<entity>> {
-  issuedAt
-  status
-}
-class ProcedureOrder <<entity>> {
-  priority
-  status
-}
-class PrescriptionItem <<entity>> {
-  dosage
-  frequency
-}
-class Medication <<entity>> {
-  medicationCode
-  name
-}
-class ClinicService <<entity>> {
-  serviceCode
-  name
-}
-
-class Invoice <<entity>> {
-  invoiceNumber
-  status
-  balance
-}
-class Payment <<entity>> {
-  transactionRef
-  amount
-  receivedAt
-}
-class Refund <<entity>> {
-  refundRef
-  amount
-  reason
-  status
-}
-
-Patient "1" -- "1" MedicalRecord : has >
 Patient "1" -- "0..*" Appointment : books >
 Patient "1" -- "0..*" Encounter : attends >
 Appointment "0..1" --> "0..1" Encounter : results in >
-Encounter "1" *-- "0..*" ClinicalNote : contains >
-Encounter "1" *-- "0..*" Prescription : issues >
-Encounter "1" *-- "0..*" ProcedureOrder : creates >
-Prescription "1" *-- "1..*" PrescriptionItem : contains >
-PrescriptionItem "0..*" --> "1" Medication : selects >
-ProcedureOrder "0..*" --> "1" ClinicService : requests >
-
-Encounter "1" -- "0..1" Invoice : is billed by >
-Invoice "1" *-- "0..*" Payment : receives >
-Payment "1" -- "0..*" Refund : is reversed by >
-
-note bottom of Refund
-  A Refund is its own accountable event. It refers to one original
-  Payment and never edits it.
-end note
 @enduml

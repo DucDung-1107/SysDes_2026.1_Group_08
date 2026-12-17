@@ -1,0 +1,19 @@
+@startuml
+title MEDORA: Patient Identity Domain Model
+!include ../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam defaultFontSize 16
+skinparam titleFontSize 20
+
+class Patient <<entity>> {
+  patientId
+  fullName
+  dateOfBirth
+}
+class MedicalRecord <<entity>> {
+  recordNumber
+  allergySummary
+  activeAlerts
+}
+Patient "1" -- "1" MedicalRecord : has >
+@enduml

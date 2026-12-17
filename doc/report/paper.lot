@@ -1,41 +1,38 @@
-\contentsline {table}{\numberline {2}{\ignorespaces MEDORA product definition and value proposition}}{13}{table.15}%
-\contentsline {table}{\numberline {3}{\ignorespaces Target operating model by business area}}{15}{table.caption.18}%
-\contentsline {table}{\numberline {4}{\ignorespaces Stakeholder responsibilities and authority boundaries}}{16}{table.caption.20}%
-\contentsline {table}{\numberline {5}{\ignorespaces Role-to-activity mapping and interaction boundaries}}{17}{table.caption.21}%
-\contentsline {table}{\numberline {6}{\ignorespaces Major business processes, outcomes and controlled alternatives}}{20}{table.caption.31}%
-\contentsline {table}{\numberline {7}{\ignorespaces Core business rules}}{21}{table.caption.33}%
-\contentsline {table}{\numberline {8}{\ignorespaces Core entity glossary}}{23}{table.caption.36}%
-\contentsline {table}{\numberline {9}{\ignorespaces Core domain relationships}}{23}{table.caption.37}%
-\contentsline {table}{\numberline {10}{\ignorespaces Canonical business vocabulary and persisted lifecycle dictionary}}{24}{table.39}%
-\contentsline {table}{\numberline {11}{\ignorespaces Business-to-system traceability}}{24}{table.caption.40}%
-\contentsline {table}{\numberline {18}{\ignorespaces Additional material use-case contracts}}{41}{table.74}%
-\contentsline {table}{\numberline {19}{\ignorespaces Implemented failure semantics and required client recovery evidence}}{43}{table.caption.76}%
-\contentsline {table}{\numberline {20}{\ignorespaces Implemented mutation, concurrency, and recovery controls}}{43}{table.78}%
-\contentsline {table}{\numberline {21}{\ignorespaces Adversarial solution-architecture rubric for Sections~2--3}}{47}{table.93}%
-\contentsline {table}{\numberline {22}{\ignorespaces Functional requirements catalog}}{49}{table.95}%
-\contentsline {table}{\numberline {23}{\ignorespaces Atomic functional acceptance contracts}}{50}{table.97}%
-\contentsline {table}{\numberline {24}{\ignorespaces Non-functional requirements catalog}}{52}{table.99}%
-\contentsline {table}{\numberline {25}{\ignorespaces Atomic NFR measurement, owner, and evidence profile}}{52}{table.101}%
-\contentsline {table}{\numberline {27}{\ignorespaces Requirements traceability and verification evidence}}{54}{table.105}%
-\contentsline {table}{\numberline {28}{\ignorespaces Approved data-governance and release-policy baseline}}{55}{table.107}%
-\contentsline {table}{\numberline {26}{\ignorespaces Target role-based access-control matrix}}{57}{table.caption.103}%
-\contentsline {table}{\numberline {29}{\ignorespaces Current Section~2--3 gate reassessment after source-aligned corrections}}{58}{table.109}%
-\contentsline {table}{\numberline {30}{\ignorespaces Implemented technology and quality mechanisms}}{60}{table.caption.114}%
-\contentsline {table}{\numberline {31}{\ignorespaces Representative implemented REST endpoint contracts}}{61}{table.117}%
-\contentsline {table}{\numberline {32}{\ignorespaces Backend packages, data responsibilities, and representative dependencies}}{64}{table.124}%
-\contentsline {table}{\numberline {33}{\ignorespaces Physical mapping and enforcement for selected design rules}}{65}{table.132}%
-\contentsline {table}{\numberline {34}{\ignorespaces Transaction owners and failure behavior for representative workflows}}{75}{table.145}%
-\contentsline {table}{\numberline {35}{\ignorespaces Detailed replacement contract for Chapter 5 artefacts}}{81}{table.150}%
-\contentsline {table}{\numberline {36}{\ignorespaces Section 5 detailed reviewer comments and release criteria}}{83}{table.154}%
-\contentsline {table}{\numberline {37}{\ignorespaces Extreme behavioral/implementation rubric for Chapter~5}}{85}{table.156}%
-\contentsline {table}{\numberline {38}{\ignorespaces Lifecycle states by entity}}{88}{table.caption.168}%
-\contentsline {table}{\numberline {39}{\ignorespaces Implementation and deployment evidence available in the repository}}{100}{table.caption.192}%
-\contentsline {table}{\numberline {40}{\ignorespaces Proposed implementation slices and acceptance invariants}}{101}{table.caption.194}%
-\contentsline {table}{\numberline {41}{\ignorespaces Proposed development and deployment environment matrix}}{102}{table.caption.196}%
-\contentsline {table}{\numberline {42}{\ignorespaces Planned verification levels and present evidence boundary}}{104}{table.caption.203}%
-\contentsline {table}{\numberline {43}{\ignorespaces Planned test cases and current execution status}}{104}{table.205}%
-\contentsline {table}{\numberline {44}{\ignorespaces Representative functional and quality-requirement test coverage}}{105}{table.caption.207}%
-\contentsline {table}{\numberline {45}{\ignorespaces Test execution summary at report time}}{106}{table.caption.210}%
-\contentsline {table}{\numberline {46}{\ignorespaces Evaluation criteria and evidence status}}{107}{table.caption.212}%
-\contentsline {table}{\numberline {47}{\ignorespaces UML source and rendered-figure inventory}}{114}{table.263}%
-\contentsline {table}{\numberline {48}{\ignorespaces Detailed test procedures and expected outcomes}}{116}{table.303}%
+\contentsline {table}{\numberline {2}{\ignorespaces MEDORA product definition and value proposition}}{15}{table.2.15}%
+\contentsline {table}{\numberline {3}{\ignorespaces Target operating model by business area}}{17}{table.caption.16}%
+\contentsline {table}{\numberline {4}{\ignorespaces Stakeholder responsibilities and authority boundaries}}{18}{table.caption.18}%
+\contentsline {table}{\numberline {5}{\ignorespaces Role-to-activity mapping and interaction boundaries}}{19}{table.caption.19}%
+\contentsline {table}{\numberline {6}{\ignorespaces Major business processes, outcomes and controlled alternatives}}{22}{table.caption.29}%
+\contentsline {table}{\numberline {7}{\ignorespaces Core business rules}}{23}{table.caption.31}%
+\contentsline {table}{\numberline {8}{\ignorespaces Core entity glossary}}{28}{table.caption.37}%
+\contentsline {table}{\numberline {9}{\ignorespaces Core domain relationships}}{28}{table.caption.38}%
+\contentsline {table}{\numberline {10}{\ignorespaces Canonical business vocabulary and persisted lifecycle dictionary}}{29}{table.10.28}%
+\contentsline {table}{\numberline {11}{\ignorespaces Business-to-system traceability}}{29}{table.caption.40}%
+\contentsline {table}{\numberline {18}{\ignorespaces Additional material use-case contracts}}{53}{table.18.52}%
+\contentsline {table}{\numberline {19}{\ignorespaces Implemented failure semantics and required client recovery evidence}}{54}{table.caption.80}%
+\contentsline {table}{\numberline {20}{\ignorespaces Implemented mutation, concurrency, and recovery controls}}{55}{table.20.54}%
+\contentsline {table}{\numberline {21}{\ignorespaces Functional requirements catalog}}{56}{table.21.55}%
+\contentsline {table}{\numberline {22}{\ignorespaces Atomic functional acceptance contracts}}{57}{table.22.57}%
+\contentsline {table}{\numberline {23}{\ignorespaces Non-functional requirements catalog}}{59}{table.23.58}%
+\contentsline {table}{\numberline {24}{\ignorespaces Atomic NFR measurement, owner, and evidence profile}}{60}{table.24.59}%
+\contentsline {table}{\numberline {25}{\ignorespaces Seeded role permissions and additional service constraints}}{61}{table.25.61}%
+\contentsline {table}{\numberline {26}{\ignorespaces Requirements traceability and verification evidence}}{62}{table.26.62}%
+\contentsline {table}{\numberline {27}{\ignorespaces Project data-governance and release-policy baseline}}{63}{table.27.63}%
+\contentsline {table}{\numberline {28}{\ignorespaces Implemented technology and quality mechanisms}}{66}{table.caption.94}%
+\contentsline {table}{\numberline {29}{\ignorespaces Representative implemented REST endpoint contracts}}{67}{table.29.67}%
+\contentsline {table}{\numberline {30}{\ignorespaces Backend packages, data responsibilities, and representative dependencies}}{70}{table.30.70}%
+\contentsline {table}{\numberline {31}{\ignorespaces Physical mapping and enforcement for selected design rules}}{71}{table.31.71}%
+\contentsline {table}{\numberline {32}{\ignorespaces Transaction owners and failure behavior for representative workflows}}{85}{table.32.85}%
+\contentsline {table}{\numberline {33}{\ignorespaces Implementation responsibilities by source location}}{87}{table.33.87}%
+\contentsline {table}{\numberline {34}{\ignorespaces Ordered issue decisions for a new command}}{92}{table.34.92}%
+\contentsline {table}{\numberline {35}{\ignorespaces Prescription controls to exercise on a synthetic profile}}{93}{table.35.93}%
+\contentsline {table}{\numberline {36}{\ignorespaces Time used to select a price}}{97}{table.36.97}%
+\contentsline {table}{\numberline {37}{\ignorespaces Reconciliation of the historical HTTP fixture in whole VND}}{99}{table.37.99}%
+\contentsline {table}{\numberline {38}{\ignorespaces Failure and recovery checks for a browser session}}{103}{table.38.103}%
+\contentsline {table}{\numberline {39}{\ignorespaces Representative evidence and its limits}}{104}{table.39.104}%
+\contentsline {table}{\numberline {40}{\ignorespaces Observed executions and static inventories}}{107}{table.40.107}%
+\contentsline {table}{\numberline {41}{\ignorespaces TC-001 through TC-010. Verification targets and evidence boundaries}}{108}{table.41.108}%
+\contentsline {table}{\numberline {42}{\ignorespaces Operational acceptance still requiring a measured run}}{109}{table.42.109}%
+\contentsline {table}{\numberline {43}{\ignorespaces Mappings added since the recorded route run}}{115}{table.43.115}%
+\contentsline {table}{\numberline {44}{\ignorespaces How to check the migration sequence}}{116}{table.44.116}%
+\contentsline {table}{\numberline {45}{\ignorespaces Selected executable checks by suite}}{117}{table.45.117}%

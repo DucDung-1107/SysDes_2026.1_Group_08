@@ -21,4 +21,6 @@ doctor -- open
 doctor -- review
 doctor -- note
 doctor -- diagnosis
+
+review .> open : <<extend>>\n[history review requested]
 @enduml

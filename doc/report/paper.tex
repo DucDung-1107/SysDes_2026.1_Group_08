@@ -1,6 +1,6 @@
 \documentclass[a4paper,12pt]{article}
 
-% Compile paper.tex from doc/report with pdfLaTeX. Run three times for cross-references.
+% Compile paper.tex from doc/report with XeLaTeX. Run three times for cross-references.
 % The compiled reference list is embedded to allow offline typesetting.
 
 % ==================================================
@@ -414,7 +414,7 @@ WHO & World Health Organization \\
 \section{Introduction and Problem Definition}
 
 \subsection{Background and Existing System}
-Healthcare delivery is becoming a coordination problem as much as a clinical one. Across countries, providers are expected to offer safer, more continuous and more patient-centered care while dealing with rising demand, constrained staff capacity and increasingly complex information flows. The World Health Organization (WHO) estimates that approximately one in ten patients is harmed during health care and that more than half of this harm is preventable; medication-related harm accounts for a substantial share of the preventable cases \cite{WHO2023Safety}. These figures do not imply that software can replace clinical judgment. They do, however, show why reliable identification, complete records, clear hand-offs and traceable actions are system-level concerns rather than administrative details.
+Healthcare delivery is becoming a coordination problem as much as a clinical one. Across countries, providers are expected to offer safer, more continuous and more patient-centered care while dealing with rising demand, constrained staff capacity and increasingly complex information flows. Reliable identification, complete records, clear hand-offs and traceable actions are system-level concerns; software can support those controls but cannot replace clinical judgment.
 
 Digital health is therefore moving from a collection of isolated applications toward an integrated operating capability. The WHO describes digital health as a means of aligning organizational, human and technological resources around better health outcomes, not simply as the deployment of another application \cite{WHO2021Digital}. Yet digitalization can reproduce the same fragmentation when applications are implemented as disconnected, supply-driven tools; WHO identifies integration over isolation, data governance and protection of privacy as essential conditions for useful digital transformation \cite{WHO2021DataGovernance,WHO2024DigitalTransformation}. In a clinic the difference is concrete: an appointment calendar, a patient database and a billing screen may each work in isolation while the overall journey still depends on repeated data entry, informal communication and manual reconciliation. The result is a fragile process in which a patient can be correctly registered in one place but remain invisible to the next person who must act.
 
@@ -668,13 +668,31 @@ BR-012 & Evidence and recovery & Sensitive actions create audit evidence. A matc
 \end{table}
 
 \subsection{Domain Model and Core Entities}
-Figure~\ref{fig:conceptual-domain-model} presents only the clinical core: Patient, appointment, encounter and clinical records. It does \emph{not} depict Invoice, Payment or Refund, so the financial chain is defined textually in Tables~\ref{tab:entity-glossary} and~\ref{tab:domain-relationships} and by UC-063/UC-065. A replacement integrated domain model is required before the figure can be cited as a complete system class view. The confirmed rule remains that a Refund refers to one original Payment and never edits it, and an Encounter has at most one Invoice.
+Figures~\ref{fig:patient-record-domain-model}--\ref{fig:settlement-domain-model} separate patient identity, visit coordination, care execution and financial settlement so their relationships remain legible. These are selective conceptual views, not a complete domain class model or physical schema. They omit details such as invoice lines, payment events, medicine events, allocation ownership and audit evidence; the focused ERDs and Tables~\ref{tab:entity-glossary}--\ref{tab:domain-relationships} provide the omitted detail. A Refund refers to one original Payment and does not edit it; an Encounter has at most one Invoice.
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{asset/02-business-analysis/domain-model/figure/conceptual-domain-model.png}
-    \caption{Core clinical and financial conceptual domain model}
+    \includegraphics[width=0.94\textwidth,height=0.50\textheight,keepaspectratio]{asset/02-business-analysis/domain-model/figure/patient-record-domain-model.png}
+    \caption{Patient identity conceptual domain model}
+    \label{fig:patient-record-domain-model}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.94\textwidth,height=0.58\textheight,keepaspectratio]{asset/02-business-analysis/domain-model/figure/conceptual-domain-model.png}
+    \caption{Patient and visit conceptual domain model}
     \label{fig:conceptual-domain-model}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.94\textwidth,height=0.62\textheight,keepaspectratio]{asset/02-business-analysis/domain-model/figure/care-domain-model.png}
+    \caption{Clinical care and service conceptual domain model}
+    \label{fig:care-domain-model}
+\end{figure}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.82\textheight,keepaspectratio]{asset/02-business-analysis/domain-model/figure/settlement-domain-model.png}
+    \caption{Settlement conceptual domain model}
+    \label{fig:settlement-domain-model}
 \end{figure}
 
 \begin{table}[H]
@@ -718,7 +736,7 @@ UserAccount--Role--AuditLog & Role and scope govern access; audit evidence recor
 \end{table}
 
 \subsubsection{Canonical Vocabulary and Lifecycle Dictionary}
-Table~\ref{tab:canonical-vocabulary} is the mandatory source for Chapters~2--5. A diagram, UI label or test may use a friendlier display phrase, but it must map to the canonical term and persisted status below. It is deliberately more precise than the conceptual-domain figure, which remains incomplete until it is redrawn from the source schema.
+Table~\ref{tab:canonical-vocabulary} is the mandatory source for Chapters~2--5. A diagram, UI label or test may use a friendlier display phrase, but it must map to the canonical term and persisted status below. The conceptual-domain figure is a selective analysis view; the physical ERDs are derived from the migration schema.
 
 \begingroup
 \scriptsize
@@ -780,7 +798,7 @@ Figure~\ref{fig:functional-decomposition} groups MEDORA by business capability r
 Identity and Access provides the stable patient and user context on which all other capabilities rely. Scheduling and Reception controls planned appointments, walk-ins, queues and resource availability. Clinical Care records the actual encounter; Orders and Execution preserves the distinction between a decision and the action carried out. Finance and Operations handles eligible charges and operational visibility, while Governance applies cross-cutting controls for attachments, audit evidence and exports. The figure shows grouping only; it draws no dependencies between the groups.
 
 \subsection{Actors and Overall Use Case Model}
-The overall use-case model in Figure~\ref{fig:overall-use-case-model} gives a bounded view of actor goals. Patient self-service is explicitly Phase~2; in the MVP, reception staff perform appointment and check-in work on the patient's behalf. No insurer, payment gateway, laboratory information system, imaging system or messaging provider is shown as an actor because no approved integration contract exists.
+Figures~\ref{fig:overall-use-case-model} and~\ref{fig:overall-operations-use-case-model} provide paired overviews of clinical workflow and finance/governance goals. They use canonical actor roles rather than broad role groups, so each association states who participates in each summary goal. Clinic Staff User represents the unauthenticated staff session before the system resolves a role and facility; it has no business permission beyond authentication. Patient self-service is explicitly Phase~2; in the MVP, reception staff perform appointment and check-in work on the patient's behalf. No insurer, payment gateway, laboratory information system, imaging system or messaging provider is shown because no approved integration contract exists.
 \begin{figure}[p]
     \centering
     \includegraphics[
@@ -788,26 +806,69 @@ The overall use-case model in Figure~\ref{fig:overall-use-case-model} gives a bo
         height=0.88\textheight,
         keepaspectratio
     ]{asset/03-system-requirements/use-case-model/figure/overall-use-case-model.png}
-    \caption{Overall use-case model of MEDORA}
+    \caption{Clinical workflow use-case overview of MEDORA}
     \label{fig:overall-use-case-model}
 \end{figure}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{asset/03-system-requirements/use-case-model/figure/overall-operations-use-case-model.png}
+    \caption{Finance and governance use-case overview of MEDORA}
+    \label{fig:overall-operations-use-case-model}
+\end{figure}
 \subsection{Use Case Diagrams by Functional Group}
-The focused diagrams below decompose the overview without changing the actor boundary. Solid associations identify participating external roles. A dashed \texttt{<<include>>} relationship is mandatory reusable behavior; \texttt{<<extend>>} is conditional behavior that leaves the base use case valid. UC-054 (operational notification) and UC-055 (released-document viewing) belong to P1 and Phase~2. The sources and mappings are maintained in the model inventory under \texttt{doc/asset/03-system-requirements/use-case-model}.
+The focused diagrams below decompose the overview without changing the actor boundary. Solid associations identify participating external roles. A dashed \texttt{<<include>>} relationship is mandatory reusable behavior; \texttt{<<extend>>} is conditional behavior that leaves the base use case valid. Validation failures, permission denials, conflicts and recovery actions stay in the detailed exception flows rather than being drawn as actor goals. UC-054 (operational notification) and UC-055 (released-document viewing) belong to P1 and Phase~2. The sources and mappings are maintained in the model inventory under \texttt{doc/asset/03-system-requirements/use-case-model}.
 
 \subsubsection{Patient Management}
+\clearpage
+The patient-management model separates administrative identity work from clinical access. Receptionists search and maintain demographic data; merge requests and execution are separate goals so the requester cannot be mistaken for the authorized registrar. Nurses and doctors inherit the shared clinical-record goals, while attachment handling and audit review remain in a separate view.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/patient-management/figure/patient-management.png}
-    \caption{Patient-management use cases}
-    \label{fig:use-case-patient-management}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/patient-management/figure/patient-management.png}
+    \caption{Patient registration, search, demographic update and duplicate detection use cases}
+    \label{fig:use-case-patient-registration}
 \end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/patient-management/figure/patient-record-merge.png}
+    \caption{Record-merge request and authorized execution use cases}
+    \label{fig:use-case-patient-merge}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/patient-management/figure/patient-record-access.png}
+    \caption{Clinical staff access to longitudinal records, allergy and history data}
+    \label{fig:use-case-patient-record-access}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/patient-management/figure/patient-attachment-audit.png}
+    \caption{Encounter or order attachment management and patient audit review}
+    \label{fig:use-case-patient-attachment-audit}
+\end{figure}
+\clearpage
 
 \subsubsection{Appointment, Check-in and Queue Management}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/appointment/figure/appointment-and-queue.png}
-    \caption{Appointment-management use cases}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/appointment/figure/appointment-and-queue.png}
+    \caption{Appointment booking and rescheduling use cases}
     \label{fig:use-case-appointment}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/appointment/figure/appointment-lifecycle.png}
+    \caption{Appointment lifecycle and notification use cases}
+    \label{fig:use-case-appointment-lifecycle}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/appointment/figure/patient-appointment-portal.png}
+    \caption{Proposed Phase-2 patient portal use cases}
+    \label{fig:use-case-patient-appointment-portal}
 \end{figure}
 
 \begin{figure}[H]
@@ -835,17 +896,40 @@ The focused diagrams below decompose the overview without changing the actor bou
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.50\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/medical-examination/figure/service-order-execution.png}
-    \caption{Service-order and execution use cases}
+    \caption{Service order, execution, result review and cancellation use cases}
     \label{fig:use-case-service-order-execution}
 \end{figure}
 
 \subsubsection{Prescription, Billing and Governance}
+Prescription work is separated into draft preparation, the mandatory safety gate before issue, post-issue amendment or printing, and later medicine events. Issuing a prescription does not itself record dispensing or administration; an override remains limited to an overrideable warning and an authorized, reasoned decision.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/prescription/figure/prescription-and-medication-safety.png}
-    \caption{Prescription and medication-safety use cases}
-    \label{fig:use-case-prescription}
+    \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/prescription/figure/prescription-preparation.png}
+    \caption{Prescription draft and medicine-selection use cases}
+    \label{fig:use-case-prescription-preparation}
 \end{figure}
+\clearpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/prescription/figure/prescription-safety-issue.png}
+    \caption{Medication safety checks and prescription-issue use cases}
+    \label{fig:use-case-prescription-safety}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/prescription/figure/prescription-follow-up.png}
+    \caption{Prescription amendment, cancellation and printing use cases}
+    \label{fig:use-case-prescription-follow-up}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/prescription/figure/medication-operations.png}
+    \caption{Medicine dispensing or administration and catalog-management use cases}
+    \label{fig:use-case-medication-operations}
+\end{figure}
+\clearpage
 
 \begin{figure}[H]
     \centering
@@ -856,9 +940,23 @@ The focused diagrams below decompose the overview without changing the actor bou
 
 \begin{figure}[H]
     \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/billing/figure/refund-lifecycle.png}
+    \caption{Refund request and independent-approval use cases}
+    \label{fig:use-case-refund}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
     \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/administration/figure/administration-and-governance.png}
-    \caption{Administration, reporting and governance use cases}
+    \caption{Account, catalog, resource and notification administration use cases}
     \label{fig:use-case-administration}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{asset/03-system-requirements/use-case-by-function/administration/figure/report-and-audit.png}
+    \caption{Scoped reporting and audit use cases}
+    \label{fig:use-case-report-audit}
 \end{figure}
 
 \subsection{Detailed Use Case Specifications}
@@ -912,13 +1010,13 @@ Postconditions, rules and tests & Issued items are immutable except cancellation
 \bottomrule
 \end{longtable}
 
-\subsubsection{UC-039/UC-040 Service Order, Allocation and Result}
+\subsubsection{UC-039/UC-040/UC-058/UC-059 Service Order, Allocation, Review and Cancellation}
 \begin{longtable}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
 \toprule Item & Specification \\
 \midrule
-Primary actors, trigger & Assigned Doctor creates an order; assigned Technician allocates/starts/finishes it; assigned Doctor reviews the terminal result. \\
+Primary actors, trigger & Assigned Doctor creates or cancels an order and reviews its terminal result; assigned Technician allocates/starts/finishes it. \\
 Preconditions & Encounter is active; service is enabled/in scope. Allocation has a valid staff member, room, time and expected version; requirements match the service. \\
-Main success flow & (1) Doctor creates order with service, reason, priority, preparation, required flag and kind. (2) System may keep it unallocated. (3) Allocation locks/rechecks staff, room, equipment and time. (4) Technician starts then completes with result. (5) Doctor reviews the completed result. \\
+Main success flow & (1) Doctor creates order with service, reason, priority, preparation, required flag and kind. (2) System may keep it unallocated. (3) When allocation is requested, the system checks staff, room, equipment and time before reserving them. (4) Technician starts then completes with result. (5) Doctor reviews the completed or non-performed result. The Doctor may cancel with a reason while the order permits cancellation. \\
 Failure and edge cases & Missing/invalid service, cross-facility or unavailable staff/room/equipment, conflicting schedule, start outside allocation or by unassigned actor, complete without result, missing reason for delay/cancel/not-performed, wrong transition, stale version and unauthorized read/action are rejected. Terminal evidence is not freely edited/deleted; cancellation/delay/not-performed retains its reason/history and releases reserved resources where appropriate. \\
 Postconditions, rules and tests & Order, allocation and result remain distinct. BR-002, BR-004, BR-008; FR-014--FR-018; integration tests cover assignment, resource conflicts, terminal states and review. \\
 \bottomrule
@@ -1005,7 +1103,7 @@ Mutation family & Transaction owner and guard & Concurrency/replay control & Sta
 \midrule
 \endhead
 Patient create/merge & Patient/Governance service; facility permission, duplicate review, canonical/active-work checks. & Create uses duplicate control; merge request/decision uses key scoped by facility/actor/kind and decision version. & Review/audit evidence is written; merge marks source canonical link without rewriting historical clinical/financial evidence. Conflict/retry reloads request or canonical target. \\
-Appointment and allocation & Scheduling/Procedure service; facility lock plus provider/resource/schedule/capability/buffer recheck. & Booking uses required key/hash stored result; reschedule/transition/allocation use expected version. Availability read is advisory only. & Success writes appointment/procedure event and audit. Slot/stale conflict writes no reservation; user selects slot/reloads. \\
+Appointment and allocation & Scheduling/Procedure service; facility lock plus checks of provider, resource, schedule, capability and buffer. & Booking uses required key/hash stored result; reschedule/transition/allocation use expected version. Availability read is advisory only. & Success writes appointment/procedure event and audit. Slot/stale conflict writes no reservation; user selects slot/reloads. \\
 Check-in and queue & Clinical service; verified identity, active patient, valid doctor/nurse/appointment and clinic lock. & Active-encounter query is patient-level and serialized by clinic lock; nurse assignment uses expected encounter version. & Creates one encounter and queue; linked appointment is checked in. Duplicate/invalid path creates no encounter/queue; user resolves identity/state. \\
 Clinical note and closure & Clinical service; assigned clinician, encounter state and checklist. & Draft save/sign/amend/closure use expected note/encounter version. & Sign/amend/closure audit is emitted. Rejection leaves signed evidence and encounter state unchanged; reload/latest-version or correction loop is required. \\
 Prescription and medicine event & Prescription service; assigned doctor/pharmacist, safety policy/profile/rules and item checks. & Issue and medicine event use keyed request-result; amend/cancel/save use expected version. & Issue records clinical decision only; event records execution separately. Same body/key replays; changed body conflicts; safety/quantity rejection writes no event. \\
@@ -1032,25 +1130,25 @@ The capability table distinguishes code present in the repository from work outs
 \toprule ID & Capability & Observable system behavior & Evidence \\
 \midrule
 \endhead
-FR-001--FR-002 & Identity and access & Session/CSRF authentication; account/role/facility scope; server-side permission, assignment and sensitive-session enforcement. & Code and tests \\
-FR-003--FR-004 & Patient identity and merge & Create/search/version patient profiles, duplicate check/review, and separate verified merge request/decision preserving source history. & Code and tests \\
-FR-005--FR-006 & Scheduling and reception & Rooms/services/capabilities/schedules, advisory availability, atomic booking/reschedule/transitions/events, walk-in check-in and scoped queue. & Code and tests \\
-FR-007--FR-010 & Encounter documentation & Assigned clinical access; history/vitals correction, diagnosis, SOAP draft/sign/amendment, closure checklist and optional discharge decision. & Code and tests \\
-FR-011--FR-013 & Medicines & Catalog/rules/policy/profile, prescription safety/issue/amend/cancel, and separate assigned medicine events. & Code and tests \\
-FR-014--FR-018 & Procedure execution & Order creation, allocation, action lifecycle, result/review, private attachments and assignment controls. & Code and tests \\
-FR-020--FR-021 & Encounter conclusion & Submit, return for correction and complete the encounter; optionally require a separate discharge approval according to policy. & Code and tests \\
-FR-022--FR-023 & Pricing and finance & Effective price periods, immutable invoice snapshots, discounts, payments/receipts, independently approved refunds and ledger-derived balance. & Code and tests \\
-FR-024 & Notifications & Configure in-app templates, queue notification delivery and recipient inbox/read state. & Code and tests \\
-FR-026--FR-027 & Dashboard, reports and export & Scoped operational/revenue reports, paginated queries, CSV export and audit evidence. & Code and tests \\
-FR-028--FR-031 & Administration, attachment and audit & Accounts/roles, catalogs, controlled attachments, audit-event/patient-audit queries and optimistic concurrency. & Code and tests \\
-FR-032 & UI recovery behaviour & Client validation, server-confirmed mutation outcomes and error mapping exist; full failure-state UX/screenshot UAT is outstanding. & Partial \\
+FR-001--FR-002 & Identity and access & Session/CSRF authentication; account/role/facility scope; server-side permission, assignment and sensitive-session enforcement. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-003--FR-004 & Patient identity and merge & Create/search/version patient profiles, duplicate check/review, and separate verified merge request/decision preserving source history. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-005--FR-006 & Scheduling and reception & Rooms/services/capabilities/schedules, advisory availability, atomic booking/reschedule/transitions/events, walk-in check-in and scoped queue. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-007--FR-010 & Encounter documentation & Assigned clinical access; history/vitals correction, diagnosis, SOAP draft/sign/amendment, closure checklist and optional discharge decision. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-011--FR-013 & Medicines & Catalog/rules/policy/profile, prescription safety/issue/amend/cancel, and separate assigned medicine events. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-014--FR-018 & Procedure execution & Order creation, allocation, action lifecycle, result/review, private attachments and assignment controls. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-020--FR-021 & Encounter conclusion & Submit, return for correction and complete the encounter; optionally require a separate discharge approval according to policy. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-022--FR-023 & Pricing and finance & Effective price periods, immutable invoice snapshots, discounts, payments/receipts, independently approved refunds and ledger-derived balance. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-024 & Notifications & Configure in-app templates, queue notification delivery and recipient inbox/read state. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-026--FR-027 & Dashboard, reports and export & Scoped operational/revenue reports, paginated queries, CSV export and audit evidence. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-028--FR-031 & Administration, attachment and audit & Accounts/roles, catalogs, controlled attachments, audit-event/patient-audit queries and optimistic concurrency. & Implemented in source; test definitions exist; execution status varies (Section~6). \\
+FR-032 & UI recovery behaviour & Client validation, server-confirmed mutation outcomes and error mapping exist; one browser scenario covers required-field rejection and premature-closure recovery, while the full failure-state matrix remains incomplete. & Partial \\
 FR-033--FR-034 & External integration / portal & Patient portal, SMS/e-mail, LIS/PACS, payment gateway, insurer and e-invoice adapters have no implemented approved contract. & Out of scope \\
 \bottomrule
 \end{longtable}
 \endgroup
 
 \subsubsection{Atomic Functional Acceptance Contracts}
-Table~\ref{tab:functional-requirements} remains a capability summary. Table~\ref{tab:atomic-functional-contracts} is the authoritative implementation and acceptance contract: each child requirement is independently observable, has a bounded server-side outcome, and identifies the evidence status. Parent IDs remain stable so existing trace links do not break.
+Table~\ref{tab:functional-requirements} remains a capability summary. Table~\ref{tab:atomic-functional-contracts} is the authoritative implementation and acceptance contract: each child requirement is independently observable, has a bounded server-side outcome, and identifies the evidence status. In that table, ``Test source'' means a test definition is present; it does not mean that test ran or passed on the current revision. Section~6 is the sole summary of recorded executions. Parent IDs remain stable so existing trace links do not break.
 
 \begingroup
 \scriptsize
@@ -1070,26 +1168,26 @@ FR-001.2 & Authenticated session mutates protected route. & Missing/stale CSRF i
 FR-002.1 & Any protected business read/write has facility, permission, and where relevant assignment/state guard. & Service denies out-of-scope request with 403 and no protected data/mutation; UI visibility is never authority. & Test source \\
 FR-003.1 & Reception creates/updates/searches patient identity. & Candidate duplicate requires reviewed flag and reason before create/update continues; field/version validation failure preserves prior record. & Test source \\
 FR-004.1 & Reception requests; Authorized Registrar decides a merge. & Source/target must differ and have no prohibited active work; approval preserves historical evidence, marks source merged and invalidates target allergy certainty. & Test source \\
-FR-005.1 & Reception queries availability and books appointment with key. & Booking rechecks future time, active provider, enabled service/room, capability, schedule, buffer and resource conflict; same key/body returns one result, changed body conflicts. & Test source \\
+FR-005.1 & Reception queries availability and books appointment with key. & Booking rechecks future time, active provider, enabled service/room, capability, schedule, buffer and resource conflict; same key/body returns one result, changed body conflicts. & Browser (16 Dec); source \\
 FR-005.2 & Reception reschedules, confirms, cancels or marks a no-show for an appointment with version. & Only legal state/action/time transitions occur; cancellation reason/no-show timing are enforced; stale version creates no replacement booking. & Test source \\
-FR-006.1 & Reception checks in booked patient or policy-enabled walk-in. & Identity, patient/doctor/nurse/facility/appointment-date/state are verified; one active encounter per patient and one queue entry result. & Test source \\
+FR-006.1 & Reception checks in booked patient or policy-enabled walk-in. & Identity, patient/doctor/nurse/facility/appointment-date/state are verified; one active encounter per patient and one queue entry result. & Browser (16 Dec); source \\
 FR-007.1 & Assigned nurse or doctor reads a visit. The assigned doctor starts it. & The start command checks the expected version and WAITING state. A completed visit remains protected against edits. & Test source \\
 FR-008.1 & Assigned staff record history. Nurses record vitals and doctors diagnose. & History/vital correction requires valid predecessor/reason; vital range/time checks and diagnosis encounter state apply; prior evidence remains available. & Test source \\
-FR-009.1 & Assigned Doctor drafts/saves/signs/amends/abandons note. & Sign requires current draft, four SOAP sections and diagnosis; signed content is immutable; amendment targets latest signed note with reason. & Test source \\
+FR-009.1 & Assigned Doctor drafts/saves/signs/amends/abandons note. & Sign requires current draft, four SOAP sections and diagnosis; signed content is immutable; amendment targets latest signed note with reason. & Browser: sign only; source \\
 FR-010.1 & Assigned Doctor submits/returns/completes encounter. & Closure checklist and current version are rechecked; failure preserves state; successful completion writes summary/instructions/follow-up evidence. & Test source \\
 FR-011.1 & Catalog managers configure rules. Assigned clinicians maintain patient profiles. & Disabled/missing policy, missing profile or UNKNOWN allergy blocks issue; rules expose bounded warning metadata. & Test source \\
-FR-012.1 & Assigned Doctor saves/issues/amends/cancels prescription. & Server recalculates safety, verifies warning acknowledgement/override authority/reason, assigns pharmacist and records issued/superseded/canceled evidence. & Test source \\
-FR-013.1 & Assigned Pharmacist records medicine event with key. & Only issued assigned prescription item, positive remaining quantity and a timestamp from issue through the present are accepted; retry does not create second event. & Test source \\
+FR-012.1 & Assigned Doctor saves/issues/amends/cancels prescription. & Server recalculates safety, verifies warning acknowledgement/override authority/reason, assigns pharmacist and records issued/superseded/canceled evidence. & Browser: issue path; source \\
+FR-013.1 & Assigned Pharmacist records medicine event with key. & Only issued assigned prescription item, positive remaining quantity and a timestamp from issue through the present are accepted; retry does not create second event. & Browser: dispense path; source \\
 FR-014.1 & Authorized manager configures service requirements. & Versioned service requirement update controls room/equipment prerequisites; invalid scope/version has no catalog mutation. & Test source \\
 FR-015.1 & Assigned Doctor creates service order or walk-in consultation service. & Enabled in-scope service, active encounter and clinician assignment are required; order and allocation remain separate. & Test source \\
-FR-016.1 & Assigned doctor allocates procedure order. & Staff/room/capability/schedule/equipment/time/buffer are rechecked under lock; conflict creates no active reservation. & Test source \\
-FR-017.1 & The technician starts, delays, completes or records non-performance. The doctor cancels or reviews. & Legal state, assignment, time, reason/result and expected version are enforced; terminal action releases resources and review controls encounter re-entry. & Test source \\
+FR-016.1 & Assigned doctor allocates procedure order. & Staff/room/capability/schedule/equipment/time/buffer are rechecked under lock; conflict creates no active reservation. & Browser (16 Dec); source \\
+FR-017.1 & The technician starts, delays, completes or records non-performance. The doctor cancels or reviews. & Legal state, assignment, time, reason/result and expected version are enforced; terminal action releases resources and review controls encounter re-entry. & Browser: execution path; source \\
 FR-018.1 & Authorized actor uploads/downloads/archives attachment. & Signature/size/scope/checksum/archive-reason rules apply; unsupported/oversize/storage failure exposes no attachment as saved. & Test source \\
-FR-020.1 & Assigned doctor submits or completes a visit. & Recheck clinical readiness, current version and discharge policy at each transition. Return for correction is explicit. & Test source \\
+FR-020.1 & Assigned doctor submits or completes a visit. & Recheck clinical readiness, current version and discharge policy at each transition. Return for correction is explicit. & Browser: completion path; source \\
 FR-021.1 & The doctor requests discharge when needed. & A distinct authorized approver decides the pending request. An approval is required for closure only if policy requires it. & Test source \\
 FR-022.2 & Cashier creates and issues invoices. Finance applies discounts. & The encounter must be complete. Price snapshots are protected. Discounts require a draft, a reason and an amount from zero to below subtotal. & Test source \\
-FR-022.1 & Cashier records verified payment with key. & Issued/partially-paid invoice, valid VND method, positive amount and remaining balance are required; payment is append-only and refreshes invoice state once. & Test source \\
-FR-023.1 & Finance requests or executes. Finance or a manager may decide a pending request. & Refund references payment, reserves available amount, requires a separate approver on the manual path, and affects net paid only when completed. & Test source \\
+FR-022.1 & Cashier records verified payment with key. & Issued/partially-paid invoice, valid VND method, positive amount and remaining balance are required; payment is append-only and refreshes invoice state once. & Browser: payment path; source \\
+FR-023.1 & Finance requests or executes. Finance or a manager may decide a pending request. & Refund references payment, reserves available amount, requires a separate approver on the manual path, and affects net paid only when completed. & Browser: refund paths; source \\
 FR-024.1 & Authorized actor queues in-app notification; recipient reads inbox. & Enabled template/appointment/recipient and key are required; delivery retry is independent; recipient-only read is idempotent. & Test source \\
 FR-026.1 & Authorized actor requests operations/revenue/invoice report. & Facility/assignment scope, bounded date range and pagination apply; empty result is explicit, not a failure. & Test source \\
 FR-027.1 & Authorized actor exports CSV or reads audit report. & Export permission and invoice scope apply; CSV formula prefixes are escaped and read/export audit event is written. & Test source \\
@@ -1097,7 +1195,7 @@ FR-028.1 & Administrator manages account/session/role/password. & Versioned acco
 FR-029.1 & Authorized manager configures clinical/catalog/policy data. & Scoped, versioned catalog/policy updates are audited; no configuration grant implies clinical write access. & Test source \\
 FR-030.1 & Auditor queries facility/patient audit history. & Bounded filters/page and audit permission are required; returned trail is scope-protected and access itself is audited. & Test source \\
 FR-031.1 & A caller retries a critical or stale mutation. & Keyed routes replay same body once/change-body conflicts; versioned routes reject stale version; client recovery follows Table~\ref{tab:mutation-control-matrix}. & Test source \\
-FR-032.1 & Client receives validation/auth/conflict/file/network failure. & Client maps safe code to correction/login/reload/search/retry guidance and does not show success before response. & Partial; browser UAT pending \\
+FR-032.1 & Client receives validation/auth/conflict/file/network failure. & Client maps safe code to correction/login/reload/search/retry guidance and does not show success before response. & Partial; one scenario, full matrix pending \\
 FR-033.1--FR-034.1 & Portal/external provider integration is proposed. & No runtime contract, actor, credential, retry or data exchange is assumed in this release. & Out of scope \\
 \bottomrule
 \end{longtable}
@@ -1147,14 +1245,14 @@ NFR-04.1 transport/storage protection & Protected deployment transport and priva
 NFR-06.1 access control & Every protected route denies missing permission/facility/assignment without protected data or mutation. & Security/integration matrix includes direct API 401/403/cross-facility/unassigned cases. & Security owner reviews failed-case artifact each release. & Source and test definitions \\
 NFR-07.1 auditability & Sensitive action/read records actor, facility, action, target and time; reason is present where workflow requires it. & Query audit API after success and designated rejection cases using synthetic data. & Governance owner samples audit trail and retention policy. & Source and test definitions; retention pending \\
 NFR-08.1 resilience & A dependency failure never produces a false success or partial business state. & Inject storage/network/database error where test harness permits; verify transaction rollback, UI unknown-outcome recovery and no duplicate event. & Technical lead owns failure-injection test plan. & Partially verified; UI/DB outage gaps \\
-NFR-09.1 scale/boundedness & List/report/query operations enforce page/size/date range and avoid unbounded result contract. & API tests submit invalid/oversized page/date range; baseline query plan/data volume is recorded before scale claim. & Technical lead owns query/load review. & Automated bounds; capacity unmeasured \\
+NFR-09.1 scale & List/report/query operations enforce page/size/date range and avoid unbounded result contract. & API tests submit invalid/oversized page/date range; baseline query plan/data volume is recorded before scale claim. & Technical lead owns query/load review. & Automated bounds; capacity unmeasured \\
 NFR-10.1 accessibility & Keyboard traversal, visible focus, semantic labels, contrast and error announcement pass agreed browser/viewport matrix. & Manual and automated accessibility scan on real rendered pages with documented browser/version/zoom. & UX owner records defects/screenshots. & Browser UAT pending \\
 NFR-11.1 compatibility & Current supported Chrome/Edge desktop/tablet views complete key workflows without console/network error. & Execute browser matrix for login, booking, clinical, payment/refund, upload and error recovery. & QA owner retains browser evidence. & Browser UAT pending \\
 NFR-12.1 maintainability & Migration, source/module mapping, dependency and release documentation reproduce a clean build. & Run documented Maven/Node/Compose commands from clean checkout; record versions and migration result. & Technical lead owns build ledger. & Automated build evidence; architecture mapping pending \\
 NFR-13.1 observability & Health/readiness, structured failure/audit correlation and migration outcome are inspectable without secret/PHI leakage. & Inspect health endpoints and redacted logs/audit evidence; define alert/runbook before production claim. & Operations owner owns dashboard/alert/runbook. & Health exists; alerts/runbook pending \\
 NFR-14.1 locale/time & Facility-zone date logic, ISO instant contract and VND integer money preserve expected clinical/financial boundaries. & Test date-boundary check-in/no-show and monetary round-trip with declared facility zone. & Domain owner reviews locale/time evidence. & Partially automated; browser locale pending \\
 NFR-15.1 integrity & Concurrent/stale/replayed mutation cannot create conflicting booking, duplicate active encounter, duplicate money/medicine event or overwritten evidence. & Integration/HTTP concurrency, key-replay, changed-body and stale-version tests assert final database state and audit. & Technical lead reviews invariant matrix per release. & Source and test definitions \\
-NFR-16.1 testability & Every atomic FR/critical BR has success, rejection and recovery test reference with synthetic data and reproducible command. & Generate trace report that fails orphan requirement/rule/test links; separate automated, HTTP, browser, load and restore evidence. & QA/technical lead owns trace gate. & Partially achieved; browser/load/restore pending \\
+NFR-16.1 testability & Every atomic FR/critical BR has success, rejection and recovery test reference with synthetic data and reproducible command. & Generate trace report that fails orphan requirement/rule/test links; separate automated, HTTP, browser, load and restore evidence. & QA/technical lead owns trace gate. & Partially achieved; browser, load and restore pending \\
 \bottomrule
 \end{longtable}
 \endgroup
@@ -1199,7 +1297,7 @@ BR-002 conflict-free allocation & FR-005, FR-015--FR-017; NFR-15 & UC-021--UC-02
 BR-003 controlled arrival & FR-006 & UC-027--UC-030 & Appointment--Encounter relationship and queue state. & Integration tests: duplicate active encounter, role-scoped queue and nurse assignment. \\
 BR-005 signed-record integrity & FR-009, FR-020/021; NFR-07, NFR-15 & UC-036--UC-038, UC-041--UC-042 & ClinicalNote draft/signed/amendment lifecycle. & Integration tests: missing field, sign/amend/abandon and concurrent edit rejection. \\
 BR-007 medication safety & FR-011, FR-012 & UC-043--UC-048 & Prescription, PrescriptionItem, Medication and override evidence. & Integration tests: policy/profile, warning acknowledgement and permitted override. \\
-BR-008 accountable execution & FR-014--FR-018 & UC-039--UC-040 & ProcedureOrder, ResourceBooking and execution result. & Integration tests: assignment, unavailable resource, terminal state and result/review. \\
+BR-008 accountable execution & FR-014--FR-018 & UC-039--UC-040, UC-056--UC-059 & ProcedureOrder, ResourceBooking and execution result. & Integration tests: assignment, unavailable resource, terminal state and result/review. \\
 BR-008 separate medicine event & FR-012, FR-013 & UC-048--UC-051 & PrescriptionItem versus MedicationEvent. & Integration tests: issue creates no medicine event; duplicate retry creates no second event. \\
 BR-009/010 financial history & FR-022, FR-023; NFR-15 & UC-060--UC-069 & Invoice, Payment and refund/adjustment history. & HTTP/integration tests: partial payment, overpay, approval separation, refund reservation and retry. \\
 BR-004 / BR-012 governance and recovery & FR-001, FR-002, FR-027, FR-030; NFR-06, NFR-07 & UC-001, UC-070--UC-079 & UserAccount, Role, AuditLog and controlled export. & Security-flow and API tests: authorization denial, scope and audit evidence. \\
@@ -1492,11 +1590,11 @@ Figure~\ref{fig:logical-packages} shows selected Java package dependencies used 
 
 
 \noindent\begin{minipage}{\textwidth}
-Figure~\ref{fig:application-components} follows the runtime path from the browser-facing frontend through the API to the database and attachment adapter.
+Figure~\ref{fig:application-components} sketches the implemented runtime path from the browser-facing frontend through the API to the database and attachment adapter; it does not define formal provided/required component interfaces.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.96\textwidth,height=0.67\textheight,keepaspectratio]{asset/04-system-design/structural-uml/package-component/figure/medora-application-components.png}
-    \caption{Runtime interfaces between the staff UI, API, database, and attachment adapter}
+    \caption{Implemented runtime path through the UI, API, database, and attachment adapter}
     \label{fig:application-components}
 \end{figure}
 \end{minipage}\par\medskip
@@ -1512,9 +1610,28 @@ Figure~\ref{fig:implemented-security-sequence} shows where the session, CSRF, an
 \end{figure}
 \end{minipage}\par\medskip
 
+\clearpage
 \subsection{Use Case Design and Transaction Ownership}
 
-Table~\ref{tab:use-case-design-participants} connects the structural views to representative workflows. A rejected write rolls back changes to the database in the owning service transaction. Attachment upload also crosses the filesystem or object-store boundary, so the service registers a cleanup callback if the database transaction fails. Client recovery depends on whether the operation has a stored replay contract or requires reloading state.
+UC-021 is realized at the analysis level with Boundary--Control--Entity responsibilities before mapping to code. The receptionist interacts with \texttt{SchedulingController}; \texttt{SchedulingService} coordinates scope, idempotency, availability and the write; Patient, Appointment and ResourceBooking are the domain records involved. The Java application maps this view to the controller and service plus \texttt{SchedulingRepository}; the entities in this analysis diagram are relational records, not claimed Java ORM classes. There is no direct boundary-to-entity path.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth,height=0.66\textheight,keepaspectratio]{asset/04-system-design/use-case-oriented-design/figure/uc021-booking-ecb.png}
+    \caption{ECB analysis classes for UC-021 booking}
+    \label{fig:uc021-booking-ecb}
+\end{figure}
+
+Figure~\ref{fig:uc021-booking-analysis-sequence} makes the same responsibility handoff chronological. The service resolves a matching request key before validation; a reused key with a changed request or an unavailable interval creates no new booking. A successful command commits the appointment and its provider/room reservations within the same transaction. This is an analysis interaction; the adjacent behavioral sequence and implementation table show the lower-level repository and database boundary.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.68\textheight,keepaspectratio]{asset/04-system-design/use-case-oriented-design/figure/uc021-booking-analysis-sequence.png}
+    \caption{ECB analysis interaction for UC-021 booking}
+    \label{fig:uc021-booking-analysis-sequence}
+\end{figure}
+
+Table~\ref{tab:use-case-design-participants} connects these structural and interaction views to representative workflows. A rejected write rolls back changes to the database in the owning service transaction. Attachment upload also crosses the filesystem or object-store boundary, so the service registers a cleanup callback if the database transaction fails. Client recovery depends on whether the operation has a stored replay contract or requires reloading state.
 
 \begin{longtable}{@{}P{0.24\textwidth}P{0.37\textwidth}P{0.32\textwidth}@{}}
 \caption{Transaction owners and failure behavior for representative workflows}\label{tab:use-case-design-participants}\\
@@ -1965,7 +2082,7 @@ The distinction matters for interpretation. An item with a quantity of five and 
 \clearpage
 \subsection{Procedure allocation, execution and review}
 
-UC-039/040, UC-056/057, BR-008 and TC-007 cover three decisions. The doctor orders and allocates. An assigned technician records performance. The doctor then reviews the outcome. Allocation, action and review each check the current order version.
+UC-039/040 and UC-056--059, BR-008 and TC-007 cover order, allocation, execution, doctor review and cancellation. An assigned technician records performance; an assigned doctor reviews the outcome or cancels with a reason. Allocation, action and review each check the current order version.
 
 \begin{figure}[H]\centering\singlespacing\setlength{\abovecaptionskip}{5pt}
 \begin{tikzpicture}[x=1cm,y=-1cm,>=Latex,font=\sffamily\fontsize{9}{10.5}\selectfont,
@@ -2453,31 +2570,27 @@ From \path{src/}, the documented setup uses \path{scripts/init_env.py}, Compose,
 \clearpage
 \subsection{What the recorded staff screens establish}
 
-The next four figures are excerpts of existing DEMO images in \path{doc/asset/screenshots}. The capture build was not recorded. They show screens with long identifiers. They cannot verify the newer business references, translation coverage or recovery after a failed command.
+The appendix contains 28 selected images from the synthetic UAT capture set. The source commit, image manifest and browser result are recorded in \path{src/docs/qa/verification-p6.json}. The single recorded browser scenario searched for and selected a doctor for booking, a nurse at check-in and a technician for procedure allocation; its test source is \path{src/frontend/e2e/uat-screenshots.spec.ts}. The images show selected rendered states, while the browser assertions and HTTP responses support the interactions. This scenario does not verify every role denial, cross-facility rejection, language string or recovery path.
 
-\begin{figure}[H]\centering\singlespacing\setlength{\abovecaptionskip}{5pt}\includegraphics[width=.97\linewidth,trim=0 80 0 72,clip]{asset/screenshots/UAT-03-Reception-Queue.png}\caption{Reception queue, UAT-03. Six arrivals span waiting, consultation and service.}\end{figure}
 
 The queue groups active visits. A queue position does not grant permission to inspect the clinical content. A negative test must use a different staff assignment.
 
-\begin{figure}[H]\centering\singlespacing\setlength{\abovecaptionskip}{5pt}\includegraphics[width=.97\linewidth,trim=225 185 45 133,clip]{asset/screenshots/UAT-05-Doctor-Encounters.png}\caption{Doctor workspace, UAT-05. The selected encounter offers a SOAP draft and closure check.}\end{figure}
 
-The screenshot establishes available controls. Demonstrating an immutable signature requires the signed version, an amendment and a later read of the original.
+A screenshot alone establishes a rendered state, not immutable-signature behavior. The 16 December browser scenario records a successful signing path; demonstrating immutability still requires an amendment followed by a read that confirms the original version is unchanged.
 
 \clearpage
 \subsection{Financial and audit views}
 
-\begin{figure}[H]\centering\singlespacing\setlength{\abovecaptionskip}{5pt}\includegraphics[width=.97\linewidth,trim=223 260 40 137,clip]{asset/screenshots/UAT-10-Invoices.png}\caption{Invoices, UAT-10. The first row shows 120,000 VND due and 100,000 received.}\end{figure}
 
 The first row has 20,000 VND outstanding. The next row is fully paid. These examples are independent of the HTTP fixture. No image here establishes the result of a payment retry.
 
-\begin{figure}[H]\centering\singlespacing\setlength{\abovecaptionskip}{5pt}\includegraphics[width=.97\linewidth,trim=210 75 38 125,clip]{asset/screenshots/UAT-14-Audit-Log.png}\caption{Audit, UAT-14. A filtered list includes operational and revenue report reads.}\end{figure}
 
 The auditor sees an action, target and time. A controlled export requires a distinct export event. A fresh capture should pair the permitted export with an unauthorized attempt, then check for the absence of a downloadable file in the denied case.
 
 \clearpage
 \section{System Testing and Evaluation}
 \subsection{Evidence by execution environment}
-The original 13 acceptance cases combine several assertions each. The count of test functions is therefore not a pass rate for those cases. We separate a current run from repository evidence dated 7 November 2026 and from additional test definitions present at revision \texttt{1fde104}.
+The original 13 acceptance cases combine several assertions each, so test-function or screenshot counts are not pass rates for those cases. The evidence below is dated by execution: it separates the 15 December frontend run, earlier backend/HTTP records, and the single integrated browser scenario recorded on 16 December 2026. Source definitions, archived executions and the 28 selected appendix images are distinct evidence items.
 
 \begingroup\small\singlespacing\renewcommand{\arraystretch}{1.26}
 \begin{longtable}{@{}P{0.200\textwidth}P{0.390\textwidth}P{0.350\textwidth}@{}}
@@ -2485,7 +2598,7 @@ The original 13 acceptance cases combine several assertions each. The count of t
 \toprule \textbf{Evidence} & \textbf{Result} & \textbf{Interpretation}\\\midrule\endfirsthead
 \toprule \textbf{Evidence} & \textbf{Result} & \textbf{Interpretation}\\\midrule\endhead
 
-Current frontend run, 15 December 2026 & Windows, Node.js 25.0.0. All 66 tests passed, with zero failed, skipped or cancelled. See \path{evidence/frontend-node.txt}. & Client logic and static route compatibility only. No browser, live server or database is involved. \\
+Recorded frontend run, 15 December 2026 & Windows, Node.js 25.0.0. All 66 tests passed, with zero failed, skipped or cancelled. See \path{evidence/frontend-node.txt}. & Client logic and static route compatibility only. This run did not use a browser, live server or database. \\
 
 Previous Windows and Linux runs & Each recorded 10 unit and 36 integration passes, with no failures or skips. PostgreSQL 17.6 and Java 21. & Two environments ran overlapping tests. They do not constitute 92 distinct checks. \\
 
@@ -2495,42 +2608,44 @@ HTTP workflow via Next.js & 161 recorded requests on 46 distinct routes. Seven d
 
 Session proxy & 13 successful checks, including cookie rotation, CSRF, permissions and logout. & Session checks cannot prove form or keyboard behavior. \\
 
-Current test sources & 113 Java test annotations and seven Playwright specification files. & Static inventory only. No current pass count is inferred. \\
+Integrated browser workflow and screenshot capture, 16 December 2026 & One synthetic end-to-end scenario passed with zero skipped, unexpected or flaky cases. It searched for and selected a doctor for booking, a nurse at check-in and a technician for procedure allocation. The workflow also recorded two negative states: required-field validation without a patient POST, and premature closure rejected with HTTP 409. Evidence: \path{src/docs/qa/verification-p6.json}; source: \path{src/frontend/e2e/uat-screenshots.spec.ts}. & This is one successful integrated scenario, not 28 tests and not full UAT. It supports the positive staff-lookup path; it does not establish every role denial, cross-facility case, failure-recovery path or all QA workbook criteria. \\
+
+Historical test-source inventory at revision \texttt{1fde104} & 113 Java test annotations and seven Playwright specification files. & Static inventory at that revision only. It is not the current source count and does not imply any test passed. \\
 
 \bottomrule\end{longtable}\endgroup
 
-The self-contained evidence folder includes the current transcript and selected historical records from \path{src/docs/evidence/}. The current machine had no available Docker engine, Java 21 or Maven. This review therefore does not issue an updated integration, browser or production-readiness verdict.
+The execution records above were not rerun during this report edit. The December 16 browser result is a recorded run from the synthetic test environment, not a new execution here. Its provenance and source revision are retained in \path{src/docs/qa/verification-p6.json}; the reported scenario count remains one. No production-readiness verdict follows from these records.
 
 \clearpage
 \subsection{Functional cases and negative controls}
 
-H denotes historical evidence for part of the scenario. S denotes test source inspected at the current revision. Neither status certifies the complete case on this revision. For each case retain the successful response and compare a second read after the rejected operation.
+B denotes the recorded 16 December browser scenario; H denotes historical execution evidence; S denotes test source inspected at the current revision. B records only the steps named in each row; it does not certify the entire case. H and S also do not certify the complete case on this revision. For each case retain the successful response and compare a second read after the rejected operation.
 
-\begingroup\small\singlespacing\renewcommand{\arraystretch}{1.26}
+\begingroup\small\singlespacing\renewcommand{\arraystretch}{1.12}
 \begin{longtable}{@{}P{0.170\textwidth}P{0.390\textwidth}P{0.390\textwidth}@{}}
 \caption{TC-001 through TC-010. Verification targets and evidence boundaries}\\
 \toprule \textbf{Case and requirement} & \textbf{Positive path and rejection oracle} & \textbf{Evidence and remaining check}\\\midrule\endfirsthead
 \toprule \textbf{Case and requirement} & \textbf{Positive path and rejection oracle} & \textbf{Evidence and remaining check}\\\midrule\endhead
 
-TC-001 \newline FR-001/002 & Read with scope. Deny missing CSRF, wrong facility or unassigned clinical access without disclosure. & H: session proxy and HTTP denials. S: SecurityFlowTest and P1P2ContractsIT. Repeat after revocation. \\
+TC-001 \newline FR-001/002 & Read with scope; deny missing CSRF, wrong facility or unassigned clinical access without disclosure. & H: session proxy/HTTP denials. S: SecurityFlowTest, P1P2ContractsIT. Recheck after revocation. \\
 
-TC-002 \newline FR-003/004 & Flag a candidate. Reject unauthorized merge. Approve a verified pair and preserve prior evidence. & S: Stage4IT and Stage56IT. Check target profile reset and source history. \\
+TC-002 \newline FR-003/004 & Flag a candidate; reject unauthorized merge; approve a verified pair while preserving prior evidence. & S: Stage4IT/Stage56IT. Check target-profile reset and source history. \\
 
-TC-003 \newline FR-005/015/017 & Race two bookings for one interval. Expect one reservation and no orphan on the losing request. & S: Stage4IT and P3WorkflowsIT. Repeat across shifts, buffers and a procedure allocation. \\
+TC-003 \newline FR-005/015/017 & Select an eligible doctor and book; allocate a service order to an eligible technician. Race a same-slot booking; only one may commit. & B: positive doctor/technician selectors. S: Stage4IT/P3WorkflowsIT for server rules and concurrency. Wrong-role, inactive-staff and no-match UI recovery remain. \\
 
-TC-004 \newline FR-006 & Admit a valid walk-in. Reject a second active visit for the same patient. & S: Stage4IT and P3WorkflowsIT. Check facility date, queue count and appointment event. \\
+TC-004 \newline FR-006 & Select a nurse at booked check-in; separately test walk-in and duplicate-active-visit rejection. & B: positive nurse lookup. S: Stage4IT/P3WorkflowsIT for facility/date/queue guards; walk-in and duplicate-arrival UI recovery remain. \\
 
-TC-005 \newline FR-009/020 & Reject each missing SOAP section. Sign, amend and compare original text and signer. & H: closed-record rejection. S: P4WorkflowsIT. Recheck concurrent amendments. \\
+TC-005 \newline FR-009/020 & Reject incomplete SOAP; sign and amend, then compare original text and signer. & B: signing/closure only. H: closed-record rejection. S: P4WorkflowsIT; recheck missing sections and concurrent amendments. \\
 
-TC-006 \newline FR-011--013 & Block invalid safety inputs. Permit an authorized override and verify zero events on issue. & S: Stage56IT. Repeat with changed warnings and separate event quantities. \\
+TC-006 \newline FR-011--013 & Block unsafe inputs; check authorized override and ensure issue creates no event. Verify dispense bounds and replay. & B: positive safety/issue/dispense only. S: Stage56IT for negative safety, override and event bounds; not covered by B. \\
 
-TC-007 \newline FR-014--018 & Reject a conflicting resource. Require a result, release reservations and review before closure. & S: Stage56IT and P4WorkflowsIT. Include canceled but unreviewed work. \\
+TC-007 \newline FR-014--018 & Allocate to a service-eligible technician; reject resource conflicts; require a result and review before closure. & B: positive technician allocation/execution. S: Stage56IT/P4WorkflowsIT for lifecycle/resource rules. UI denial/recovery for ineligible staff remains. \\
 
-TC-008 \newline FR-022/023 & Record partial payment. Repeat identical key and reject excess or changed input. & H: original ID and overpayment denial. S: Stage56IT. Recount payments under concurrency. \\
+TC-008 \newline FR-022/023 & Record partial payment; replay the same key and reject excess or changed input. & B: payment/receipt path. H: original ID and overpayment denial. S: Stage56IT; recount under concurrency. \\
 
-TC-009 \newline BR-010 & Reserve funds, deny self-approval, approve independently and execute only once. & H: refund and net cash. S: Stage56IT. Test rejection and concurrent reservations. \\
+TC-009 \newline BR-010 & Reserve funds; reject self-approval; approve independently and execute once. & B: automatic and independent-approval paths. H: refund/net cash. S: Stage56IT; test rejection and concurrent reservations. \\
 
-TC-010 \newline FR-026/027/030 & Export under scope. Reject unauthorized revenue reads and inspect the separate export event. & H: denied revenue access. S: Stage56IT and CSV tests. Compare exported totals and audit target. \\
+TC-010 \newline FR-026/027/030 & Export within scope; deny unauthorized revenue reads and inspect the separate export event. & H: denied revenue access. S: Stage56IT/CSV tests; compare export totals and audit target. \\
 
 \bottomrule\end{longtable}\endgroup
 
@@ -2573,13 +2688,13 @@ MEDORA connects reception, clinical documentation and settlement in one outpatie
 
 A modular monolith makes several decisions local to a single database transaction. Booking can commit a reservation and its history together. Check-in can change the appointment and create the queue entry together. Settlement can record a payment and the result needed to identify a retry. Private files and notification dispatch expose the limits of that model. They require compensating cleanup or separate delivery tracking.
 \subsection{Limits of the evaluation}
-The current frontend test run and earlier server results support different conclusions. Client behavior was tested locally, while end-to-end results describe a previous interface. In particular, the newer status lookups and immutable references need renewed integration evidence. The four screen captures illustrate workflow context only. They do not prove completion of the QA workbook.
+The evidence has different dates and scope: the frontend unit run is dated 15 December, earlier backend/HTTP runs cover their recorded revisions, and one integrated browser workflow was recorded on 16 December. That browser scenario exercised doctor, nurse and technician lookups, but it is not full UAT or proof that every current route works. The appendix contains 28 selected application/workflow images from the larger UAT capture set; 28 is an image count, not a test count, and the images do not prove completion of the QA workbook.
 
 Scope remains internal to one clinic. The deployment does not establish production TLS, clinical approval of medication rules, enforceable retention or a measured recovery objective. Facility-level serialization also creates a plausible contention point that needs measurement before an architectural change.
 \subsection{Priorities for the next evaluation}
 \begin{enumerate}[leftmargin=1.6em]
 \item Rebuild from a clean database and test an upgrade through V11. Reconcile each current route, clinical transition and financial replay against a named result.
-\item Run role-separated browser sessions with synthetic records. Capture a successful action, rejection and recovery for booking, note signing, medication, service execution and payment. Compare both language settings and keyboard focus.
+\item Extend the recorded positive staff-lookup scenario with role-separated negative browser cases: wrong role, inactive staff, another facility, no matching result, and a technician without the selected service capability. Confirm that the UI explains an empty/rejected choice, the server writes no assignment, and a valid choice still saves and reloads with a readable label. The positive doctor, nurse and technician selection path already has one recorded synthetic browser run; the negative/recovery matrix does not. Continue with booking, note signing, medication, service execution and payment recovery, plus VI/EN and keyboard focus checks.
 \item Exercise failure between a private write and database commit, then restore both stores. Record latency under concurrent use, the recovery timeline and any unfinished notifications.
 \item Resolve the policy gaps with the clinic owner before extending access. Treat a patient portal, external messaging, laboratory interfaces and payment gateways as separately scoped integrations.
 \end{enumerate}
@@ -2991,5 +3106,133 @@ Thi Thanh~Thuy Nguyen et~al.
 \newblock Accessed 14 October 2026.
 
 \end{thebibliography}
+
+\clearpage
+\section{Application Screenshots}
+This appendix collects the 28 application and workflow screenshots in \path{doc/asset/screenshots}. The images document interface states and recorded workflows; they do not by themselves establish a complete acceptance result or prove behavior outside the displayed state.
+\subsection{appointments}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/appointments/FLOW-05-book-input.png}
+\caption{Workflow 05 book input.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/appointments/FLOW-10-check-in-confirmed.png}
+\caption{Workflow 10 check in confirmed.}
+\end{figure}
+\subsection{attachments}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/attachments/FLOW-37-private-result-confirmed.png}
+\caption{Workflow 37 private result confirmed.}
+\end{figure}
+\subsection{audit}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/audit/FLOW-64-immutable-history.png}
+\caption{Workflow 64 immutable history.}
+\end{figure}
+\subsection{billing}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/billing/FLOW-51-payment-confirmed.png}
+\caption{Workflow 51 payment confirmed.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/billing/FLOW-53-receipt-download-confirmed.png}
+\caption{Workflow 53 receipt download confirmed.}
+\end{figure}
+\subsection{encounters}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/encounters/FLOW-12-vitals-confirmed.png}
+\caption{Workflow 12 vitals confirmed.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/encounters/FLOW-15-closure-blocked-409.png}
+\caption{Workflow 15 closure blocked 409.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/encounters/FLOW-19-diagnosis-confirmed.png}
+\caption{Workflow 19 diagnosis confirmed.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/encounters/FLOW-23-soap-sign-confirmed.png}
+\caption{Workflow 23 soap sign confirmed.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/encounters/FLOW-45-completed-confirmed.png}
+\caption{Workflow 45 completed confirmed.}
+\end{figure}
+\subsection{patients}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/patients/FLOW-01-required-validation.png}
+\caption{Workflow 01 required validation.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/patients/FLOW-04-created-in-list.png}
+\caption{Workflow 04 created in list.}
+\end{figure}
+\subsection{pharmacy}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/pharmacy/FLOW-29-dispense-ten-confirmed.png}
+\caption{Workflow 29 dispense ten confirmed.}
+\end{figure}
+\subsection{prescriptions}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/prescriptions/FLOW-24-draft-input.png}
+\caption{Workflow 24 draft input.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/prescriptions/FLOW-26-safety-and-issue-input.png}
+\caption{Workflow 26 safety and issue input.}
+\end{figure}
+\subsection{procedures}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/procedures/FLOW-33-allocate-confirmed.png}
+\caption{Workflow 33 allocate confirmed.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/procedures/FLOW-39-complete-confirmed.png}
+\caption{Workflow 39 complete confirmed.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/procedures/FLOW-41-doctor-review-confirmed.png}
+\caption{Workflow 41 doctor review confirmed.}
+\end{figure}
+\subsection{refunds}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/refunds/FLOW-56-completed-state.png}
+\caption{Workflow 56 completed state.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/refunds/FLOW-58-independent-approval-required-confirmed.png}
+\caption{Workflow 58 independent approval required confirmed.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/refunds/FLOW-60-independent-approval-confirmed.png}
+\caption{Workflow 60 independent approval confirmed.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/refunds/FLOW-62-execute-approved-refund-confirmed.png}
+\caption{Workflow 62 execute approved refund confirmed.}
+\end{figure}
+\subsection{reports}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/reports/FLOW-63-cash-and-refund.png}
+\caption{Workflow 63 cash and refund.}
+\end{figure}
+\subsection{UAT overview}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/UAT-03-Reception-Queue.png}
+\caption{UAT 03 Reception Queue.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/UAT-05-Doctor-Encounters.png}
+\caption{UAT 05 Doctor Encounters.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/UAT-10-Invoices.png}
+\caption{UAT 10 Invoices.}
+\end{figure}
+\begin{figure}[H]\centering\singlespacing
+\includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{../asset/screenshots/UAT-14-Audit-Log.png}
+\caption{UAT 14 Audit Log.}
+\end{figure}
 
 \end{document}

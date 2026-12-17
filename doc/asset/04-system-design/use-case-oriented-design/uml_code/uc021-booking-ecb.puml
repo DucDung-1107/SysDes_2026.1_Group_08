@@ -1,0 +1,50 @@
+@startuml
+title MEDORA: UC-021 Booking Analysis Classes (ECB)
+!include ../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam defaultFontSize 16
+skinparam titleFontSize 20
+top to bottom direction
+
+class Receptionist <<actor>>
+
+class "SchedulingController" as sc <<boundary>> {
+  +book(BookingInput): BookingResult
+}
+class "SchedulingService" as ss <<control>> {
+  +book(BookingInput): BookingResult
+  -validateBooking()
+}
+
+class Patient <<entity>> {
+  patientId
+  facilityId
+  mergedIntoId
+}
+class Appointment <<entity>> {
+  appointmentId
+  patientId
+  providerId
+  roomId
+  serviceId
+  startsAt / endsAt
+  status / version
+}
+class ResourceBooking <<entity>> {
+  resourceKind
+  resourceId
+  startsAt / reservedUntil
+  appointmentId / procedureOrderId
+}
+Receptionist -- sc
+sc ..> ss : delegates command
+ss ..> Patient : verifies canonical patient
+ss ..> ResourceBooking : checks and reserves interval
+ss ..> Appointment : creates booking/event
+Appointment "1" *-- "1..*" ResourceBooking : reserves
+
+note right of ss
+  One transaction owns the booking and its active reservations.
+  Availability is rechecked before either is committed.
+end note
+@enduml

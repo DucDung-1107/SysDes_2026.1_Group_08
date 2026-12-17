@@ -22,4 +22,10 @@ nurse -- viewQueue
 checkin .> queue : <<include>>
 walkin .> queue : <<include>>
 
+note right of checkin
+  Identity must be verified. An existing active encounter, invalid
+  appointment date/status, out-of-scope care team or stale assignment
+  creates no second encounter or queue entry.
+end note
+
 @enduml

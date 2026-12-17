@@ -1,0 +1,20 @@
+@startuml
+title MEDORA: Prescription Preparation Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam linetype ortho
+left to right direction
+
+actor Doctor as doctor
+
+rectangle "MEDORA System\nPrescription Preparation" {
+  usecase "UC-043\nCreate Prescription\nDraft" as draft
+  usecase "UC-044\nAdd Medicine\nand Directions" as item
+  usecase "UC-045\nSearch Approved\nMedicine Catalog" as medicine
+}
+
+doctor -- draft
+doctor -- item
+item .> medicine : <<include>>
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+title MEDORA: Appointment Lifecycle and Notification Use Cases
+!include ../../../../shared/templates/medora-style.puml
+skinparam dpi 192
+top to bottom direction
+
+actor Receptionist as reception
+
+rectangle "MEDORA System\nAppointment Lifecycle" {
+  usecase "UC-022\nConfirm Appointment" as confirm
+  usecase "UC-024\nCancel Appointment" as cancel
+  usecase "UC-025\nMark No-show" as noshow
+  usecase "UC-054\nSend Appointment\nor Instruction Notification" as notification
+}
+
+reception -- confirm
+reception -- cancel
+reception -- noshow
+reception -- notification
+
+note right of cancel
+  Cancellation requires a reason. A no-show can be recorded
+  only after the appointment end; the original booking remains
+  available in history.
+end note
+@enduml

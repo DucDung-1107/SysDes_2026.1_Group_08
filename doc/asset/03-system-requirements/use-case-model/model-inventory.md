@@ -5,8 +5,9 @@
 | Actor | Responsibility | Scope status |
 | --- | --- | --- |
 | Patient | Manages own appointment requests and released documents through a portal. | Phase 2 |
-| Authorized Clinic User (abstract) | Authenticates before the system resolves the assigned internal role and facility scope. Not drawn in the overview diagram; UC-001 applies to every staff actor. | MVP |
+| Clinic Staff User (pre-authentication actor) | Represents an unauthenticated staff session before the system resolves the assigned internal role and facility scope. UC-001 applies to every staff actor. | MVP |
 | Receptionist | Identifies/registers patients, manages appointments, check-in and queues. | MVP |
+| Clinical Staff (abstract) | Shares the longitudinal-record and allergy/history access goals inherited by Nurse and Doctor. No broader administrative or prescribing permission is implied. | MVP modeling abstraction |
 | Nurse | Records screening, vital signs and assigned care activities. | MVP |
 | Doctor | Documents encounter, diagnosis, prescriptions, orders and closure. | MVP |
 | Technician / Service Staff | Executes assigned services and records results. | MVP |
@@ -23,25 +24,34 @@
 | ID range | Capability | Main FR source | Diagram source |
 | --- | --- | --- | --- |
 | UC-001 | Authenticate User | FR-001 | `overall-use-case-model.puml` |
-| UC-010--UC-019 | Patient Management | FR-003, FR-004, FR-008, FR-029, FR-030, FR-031 | `patient-management.puml` |
-| UC-020--UC-026 | Appointment Management | FR-005, FR-017, FR-024, FR-025 | `appointment-and-queue.puml` |
+| UC-010--UC-012, UC-018 | Patient search, registration and duplicate detection | FR-003, FR-004 | `patient-management.puml` |
+| UC-010, UC-016--UC-017 | Requested and authorized patient-record merge | FR-003, FR-004, FR-031 | `patient-record-merge.puml` |
+| UC-013--UC-014 | Clinical record and allergy/history access | FR-008, FR-018 | `patient-record-access.puml` |
+| UC-015, UC-019 | Attachment management and patient audit review | FR-018, FR-030 | `patient-attachment-audit.puml` |
+| UC-020--UC-026, UC-054 | Appointment planning and lifecycle; patient self-service view (Phase 2) | FR-005, FR-017, FR-024, FR-025 | `appointment-and-queue.puml`; `appointment-lifecycle.puml`; `patient-appointment-portal.puml` (Phase 2 only) |
 | UC-027--UC-030 | Check-in and Queue Management | FR-006 | `check-in-and-queue.puml` |
 | UC-031--UC-035 | Screening and Consultation | FR-007, FR-010 | `medical-examination.puml` |
 | UC-036--UC-038, UC-041--UC-042 | Clinical Note Lifecycle and Encounter Closure | FR-009, FR-020, FR-021, FR-032 | `clinical-note-lifecycle.puml` |
-| UC-039--UC-040, UC-056--UC-057 | Service Order, Resource Allocation and Execution | FR-014, FR-015, FR-016, FR-017, FR-018 | `service-order-execution.puml` |
-| UC-043--UC-052 | Prescription and Medication Safety | FR-011, FR-012, FR-013, FR-028 | `prescription-and-medication-safety.puml` |
-| UC-054 | Send Appointment or Instruction Notification | FR-024 | `appointment-and-queue.puml` |
-| UC-055 | View Released Documents (Phase 2) | FR-025, FR-029 | `patient-management.puml` |
-| UC-060--UC-069 | Billing and Payment | FR-022, FR-023, FR-027 | `billing-and-payment.puml` |
-| UC-070--UC-079 | Administration, Reporting and Governance | FR-002, FR-024, FR-026, FR-027, FR-028, FR-030, FR-033 | `administration-and-governance.puml` |
+| UC-039--UC-040, UC-056--UC-059 | Service Order, Resource Allocation, Execution, Result Review and Cancellation | FR-014, FR-015, FR-016, FR-017, FR-018 | `service-order-execution.puml` |
+| UC-043--UC-045 | Prescription draft and medicine selection | FR-011, FR-012 | `prescription-preparation.puml` |
+| UC-046--UC-048 | Safety check, reasoned override and prescription issue | FR-011, FR-012, FR-013 | `prescription-safety-issue.puml` |
+| UC-049--UC-050 | Prescription print/export and post-issue amendment/cancellation | FR-012, FR-013 | `prescription-follow-up.puml` |
+| UC-051--UC-052 | Medicine dispensing/administration and catalog management | FR-013, FR-028 | `medication-operations.puml` |
+| UC-055 | View Released Documents (Phase 2) | FR-025, FR-029 | `patient-appointment-portal.puml` |
+| UC-060--UC-064, UC-067--UC-069 | Billing and Payment | FR-022, FR-023, FR-027 | `billing-and-payment.puml` |
+| UC-065--UC-066 | Refund Request and Approval | BR-009, FR-023 | `refund-lifecycle.puml` |
+| UC-070--UC-074, UC-079 | Administration and Configuration | FR-002, FR-024, FR-028, FR-033 | `administration-and-governance.puml` |
+| UC-075--UC-078 | Reporting and Audit | FR-026, FR-027, FR-030 | `report-and-audit.puml` |
 | Overview | Grouped goals only | Cross-cutting overview; decomposed by the detailed diagrams above. | `overall-use-case-model.puml` |
+
+Numbering note: UC-002--UC-009 and UC-053 are not allocated in the WorkStation brief or this inventory. They are identifier gaps, not approved but omitted actor goals; the requirements-to-use-case rows above define the intended coverage.
 
 ## Modelling decisions
 
 - `<<include>>` denotes a mandatory reusable step, such as availability validation when booking and required-field validation before signing a note.
 - `<<extend>>` denotes conditional behavior, such as overriding a medication-safety warning or applying an authorized discount.
 - Patient self-service is labeled as a phase-2 assumption. No external clinical, payment, laboratory or imaging integration is depicted as implemented.
-- Detailed specifications for high-risk or stateful cases should be written next for appointment booking, check-in, signing/amending a clinical note, issuing a prescription, scheduling a procedure and recording payment/refund.
+- The report's Section 3.4 provides detailed main, rejection and recovery flows for appointment booking, check-in, clinical-note signing/amendment, prescription issue, procedure scheduling/review/cancellation, payment/refund and related material cases. The remaining use cases are specified at the goal/relationship level in the focused diagrams and FR catalog.
 
 ## Business-rule inventory
 

@@ -1,0 +1,33 @@
+@startuml
+title MEDORA: Finance and Governance Use-Case Overview
+!include ../../../shared/templates/medora-style.puml
+skinparam dpi 192
+skinparam linetype ortho
+left to right direction
+
+actor Cashier as cashier
+actor "Authorized Finance Staff" as finance
+actor "Clinic Manager" as manager
+actor "System Administrator" as admin
+actor Auditor as auditor
+
+rectangle "MEDORA -- Integrated Clinic Management and EMR System\nFinance and Governance" {
+  usecase "Manage Invoice\nand Record Payment" as billing
+  usecase "Request or Execute\nPermitted Refund" as refund
+  usecase "Approve Refund\nWhen Required" as refundApproval
+  usecase "View Dashboard\nand Reports" as reporting
+  usecase "Manage Service\nand Price Catalog" as catalog
+  usecase "Administer Accounts\nand Access" as access
+  usecase "Review Audit Trail" as audit
+}
+
+cashier -- billing
+finance -- refund
+manager -- refundApproval
+manager -- reporting
+manager -- catalog
+admin -- access
+auditor -- audit
+refundApproval .> refund : <<extend>>\n[policy requires approval]
+
+@enduml
